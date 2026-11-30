@@ -494,3 +494,21 @@ def test_absentee_listed_but_not_counted_and_unlabelled_sides_with_prose():
     prose = vc.parse_prose(["Äänestyksessä jaosto yhdellä äänellä yhtä ääntä vastaan hyväksyi ehdotuksen."])
     (event,) = vc.build_votes(prose, [v], item_url="u", pdf_url="p")
     assert not event.needs_review, event.review_reason
+
+
+def test_guid_meeting_ids():
+    """Newer installs (Ylivieska from June 2026) give meetings GUID ids with X for the dashes, in
+    single-quoted relative links."""
+    guid = "4357737AX2F34X4AE8XAB58X566B500D72F5"
+    html = (
+        "<table><tr><td>30.11.2026</td>"
+        f"<td><a href='../cgi/DREQUEST.PHP?page=meeting&id={guid}'>Esityslista</a></td></tr>"
+        "<tr><td>8.6.2026</td>"
+        "<td><a href='DREQUEST.PHP?page=meeting&id=2026123'>Pöytäkirja</a></td></tr></table>"
+    )
+    rows = {r.meeting_id: r for r in dp.parse_meetings(html)}
+    assert set(rows) == {guid, "2026123"}
+    m = dp.ITEM_HREF.search(f"DREQUEST.PHP?page=meetingitem&id={guid}-3")
+    assert m and m.groups() == (guid, "3")
+    m = dp.PDF_HREF.search(f"https://x.fi/kokous/{guid}-3-1.PDF")
+    assert m and m.groups() == (guid, "3", "1")
