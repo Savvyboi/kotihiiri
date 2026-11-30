@@ -58,7 +58,10 @@ MODELS_URL = "https://openrouter.ai/api/v1/models"
 DEFAULT_MODELS = ("nvidia/nemotron-3.5-super-vl:free",)
 # 3: fi/sv/en in one answer, stricter rules on names and who decided (2026-11-27)
 # 4: formalities left out, no "what it means" claims of the model's own, official place names (same day)
-PROMPT_VERSION = 4
+PROMPT_VERSION = 5
+# The prompt is not part of input_sha256 from v5 on: briefs written with an earlier prompt are kept
+# and only new or changed meetings get the new one (Savvas, 2026-11-30).
+INPUT_VERSION = 4
 LANGS = ("fi", "sv", "en")
 DAILY_REQUESTS = 475  # Savvas, 2026-11-27 (was 700 earlier that day)
 WORKERS = 4
@@ -83,13 +86,16 @@ MAX_HIGHLIGHTS = 4
 
 # Opening formalities. Case forms vary ("Kokouksen laillisuuden ja päätösvaltaisuuden toteaminen",
 # Helsinki and Espoo), and a body name can come first ("Konsernijaoston pöytäkirjan tarkastaminen").
+# Swedish bodies have their own titles ("Konstaterande av sammanträdets laglighet och beslutsförhet").
 _PROCEDURAL = re.compile(
     r"^\s*(?:kokouksen\s+(?:avaaminen|avaus|laillisuu|päätösvaltaisuu|järjestäytyminen)|"
     r"laillisuu(?:s|den)\s+ja\s+päätösvaltaisuu|läsnäolo|nimenhuuto|(?:[\w-]+\s+)?pöytäkirjan\s+tarkast|pöytäkirjantarkast|"
     r"työjärjestyksen|esityslistan\s+hyväksy|asioiden\s+käsittelyjärjestys|ilmoitusasiat|tiedoksi\s+merkittävät|"
     r"tiedoksi\s+saatetut|kokouksen\s+päättäminen|"
-    r"mötets\s+(?:öppnande|laglighet)|laglighet\s+och\s+beslutförhet|protokolljusterar|val\s+av\s+protokolljusterare|"
-    r"justering\s+av\s+protokoll|anmälningsärenden)",
+    r"(?:konstaterande\s+av\s+)?(?:mötets|sammanträdets)\s+(?:öppnande|laglighet|arbetsordning)|"
+    r"laglighet\s+och\s+besluts?förhet|protokolljusterar|val\s+av\s+protokolljusterare|"
+    r"justering\s+(?:och\s+framläggande\s+)?av\s+protokoll|anmälningsärenden|meddelanden\s*$|"
+    r"ärenden\s+som\s+antecknas\s+för\s+kännedom|närvaro)",
     re.IGNORECASE,
 )
 
@@ -150,7 +156,7 @@ def substantive_items(file: dict[str, Any]) -> list[dict[str, Any]]:
 
 def input_sha256(file: dict[str, Any]) -> str:
     """Changes when anything the model would read changes (and when the prompt changes)."""
-    h = hashlib.sha256(f"v{PROMPT_VERSION}\x00{file['meeting'].get('stage', '')}".encode())
+    h = hashlib.sha256(f"v{INPUT_VERSION}\x00{file['meeting'].get('stage', '')}".encode())
     for i in substantive_items(file):
         h.update(f"\x00{i['ordinal']}:{i.get('content_sha256', '')}:{len(i.get('votes', []))}".encode())
     return h.hexdigest()
@@ -197,7 +203,11 @@ työjärjestys.
 - Selkokieli: lyhyet lauseet, ei virkakieltä, ei lyhenteitä selittämättä.
 - Älä mainitse henkilöiden nimiä, paitsi ehdotuksen tekijä äänestyksen kuvauksessa ja \
 henkilövalinnassa valittu henkilö.
-- Äänestyksen kuvaus: mitä Jaa ja Ei tarkoittivat ja kumpi voitti äänin X–Y.
+- Äänestyksen kuvaus on yksi tavallinen virke: mistä äänestettiin, mitä Jaa ja Ei tarkoittivat ja \
+kumpi voitti äänin X–Y. Älä toista syötteen muotoa ("Jaa = …; Ei = …; tulos jaa …") äläkä kirjoita, \
+ettei lähde kerro jotakin. Jos tulos kertoo, että ehdotus (esimerkiksi toivomusponsi) hylättiin, \
+vaikka jaa-ääniä oli enemmän kuin ei-ääniä, kerro syy: jaa-ääniä ei ollut yli puolta kaikista \
+äänistä tyhjät mukaan lukien.
 
 Kielet: jokainen teksti kirjoitetaan kolmella kielellä (fi = suomi, sv = ruotsi, en = englanti). \
 Ruotsin- ja englanninkielinen teksti on saman sisällön tarkka käännös, ei uusi tiivistelmä: samat \
@@ -205,8 +215,13 @@ nimet, luvut ja päätöksen sanamuoto (esitti/päätti). Käytä kunnan, toimie
 virallisia ruotsin- ja englanninkielisiä nimiä, kun ne ovat olemassa (Helsingfors, stadsfullmäktige, \
 Södra hamnen, Mellungsbacka; City Council, City Board, Group Division), älä suomen taivutusmuotoja \
 kuten "Eteläsataman saarten plan". Jos virallista nimeä ei ole, käytä suomenkielistä nimeä \
-perusmuodossa (Eteläsatama, Mellunmäki). Yritysten nimet jäävät kääntämättä. Kirjoita luvut kunkin \
-kielen tapaan (fi/sv 85 536 136 euroa, en EUR 85,536,136).
+perusmuodossa (Eteläsatama, Mellunmäki, Teiskontie, Tulli), ei koskaan taivutettuna ("in Tullissa", \
+"Teiskontien" ovat virheitä). Toimielimet käännetään (Kaupunkiympäristölautakunta = Urban Environment \
+Committee / stadsmiljönämnden, liikelaitos = municipal enterprise / affärsverk). Ruotsin- ja \
+englanninkielisessä tekstissä ei saa olla suomenkielisiä sanoja tai lauseita, paitsi nimiä \
+perusmuodossa. Yritysten nimet jäävät kääntämättä. Kirjoita luvut kunkin kielen tapaan (fi/sv \
+85 536 136 euroa, en EUR 85,536,136). Ruotsin- ja englanninkielinen tiivistelmä on suunnilleen yhtä \
+pitkä kuin suomenkielinen, enintään 200 sanaa.
 
 Vastaa pelkkänä JSON-objektina ilman muuta tekstiä."""
 
@@ -645,7 +660,13 @@ def brief_meeting(client: OpenRouter, file: dict[str, Any], body_name: str, city
         summary, hl = summary_of(answer, lang), highlights(answer, lang)
     if not summary and not entries:
         raise ModelError("empty answer")
-    rec: dict[str, Any] = {"model": model, "lang": lang, "stage": meeting.get("stage", ""), "items": entries}
+    rec: dict[str, Any] = {
+        "model": model,
+        "prompt": PROMPT_VERSION,
+        "lang": lang,
+        "stage": meeting.get("stage", ""),
+        "items": entries,
+    }
     if summary:
         rec["summary"] = summary
     if hl:
@@ -748,7 +769,7 @@ def _source(value: Any, lang: str) -> Any:
 
 
 def digest_sha(rows: list[dict[str, Any]]) -> str:
-    h = hashlib.sha256(f"digest-v{PROMPT_VERSION}".encode())
+    h = hashlib.sha256(f"digest-v{INPUT_VERSION}".encode())
     for r in rows:
         h.update(f"\x00{r['meeting_id']}\x00{r['summary']}\x00{'|'.join(r['highlights'])}".encode())
     return h.hexdigest()
@@ -792,6 +813,7 @@ def brief_digest(client: OpenRouter, city_name: str, rows, start: str, end: str,
         raise ModelError("empty digest")
     return {
         "model": model,
+        "prompt": PROMPT_VERSION,
         "lang": lang,
         "period_start": start,
         "period_end": end,
