@@ -12,6 +12,8 @@ import { cities, majorCities, cityName, IS_DEMO } from '../lib/data';
 import Logo from '../components/Logo.astro';
 import T from '../components/T.astro';
 import SharedI18n from '../components/SharedI18n.astro';
+import { cityImages } from '../lib/images';
+import { absUrl, canonicalOrigin, ldJson, metaText, OG_LOCALE } from '../lib/seo';
 
 interface Props {
   title?: string; description?: string; city?: string; locale: Locale;
@@ -19,9 +21,17 @@ interface Props {
   shared?: boolean;
   /** Path of this page's RSS feed, announced to feed readers. */
   feed?: string;
+  /** Kept out of search indexes (search page, 404). Non-canonical builds are always noindex. */
+  noindex?: boolean;
+  /** Share image, a site path such as /images/cities/helsinki-photo-1920.jpg. */
+  image?: string;
+  /** og:type; pages about one document (items) are "article". */
+  ogType?: 'website' | 'article' | 'profile';
+  /** schema.org objects for this page, printed as JSON-LD. */
+  jsonld?: Record<string, unknown> | Record<string, unknown>[];
 }
-const { title, city, locale, shared = false, feed } = Astro.props;
-const description = Astro.props.description ?? t('site.tagline', {}, locale);
+const { title, city, locale, shared = false, feed, noindex = false, ogType = 'website', jsonld } = Astro.props;
+const description = metaText(Astro.props.description) ?? t('site.tagline', {}, locale);
 const cityRec = city ? cities().find((c) => c.id === city) : undefined;
 const fullTitle = title ? `${title} · ${t('site.name', {}, locale)}` : `${t('site.name', {}, locale)} · ${t('home.title', {}, locale)}`;
 const { rest: pageRest } = splitLocale(Astro.url.pathname);
@@ -41,7 +51,19 @@ const nav = [
   { href: '/tietoa/', key: 'nav.about' },
 ] as const;
 const langHref = (l: Locale) => shared ? localePath(rest) + (l === 'fi' ? '' : `?lang=${l}`) : localePath(rest, l);
-const site = Astro.site ? new URL(import.meta.env.BASE_URL, Astro.site).origin : '';
+// Canonical URL, language alternates and share tags always name the canonical site
+// (lib/seo.ts), so the GitHub Pages copy and previews point search engines there, and are noindex.
+const buildRoot = Astro.site ? new URL(import.meta.env.BASE_URL, Astro.site).href : '';
+const isCanonicalBuild = !!canonicalOrigin() && buildRoot === `${canonicalOrigin()}/`;
+const is404 = rest !== pageRest;
+const sitePath = (r: string, l: Locale) => (l === 'fi' ? '' : `/${l}`) + r;
+// Pages built once (items, people) are Finnish at their one URL; ?lang= views point back to it.
+const canonical = is404 ? undefined : absUrl(sitePath(pageRest, shared ? 'fi' : locale));
+const robots = noindex || is404 || !isCanonicalBuild ? 'noindex, follow' : undefined;
+const photo = city ? cityImages(city).photo?.files.find((f) => f.endsWith('-photo-1920.jpg')) : undefined;
+const image = absUrl(Astro.props.image ?? (photo ? `/images/cities/${photo}` : '/og.png'));
+const ogTitle = title ?? `${t('site.name', {}, locale)} · ${t('home.title', {}, locale)}`;
+const ld = (Array.isArray(jsonld) ? jsonld : jsonld ? [jsonld] : []).map((o) => ({ '@context': 'https://schema.org', ...o }));
 ---
 <!doctype html>
 <html lang={locale} data-city={city}>
@@ -53,7 +75,20 @@ const site = Astro.site ? new URL(import.meta.env.BASE_URL, Astro.site).origin :
     <link rel="icon" type="image/svg+xml" href={assetPath('/favicon.svg')} />
     <link rel="preload" href={sourceSansLatin} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={bitterLatin} as="font" type="font/woff2" crossorigin />
-    {!shared && (LOCALES as Locale[]).map((l) => <link rel="alternate" hreflang={l} href={`${site}${localePath(rest, l)}`} />)}
+    {robots && <meta name="robots" content={robots} />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    {!shared && !is404 && (LOCALES as Locale[]).map((l) => <link rel="alternate" hreflang={l} href={absUrl(sitePath(rest, l))} />)}
+    {!shared && !is404 && <link rel="alternate" hreflang="x-default" href={absUrl(sitePath(rest, 'fi'))} />}
+    <meta property="og:site_name" content={t('site.name', {}, locale)} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={image} />
+    <meta property="og:locale" content={OG_LOCALE[locale]} />
+    {!shared && (LOCALES as Locale[]).filter((l) => l !== locale).map((l) => <meta property="og:locale:alternate" content={OG_LOCALE[l]} />)}
+    <meta name="twitter:card" content="summary_large_image" />
+    {ld.map((o) => <script type="application/ld+json" set:html={ldJson(o)} />)}
     {feed && <link rel="alternate" type="application/rss+xml" title={fullTitle} href={assetPath(feed)} />}
     <slot name="head" />
   </head>

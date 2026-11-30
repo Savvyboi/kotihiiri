@@ -1,9 +1,20 @@
 ---
 import { localePath, t, type Key, type Locale } from '../i18n';
+import { absUrl, ldJson, unbase } from '../lib/seo';
 import T from './T.astro';
 // `key` marks a label that is a dictionary key, so shared pages can translate it client-side.
 interface Props { items: { label: string; href?: string; key?: boolean }[]; locale: Locale }
 const { items, locale } = Astro.props;
+// The same trail as schema.org BreadcrumbList, for search results and answer engines.
+const label = (c: Props['items'][number]) => (c.key ? t(c.label as Key, {}, locale) : c.label);
+const trail = [{ label: t('nav.home', {}, locale), href: '/' }, ...items.map((c) => ({ label: label(c), href: c.href }))];
+const ld = {
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: trail.map((c, i) => ({
+    '@type': 'ListItem', position: i + 1, name: c.label,
+    ...(c.href && i < trail.length - 1 ? { item: absUrl(unbase(localePath(c.href, locale))) } : {}),
+  })),
+};
 ---
 <nav class="breadcrumb" aria-label={t('nav.breadcrumb', {}, locale)} data-i18n-aria="nav.breadcrumb">
   <ol>
@@ -15,3 +26,4 @@ const { items, locale } = Astro.props;
     ))}
   </ol>
 </nav>
+<script type="application/ld+json" set:html={ldJson(ld)} />

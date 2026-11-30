@@ -643,4 +643,9 @@ export const en: Dict = {
   'notFound.title': 'Page not found',
   'notFound.lead': 'The page may have been removed or the address is wrong.',
   'notFound.home': 'Back to the home page',
+
+  'seo.cityDesc': '{city}: meetings, decisions and votes of the council, the municipal board and the committees, and the councillors by party. {meetings} meetings, {votes} votes.',
+  'seo.bodyDesc': '{body}, {city}: {meetings} meetings and {votes} votes. Agendas, minutes, decisions and how each member voted.',
+  'seo.personDesc': '{who}, {city}: votes, motions, speeches and attendance in the municipality’s bodies.',
+  'seo.votesDesc': '{city} {year}: every vote by body, the results and how each member voted.',
 };

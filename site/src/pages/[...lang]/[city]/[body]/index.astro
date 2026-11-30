@@ -9,6 +9,7 @@ import CityTabs from '../../../../components/CityTabs.astro';
 import { localized, useI18n, type Locale } from '../../../../i18n';
 import { cities, bodies, meetingFiles, meetingUrl, bodySlug, cityName, allVotes, councilBody, voteYears, type Body, type City } from '../../../../lib/data';
 import { councilRoster, bodyRoster, attendanceRoster, TERM_START } from '../../../../lib/people';
+import { bodyLd } from '../../../../lib/seo';
 
 export function getStaticPaths() {
   return localized(cities().flatMap((city) => bodies(city.id).map((body) => ({
@@ -34,8 +35,9 @@ const latestYear = voteYears(city.id)[0];
 const votesHref = path(`/${city.id}/aanestykset/`) + `?body=${bodySlug(body.id)}`;
 const name = cityName(city, locale);
 const since = date(TERM_START);
+const description = t('seo.bodyDesc', { body: body.name_fi, city: name, meetings: files.length, votes: votes.length });
 ---
-<Base title={`${body.name_fi} · ${name}`} city={city.id} locale={locale}>
+<Base title={`${body.name_fi} · ${name}`} city={city.id} description={description} jsonld={{ ...bodyLd(city, body.name_fi, bodySlug(body.id)), description }} locale={locale}>
   <section class="hero">
     <div class="wrap">
       <Breadcrumb locale={locale} items={[{ label: name, href: `/${city.id}/` }, { label: body.name_fi }]} />

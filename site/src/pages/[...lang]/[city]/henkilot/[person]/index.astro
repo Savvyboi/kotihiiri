@@ -11,6 +11,7 @@ import { formatDate, localePath, sharedPath, t, type Locale } from '../../../../
 import { bodyName, bodySlug, cities, councilBody, feature, itemUrl, speechExcerpt, meetingUrl, peopleFile, type City, type Person } from '../../../../../lib/data';
 import { councilRoster, personGroup, personRecords, personSlug, personUrl } from '../../../../../lib/people';
 import { partyKey, partyOf } from '../../../../../lib/parties';
+import { absUrl, cityLd } from '../../../../../lib/seo';
 
 export function getStaticPaths() {
   return cities().filter((c) => c.enabled).flatMap((city) => peopleFile(city.id).persons.map((person) => ({
@@ -40,8 +41,15 @@ const talk = [...rec.speeches].sort((a, b) => b.speech.meeting_id.localeCompare(
 const d = (iso?: string) => (iso ? formatDate(iso) : '');
 const bodyPath = (id: string) => localePath(`/${city.id}/${bodySlug(id)}/`);
 const itemHref = (i: Parameters<typeof itemUrl>[0]) => sharedPath(itemUrl(i));
+const description = t('seo.personDesc', { who: `${person.name}${group ? ` (${group})` : ''}, ${t(status)}`, city: city.name_fi });
+// An elected official's public role only: name, group and the municipality they serve.
+const jsonld = {
+  '@type': 'Person', '@id': absUrl(`${self}#henkilo`), name: person.name, url: absUrl(self), description,
+  jobTitle: t(status), worksFor: cityLd(city),
+  ...(group ? { affiliation: { '@type': 'PoliticalParty', name: group } } : {}),
+};
 ---
-<Base title={person.name} city={city.id} description={`${person.name} · ${city.name_fi}`} locale={locale} shared>
+<Base title={`${person.name} · ${city.name_fi}`} city={city.id} description={description} ogType="profile" jsonld={jsonld} locale={locale} shared>
   <section class="hero">
     <div class="wrap">
       <Breadcrumb locale={locale} items={[

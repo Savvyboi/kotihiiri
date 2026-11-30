@@ -7,6 +7,7 @@ import { assetPath, localeParams, useI18n, type Key, type Locale } from '../../i
 import { cityImages } from '../../lib/images';
 import { TOPICS, topicRows } from '../../lib/topics';
 import { cities, majorCities, otherMunicipalities, cityName, cityStats, disabledKey, recentVotes } from '../../lib/data';
+import { absUrl, ORG_ID, SITE_ID } from '../../lib/seo';
 
 export function getStaticPaths() {
   return localeParams().map(({ lang, locale }) => ({ params: { lang }, props: { locale } }));
@@ -30,8 +31,27 @@ const totals = enabled.map((c) => cityStats(c.id)).reduce((s, x) => ({
 const byTopic = topicRows();
 const topics = TOPICS.map((tp) => ({ id: tp.id, n: byTopic.get(tp.id)?.length ?? 0 }))
   .filter((x) => x.n && x.id !== 'ilmoitusasiat').sort((a, b) => b.n - a.n);
+// Who publishes the site and what it is, for search engines and answer engines (schema.org).
+const home = absUrl(locale === 'fi' ? '/' : `/${locale}/`);
+const jsonld = [
+  {
+    '@type': 'Organization', '@id': ORG_ID(), name: t('site.name'), url: absUrl('/'), logo: absUrl('/logo-512.png'),
+    description: t('site.tagline'),
+  },
+  {
+    '@type': 'WebSite', '@id': SITE_ID(), name: t('site.name'), url: home, inLanguage: ['fi', 'sv', 'en'],
+    description: t('home.lead'), publisher: { '@id': ORG_ID() },
+    license: 'https://creativecommons.org/licenses/by/4.0/',
+    about: enabled.map((c) => ({ '@type': 'AdministrativeArea', name: c.name_fi, url: absUrl(`/${c.id}/`) })),
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: { '@type': 'EntryPoint', urlTemplate: `${absUrl(locale === 'fi' ? '/haku/' : `/${locale}/haku/`)}?q={search_term_string}` },
+      'query-input': 'required name=search_term_string',
+    },
+  },
+];
 ---
-<Base locale={locale} feed="/syote.xml">
+<Base locale={locale} feed="/syote.xml" description={t('home.lead')} jsonld={jsonld}>
   <section class="hero">
     <div class="wrap">
       <p class="eyebrow">{t('site.name')}</p>
