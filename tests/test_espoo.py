@@ -512,3 +512,16 @@ def test_guid_meeting_ids():
     assert m and m.groups() == (guid, "3")
     m = dp.PDF_HREF.search(f"https://x.fi/kokous/{guid}-3-1.PDF")
     assert m and m.groups() == (guid, "3", "1")
+
+
+def test_guid_meeting_page_matches_case_insensitively():
+    """A meeting page whose item and PDF links write the GUID in lower case still gives its items."""
+    guid = "4357737AX2F34X4AE8XAB58X566B500D72F5"
+    low = guid.lower()
+    html = (
+        f"<a href='https://x.fi/kokous/{low}.PDF'>Pöytäkirja</a>"
+        f"<table><tr><td><a href='DREQUEST.PHP?page=meetingitem&id={low}-1'>Kokouksen avaus</a></td></tr></table>"
+    )
+    page = dp.parse_meeting(html, guid)
+    assert page.minutes_pdf and page.minutes_pdf.endswith(f"{low}.PDF")
+    assert [r.ordinal for r in page.rows] == [1]

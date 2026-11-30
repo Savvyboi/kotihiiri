@@ -226,7 +226,7 @@ def parse_meeting(html: str, meeting_id: str) -> MeetingPage:
 
     for link in all_links(html, _CGI.get()):
         m = PDF_HREF.search(link.href)
-        if m and m.group(1) == meeting_id and not m.group(2):
+        if m and m.group(1).upper() == meeting_id.upper() and not m.group(2):
             page.minutes_pdf = page.minutes_pdf or link.href
 
     seen: set[int] = set()
@@ -242,7 +242,7 @@ def parse_meeting(html: str, meeting_id: str) -> MeetingPage:
         for row in table:
             for link in row.links:
                 m = ITEM_HREF.search(link.href)
-                if not m or m.group(1) != meeting_id or not link.text:
+                if not m or m.group(1).upper() != meeting_id.upper() or not link.text:
                     continue
                 ordinal = int(m.group(2))
                 if ordinal in seen:
