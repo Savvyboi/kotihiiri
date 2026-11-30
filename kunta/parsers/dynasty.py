@@ -52,7 +52,7 @@ DATE = re.compile(r"(\d{1,2})\.(\d{1,2})\.(\d{4})")
 BODY_HREF = re.compile(r"[?&]page=meetings&id=(\d+)\b")
 # A meeting id is a number ("2025123") or, on newer installs (Ylivieska from June 2026), a GUID in hex
 # with X for its dashes ("4357737AX2F34X4AE8XAB58X566B500D72F5").
-_ID = r"[0-9A-Fa-f]+(?:X[0-9A-Fa-f]+)*"
+_ID = r"[0-9A-Fa-f]+(?:[Xx][0-9A-Fa-f]+)*"
 MEETING_HREF = re.compile(rf"[?&]page=meeting&id=({_ID})(?!\w)")
 ITEM_HREF = re.compile(rf"[?&]page=meetingitem&id=({_ID})-(\d+)\b")
 PDF_HREF = re.compile(rf"/kokous/({_ID})(?:-(\d+))?(?:-(\d+))?\.PDF$", re.IGNORECASE)
