@@ -1,16 +1,12 @@
 {
-  "input_sha256": "21182fa3dd697748e985c279a7cc7a03f81d8a50ee6d5031b360a3b1928dfd60",
+  "input_sha256": "895c9bd31fbf7098b8892c5e8f27076113f33ccdd51afaed5ba74e1410ec8737",
   "lang": "fi",
   "meetings": [
-    "helsinki/kasvatus-ja-koulutuslautakunta/2026-10-20",
-    "helsinki/kaupunkiymparistolautakunta/2026-10-20",
-    "helsinki/kulttuuri-ja-vapaa-aikalautakunta/2026-10-20",
-    "helsinki/sosiaali-terveys-ja-pelastuslautakunta/2026-10-20",
-    "helsinki/tarkastuslautakunta/2026-10-20",
-    "helsinki/kaupunginvaltuusto/2026-10-21",
     "helsinki/kaupunginhallitus/2026-10-26",
     "helsinki/kaupunkiymparistolautakunta/2026-10-27",
+    "helsinki/kaupunginhallituksen-elinkeinojaosto/2026-11-02",
     "helsinki/kaupunginhallitus/2026-11-02",
+    "helsinki/kasvatus-ja-koulutuslautakunnan-ruotsinkielinen-jaosto/2026-11-03",
     "helsinki/kaupunkiymparistolautakunta/2026-11-03",
     "helsinki/kulttuuri-ja-vapaa-aikalautakunta/2026-11-03",
     "helsinki/sosiaali-terveys-ja-pelastuslautakunta/2026-11-03",
@@ -25,65 +21,70 @@
     "helsinki/sosiaali-terveys-ja-pelastuslautakunnan-pelastusjaosto/2026-11-12",
     "helsinki/kaupunginhallituksen-konsernijaosto/2026-11-16",
     "helsinki/kaupunginhallitus/2026-11-16",
+    "helsinki/kaupunkiymparistolautakunta/2026-11-17",
     "helsinki/kulttuuri-ja-vapaa-aikalautakunta/2026-11-17",
-    "helsinki/kaupunginvaltuusto/2026-11-18"
+    "helsinki/tarkastuslautakunta/2026-11-17",
+    "helsinki/kaupunginvaltuusto/2026-11-18",
+    "helsinki/kaupunginhallitus/2026-11-23",
+    "helsinki/sosiaali-terveys-ja-pelastuslautakunta/2026-11-24"
   ],
   "model": "nvidia/nemotron-3.5-super-vl:free",
-  "period_end": "2026-11-18",
-  "period_start": "2026-10-19",
+  "period_end": "2026-11-24",
+  "period_start": "2026-10-25",
   "points": [
     {
       "meeting_id": "helsinki/kaupunginvaltuusto/2026-11-04",
       "text": {
-        "en": "The City Council decided on 4 November 2026 that the municipal tax rate for 2027 is 5.30 percent and the property tax rates: land 1.30, buildings 0.93, permanent residential buildings 0.41, other residential buildings 0.93, unbuilt plot 4.30 and power plants 3…",
-        "fi": "Helsingin kaupunginvaltuusto päätti 4.11.2026 vuoden 2027 tuloveroprosentiksi 5,30 ja kiinteistöveroprosentit: maapohja 1,30, rakennukset 0,93, vakituiset asuinrakennukset 0,41, muut asuinrakennukset 0,93, rakentamaton rakennuspaikka 4,30 ja voimalaitokset 3,1…",
-        "sv": "Helsingfors stadsfullmäktige beslöt 4.11.2026 att kommunalskattesatsen för 2027 är 5,30 procent och fastighetsskattesatserna: tomtmark 1,30, byggnader 0,93, permanenta bostadshus 0,41, andra bostadshus 0,93, obebyggd tomt 4,30 och kraftverk 3,10."
+        "en": "The City Council set the 2027 income tax rate at 5.30 per cent and the property tax rates, and approved the rescue service level decision for Helsinki 2027–2030.",
+        "fi": "Kaupunginvaltuusto vahvisti 4.11.2026 vuoden 2027 tuloveroprosentiksi 5,30 ja kiinteistöveroprosentit sekä hyväksyi Helsingin alueen pelastustoimen palvelutasopäätöksen 2027–2030.",
+        "sv": "Stadsfullmäktige fastställde den 4 november 2026 kommunalskatteprocenten för 2027 till 5,30 och fastighetsskatteprocenterna samt godkände servicenivåbeslutet för räddningsväsendet i Helsingfors 2027–2030."
       }
     },
     {
-      "meeting_id": "helsinki/kasvatus-ja-koulutuslautakunta/2026-10-20",
+      "meeting_id": "helsinki/kaupunginvaltuusto/2026-11-04",
       "text": {
-        "en": "The Education Committee decided on 20 October 2026 to close the group family daycare Kipinä and daycare Miilu. The Committee approved the needs assessment for the space project of Paloheinän ala-asteen koulu and daycare Valkea at Ylipalontie 1.",
-        "fi": "Kasvatus- ja koulutuslautakunta päätti 20.10.2026 lakkauttaa ryhmäperhepäiväkoti Kipinän ja päiväkoti Miilun. Lautakunta hyväksyi Paloheinän ala-asteen koulun ja päiväkoti Valkean tilahankkeen tarveselvityksen osoitteeseen Ylipalontie 1.",
-        "sv": "Utbildningsnämnden beslöt 20.10.2026 att lägga ner gruppfamiljedaghemmet Kipinä och daghemmet Miilu. Nämnden godkände behovsutredningen för utrymmesprojektet för Paloheinän ala-asteen koulu och daghemmet Valkea vid Ylipalontie 1."
-      }
-    },
-    {
-      "meeting_id": "helsinki/sosiaali-terveys-ja-pelastuslautakunta/2026-11-03",
-      "text": {
-        "en": "The Social, Health and Rescue Committee confirmed on 3 November 2026 the maximum fees for long-term services from 1 January 2027.",
-        "fi": "Sosiaali-, terveys- ja pelastuslautakunta vahvisti 3.11.2026 pitkäaikaisista palveluista perittävät enimmäismaksut 1.1.2027 alkaen.",
-        "sv": "Social-, hälso- och räddningsnämnden fastställde 3.11.2026 högsta avgifterna för långvariga tjänster från 1.1.2027."
-      }
-    },
-    {
-      "meeting_id": "helsinki/kaupunginhallitus/2026-11-09",
-      "text": {
-        "en": "The City Board proposed on 9 November 2026 that the City Council approve the zoning plan for the South Harbour islands no 12996 and the zoning change for Kontulankuja in Mellunkylä no 12981.",
-        "fi": "Kaupunginhallitus esitti 9.11.2026 kaupunginvaltuustolle Eteläsataman saarten asemakaavan nro 12996 ja Mellunkylän Kontulankujan asemakaavan muutoksen nro 12981 hyväksyttäväksi.",
-        "sv": "Stadsstyrelsen föreslog 9.11.2026 att stadsfullmäktige godkänner detaljplanen för Södra hamnens öar nr 12996 och detaljplaneändringen för Kontulankuja i Mellunkylä nr 12981."
+        "en": "The City Council approved the project plan for the first construction phase of Kaivokatu with a maximum cost of EUR 13 million and the project plan for heavy maintenance of M300 metro trains with a maximum price of EUR 11,533,000.",
+        "fi": "Kaupunginvaltuusto hyväksyi Kaivokadun ensimmäisen rakentamisvaiheen hankesuunnitelman, jonka enimmäiskustannus on 13 miljoonaa euroa, ja M300-metrojunien raskashuoltojen hankesuunnitelman, jonka enimmäishinta on 11 533 000 euroa.",
+        "sv": "Stadsfullmäktige godkände projektplanen för Kaivogatans första etapp med en högsta kostnad på 13 miljoner euro samt projektplanen för tunga underhåll av M300-metrotåg med ett högsta pris på 11 533 000 euro."
       }
     },
     {
       "meeting_id": "helsinki/kaupunkiymparistolautakunnan-rakennusten-ja-yleisten-alueiden-jaosto/2026-11-12",
       "text": {
-        "en": "The Construction and Public Areas Committee selected on 12 November 2026 Fira Rakennus Oy as the implementer of the renovation of Töölö Kisahalli. The project's total estimate is 80 million euros (VAT 0%).",
-        "fi": "Rakennusten ja yleisten alueiden jaosto valitsi 12.11.2026 Fira Rakennus Oy:n Töölön Kisahallin perusparannuksen toteuttajaksi. Hankkeen kokonaisarvio on 80 miljoonaa euroa (alv 0 %).",
-        "sv": "Byggnads- och allmänna områdesnämnden valde 12.11.2026 Fira Rakennus Oy till genomförare av renoveringen av Töölö Kisahalli. Projektets totala uppskattade kostnad är 80 miljoner euro (moms 0 %)."
+        "en": "The City Board established 36 new posts in the social, health and rescue sector on 16 November 2026, effective 1 December 2026. The posts include 25 health centre physician posts and five fire inspector posts.",
+        "fi": "Kaupunginhallitus perusti 16.11.2026 36 uutta virkaa sosiaali-, terveys- ja pelastustoimialalle 1.12.2026 alkaen. Virkoja ovat muun muassa 25 terveyskeskuslääkärin ja viisi palotarkastajan virkaa.",
+        "sv": "Stadsstyrelsen inrättade den 16 november 2026 36 nya tjänster inom social-, hälso- och räddningssektorn från och med 1 december 2026. Tjänsterna omfattar bland annat 25 hälsocentralens läkartjänster och fem brandinspektörtjänster."
       }
     },
     {
-      "meeting_id": "helsinki/kulttuuri-ja-vapaa-aikalautakunnan-kulttuuri-ja-kirjastojaosto/2026-11-10",
+      "meeting_id": "helsinki/kaupunkiymparistolautakunnan-rakennusten-ja-yleisten-alueiden-jaosto/2026-11-12",
       "text": {
-        "en": "The Culture and Library Subcommittee granted on 10 November 2026 539,000 euros to 28 operators for the Helsinki cultural children activity separate grant for 2027.",
-        "fi": "Kulttuuri- ja kirjastojaosto myönsi 10.11.2026 539 000 euroa 28 toimijalle Helsingin kulttuurilapset -toiminnan erillisavustukseen vuodelle 2027.",
-        "sv": "Kultur- och biblioteksutskottet beviljade 10.11.2026 539 000 euro till 28 aktörer för Helsingfors kulturbarns särskilda bidrag för 2027."
+        "en": "The City Board granted Helsinki Asumisoikeus Oy a capital loan of at most EUR 20,000,000 and a loan of EUR 10,000,000, and will not charge interest during 2027–2040.",
+        "fi": "Kaupunginhallitus myönsi Helsingin Asumisoikeus Oy:lle enintään 20 000 000 euron pääomalainan ja 10 000 000 euron lainan, eikä peri korkoa vuosina 2027–2040.",
+        "sv": "Stadsstyrelsen beviljade Helsingin Asumisoikeus Oy ett kapitallån på högst 20 000 000 euro och ett lån på 10 000 000 euro, och tar inte ut ränta under åren 2027–2040."
+      }
+    },
+    {
+      "meeting_id": "helsinki/kaupunginhallitus/2026-11-23",
+      "text": {
+        "en": "The City Board decided on 23 November 2026 to transfer the general internal medicine and gastroenterology specialized medical care at the city's internal medicine outpatient clinic to HUS joint authority by business transfer from 1 February 2027, and authorize…",
+        "fi": "Kaupunginhallitus päätti 23.11.2026 siirtää Helsingin kaupungin sisätautien poliklinikan yleissisätautien ja gastroenterologisen erikoissairaanhoidon liikkeenluovutuksella HUS-yhtymälle 1.2.2027 alkaen ja oikeutti toimialajohtajan allekirjoittamaan sopimuksen.",
+        "sv": "Stadsstyrelsen beslutade den 23 november 2026 att överföra stadens internmedicinska polikliniks allmänna internmedicinska och gastroenterologiska specialsjukvård till HUS-samkommunen genom verksamhetsöverlåtelse från och med 1 februari 2027 och bemyndigade sek…"
+      }
+    },
+    {
+      "meeting_id": "helsinki/kaupunginhallitus/2026-11-23",
+      "text": {
+        "en": "The Social, Health and Rescue Committee decided to introduce a temporary service voucher for home care from 1 February 2027; the voucher value is EUR 45 per hour. The value of the service voucher for 24-hour assisted living is increased by 15 per cent.",
+        "fi": "Sosiaali-, terveys- ja pelastuslautakunta päätti ottaa käyttöön tilapäisen kotihoidon palvelusetelin 1.2.2027 alkaen; setelin arvo on 45 euroa tunnilta. Ympärivuorokautisen palveluasumisen palvelusetelin arvoa korotetaan 15 prosentilla.",
+        "sv": "Social-, hälso- och räddningsnämnden beslutade införa en tillfällig servicecheck för hemtjänst från och med 1 februari 2027; checkens värde är 45 euro per timme. Värdet på servicechecken för dygnet runt-boende höjs med 15 procent."
       }
     }
   ],
+  "prompt": 5,
   "summary": {
-    "en": "The City Council decided on 4 November 2026 that the municipal tax rate for 2027 is 5.30 percent and the property tax rates: land 1.30, buildings 0.93, permanent residential buildings 0.41, other residential buildings 0.93, unbuilt plot 4.30 and power plants 3.10. The Council approved the rescue service level decision 2027–2030 and the Kaivokatu first construction phase plan, with maximum cost 13 million euros. The Education Committee decided on 20 October 2026 to close the group family daycare Kipinä and daycare Miilu. Daycare Kivikko's operations end on 1 August 2027. The Social, Health and Rescue Committee confirmed on 3 November 2026 the maximum fees for long-term services from 1 January 2027 and decided to transfer the internal medicine outpatient clinic to HUS from 1 February 2027. The City Board proposed on 9 November 2026 that the Council approve the zoning plan for the South Harbour islands no 12996 and the Kontulankuja zoning change no 12981. The Construction and Public Areas Committee selected on 12 November 2026 Fira Rakennus Oy as the implementer of the renovation of Töölö Kisahalli. The project's total estimate is 80 million euros.",
-    "fi": "Kaupunginvaltuusto päätti 4.11.2026 vuoden 2027 tuloveroprosentiksi 5,30 ja kiinteistöveroprosentit: maapohja 1,30, rakennukset 0,93, vakituiset asuinrakennukset 0,41, muut asuinrakennukset 0,93, rakentamaton rakennuspaikka 4,30 ja voimalaitokset 3,10. Valtuusto hyväksyi Helsingin alueen pelastustoimen palvelutasopäätöksen 2027–2030 sekä Kaivokadun ensimmäisen rakentamisvaiheen hankesuunnitelman, jonka enimmäiskustannus on 13 miljoonaa euroa. Kasvatus- ja koulutuslautakunta päätti 20.10.2026 lakkauttaa ryhmäperhepäiväkoti Kipinän ja päiväkoti Miilun. Päiväkoti Kivikon toiminta päättyy 1.8.2027. Sosiaali-, terveys- ja pelastuslautakunta vahvisti 3.11.2026 pitkäaikaisista palveluista perittävät enimmäismaksut 1.1.2027 alkaen ja päätti sisätautien poliklinikan siirtämisestä HUS-yhtymälle 1.2.2027 alkaen. Kaupunginhallitus esitti 9.11.2026 Eteläsataman saarten asemakaavan nro 12996 ja Kontulankujan kaavamuutoksen nro 12981 hyväksyttäväksi valtuustolle. Rakennusten ja yleisten alueiden jaosto valitsi 12.11.2026 Fira Rakennus Oy:n Töölön Kisahallin perusparannuksen toteuttajaksi. Hankkeen kokonaisarvio on 80 miljoonaa euroa.",
-    "sv": "Helsingfors stadsfullmäktige beslöt 4.11.2026 att kommunalskattesatsen för 2027 är 5,30 procent och fastighetsskattesatserna: tomtmark 1,30, byggnader 0,93, permanenta bostadshus 0,41, andra bostadshus 0,93, obebyggd tomt 4,30 och kraftverk 3,10. Fullmäktige godkände räddningsvårdens servicenivåbeslut 2027–2030 samt Kaivokadus första byggskede, med högsta kostnad 13 miljoner euro. Utbildningsnämnden beslöt 20.10.2026 att lägga ner gruppfamiljedaghemmet Kipinä och daghemmet Miilu. Daghemmet Kivikos verksamhet upphör 1.8.2027. Social-, hälso- och räddningsnämnden fastställde 3.11.2026 högsta avgifterna för långvariga tjänster från 1.1.2027 och beslöt att flytta den interna medicinens poliklinik till HUS-samkommunen från 1.2.2027. Stadsstyrelsen föreslog 9.11.2026 att fullmäktige godkänner detaljplanen för Södra hamnens öar nr 12996 och detaljplaneändringen för Kontulankuja nr 12981. Byggnads- och allmänna områdesnämnden valde 12.11.2026 Fira Rakennus Oy till genomförare av renoveringen av Töölö Kisahalli. Projektets totala uppskattade kostnad är 80 miljoner euro."
+    "en": "The City Council set the 2027 income tax rate at 5.30 per cent and the property tax rates, and approved the rescue service level decision for Helsinki 2027–2030. The City Council approved the first construction phase of Kaivokatu with a maximum cost of EUR 13 million and heavy maintenance of M300 metro trains at a maximum price of EUR 11,533,000. The City Board established 36 new posts in the social, health and rescue sector on 16 November 2026, effective 1 December 2026, and granted Helsinki Asumisoikeus Oy a capital loan of at most EUR 20,000,000 and a loan of EUR 10,000,000 without interest during 2027–2040. The Social, Health and Rescue Committee introduced a temporary service voucher for home care from 1 February 2027 at a value of EUR 45 per hour. The City Board decided to transfer general internal medicine and gastroenterology to HUS joint authority from 1 February 2027.",
+    "fi": "Kaupunginvaltuusto vahvisti 4.11.2026 vuoden 2027 tuloveroprosentiksi 5,30 ja kiinteistöveroprosentit sekä hyväksyi Helsingin alueen pelastustoimen palvelutasopäätöksen 2027–2030. Valtuusto hyväksyi Kaivokadun ensimmäisen rakentamisvaiheen enintään 13 miljoonan euron hankkeen ja M300-metrojunien raskashuoltojen enimmäishinnan 11 533 000 euroa. Kaupunginhallitus perusti 16.11.2026 36 uutta virkaa sosiaali-, terveys- ja pelastustoimialalle 1.12.2026 alkaen, ja myönsi Helsingin Asumisoikeus Oy:lle enintään 20 000 000 euron pääomalainan ja 10 000 000 euron lainan. Sosiaali-, terveys- ja pelastuslautakunta otti käyttöön tilapäisen kotihoidon palvelusetelin 1.2.2027 alkaen; arvo on 45 euroa tunnilta. Kaupunginhallitus päätti siirtää sisätautien poliklinikan yleissisätautien ja gastroenterologian erikoissairaanhoidon HUS-yhtymälle 1.2.2027 alkaen.",
+    "sv": "Stadsfullmäktige fastställde den 4 november 2026 kommunalskatteprocenten för 2027 till 5,30 och fastighetsskatteprocenterna samt godkände servicenivåbeslutet för räddningsväsendet i Helsingfors 2027–2030. Stadsfullmäktige godkände projektplanen för Kaivogatans första etapp med en högsta kostnad på 13 miljoner euro samt projektplanen för tunga underhåll av M300-metrotåg med ett högsta pris på 11 533 000 euro. Stadsstyrelsen inrättade den 16 november 2026 36 nya tjänster inom social-, hälso- och räddningssektorn från och med 1 december 2026 och beviljade Helsingin Asumisoikeus Oy ett kapitallån på högst 20 000 000 euro och ett lån på 10 000 000 euro utan ränta 2027–2040. Social-, hälso- och räddningsnämnden inför en tillfällig servicecheck för hemtjänst från 1 februari 2027 till ett värde av 45 euro per timme. Stadsstyrelsen beslutade överföra allmän internmedicin och gastroenterologi till HUS-samkommunen från 1 februari 2027."
   }
 }
