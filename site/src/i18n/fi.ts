@@ -641,6 +641,11 @@ export const fi = {
   'notFound.title': 'Sivua ei löytynyt',
   'notFound.lead': 'Sivu on ehkä poistettu tai osoite on väärä.',
   'notFound.home': 'Palaa etusivulle',
+
+  'seo.cityDesc': '{city}: valtuuston, kunnanhallituksen ja lautakuntien kokoukset, päätökset ja äänestykset sekä valtuutetut puolueittain. {meetings} kokousta, {votes} äänestystä.',
+  'seo.bodyDesc': '{body}, {city}: {meetings} kokousta ja {votes} äänestystä. Esityslistat, pöytäkirjat, päätökset ja jäsenten äänet.',
+  'seo.personDesc': '{who}, {city}: äänestykset, ehdotukset, puheenvuorot ja läsnäolo kunnan toimielimissä.',
+  'seo.votesDesc': '{city} {year}: kaikki äänestykset toimielimittäin, tulokset ja jokaisen jäsenen ääni.',
 } as const;
 
 export type Dict = { [K in keyof typeof fi]: string };

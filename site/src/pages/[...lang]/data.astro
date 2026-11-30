@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { assetPath, localeParams, useI18n, type Key, type Locale } from '../../i18n';
 import { exportManifest, fileSize } from '../../lib/exports';
+import { absUrl, publisherRef } from '../../lib/seo';
 
 export function getStaticPaths() {
   return localeParams().map(({ lang, locale }) => ({ params: { lang }, props: { locale } }));
@@ -15,8 +16,26 @@ const tableKey = (name: string) => `data.t.${name}` as Key;
 const tables = manifest ? Object.entries(manifest.tables) : [];
 const nf = new Intl.NumberFormat(locale === 'en' ? 'en-GB' : `${locale}-FI`);
 const size = (bytes: number) => fileSize(bytes, nf);
+// schema.org Dataset, so dataset search engines (Google Dataset Search) and answer engines find the downloads.
+const download = (p: string, format: string, name: string) => ({ '@type': 'DataDownload', name, contentUrl: absUrl(p), encodingFormat: format });
+const jsonld = {
+  '@type': 'Dataset', '@id': absUrl('/data/#dataset'), url: absUrl(locale === 'fi' ? '/data/' : `/${locale}/data/`),
+  name: `${t('site.name')}: ${t('data.title')}`, description: `${t('home.lead')} ${t('data.lead')}`,
+  license: 'https://creativecommons.org/licenses/by/4.0/', isAccessibleForFree: true,
+  creator: publisherRef(), publisher: publisherRef(), inLanguage: ['fi', 'sv'],
+  keywords: ['kunnanvaltuusto', 'kaupunginvaltuusto', 'pöytäkirjat', 'äänestykset', 'päätökset', 'Finland', 'municipal council', 'votes', 'minutes'],
+  spatialCoverage: { '@type': 'Place', name: 'Finland' }, temporalCoverage: '2025-01-01/..',
+  distribution: [
+    ...(manifest ? [download('/data/files/all.zip', 'application/zip', 'CSV (all tables)'),
+      ...tables.map(([name]) => download(`/data/files/${name}.parquet`, 'application/vnd.apache.parquet', name))] : []),
+    download('/kokoukset.json', 'application/json', 'kokoukset.json'),
+    download('/aanestykset.json', 'application/json', 'aanestykset.json'),
+    download('/valtuutetut.json', 'application/json', 'valtuutetut.json'),
+    download('/aloitteet.json', 'application/json', 'aloitteet.json'),
+  ],
+};
 ---
-<Base title={t('data.title')} locale={locale}>
+<Base title={t('data.title')} description={t('data.lead')} jsonld={jsonld} locale={locale}>
   <section class="hero"><div class="wrap"><h1>{t('data.title')}</h1><p class="lead">{t('data.lead')}</p></div></section>
   <div class="wrap" style="margin-top:1.5rem">
     {manifest ? (

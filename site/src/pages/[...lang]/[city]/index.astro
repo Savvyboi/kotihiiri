@@ -11,6 +11,7 @@ import { localized, useI18n, assetPath } from '../../../i18n';
 import { cities, activeBodies, meetingFiles, recentVotes, cityStats, bodyName, meetingUrl, bodySlug, cityName, disabledKey, type City } from '../../../lib/data';
 import { councilRoster } from '../../../lib/people';
 import { initiatives, initiativeUrl } from '../../../lib/initiatives';
+import { cityLd } from '../../../lib/seo';
 
 export function getStaticPaths() {
   return localized(cities().map((city) => ({ params: { city: city.id }, props: { city } })));
@@ -27,8 +28,9 @@ const votes = recentVotes(city.id, 6);
 const roster = councilRoster(city.id);
 const name = cityName(city, locale);
 const inits = initiatives(city.id);
+const description = city.enabled ? t('seo.cityDesc', { city: name, meetings: num(s.meetings), votes: num(s.votes) }) : `${name}: ${t('site.tagline')}`;
 ---
-<Base title={name} city={city.id} description={`${name}: ${t('site.tagline')}`} locale={locale} feed={city.enabled ? `/${city.id}/syote.xml` : undefined}>
+<Base title={name} city={city.id} description={description} jsonld={{ ...cityLd(city), description }} locale={locale} feed={city.enabled ? `/${city.id}/syote.xml` : undefined}>
   <CityHero city={city} locale={locale}>
     {city.enabled ? (
       <ul class="stats">

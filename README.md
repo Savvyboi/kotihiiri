@@ -100,6 +100,17 @@ council group where the person is a councillor.
 `.github/workflows/pages.yml` builds `site/` and deploys to GitHub Pages on every push to `main`.
 Enable Pages with source "GitHub Actions" in the repository settings.
 
+## Search engines and AI search
+
+Every page names its canonical URL on `https://{site_domain}/` (config/project.yaml), whichever host
+the build is for; builds for any other origin (GitHub Pages, previews) are `noindex`. Pages carry
+`hreflang` alternates, Open Graph tags and schema.org JSON-LD (`site/src/lib/seo.ts`): Organization
+and WebSite on the home page, BreadcrumbList on every page with a breadcrumb, GovernmentOrganization
+for municipalities and bodies, Event for meetings, Article for agenda items, Person for officials
+and Dataset on `/data/`. `/robots.txt` welcomes all crawlers including named AI crawlers,
+`/llms.txt` describes the site for language models, and `site/scripts/sitemaps.mjs` writes one
+sitemap per municipality plus `/sitemap-index.xml` after the Astro build.
+
 ## Licence
 
 Normalized data: CC BY 4.0, attributing the cities as source (PLAN.md §17). Code licence not yet chosen.

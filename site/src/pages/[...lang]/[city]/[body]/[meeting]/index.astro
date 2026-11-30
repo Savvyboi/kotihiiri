@@ -8,6 +8,7 @@ import { localized, useI18n, type Locale } from '../../../../../i18n';
 import { cities, meetingFiles, bodyName, bodySlug, meetingSegment, itemUrl, cityName, decisionText, type AgendaItem, type City, type MeetingFile } from '../../../../../lib/data';
 import { decisionOutcome, leadText, isProcedural } from '../../../../../lib/structure';
 import { displayName, findPerson, personUrl } from '../../../../../lib/people';
+import { absUrl, bodyLd, metaText, publisherRef } from '../../../../../lib/seo';
 
 export function getStaticPaths() {
   return localized(cities().flatMap((city) => meetingFiles(city.id).map((file) => ({
@@ -43,8 +44,24 @@ const formal = items.filter((i) => isProcedural(i.title) && !i.votes.length).map
 const rest = items.filter((i) => !isProcedural(i.title) || i.votes.length).map(card);
 const nVotes = items.reduce((n, i) => n + i.votes.length, 0);
 const nDecided = items.filter((i) => decisionText(i)).length;
+// Search snippet: the AI summary when there is one, else what was on the agenda.
+const stageLabel = t(`meeting.stage.${meeting.stage}` as 'meeting.stage.agenda');
+const metaDescription = metaText(summary[0]?.text
+  ?? `${body}, ${name}, ${date}. ${stageLabel}: ${rest.map((c) => c.item.title).join('; ')}`);
+const localePrefix = locale === 'fi' ? '' : '/' + locale;
+const pageUrl = absUrl(localePrefix + `/${city.id}/${bodySlug(meeting.body_id)}/${meetingSegment(meeting.id)}/`);
+const jsonld = {
+  '@type': 'Event', '@id': `${pageUrl}#kokous`, url: pageUrl, name: `${body} ${date}`, description: metaDescription,
+  startDate: meeting.start_time ? `${meeting.date}T${meeting.start_time}` : meeting.date,
+  ...(meeting.end_time ? { endDate: `${meeting.date}T${meeting.end_time}` } : {}),
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', eventStatus: 'https://schema.org/EventScheduled',
+  location: { '@type': 'Place', name: meeting.location ?? name, address: { '@type': 'PostalAddress', addressLocality: city.name_fi, addressCountry: 'FI' } },
+  organizer: bodyLd(city, body, bodySlug(meeting.body_id)), inLanguage: city.lang ?? 'fi',
+  subjectOf: { '@type': 'WebPage', url: meeting.source_url, name: stageLabel },
+  sdPublisher: publisherRef(),
+};
 ---
-<Base title={`${body} ${date} · ${name}`} city={city.id} locale={locale}>
+<Base title={`${body} ${date} · ${name}`} city={city.id} description={metaDescription} jsonld={jsonld} locale={locale}>
   <section class="hero">
     <div class="wrap">
       <Breadcrumb locale={locale} items={[

@@ -14,6 +14,7 @@ import { formatDate, sharedPath, type Key, type Locale } from '../../../../../..
 import { cities, meetingFiles, bodyName, bodySlug, meetingSegment, decisionText, speechExcerpt, speechesByItem, type AgendaItem, type City, type Meeting } from '../../../../../../lib/data';
 import { displayName, findPerson, personUrl, speaker } from '../../../../../../lib/people';
 import { decisionOutcome, excerpt, leadText, wordCount } from '../../../../../../lib/structure';
+import { absUrl, bodyLd, metaText, publisherRef } from '../../../../../../lib/seo';
 
 export function getStaticPaths() {
   return cities().flatMap((city) => meetingFiles(city.id).flatMap(({ meeting, items }) => items.map((item) => ({
@@ -56,8 +57,23 @@ const toc = [
 ].filter(Boolean) as { id: string; k: Key; n?: number }[];
 // Long attachment lists show the first few; the rest open on demand.
 const ATT = 8;
+// Search snippet: the AI brief when there is one (it says what the item is about), else the decision,
+// else the proposal; the page and its JSON-LD say which meeting it came from.
+const docLang = city.lang ?? 'fi';
+const snippetSource = (itemVariants(item, docLang)[0]?.text) ?? decision ?? item.sections.find((s) => s.type === 'proposal')?.text;
+const metaDescription = metaText(snippetSource ? excerpt(snippetSource, 400) : `${body} ${date}, ${city.name_fi}`);
+const pageUrl = absUrl(`/${city.id}/${bodySlug(meeting.body_id)}/${meetingSegment(meeting.id)}/${item.ordinal}/`);
+const jsonld = {
+  '@type': 'Article', '@id': `${pageUrl}#asia`, url: pageUrl, mainEntityOfPage: pageUrl,
+  headline: item.title.length > 110 ? `${item.title.slice(0, 109)}…` : item.title, name: item.title,
+  description: metaDescription, inLanguage: docLang, datePublished: meeting.date,
+  ...(item.case_number ? { identifier: item.case_number } : {}),
+  author: bodyLd(city, body, bodySlug(meeting.body_id)), publisher: publisherRef(),
+  isBasedOn: item.source_url, isAccessibleForFree: true,
+  isPartOf: { '@type': 'Event', name: `${body} ${date}`, url: absUrl(`/${city.id}/${bodySlug(meeting.body_id)}/${meetingSegment(meeting.id)}/`), startDate: meeting.date },
+};
 ---
-<Base title={item.title} city={city.id} description={decision ? excerpt(decision, 160) : undefined} locale={locale} shared>
+<Base title={`${item.title} · ${city.name_fi}`} city={city.id} description={metaDescription} ogType="article" jsonld={jsonld} locale={locale} shared>
   <section class="hero">
     <div class="wrap">
       <Breadcrumb locale={locale} items={[

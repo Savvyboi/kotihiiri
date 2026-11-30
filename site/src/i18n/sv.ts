@@ -643,4 +643,9 @@ export const sv: Dict = {
   'notFound.title': 'Sidan hittades inte',
   'notFound.lead': 'Sidan kan ha tagits bort eller så är adressen fel.',
   'notFound.home': 'Tillbaka till startsidan',
+
+  'seo.cityDesc': '{city}: fullmäktiges, styrelsens och nämndernas möten, beslut och omröstningar samt ledamöterna per parti. {meetings} möten, {votes} omröstningar.',
+  'seo.bodyDesc': '{body}, {city}: {meetings} möten och {votes} omröstningar. Föredragningslistor, protokoll, beslut och ledamöternas röster.',
+  'seo.personDesc': '{who}, {city}: omröstningar, förslag, anföranden och närvaro i kommunens organ.',
+  'seo.votesDesc': '{city} {year}: alla omröstningar per organ, resultaten och varje ledamots röst.',
 };

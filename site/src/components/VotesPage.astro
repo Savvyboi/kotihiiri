@@ -20,7 +20,7 @@ const outcomes = ['jaa', 'ei', 'tie'].filter((o) => rows.some((r) => voteOutcome
 const name = cityName(city, locale);
 const shownTemplate = t('votes.shown', { n: '{n}' });
 ---
-<Base title={`${t('votes.title')} ${year} · ${name}`} city={city.id} locale={locale}>
+<Base title={`${t('votes.title')} ${year} · ${name}`} city={city.id} description={t('seo.votesDesc', { city: name, year })} locale={locale}>
   <CityHero city={city} locale={locale}>
     <Breadcrumb slot="crumbs" locale={locale} items={[{ label: name, href: `/${city.id}/` }, { label: t('votes.title') }]} />
     <p class="lead">{t('votes.lead')}</p>
