@@ -50,9 +50,12 @@ def base_url(base: str) -> Iterator[None]:
 
 DATE = re.compile(r"(\d{1,2})\.(\d{1,2})\.(\d{4})")
 BODY_HREF = re.compile(r"[?&]page=meetings&id=(\d+)\b")
-MEETING_HREF = re.compile(r"[?&]page=meeting&id=(\d+)\b")
-ITEM_HREF = re.compile(r"[?&]page=meetingitem&id=(\d+)-(\d+)\b")
-PDF_HREF = re.compile(r"/kokous/(\d+)(?:-(\d+))?(?:-(\d+))?\.PDF$", re.IGNORECASE)
+# A meeting id is a number ("2025123") or, on newer installs (Ylivieska from June 2026), a GUID in hex
+# with X for its dashes ("4357737AX2F34X4AE8XAB58X566B500D72F5").
+_ID = r"[0-9A-Fa-f]+(?:[Xx][0-9A-Fa-f]+)*"
+MEETING_HREF = re.compile(rf"[?&]page=meeting&id=({_ID})(?!\w)")
+ITEM_HREF = re.compile(rf"[?&]page=meetingitem&id=({_ID})-(\d+)\b")
+PDF_HREF = re.compile(rf"/kokous/({_ID})(?:-(\d+))?(?:-(\d+))?\.PDF$", re.IGNORECASE)
 TIME_RANGE = re.compile(r"klo\s+(\d{1,2})[.:](\d{2})(?:\s*-\s*(?:(\d{1,2})[.:](\d{2}))?)?", re.IGNORECASE)
 STAGE_WORDS = {"esityslista": Stage.agenda, "pöytäkirja": Stage.minutes}
 
@@ -223,7 +226,7 @@ def parse_meeting(html: str, meeting_id: str) -> MeetingPage:
 
     for link in all_links(html, _CGI.get()):
         m = PDF_HREF.search(link.href)
-        if m and m.group(1) == meeting_id and not m.group(2):
+        if m and m.group(1).upper() == meeting_id.upper() and not m.group(2):
             page.minutes_pdf = page.minutes_pdf or link.href
 
     seen: set[int] = set()
@@ -239,7 +242,7 @@ def parse_meeting(html: str, meeting_id: str) -> MeetingPage:
         for row in table:
             for link in row.links:
                 m = ITEM_HREF.search(link.href)
-                if not m or m.group(1) != meeting_id or not link.text:
+                if not m or m.group(1).upper() != meeting_id.upper() or not link.text:
                     continue
                 ordinal = int(m.group(2))
                 if ordinal in seen:
