@@ -388,3 +388,47 @@ def test_a_cut_answer_is_split_down_and_summarised_from_items(tmp_path):
     entry = b.load_briefs("helsinki", tmp_path)["helsinki/kaupunginvaltuusto/2026-11-18"]
     assert set(entry["items"]) == {"3"} and entry["summary"]["en"] == "Two items."
     assert "A: Kolmas." in api.sent[4]["messages"][1]["content"]
+
+
+@pytest.mark.parametrize(
+    "title",
+    [
+        "Konstaterande av sammanträdets laglighet och beslutsförhet",
+        "Konstaterande av sammanträdets laglighet och beslutförhet och val av protokolljusterare",
+        "Sammanträdets laglighet och beslutförhet samt närvaro- och yttranderätt",
+        "Sammanträdets arbetsordning",
+        "Justering och framläggande av protokoll",
+        "Meddelanden",
+        "Ärenden som antecknas för kännedom",
+    ],
+)
+def test_swedish_opening_formalities_are_procedural(title):
+    # Helsinki's, Espoo's and Vantaa's Swedish bodies named minute checkers in their summaries (2026-11-30)
+    assert b.is_procedural(title)
+
+
+def test_swedish_substantive_titles_are_not_procedural():
+    for title in ("De sakkunnigas redogörelser och aktuella ärenden", "Meddelanden om skolskjutsar"):
+        assert not b.is_procedural(title)
+
+
+def test_a_new_prompt_keeps_existing_briefs(tmp_path, monkeypatch):
+    # Savvas, 2026-11-30: the prompt fixes apply to new meetings only.
+    file = {"meeting": {"stage": "minutes"}, "items": [_item(3, "A")]}
+    before = b.input_sha256(file)
+    monkeypatch.setattr(b, "PROMPT_VERSION", b.PROMPT_VERSION + 1)
+    assert b.input_sha256(file) == before
+
+
+def test_prompt_asks_for_base_form_names_and_plain_vote_sentences(tmp_path):
+    _meeting(tmp_path, [_item(3, "A")])
+    api = FakeAPI([ANSWER])
+    b.run(["helsinki"], _client(api), data_dir=tmp_path)
+    system = api.sent[0]["messages"][0]["content"]
+    assert "perusmuodossa" in system and "in Tullissa" in system and "Urban Environment" in system
+    assert "Älä toista syötteen muotoa" in system and "tyhjät mukaan lukien" in system
+    assert "enintään 200 sanaa" in system
+    assert (
+        b.load_briefs("helsinki", tmp_path)["helsinki/kaupunginvaltuusto/2026-11-18"]["prompt"]
+        == b.PROMPT_VERSION
+    )
