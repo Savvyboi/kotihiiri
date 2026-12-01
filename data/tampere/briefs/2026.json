@@ -1,4 +1,78 @@
 {
+  "tampere/alueellinen-jatehuoltolautakunta/2026-06-03": {
+    "highlights": {
+      "en": [
+        "The current overview was noted for information.",
+        "The change to paragraph 52 of the municipality's primary waste charge was approved; enters into force on 15.6.2026.",
+        "The change to paragraph 10 of the municipality's secondary waste charge was approved; enters into force on 15.6.2026 despite any appeal.",
+        "The budget proposal for 2027 was approved: EUR 595,000, EUR 9,000 less than the current year's budget."
+      ],
+      "fi": [
+        "Ajankohtaiskatsaus merkittiin tiedoksi.",
+        "Kunnan ensisijaisen vastuun jätetaksan pykälän 52 muutos hyväksytty; voimaan 15.6.2026.",
+        "Kunnan toissijaisen vastuun jätetaksan pykälän 10 muutos hyväksytty; voimaan 15.6.2026 mahdollisesta muutoksenhausta huolimatta.",
+        "Talousarvioesitys vuodelle 2027 hyväksytty: 595 000 euroa, 9 000 euroa vähemmän kuin kuluvan vuoden talousarvio."
+      ],
+      "sv": [
+        "Den aktuella översikten antecknades till kännedom.",
+        "Ändringen i kommunens primära avfallstaxa paragraf 52 godkändes; träder i kraft 15.6.2026.",
+        "Ändringen i kommunens sekundära avfallstaxa paragraf 10 godkändes; träder i kraft 15.6.2026 trots eventuell ändringsansökan.",
+        "Budgetförslaget för 2027 godkändes: 595 000 euro, 9 000 euro mindre än innevarande års budget."
+      ]
+    },
+    "input_sha256": "2141af1326117c13d403e283c1dd7cfe378ea28f2832ea60692819d0b2c42ba8",
+    "items": {
+      "4": {
+        "brief": {
+          "en": "The current review was noted for information.",
+          "fi": "Merkittiin tiedoksi ajankohtaiskatsaus.",
+          "sv": "Den aktuella översikten antecknades till kännedom."
+        },
+        "sha": "2ab5565461f4b552d1af27c1c019113a6cf9e4b22572412c325695ba9d2ef71c"
+      },
+      "5": {
+        "brief": {
+          "en": "The change to section 52 of the waste charge for the municipality's primary responsibility was approved. The change enters into force on 15.6.2026.",
+          "fi": "Hyväksyttiin muutos kunnan ensisijaisen vastuun jätetaksan pykälään 52. Muutos tulee voimaan 15.6.2026.",
+          "sv": "Godkändes ändringen av paragraf 52 i avfallstaxan för kommunens primära ansvar. Ändringen träder i kraft den 15.6.2026."
+        },
+        "sha": "f0cac5dd707a317d0569f571a10b983c366535b06741752e1d3c6e52813da180"
+      },
+      "6": {
+        "brief": {
+          "en": "The Regional Waste Management Board approved the change to section 10 of the waste charge for municipal secondary responsibility. The change enters into force on 15.6.2026 regardless of any appeal.",
+          "fi": "Alueellinen jätehuoltolautakunta hyväksyi muutoksen kunnan toissijaisen vastuun jätetaksan § 10:een. Muutos tulee voimaan 15.6.2026 mahdollisesta muutoksenhausta huolimatta.",
+          "sv": "Regionella avfallsnämnden godkände ändringen av § 10 i avfallstaxan för kommunens sekundära ansvar. Ändringen träder i kraft 15.6.2026 oavsett eventuell besvär."
+        },
+        "sha": "b7003a4f046826e3582e72cc4634a119e227ecb885f5fb818c17d9093ecf9d04"
+      },
+      "7": {
+        "brief": {
+          "en": "The Regional Waste Management Board approved the interim review for the period 1.1.–30.4.2026. The economy is expected to be about EUR 23,000 lower than the budget.",
+          "fi": "Alueellinen jätehuoltolautakunta hyväksyi osavuosikatsauksen ajalta 1.1.–30.4.2026. Talous ennustetaan toteutuvan noin 23 000 euroa talousarviota alhaisempana.",
+          "sv": "Regionella avfallsnämnden godkände halvårsöversikten för perioden 1.1.–30.4.2026. Ekonomin beräknas bli cirka 23 000 euro lägre än budgeten."
+        },
+        "sha": "fbd62ad84e56832ea5e33f66db534d9314357bf3b992e00355a94faf2f1c0430"
+      },
+      "8": {
+        "brief": {
+          "en": "The Regional Waste Management Board approved the budget proposal for 2027. The proposed budget is EUR 595,000, which is EUR 9,000 less than the current year's budget.",
+          "fi": "Alueellinen jätehuoltolautakunta hyväksyi talousarvioesityksen vuodelle 2027. Esitetty talousarvio on 595 000 euroa, mikä on 9 000 euroa vähemmän kuin kuluvan vuoden talousarvio.",
+          "sv": "Regionella avfallsnämnden godkände budgetförslaget för 2027. Det föreslagna budgetbeloppet är 595 000 euro, vilket är 9 000 euro mindre än innevarande års budget."
+        },
+        "sha": "e177bc3e1e77caef0c5ef25a85e69386aa011c0db51f5b7a2461e84894ac6f40"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 5,
+    "stage": "minutes",
+    "summary": {
+      "en": "The Regional Waste Management Board met on 2026-06-03. The Board noted the current overview for information. It approved the change to paragraph 52 of the municipality's primary waste charge. The change enters into force on 15.6.2026. The Board also approved the change to paragraph 10 of the municipality's secondary waste charge. The change enters into force on 15.6.2026 despite any appeal. The Regional Waste Management Board approved the waste management authority's half-year report for the period 1.1.–30.4.2026. The economy is expected to be approximately EUR 23,000 lower than the budget. Finally, the Board approved the budget proposal for 2027. The proposed budget is EUR 595,000, which is EUR 9,000 less than the current year's budget.",
+      "fi": "Alueellinen jätehuoltolautakunta kokoontui 2026-06-03. Lautakunta merkitsi tiedoksi ajankohtaiskatsauksen. Se hyväksyi muutoksen kunnan ensisijaisen vastuun jätetaksan pykälään 52. Muutos tulee voimaan 15.6.2026. Lautakunta hyväksyi myös muutoksen kunnan toissijaisen vastuun jätetaksan pykälään 10. Muutos tulee voimaan 15.6.2026 mahdollisesta muutoksenhausta huolimatta. Alueellinen jätehuoltolautakunta hyväksyi jätehuoltoviranomaisen osavuosikatsauksen ajalta 1.1.–30.4.2026. Talous ennustetaan toteutuvan noin 23 000 euroa talousarviota alhaisempana. Lopuksi lautakunta hyväksyi talousarvioesityksen vuodelle 2027. Esitetty talousarvio on 595 000 euroa, mikä on 9 000 euroa vähemmän kuin kuluvan vuoden talousarvio.",
+      "sv": "Regionala avfallsnämnden sammanträdde 2026-06-03. Nämnden antecknade den aktuella översikten till kännedom. Den godkände ändringen i kommunens primära avfallstaxa paragraf 52. Ändringen träder i kraft 15.6.2026. Nämnden godkände också ändringen i kommunens sekundära avfallstaxa paragraf 10. Ändringen träder i kraft 15.6.2026 trots eventuell ändringsansökan. Regionala avfallsnämnden godkände avfallsmyndighetens halvårsrapport för perioden 1.1.–30.4.2026. Ekonomin beräknas bli cirka 23 000 euro lägre än budgeten. Slutligen godkände nämnden budgetförslaget för 2027. Det föreslagna budgetbeloppet är 595 000 euro, vilket är 9 000 euro mindre än innevarande års budget."
+    }
+  },
   "tampere/alueellinen-jatehuoltolautakunta/2026-09-02": {
     "highlights": {
       "en": [
@@ -159,6 +233,248 @@
       "en": "The Regional Waste Management Board met on 7 October 2026. The Board noted an update in which Pirkanmaan Jätehuolto Oy presented the 2027 waste charge calculations. The Board approved proposals for waste charges for the municipality’s primary, secondary and cesspool and septic tank sludge responsibility and for the regional pipe collection system from 1 January 2027. All charge proposals will be on public display from 14 October to 12 November 2026, and comments can be submitted by 12 November 2026. The pipe collection charge is available on the City of Tampere’s website. The Board also approved the interim report for January–August 2026 and set the meeting dates for 2027. The economy is expected to be about EUR 39,000 lower than the budget.",
       "fi": "Alueellinen jätehuoltolautakunta kokoontui 7.10.2026. Lautakunta merkitsi tiedoksi ajankohtaiskatsauksen, jossa Pirkanmaan Jätehuolto Oy esitteli vuoden 2027 jätetaksalaskelmat. Lautakunta hyväksyi esitykset kunnan ensisijaiselle, toissijaiselle ja saostus- ja umpisäiliölietteen jätetaksaksi sekä alueellisen putkikeräysjärjestelmän jätetaksaksi 1.1.2027 alkaen. Kaikki taksaesitykset asetetaan julkisesti nähtäville 14.10.–12.11.2026, ja lausuntoja voi antaa 12.11.2026 mennessä. Putkikeräystaksa on nähtävillä Tampereen kaupungin verkkosivuilla. Lautakunta hyväksyi myös osavuosikatsauksen tammi–elokuulta 2026 ja päätti kokouspäivistä vuodelle 2027. Talouden ennustetaan toteutuvan noin 39 000 euroa talousarviota alhaisempana.",
       "sv": "Regionala avfallsnämnden sammanträdde 7.10.2026. Nämnden antecknade till kännedom en aktualitetsöversikt, där Pirkanmaan Jätehuolto Oy presenterade kostnadsberäkningarna för avfallstaxorna för 2027. Nämnden godkände förslagen till avfallstaxa för kommunens primära, sekundära ansvar samt slam- och slutna tankars avfall samt för det regionala rörinsamlingssystemet från och med 1.1.2027. Alla taxaförslag läggs fram offentligt 14.10.–12.11.2026, och yttranden kan lämnas senast 12.11.2026. Rörinsamlingstaxan finns på Tammerfors stads webbplats. Nämnden godkände också halvårsöversikten för januari–augusti 2026 och fastställde sammanträdesdagarna för 2027. Ekonomin beräknas bli cirka 39 000 euro lägre än budgeten."
+    }
+  },
+  "tampere/asunto-ja-kiinteistolautakunta/2026-06-04": {
+    "highlights": {
+      "en": [
+        "The Board approved the project plan for the extension and alteration of Karosen koulu as a basis for further planning.",
+        "The Board submitted to the City Board and City Council that two council motions be noted and considered finally handled.",
+        "The Board rejected several rectification demands regarding the sale and rental of plots.",
+        "The Board approved the land use agreement for plot 837-6-4910-6 in Huikka and the implementation agreement with Tampereen opiskelija-asuntosäätiö sr."
+      ],
+      "fi": [
+        "Lautakunta hyväksyi Karosen koulun laajennuksen ja muutoksen hankesuunnitelman jatkosuunnittelun pohjaksi.",
+        "Lautakunta esitti kaupunginhallitukselle ja valtuustolle, että kaksi valtuustoaloitetta merkitään tiedoksi ja todetaan loppuun käsitellyiksi.",
+        "Lautakunta hylkäsi useita oikaisuvaatimuksia tonttien myymisestä ja vuokraamisesta.",
+        "Lautakunta hyväksyi maankäyttösopimuksen tontille 837-6-4910-6 Huikassa sekä toteutussopimuksen Tampereen opiskelija-asuntosäätiö sr:n kanssa."
+      ],
+      "sv": [
+        "Nämnden godkände projektplanen för Karosen koulus tillbyggnad och ändring som grund för fortsatt planering.",
+        "Nämnden föreslog för stadsstyrelsen och fullmäktige att två fullmäktigeinitiativ antecknas till kännedom och anses slutbehandlade.",
+        "Nämnden avslog flera rättelseyrkanden om försäljning och uthyrning av tomter.",
+        "Nämnden godkände markanvändningsavtalet för tomt 837-6-4910-6 i Huikka samt genomförandeavtalet med Tampereen opiskelija-asuntosäätiö sr."
+      ]
+    },
+    "input_sha256": "1307ab21eb12d991db43db8d93f901287004b790303e9f16da34640ba19891be",
+    "items": {
+      "10": {
+        "brief": {
+          "en": "The Board rejected the rectification request concerning the sale of detached-house plot 837-32-7781-1. The plot received 91 bids, and the highest bid was EUR 81,350.",
+          "fi": "Lautakunta hylkäsi oikaisuvaatimuksen omakotitontin 837-32-7781-1 myymisestä. Tontista saatiin 91 tarjousta, ja korkein tarjous oli 81 350 euroa.",
+          "sv": "Nämnden avslog begäran om rättelse om försäljningen av egnahemstomten 837-32-7781-1. Tomten fick 91 bud, och det högsta budet var 81 350 euro."
+        },
+        "sha": "a3a77d01c657a1559bac9009f5b7a1f16e7ec6159e5104633c370cf8737a4894"
+      },
+      "11": {
+        "brief": {
+          "en": "The Board rejected the rectification request concerning the sale of detached-house plot 837-327-7722-6. The plot received 191 bids, and the highest bid was EUR 126,650.",
+          "fi": "Lautakunta hylkäsi oikaisuvaatimuksen omakotitontin 837-327-7722-6 myymisestä. Tontista saatiin 191 tarjousta, ja korkein tarjous oli 126 650 euroa.",
+          "sv": "Nämnden avslog begäran om rättelse om försäljningen av egnahemstomten 837-327-7722-6. Tomten fick 191 bud, och det högsta budet var 126 650 euro."
+        },
+        "sha": "998453ddfd0434b860c9786c18f7f74235257838da41fc6dd7075a385812c3e6"
+      },
+      "12": {
+        "brief": {
+          "en": "The Board rejected the rectification request concerning the sale of detached-house plot 837-327-7731-4. The plot received 197 bids, and the highest bid was EUR 150,500.",
+          "fi": "Lautakunta hylkäsi oikaisuvaatimuksen omakotitontin 837-327-7731-4 myymisestä. Tontista saatiin 197 tarjousta, ja korkein tarjous oli 150 500 euroa.",
+          "sv": "Nämnden avslog begäran om rättelse om försäljningen av egnahemstomten 837-327-7731-4. Tomten fick 197 bud, och det högsta budet var 150 500 euro."
+        },
+        "sha": "a02461ad8a4b37e76d2dfdb5ba2ce995c8bac0fe1e3206c0eca119c002120d3e"
+      },
+      "13": {
+        "brief": {
+          "en": "The Board rejected the rectification request concerning the sale of plot 837-330-6279-4. The plot received 62 bids, and the highest bid was EUR 380,000.",
+          "fi": "Lautakunta hylkäsi oikaisuvaatimuksen tontin 837-330-6279-4 myymisestä. Tontista saatiin 62 tarjousta, ja korkein tarjous oli 380 000 euroa.",
+          "sv": "Nämnden avslog begäran om rättelse om försäljningen av tomten 837-330-6279-4. Tomten fick 62 bud, och det högsta budet var 380 000 euro."
+        },
+        "sha": "3a8ad550c9b4b5b0f814041b7b0dd9251c770f17410c8704e738da402e13c843"
+      },
+      "14": {
+        "brief": {
+          "en": "The Committee rejected the objection to the sale of plot 837-109-1146-1. The plot will be sold to the current tenant for EUR 400,000.",
+          "fi": "Lautakunta hylkäsi oikaisuvaatimuksen tontin 837-109-1146-1 myymisestä. Tontti myydään nykyiselle vuokralaiselle 400 000 eurolla.",
+          "sv": "Nämnden avslog omprövningskravet angående försäljningen av tomten 837-109-1146-1. Tomten säljs till nuvarande hyresgäst för 400 000 euro."
+        },
+        "sha": "bb199108e9ce964d183a88d3f11a2ab7c3581d785446421306e834aeb49c72b3"
+      },
+      "15": {
+        "brief": {
+          "en": "The Committee rejected the objection to leasing residential plot 837-128-1270-1 in Lapinniemi. The plot will be leased to Rakennustoimisto Hato Oy on a long-term lease.",
+          "fi": "Lautakunta hylkäsi oikaisuvaatimuksen asuntotontin 837-128-1270-1 vuokraamisesta Lapinniemessä. Tontti vuokrataan Rakennustoimisto Hato Oy:lle pitkäaikaisella maanvuokrasopimuksella.",
+          "sv": "Nämnden avslog omprövningskravet angående uthyrningen av bostadstomten 837-128-1270-1 i Lapinniemi. Tomten hyrs ut till Rakennustoimisto Hato Oy på ett långfristigt arrendeavtal."
+        },
+        "sha": "c349f492d5604fd39feb0e5266c6fd1c988747ef19e8dbb5be8ff07b4d327035"
+      },
+      "16": {
+        "brief": {
+          "en": "The Committee rejected the objection to leasing residential plot 837- 237-3884-2 in Ikuri. The plot will be leased to Elämäni Kodit 40 Oy on a long-term lease.",
+          "fi": "Lautakunta hylkäsi oikaisuvaatimuksen asuntotontin 837- 237-3884-2 vuokraamisesta Ikuriin. Tontti vuokrataan Elämäni Kodit 40 Oy:lle pitkäaikaisella maanvuokrasopimuksella.",
+          "sv": "Nämnden avslog omprövningskravet angående uthyrningen av bostadstomten 837- 237-3884-2 i Ikuri. Tomten hyrs ut till Elämäni Kodit 40 Oy på ett långfristigt arrendeavtal."
+        },
+        "sha": "dfb7f3a01825ef599d3a4729c9bdb7b45caf69f97d2d8983deeb9de4f052b6d0"
+      },
+      "17": {
+        "brief": {
+          "en": "The Committee rejected the objection to leasing residential plot 837-128-1270-5 in Lapinniemi. The plot will be leased to Tampereen Vuokra-asunnot Oy and Jatke Pirkanmaa Oy.",
+          "fi": "Lautakunta hylkäsi oikaisuvaatimuksen asuntotontin 837-128-1270-5 vuokraamisesta Lapinniemessä. Tontti vuokrataan Tampereen Vuokra-asunnot Oy:lle ja Jatke Pirkanmaa Oy:lle.",
+          "sv": "Nämnden avslog omprövningskravet angående uthyrningen av bostadstomten 837-128-1270-5 i Lapinniemi. Tomten hyrs ut till Tampereen Vuokra-asunnot Oy och Jatke Pirkanmaa Oy."
+        },
+        "sha": "5afbe6f7aa7eb17d32eb60b444f3bb41107bf9bba70c1e23a9ed2125b5fb2273"
+      },
+      "18": {
+        "brief": {
+          "en": "The Committee rejected the objection to extending the reservation period for plots 837-837-237-3885-1 and 2 in Ikuri. The reservation period was extended until 30 September 2026.",
+          "fi": "Lautakunta hylkäsi oikaisuvaatimuksen tonttien 837-837-237-3885-1 ja 2 varausajan jatkamisesta Ikuriin. Varausaikaa jatkettiin 30.9.2026 asti.",
+          "sv": "Nämnden avslog omprövningskravet angående förlängningen av reservationstiden för tomterna 837-837-237-3885-1 och 2 i Ikuri. Reservationstiden förlängdes till 30.9.2026."
+        },
+        "sha": "c03af071b26a11ab902e0c7c18f48577a83f09a108ed2ec696d98dc006a8542e"
+      },
+      "19": {
+        "brief": {
+          "en": "The Committee rejected the objection to leasing the Maisansalo tourism area and its buildings. The area will be leased to Teiskon Vihreä Unelma Oy.",
+          "fi": "Lautakunta hylkäsi oikaisuvaatimuksen Maisansalon matkailualueen ja rakennusten vuokraamisesta. Alue vuokrataan Teiskon Vihreä Unelma Oy:lle.",
+          "sv": "Nämnden avslog omprövningskravet angående uthyrningen av Maisansalons turistområde och byggnader. Området hyrs ut till Teiskon Vihreä Unelma Oy."
+        },
+        "sha": "104fa3d314dd61aaace65b1dbe899ee1d4bddebc9ea6414c8e5b86ee95b868c3"
+      },
+      "20": {
+        "brief": {
+          "en": "The Committee rejected the objection to selling a business plot to BRAND toimitilat Oy. The plot will be sold to a company to be established.",
+          "fi": "Lautakunta hylkäsi oikaisuvaatimuksen yritystontin myymisestä BRAND toimitilat Oy:lle. Tontti myydään perustettavalle yhtiölle.",
+          "sv": "Nämnden avslog omprövningskravet angående försäljningen av en företagstomt till BRAND toimitilat Oy. Tomten säljs till ett bolag som ska bildas."
+        },
+        "sha": "7b523d100ef31b6840afdf1c965147d5369ba0c94130674176adfb487c04b84c"
+      },
+      "21": {
+        "brief": {
+          "en": "The Committee rejected the objection to reducing the rent for plot 837-129-819-1 in Kaleva. The rent will not be reduced.",
+          "fi": "Lautakunta hylkäsi oikaisuvaatimuksen tontin 837-129-819-1 vuokran kohtuullistamisesta Kalevassa. Vuokraa ei kohtuullisteta.",
+          "sv": "Nämnden avslog omprövningskravet angående hyressänkningen för tomten 837-129-819-1 i Kaleva. Hyran sänks inte."
+        },
+        "sha": "86e823e89588dc1022a59642c7042586aa329e29cce690ae70f5fd6e877dfd59"
+      },
+      "22": {
+        "brief": {
+          "en": "The Committee rejected the objection to reducing the rent for plot 837-129-818-1 in Kaleva. The rent will not be reduced.",
+          "fi": "Lautakunta hylkäsi oikaisuvaatimuksen tontin 837-129-818-1 vuokran kohtuullistamisesta Kalevassa. Vuokraa ei kohtuullisteta.",
+          "sv": "Nämnden avslog omprövningskravet angående hyressänkningen för tomten 837-129-818-1 i Kaleva. Hyran sänks inte."
+        },
+        "sha": "a66af2ca68b2a07752c4b7a750924c4fbef3d7520719e10db85bcea3b30c993f"
+      },
+      "23": {
+        "brief": {
+          "en": "The Committee approved the land use agreement for plot 837-6-4910-6 related to zoning proposal no. 8834 in Huikka. The plot owner will compensate urban construction costs with money and land.",
+          "fi": "Lautakunta hyväksyi maankäyttösopimuksen tontille 837-6-4910-6 liittyen asemakaavaan 8834 Huikassa. Maanomistaja korvaa yhdyskuntarakentamisen kustannuksia rahalla ja maalla.",
+          "sv": "Nämnden godkände markanvändningsavtalet för tomten 837-6-4910-6 i samband med detaljplaneförslag 8834 i Huikka. Tomtägaren ersätter kostnaderna för samhällsbyggnad med pengar och mark."
+        },
+        "sha": "70a48f0dfcaa91dbeaeedc4f79f1ef2b339ef8158e26c82992d5e8d866d7bad0"
+      },
+      "24": {
+        "brief": {
+          "en": "The board approved the proposal. The city approves the conditional deed of transfer signed on 13.5.2026 concerning plot 837-6-4910-6, whose value is EUR 842,400.",
+          "fi": "Lautakunta hyväksyi päätösehdotuksen. Kaupunki hyväksyy 13.5.2026 allekirjoitetun ehdollisen luovutuskirjan tontista 837-6-4910-6, jonka määräalan arvo on 842 400 euroa.",
+          "sv": "Nämnden godkände förslaget. Staden godkänner det villkorade överlåtelseavtalet som undertecknades 13.5.2026 om tomten 837-6-4910-6, vars värde är 842 400 euro."
+        },
+        "sha": "f10925dc46526aeae25db812d45a24f5ba18df9212429198c697553c37990c77"
+      },
+      "25": {
+        "brief": {
+          "en": "The board approved the proposal. The implementation agreement between Tampereen opiskelija-asuntosäätiö sr and the city is approved; the city rents 12,581 square meters of residential floor area to the foundation and receives 3,219 square meters for its own transfer.",
+          "fi": "Lautakunta hyväksyi päätösehdotuksen. Toteutussopimus Tampereen opiskelija-asuntosäätiö sr:n ja kaupungin välillä hyväksytään; kaupunki vuokraa säätiölle 12 581 kerrosneliömetriä asumiseen ja saa 3 219 kerrosneliömetriä omaan luovutukseensa.",
+          "sv": "Nämnden godkände förslaget. Genomförandeavtalet mellan Tampereen opiskelija-asuntosäätiö sr och staden godkänns; staden hyr ut 12 581 kvadratmeter bostadsyta till stiftelsen och får 3 219 kvadratmeter till egen överlåtelse."
+        },
+        "sha": "88a2297e90e20e01e6f7a5c184af4357310dffc9cb9a4901cd3bf44dfd17dd3c"
+      },
+      "26": {
+        "brief": {
+          "en": "The board approved the proposal. The lease for Asunto Oy Peltolamminkulma concerning plot 837-323-5954-4 is renewed for 60 years from 1.11.2026 to 31.10.2086, and the base rent is EUR 3,060.44 per year.",
+          "fi": "Lautakunta hyväksyi päätösehdotuksen. Asunto Oy Peltolamminkulman tontin 837-323-5954-4 vuokrasuhde uusitaan 60 vuodeksi 1.11.2026–31.10.2086, ja perusvuokra on 3 060,44 euroa vuodessa.",
+          "sv": "Nämnden godkände förslaget. Hyresavtalet för Asunto Oy Peltolamminkulma om tomten 837-323-5954-4 förnyas i 60 år 1.11.2026–31.10.2086, och grundhyran är 3 060,44 euro per år."
+        },
+        "sha": "9bf827e7f8cb5189866e05b2d4634e1f6b004cfb60aefdfbc1ce52c8aef60470"
+      },
+      "27": {
+        "brief": {
+          "en": "The board approved the proposal. The base rent for plot 837-330-6276-2 is set at EUR 1,374.95 per year and the lease period at 60 years; the plot is reserved for Primus-kodit Oy from 1.7.2026 at the latest until 30.6.2027, and rent during the reservation period is EUR 1,340 per month.",
+          "fi": "Lautakunta hyväksyi päätösehdotuksen. Tontille 837-330-6276-2 vahvistetaan perusvuokraksi 1 374,95 euroa vuodessa ja vuokra-ajaksi 60 vuotta; tontti varataan Primus-kodit Oy:lle 1.7.2026 alkaen enintään 30.6.2027 asti, ja varausajalta peritään 1 340 euroa kuukaudessa.",
+          "sv": "Nämnden godkände förslaget. För tomten 837-330-6276-2 fastställs grundhyran till 1 374,95 euro per år och hyresperioden till 60 år; tomten reserveras för Primus-kodit Oy från 1.7.2026 till senast 30.6.2027, och hyra under reservationstiden är 1 340 euro per månad."
+        },
+        "sha": "793c3a6bb7f67a298773b9d0525d474f5cd7606764ee81ca8fe0101d85d36c5d"
+      },
+      "28": {
+        "brief": {
+          "en": "The board approved the proposal. Contract terms concerning the pipe collection system are removed from new leases and deeds of sale in Vuores, because Pirkan Putkikeräys Oy has been put into liquidation and use of the system ended on 1.5.2026.",
+          "fi": "Lautakunta hyväksyi päätösehdotuksen. Putkikeräysjärjestelmää koskevat sopimusehdot poistetaan uusista Vuoreksen maanvuokrasopimuksista ja kiinteistöjen kauppakirjoista, koska Pirkan Putkikeräys Oy on asetettu selvitystilaan ja järjestelmän käyttö on päättynyt 1.5.2026.",
+          "sv": "Nämnden godkände förslaget. Avtalsvillkoren om rörinsamlingssystemet tas bort från nya hyresavtal och köpeavtal i Vuores, eftersom Pirkan Putkikeräys Oy har satts i likvidation och systemets användning upphörde 1.5.2026."
+        },
+        "sha": "52e3ba68abef00313176f67c8b68112b7d3d02a50d69a521d8adc9470ae06b8f"
+      },
+      "29": {
+        "brief": {
+          "en": "The board approved the proposal. Decisions by officials appearing in the minutes will not be considered by the board.",
+          "fi": "Lautakunta hyväksyi päätösehdotuksen. Pöytäkirjoista ilmeneviä viranhaltijoiden päätöksiä ei oteta lautakunnan käsiteltäväksi.",
+          "sv": "Nämnden godkände förslaget. Beslut som framgår av protokollen tas inte upp till nämndens behandling."
+        },
+        "sha": "55bd52233df969d4948a1915cfd965e374e6de4ba4d0b0a91ab7dd2b8e940abd"
+      },
+      "4": {
+        "brief": {
+          "en": "The Board noted the current overview for information.",
+          "fi": "Lautakunta merkitsi tiedoksi ajankohtaiskatsauksen.",
+          "sv": "Nämnden antecknade aktuell översikt för kännedom."
+        },
+        "sha": "bf5d5169bcc31fecbeeb3d30b43496c06e11e8792bf0c6e2a5e3dc1672545e74"
+      },
+      "5": {
+        "brief": {
+          "en": "The Board approved the plan for the extension and alteration of Karosen koulu as a basis for further planning.",
+          "fi": "Lautakunta hyväksyi Karosen koulun laajennuksen ja muutoksen hankesuunnitelman jatkosuunnittelun pohjaksi.",
+          "sv": "Nämnden godkände planen för tillbyggnad och ändring av Karosen koulu som grund för fortsatt planering."
+        },
+        "sha": "6959600cc4bb98f828a8dc20017ee38f29c1ca0d83d67d2d4fd654f554fcd49a"
+      },
+      "6": {
+        "brief": {
+          "en": "The Board approved the interim report for the 2026 annual plan for January–April.",
+          "fi": "Lautakunta hyväksyi asunto- ja kiinteistölautakunnan vuoden 2026 vuosisuunnitelman osavuosikatsauksen tammi–huhtikuulta.",
+          "sv": "Nämnden godkände delårsrapporten för årets 2026 verksamhetsplan för januari–april."
+        },
+        "sha": "5b8d7ba8f732c5d9a6bbb8c1142b3cdbd9523242ddda698c3d51b8c842bc868e"
+      },
+      "7": {
+        "brief": {
+          "en": "The Board proposed to the City Board and City Council that the council initiative on improving construction productivity be noted for information and considered finally handled.",
+          "fi": "Lautakunta esitti kaupunginhallitukselle ja valtuustolle, että valtuustoaloite rakentamisen tuottavuuden parantamiseksi merkitään tiedoksi ja todetaan loppuun käsitellyksi.",
+          "sv": "Nämnden föreslog för stadsstyrelsen och stadsfullmäktige att fullmäktigeinitiativet om att förbättra byggandets produktivitet antecknas för kännedom och förklaras slutbehandlad."
+        },
+        "sha": "c5190a19a282a56bdec778cdfb58aaaa0920e359cd1bddb27003ce5ea0880e5f"
+      },
+      "8": {
+        "brief": {
+          "en": "The Board proposed to the City Board and City Council that the council initiative on normalizing temperatures in Hatanpään sairaala wards during hot weather be noted for information and considered finally handled.",
+          "fi": "Lautakunta esitti kaupunginhallitukselle ja valtuustolle, että valtuustoaloite Hatanpään sairaalan vuodeosastojen lämpötilojen normalisoimiseksi hellekausina merkitään tiedoksi ja todetaan loppuun käsitellyksi.",
+          "sv": "Nämnden föreslog för stadsstyrelsen och stadsfullmäktige att fullmäktigeinitiativet om att normalisera temperaturerna på avdelningarna vid Hatanpään sairaala under hetta antecknas för kännedom och förklaras slutbehandlad."
+        },
+        "sha": "242968e635d6f2235209d025add3fea8990b3a466cd1775c2304cc10c8b27eb0"
+      },
+      "9": {
+        "brief": {
+          "en": "The Board rejected the rectification request concerning the sale of detached-house plot 837-78-7333-1. The plot received 109 bids, and the highest bid was EUR 72,050.",
+          "fi": "Lautakunta hylkäsi oikaisuvaatimuksen omakotitontin 837-78-7333-1 myymisestä. Tontista saatiin 109 tarjousta, ja korkein tarjous oli 72 050 euroa.",
+          "sv": "Nämnden avslog begäran om rättelse om försäljningen av egnahemstomten 837-78-7333-1. Tomten fick 109 bud, och det högsta budet var 72 050 euro."
+        },
+        "sha": "23b31ffcfbfe61d009fcae70e1bc984f62221b3671d6ad022201aad998f3b333"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 5,
+    "stage": "minutes",
+    "summary": {
+      "en": "Tampere Housing and Property Board met on 2026-06-04. The Board noted the current affairs review and approved the project plan for the extension and alteration of Karosen koulu as a basis for further planning. It also approved the interim report for January–April 2026 in the 2026 annual plan. The Board submitted to the City Board and City Council that two council motions be noted and considered finally handled. The motions concerned productivity in construction and temperatures in the wards of Hatanpään sairaala during hot periods. The Board rejected several rectification demands regarding the sale and rental of plots. For example, plots 837-78-7333-1, 837-32-7781-1, 837-327-7722-6, 837-327-7731-4, 837-330-6279-4 and 837-109-1146-1 will be sold as decided. Plots are rented to, among others, Rakennustoimisto Hato Oy, Elämäni Kodit 40 Oy, Tampereen Vuokra-asunnot Oy and Jatke Pirkanmaa Oy. In addition, the Board approved the land use agreement and deed of transfer for plot 837-6-4910-6 in Huikka, the implementation agreement with Tampereen opiskelija-asuntosäätiö sr, and the renewal of Asunto Oy Peltolamminkulma's plot lease for 60 years. Vuores plot transfer conditions are updated because Pirkan Putkikeräys Oy is in liquidation.",
+      "fi": "Tampereen asunto- ja kiinteistölautakunta kokoontui 2026-06-04. Lautakunta merkitsi tiedoksi ajankohtaiskatsauksen ja hyväksyi Karosen koulun laajennuksen ja muutoksen hankesuunnitelman jatkosuunnittelun pohjaksi. Se hyväksyi myös vuoden 2026 vuosisuunnitelman osavuosikatsauksen tammi–huhtikuulta. Lautakunta esitti kaupunginhallitukselle ja valtuustolle, että kaksi valtuustoaloitetta merkitään tiedoksi ja todetaan loppuun käsitellyiksi. Aloitteet koskivat rakentamisen tuottavuutta ja Hatanpään sairaalan vuodeosastojen lämpötiloja. Lautakunta hylkäsi useita oikaisuvaatimuksia tonttien myymisestä ja vuokraamisesta. Esimerkiksi tontit 837-78-7333-1, 837-32-7781-1, 837-327-7722-6, 837-327-7731-4, 837-330-6279-4 ja 837-109-1146-1 myydään päätösten mukaisesti. Tontteja vuokrataan muun muassa Rakennustoimisto Hato Oy:lle, Elämäni Kodit 40 Oy:lle, Tampereen Vuokra-asunnot Oy:lle ja Jatke Pirkanmaa Oy:lle. Lisäksi lautakunta hyväksyi maankäyttösopimuksen ja luovutuskirjan tontille 837-6-4910-6 Huikassa, toteutussopimuksen Tampereen opiskelija-asuntosäätiö sr:n kanssa sekä Asunto Oy Peltolamminkulman tontin vuokrasuhteen uusimisen 60 vuodeksi. Vuoreksen tontinluovutusehtoja päivitetään, koska Pirkan Putkikeräys Oy on selvitystilassa.",
+      "sv": "Tammerfors bostads- och fastighetsnämnd sammanträdde 2026-06-04. Nämnden antecknade den aktuella översikten till kännedom och godkände projektplanen för Karosen koulus tillbyggnad och ändring som grund för fortsatt planering. Den godkände också delårsrapporten för januari–april 2026 i årsplanen för 2026. Nämnden föreslog för stadsstyrelsen och fullmäktige att två fullmäktigeinitiativ antecknas till kännedom och anses slutbehandlade. Initiativen gällde produktivitet i byggandet och temperaturerna på Hatanpään sairaalas avdelningar under varma perioder. Nämnden avslog flera rättelseyrkanden om försäljning och uthyrning av tomter. Till exempel tomterna 837-78-7333-1, 837-32-7781-1, 837-327-7722-6, 837-327-7731-4, 837-330-6279-4 och 837-109-1146-1 säljs enligt besluten. Tomter hyrs ut bland annat till Rakennustoimisto Hato Oy, Elämäni Kodit 40 Oy, Tampereen Vuokra-asunnot Oy och Jatke Pirkanmaa Oy. Dessutom godkände nämnden markanvändningsavtalet och överlåtelsebrevet för tomt 837-6-4910-6 i Huikka, genomförandeavtalet med Tampereen opiskelija-asuntosäätiö sr samt förnyelsen av Asunto Oy Peltolamminkulmas tomtarrende i 60 år. Vuores tomtöverlåtelsevillkor uppdateras eftersom Pirkan Putkikeräys Oy är i likvidation."
     }
   },
   "tampere/asunto-ja-kiinteistolautakunta/2026-08-20": {
@@ -2518,6 +2834,104 @@
       "sv": "Mötet behandlade tre ärenden. Tammerfors stadsstyrelses koncernutskott sammanträdde 10.11.2026. Det fastställde mötestiderna för våren 2027: möten hålls 1.2., 16.3., 26.4., 11.5. och 15.6.2027 kl. 13.00. Vid behov kan mötet vara elektroniskt. Utskottet utsåg finanschefen Saara Unnanlahti till medlem i TITRY rys styrelse för perioden 2027–2028. Det utsåg även till ordinarie medlemmar i Tampereen kaupunkikonsernin vakuutskassas styrelse personalcheferna Niina Pietikäinen och Virpi Waldén samt deras personliga suppleanter arbetshälsoexperten Katja Nieminen och personalchefen Maarit Rautavaara. Besluten fattades genom att förslagen godkändes utan omröstningar. Alla ärenden fattades enhälligt."
     }
   },
+  "tampere/kaupunginhallitus/2026-06-01": {
+    "highlights": {
+      "en": [
+        "The updated work plan for development meetings 2026 was approved.",
+        "The programme Opiskelijaystävällisyydessä ykkönen was approved.",
+        "Tappara ry receives a recognition prize of EUR 10,000 for the men's ice hockey Finnish championship.",
+        "The review of operations and finances 4/2026 will be presented to the City Council on 8 June 2026."
+      ],
+      "fi": [
+        "Kehittämiskokousten työsuunnitelma 2026 hyväksyttiin.",
+        "Opiskelijaystävällisyydessä ykkönen -toimenpideohjelma hyväksyttiin.",
+        "Tappara ry saa 10 000 euron tunnustuspalkinnon jääkiekon miesten suomenmestaruudesta.",
+        "Toiminnan ja talouden katsaus 4/2026 etenee valtuustoon 8.6.2026."
+      ],
+      "sv": [
+        "Arbetsplanen för utvecklingsmöten 2026 godkändes.",
+        "Programmet Opiskelijaystävällisyydessä ykkönen godkändes.",
+        "Tappara ry får ett erkännandepris på 10 000 euro för herrarnas ishockey-FM-guld.",
+        "Översikten över verksamhet och ekonomi 4/2026 föredras för stadsfullmäktige 8.6.2026."
+      ]
+    },
+    "input_sha256": "aca80ffe347a8a9757c6f95746d83b4d3d9660afa308632856016100e21c4077",
+    "items": {
+      "10": {
+        "brief": {
+          "en": "The Board decided not to take up decisions appearing in the minutes of the committees and officials for its own consideration.",
+          "fi": "Kaupunginhallitus päätti, ettei se ota käsiteltäväkseen lautakuntien ja viranhaltijoiden pöytäkirjoista ilmeneviä päätöksiä.",
+          "sv": "Styrelsen beslutade att inte ta upp nämndernas och tjänstemännens beslut från protokollen till behandling."
+        },
+        "sha": "411c40a4b545deeb82eb6550e9573748ee864b8a1150f275bceab7ea04a0e169"
+      },
+      "3": {
+        "brief": {
+          "en": "The Board approved the updated work plan for development meetings for 2026. The year includes nine meetings: five in spring and four in autumn.",
+          "fi": "Kaupunginhallitus hyväksyi kehittämiskokousten päivitetyn työsuunnitelman vuodelle 2026. Vuodelle on aikataulutettu yhdeksän kokousta: viisi keväällä ja neljä syksyllä.",
+          "sv": "Styrelsen godkände den uppdaterade arbetsplanen för utvecklingsmöten för år 2026. Året omfattar nio möten: fem på våren och fyra på hösten."
+        },
+        "sha": "3a66d330318373c799319103337a900e9e87b46d0a0ce0117099a4f13dcaa2ab"
+      },
+      "4": {
+        "brief": {
+          "en": "The Board noted the review of the experience economy for information.",
+          "fi": "Kaupunginhallitus merkitsi elämystalouden tilannekatsauksen tiedoksi.",
+          "sv": "Styrelsen antecknade översikten över upplevelseekonomin till kännedom."
+        },
+        "sha": "941e3d207036ef5f4d4b27f26a135db4e6eb55de139a83c16cfef20bdde79667"
+      },
+      "5": {
+        "brief": {
+          "en": "The Board noted the current review of the higher education partnership for information.",
+          "fi": "Kaupunginhallitus merkitsi korkeakouluyhteistyön kumppanuuden ajankohtaiskatsauksen tiedoksi.",
+          "sv": "Styrelsen antecknade lägesrapporten om högskolesamarbetets partnerskap till kännedom."
+        },
+        "sha": "9c6c49a186c2844462ea10e1c8031e1b8c1a1324236bb6f0b3104e7b8e04149e"
+      },
+      "6": {
+        "brief": {
+          "en": "The Board approved the programme Opiskelijaystävällisyydessä ykkönen.",
+          "fi": "Kaupunginhallitus hyväksyi Opiskelijaystävällisyydessä ykkönen -toimenpideohjelman.",
+          "sv": "Styrelsen godkände programmet Opiskelijaystävällisyydessä ykkönen."
+        },
+        "sha": "803aeea66cf69abae2ef7781ad2310a9bdce16623b9b4de56d3cb537aa743edd"
+      },
+      "7": {
+        "brief": {
+          "en": "The Board noted the review of operations and finances 4/2026 for information. The matter will be presented as an extra item to the City Council at its meeting on 8 June 2026.",
+          "fi": "Kaupunginhallitus merkitsi toiminnan ja talouden katsauksen 4/2026 tiedoksi. Asia esitetään valtuuston ylimääräisenä asiana kokouksessa 8.6.2026.",
+          "sv": "Styrelsen antecknade översikten över verksamhet och ekonomi 4/2026 till kännedom. Ärendet föredras som ett extra ärende för stadsfullmäktige 8.6.2026."
+        },
+        "sha": "a8a6865b49e84d2318ea6a259603dbe342211c296bc38ba0ec665c636b2fdaf8"
+      },
+      "8": {
+        "brief": {
+          "en": "The Board decided to grant a recognition prize of EUR 10,000 to Tappara ry for Tappara's men's ice hockey Finnish championship in 2026. The prize is intended for junior activities.",
+          "fi": "Kaupunginhallitus päätti myöntää 10 000 euron tunnustuspalkinnon Tappara ry:lle Tapparan miesten jääkiekon vuoden 2026 suomenmestaruudesta. Palkinto on tarkoitettu junioritoimintaan.",
+          "sv": "Styrelsen beslutade bevilja ett erkännandepris på 10 000 euro till Tappara ry för Tapparas herrlag i ishockey som FM-guldvinnare 2026. Priset är avsett för juniorverksamhet."
+        },
+        "sha": "2d7d11ba97d0bc6037b932e9f3df8254612d7060245791897618ff7129541a6a"
+      },
+      "9": {
+        "brief": {
+          "en": "The Board proposed to the City Council that the position of a member of the Elinvoima- ja osaamislautakunta ends and that a new member is elected for the remaining term.",
+          "fi": "Kaupunginhallitus esitti valtuustolle, että elinvoima- ja osaamislautakunnan jäsenen luottamustoimi todetaan päättyneeksi ja että lautakuntaan valitaan uusi jäsen jäljellä olevaksi toimikaudeksi.",
+          "sv": "Styrelsen föreslog för stadsfullmäktige att en medlems förtroendeuppdrag i Elinvoima- ja osaamislautakunta avslutas och att en ny medlem väljs för återstående mandatperiod."
+        },
+        "sha": "fbb18d040fe6978bc4f24a53dec9b26ac5360377efb4e8429fca030bba893d9c"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 5,
+    "stage": "minutes",
+    "summary": {
+      "en": "The City Board met on 1 June 2026. It approved the updated work plan for development meetings for 2026. The plan includes nine meetings: five in spring and four in autumn. The Board noted for information the review of the experience economy and the current review of the higher education partnership. It approved the programme Opiskelijaystävällisyydessä ykkönen. The review of operations and finances 4/2026 is noted for information and will be presented to the City Council as an extra item on 8 June 2026. The city grants a recognition prize of EUR 10,000 to Tappara ry for the men's ice hockey Finnish championship in 2026. The prize is intended for junior activities. The Board proposed to the City Council that the position of a member of the Elinvoima- ja osaamislautakunta ends and that a new member is elected for the remaining term. In addition, the Board decided not to take up decisions from the committees and officials for its own consideration.",
+      "fi": "Kaupunginhallitus kokoontui 1.6.2026. Se hyväksyi kehittämiskokousten päivitetyn työsuunnitelman vuodelle 2026. Suunnitelmaan kuuluu yhdeksän kokousta: viisi keväällä ja neljä syksyllä. Hallitus merkitsi tiedoksi elämystalouden tilannekatsauksen ja korkeakouluyhteistyön kumppanuuden ajankohtaiskatsauksen. Se hyväksyi Opiskelijaystävällisyydessä ykkönen -toimenpideohjelman. Toiminnan ja talouden katsaus 4/2026 merkitään tiedoksi ja se esitetään valtuustolle 8.6.2026. Kaupunki myöntää 10 000 euron tunnustuspalkinnon Tappara ry:lle miesten jääkiekon vuoden 2026 suomenmestaruudesta. Palkinto on tarkoitettu junioritoimintaan. Hallitus esitti valtuustolle, että elinvoima- ja osaamislautakunnan jäsenen luottamustoimi päättyy ja että lautakuntaan valitaan uusi jäsen. Lisäksi hallitus päätti, ettei se ota käsiteltäväkseen lautakuntien ja viranhaltijoiden päätöksiä.",
+      "sv": "Tammerfors stadsstyrelse sammanträdde 1.6.2026. Den godkände den uppdaterade arbetsplanen för utvecklingsmöten för år 2026. Planen omfattar nio möten: fem på våren och fyra på hösten. Styrelsen antecknade till kännedom översikten över upplevelseekonomin och lägesrapporten om högskolesamarbetet. Den godkände programmet Opiskelijaystävällisyydessä ykkönen. Översikten över verksamhet och ekonomi 4/2026 antecknas till kännedom och föredras för stadsfullmäktige som ett extra ärende 8.6.2026. Staden beviljar ett erkännandepris på 10 000 euro till Tappara ry för herrarnas ishockey-FM-guld 2026. Priset är avsett för juniorverksamhet. Styrelsen föreslog för stadsfullmäktige att en medlems förtroendeuppdrag i Elinvoima- ja osaamislautakunta avslutas och att en ny medlem väljs för återstående mandatperiod. Dessutom beslutade styrelsen att inte ta upp nämndernas och tjänstemännens beslut till behandling."
+    }
+  },
   "tampere/kaupunginhallitus/2026-06-15": {
     "highlights": {
       "en": [
@@ -4154,6 +4568,166 @@
       "sv": "Tampere stadsstyrelse sammanträdde 23.11.2026. Den godkände verkställigheten av stadsfullmäktiges beslut från 16.11.2026. Styrelsen antecknade till kännedom statusredogörelserna för beredningen av PALM-planen 2027–2041 och detaljplanprogrammet 2027–2031. Den godkände förslaget om ändring av budgeten för 2026 och föredrog ärendet för stadsfullmäktige. Styrelsen godkände förslaget att sälja tomten 837-132-881-51 till Välfärdsområdet i Birkaland för 3 000 000 euro, och ärendet går vidare till stadsfullmäktige. Den godkände genomförandeplanen och genomförandeavtalet för Kanjonin koulu ja päiväkoti; finansieringen är leasingfinansiering från Kuntarahoitus Oyj. Stranddetaljplanen 8807 godkändes enligt förslaget och föredras för stadsfullmäktige. Styrelsen gav ett utlåtande till Förvaltningsrätten i Tavastehus om besväret mot detaljplan 8523, och enligt utlåtandet ska besväret avslås. Den avskaffade flera tjänster i koncernförvaltningen från 1.12.2026 och bestämde att sammanträda måndagar kl. 13.00 från januari till juni 2027."
     }
   },
+  "tampere/kaupunginvaltuusto/2026-06-08": {
+    "highlights": {
+      "en": [
+        "Patrick Itäniemi’s positions of trust ended; Teemu Aaltonen was elected as new deputy member of the elinvoima- ja osaamislautakunta and asunto- ja kiinteistölautakunta.",
+        "The City Council approved Tampere’s financial statements for 2025; the result was a deficit of EUR 32,536,953.34.",
+        "Operating expenses were increased by EUR 400,000 for the elinvoima- ja osaamislautakunta and by EUR 100,000 for the Vetovoima- ja edunvalvonta -yksikkö in the 2026 budget; the recommittal proposal was rejected.",
+        "Kari-Matti Hiltunen was elected as new member of the elinvoima- ja osaamislautakunta for the remaining term of office."
+      ],
+      "fi": [
+        "Patrick Itäniemen luottamustoimet päättyivät; Teemu Aaltonen valittiin varajäseneksi elinvoima- ja osaamislautakuntaan ja asunto- ja kiinteistölautakuntaan.",
+        "Kaupunginvaltuusto hyväksyi Tampereen kaupungin vuoden 2025 tilinpäätöksen; tulos 32 536 953,34 euroa alijäämäinen.",
+        "Talousarvioon lisättiin 400 000 euroa elinvoima- ja osaamislautakunnalle ja 100 000 euroa Vetovoima- ja edunvalvonta -yksikölle; palautusehdotus hylättiin.",
+        "Kari-Matti Hiltunen valittiin Elinvoima- ja osaamislautakuntaan uudeksi jäseneksi."
+      ],
+      "sv": [
+        "Patrick Itäniemens förtroendeuppdrag har upphört; Teemu Aaltonen valdes till ny suppleant i elinvoima- ja osaamislautakunta och asunto- ja kiinteistölautakunta.",
+        "Stadsfullmäktige godkände Tammerfors stads bokslut för 2025; resultatet var 32 536 953,34 euro underskott.",
+        "Driftkostnaderna ökade med 400 000 euro för elinvoima- ja osaamislautakunta och med 100 000 euro för Vetovoima- ja edunvalvonta -yksikkö i budgeten för 2026; återremissförslaget avslogs.",
+        "Kari-Matti Hiltunen valdes till ny medlem i elinvoima- ja osaamislautakunta för återstående mandatperiod."
+      ]
+    },
+    "input_sha256": "86f8d465c8c616e72a10384ea37ed1bc37556fe4c92865720b80f05b7007e332",
+    "items": {
+      "10": {
+        "brief": {
+          "en": "The City Council approved the City of Tampere's financial statements for 2025 and granted discharge from liability to the members of the bodies and leading officials for the period 1.1.–31.12.2025. The result for the financial year was a deficit of EUR 32,536,953.34.",
+          "fi": "Kaupunginvaltuusto hyväksyi Tampereen kaupungin vuoden 2025 tilinpäätöksen ja myönsi vastuuvapaan toimielinten jäsenille ja johtaville viranhaltijoille ajalta 1.1.–31.12.2025. Tilikauden tulos oli 32 536 953,34 euroa alijäämäinen.",
+          "sv": "Stadsfullmäktige godkände Tammerfors stads årsredovisning för 2025 och beviljade ansvarsfrihet för nämndernas medlemmar och ledande tjänstemän för tiden 1.1.–31.12.2025. Räkenskapsårets resultat var 32 536 953,34 euro underskott."
+        },
+        "sha": "95ccecff3fb97cf7e4cfd8b42064d5b25f82f266134290d20b1fa319e991409c"
+      },
+      "11": {
+        "brief": {
+          "en": "The City Council approved Tampereen kaupunkiseudun kuntayhtymä financial statements for 2025 and granted discharge from liability to the members of the bodies, the regional director and the accounting officers for the period 1.1.–31.12.2025.",
+          "fi": "Kaupunginvaltuusto hyväksyi Tampereen kaupunkiseudun kuntayhtymän vuoden 2025 tilinpäätöksen ja myönsi vastuuvapaan toimielinten jäsenille, seutujohtajalle ja tilivelvollisille ajalta 1.1.–31.12.2025.",
+          "sv": "Stadsfullmäktige godkände Tampereen kaupunkiseudun kuntayhtymä årsredovisning för 2025 och beviljade ansvarsfrihet för nämndernas medlemmar, regionchefen och redovisningsskyldiga för tiden 1.1.–31.12.2025."
+        },
+        "sha": "48120b21c188a835ed0ad48e33d889a80a9d3692af5819a26697a5191a11c7dd"
+      },
+      "12": {
+        "brief": {
+          "en": "The City Council decided to add EUR 400,000 to the operating expenses of Elinvoima- ja osaamislautakunta (excluding separately binding items) in the 2026 budget and EUR 100,000 to the operating expenses of the Vetovoima- ja edunvalvonta unit within Group Administration. The proposal to return the matter for preparation was rejected in the vote.",
+          "fi": "Kaupunginvaltuusto päätti lisätä elinvoima- ja osaamislautakunnan (pl. erikseen sitovat erät) vuoden 2026 talousarvion toimintamenoihin 400 000 euroa ja konsernihallinnon Vetovoima- ja edunvalvonta yksikön toimintamenoihin 100 000 euroa. Palautusehdotus hylättiin äänestyksessä.",
+          "sv": "Stadsfullmäktige beslutade att lägga till 400 000 euro till verksamhetsutgifterna för Elinvoima- ja osaamislautakunta (exkl. särskilt bundna poster) i budgeten för 2026 och 100 000 euro till verksamhetsutgifterna för Vetovoima- ja edunvalvonta yksikkö inom konserniförvaltningen. Förslaget om återremittering avslogs i omröstningen."
+        },
+        "sha": "71f709ebd9190dd38ef138225ecfbbd305ebdf892e28766c9c29acc1cd295a7b",
+        "votes": {
+          "1": {
+            "en": "The council voted on approving Juho Hirvelä's proposal to return the matter (YES) and on continuing the consideration (NO), and the proposal was rejected by 4-62 votes, 1 absent.",
+            "fi": "Äänestettiin Juho Hirvelän palautusehdotuksen hyväksymisestä (JAA) ja asian käsittelyn jatkamisesta (EI), ja palautusehdotus hylättiin äänin 4-62, 1 poissa.",
+            "sv": "Omröstning gällde godkännande av Juho Hirveläs återremitteringsförslag (JA) och fortsatt handläggning av ärendet (NEJ), och förslaget avslogs med rösterna 4-62, 1 frånvarande."
+          }
+        }
+      },
+      "13": {
+        "brief": {
+          "en": "The council initiative to form a nature conservation area at Kalevanharju is noted as known, and the initiative is concluded.",
+          "fi": "Valtuustoaloite luonnonsuojelualueen muodostamiseksi Kalevanharjulle merkitään tiedoksi, ja aloite todetaan loppuun käsitellyksi.",
+          "sv": "Fullmäktigeinitiativet om att bilda ett naturskyddsområde på Kalevanharju antecknas som kändt, och initiativet förklaras slutbehandlat."
+        },
+        "sha": "90837b8ce3a72740683d5788fa50d026b487ebb9c90153afa05fd1b66decd881"
+      },
+      "14": {
+        "brief": {
+          "en": "The council initiative and the statement given are noted as known, and the matter is concluded. In addition, a wish motion was approved to investigate whether contractual partners and subcontractors can use the city's ethical reporting channel smoothly and accessibly.",
+          "fi": "Valtuustoaloite ja siihen annettu lausunto merkitään tiedoksi, ja asia todetaan loppuun käsitellyksi. Lisäksi hyväksyttiin toivomusponsi, jonka mukaan selvitetään, voivatko sopimuskumppanien ja alihankintaketjun osalliset käyttää kaupungin eettistä ilmoituskanavaa sujuvasti ja saavutettavasti.",
+          "sv": "Fullmäktigeinitiativet och det yttrande som getts antecknas som kända, och ärendet förklaras slutbehandlat. Dessutom godkändes ett önskemål om att utreda om avtalsparter och underentreprenörer kan använda stadens etiska anmälningskanal smidigt och tillgängligt."
+        },
+        "sha": "3555b28eaa97b3ed8e1b5ef5493549744b521135d4ca2958f7c6070e24a49b2d",
+        "votes": {
+          "1": {
+            "en": "The vote concerned approving Saana Kuusipalo's wish motion; Yes meant approval and No meant rejection, and Yes won 49-16, 2 blank.",
+            "fi": "Äänestettiin Saana Kuusipalon toivomusponsiehdotuksen hyväksymisestä; Jaa tarkoitti hyväksymistä ja Ei hylkäämistä, ja Jaa voitti äänin 49-16, 2 tyhjää.",
+            "sv": "Omröstning gällde godkännande av Saana Kuusipalos önskemålsförslag; Ja betydde godkännande och Nej avslag, och Ja vann med 49-16, 2 blanka."
+          }
+        }
+      },
+      "15": {
+        "brief": {
+          "en": "The Chair noted that five council initiatives were left at the meeting.",
+          "fi": "Puheenjohtaja totesi, että kokouksessa jätettiin viisi valtuustoaloitetta.",
+          "sv": "Ordföranden konstaterade att fem fullmäktigeinitiativ lämnades vid mötet."
+        },
+        "sha": "541b31e1ce88147d13f67bd8e5d18448287b168a35dfe696bf26d8b6c6ec1962"
+      },
+      "16": {
+        "brief": {
+          "en": "The meeting reports were appended to the minutes.",
+          "fi": "Kokousraportit otettiin pöytäkirjaan liitteeksi.",
+          "sv": "Mötesrapporterna togs till protokollet som bilaga."
+        },
+        "sha": "00962a2109695af4daabee80453d7f31cbd9f42d6f4c20fc17fad9078a177f6d"
+      },
+      "17": {
+        "brief": {
+          "en": "The City of Tampere's review of operations and finances 4/2026 was noted for information.",
+          "fi": "Tampereen kaupungin toiminnan ja talouden katsaus 4/2026 merkitään tiedoksi.",
+          "sv": "Tammerfors stads verksamhets- och ekonomiuppföljning 4/2026 antecknades till kännedom."
+        },
+        "sha": "cab550af547a615e8d9584e7526777e909d868b8347e0080bc6b4c02d34ba25d"
+      },
+      "18": {
+        "brief": {
+          "en": "A member's position of trust on the Elinvoima- ja osaamislautakunta was declared ended. Kari-Matti Hiltunen was elected as a new member of the Elinvoima- ja osaamislautakunta for the remainder of the term.",
+          "fi": "Jäsenen luottamustoimi Elinvoima- ja osaamislautakunnassa todettiin päättyneeksi. Kari-Matti Hiltunen valittiin Elinvoima- ja osaamislautakuntaan uudeksi jäseneksi jäljellä olevaksi toimikaudeksi.",
+          "sv": "En ledamots förtroendeuppdrag i Elinvoima- ja osaamislautakunta förklarades avslutat. Kari-Matti Hiltunen valdes till ny ledamot i Elinvoima- ja osaamislautakunta för återstående mandatperiod."
+        },
+        "sha": "e2498bb66fd97d200072064fe888a9c6c2fe5627b32a33d6c29b454883cfb8ea"
+      },
+      "5": {
+        "brief": {
+          "en": "Patrick Itäniemi's positions of trust as deputy municipal council member and as deputy member of elinvoima- ja osaamislautakunta and asunto- ja kiinteistölautakunta were declared ended. Teemu Aaltonen was elected as new deputy member of both committees for the remaining term of office.",
+          "fi": "Patrick Itäniemen luottamustoimet varavaltuutettuna sekä elinvoima- ja osaamislautakunnan ja asunto- ja kiinteistölautakunnan varajäsenenä todettiin päättyneiksi. Teemu Aaltonen valittiin molempiin lautakuntiin uudeksi varajäseneksi jäljellä olevaksi toimikaudeksi.",
+          "sv": "Patrick Itäniemens förtroendeuppdrag som vice fullmäktigeledamot samt som suppleant i elinvoima- ja osaamislautakunta och asunto- ja kiinteistölautakunta förklarades avslutade. Teemu Aaltonen valdes till ny suppleant i båda nämnderna för återstående mandatperiod."
+        },
+        "sha": "8309a5e13ae1612f9d2f660da0aadbc591741cdf9dcc4ffa26ef97ba48802f38"
+      },
+      "6": {
+        "brief": {
+          "en": "The Central Election Committee's decision of 19.5.2026 § 8 on appointing a deputy municipal council member for Keskustan valtuustoryhm is noted for information.",
+          "fi": "Keskusvaalilautakunnan päätös 19.5.2026 § 8 varavaltuutetun määräämisestä Keskustan valtuustoryhmälle merkitään tiedoksi.",
+          "sv": "Keskusvaalilautakunnens beslut den 19.5.2026 § 8 om utsedande av vice fullmäktigeledamot för Keskustan valtuustoryhm antecknas till kännedom."
+        },
+        "sha": "1ce1d8bd4527c69140a7b09f58551899d108b5b13b90774e3234eebf6bef95c1"
+      },
+      "7": {
+        "brief": {
+          "en": "The number of voting districts in the City of Tampere remains 68. The voting district division is changed according to the maps in appendices 1–5. Voting-right persons not registered at any property still belong to district 68. The numbers and names of the voting districts are as in appendix 6.",
+          "fi": "Tampereen kaupungin äänestysalueiden lukumäärä on edelleen 68. Äänestysaluejakoa muutetaan liitteiden 1–5 karttojen mukaisesti. Äänioikeutetut, joita ei ole merkitty minkään kiinteistön kohdalle, kuuluvat edelleen alueeseen 68. Äänestysalueiden numerot ja nimet ovat liitteen 6 mukaiset.",
+          "sv": "Tammerfors stads antal valdistrikt är fortfarande 68. Valdistriktindelningen ändras enligt kartorna i bilagorna 1–5. Rösträttiga som inte är antecknade vid någon fastighet tillhör fortfarande distrikt 68. Valdistriktens nummer och namn framgår av bilaga 6."
+        },
+        "sha": "6429f8faf0427ede79bf32a4c05c2b83ec81e4ec1c7d3dcbf833c8912c1fa68b"
+      },
+      "8": {
+        "brief": {
+          "en": "The administrative regulations and the appendix \"luottamushenkilöiden palkkiot ja korvaukset\" were changed according to the appendices. The changes enter into force on 16.6.2026.",
+          "fi": "Hallintosääntöä ja sen liitettä \"luottamushenkilöiden palkkiot ja korvaukset\" muutettiin liitteiden mukaisesti. Muutokset tulevat voimaan 16.6.2026.",
+          "sv": "Förvaltningsstadgan och bilagan \"luottamushenkilöiden palkkiot ja korvaukset\" ändrades enligt bilagorna. Ändringarna träder i kraft den 16.6.2026."
+        },
+        "sha": "3d1ee3d88d2c8517ea1878956b767ddaa335c30428db69cca661c37af1d41895"
+      },
+      "9": {
+        "brief": {
+          "en": "The City Board and committees are obliged to take action based on the observations in the tarkastuslautakunta's evaluation report for 2025 and report on them to the City Council by the end of October 2026.",
+          "fi": "Kaupunginhallitus ja lautakunnat velvoitetaan ryhtymään toimiin tarkastuslautakunnan arviointikertomuksen vuodelta 2025 huomioiden ja raportoimaan niistä valtuustolle lokakuun 2026 loppuun mennessä.",
+          "sv": "Stadsstyrelsen och nämnderna åläggs att vidta åtgärder med anledning av tarkastuslautakunnan utvärderingsberättelse för år 2025 och rapportera om dessa till fullmäktige senast i slutet av oktober 2026."
+        },
+        "sha": "7129be61138812b185089423a8916d58210bc6c9dd62ccd2bd5fee8178ea32de"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 5,
+    "stage": "minutes",
+    "summary": {
+      "en": "Tampere City Council met on 8 June 2026. Patrick Itäniemi’s positions of trust as deputy member of the City Council and as deputy member of the elinvoima- ja osaamislautakunta and asunto- ja kiinteistölautakunta have ended. Teemu Aaltonen was elected as new deputy member to both committees for the remaining term of office. The Keskusvaalilautakunta’s decision on appointing a deputy member to the Keskustan valtuustoryhmä was noted for information. The electoral district division was changed according to the maps in appendices 1–5, and the number of districts remains 68. The administrative regulations and the appendix fees and compensation for elected officials were amended. The amendments enter into force on 16 June 2026. The City Council approved Tampere’s financial statements for 2025 and granted discharge to the members of the bodies and leading officials for 1 January–31 December 2025. The result was a deficit of EUR 32,536,953.34. The City Council also approved the financial statements of Tampereen kaupunkiseudun kuntayhtymä and granted discharge. Operating expenses were increased by EUR 400,000 for the elinvoima- ja osaamislautakunta and by EUR 100,000 for the Vetovoima- ja edunvalvonta -yksikkö of konsernihallinto in the 2026 budget. The recommittal proposal was rejected in a vote. The council initiatives on a nature conservation area at Kalevanharju and on expanding the reporting channel were noted for information and concluded. A wish proposal on investigating the use of the ethical reporting channel was approved. Five council initiatives were submitted at the meeting. The operating and financial review 4/2026 was noted for information.",
+      "fi": "Tampereen kaupunginvaltuusto kokoontui 8.6.2026. Patrick Itäniemen luottamustoimet varavaltuutettuna sekä elinvoima- ja osaamislautakunnan ja asunto- ja kiinteistölautakunnan varajäsenenä päättyivät. Teemu Aaltonen valittiin molempiin lautakuntiin uudeksi varajäseneksi jäljellä olevaksi toimikaudeksi. Keskusvaalilautakunnan päätös varavaltuutetun määräämisestä Keskustan valtuustoryhmälle merkittiin tiedoksi. Äänestysaluejakoa muutettiin liitteiden 1–5 karttojen mukaisesti, ja alueiden lukumäärä on edelleen 68. Hallintosääntöä ja luottamushenkilöiden palkkiot ja korvaukset -liitettä muutettiin. Muutokset tulevat voimaan 16.6.2026. Kaupunginvaltuusto hyväksyi Tampereen kaupungin vuoden 2025 tilinpäätöksen ja myönsi vastuuvapaan toimielinten jäsenille ja johtaville viranhaltijoille. Tilikauden tulos oli 32 536 953,34 euroa alijäämäinen. Kaupunginvaltuusto hyväksyi myös Tampereen kaupunkiseudun kuntayhtymän tilinpäätöksen ja myönsi vastuuvapaan. Elinvoima- ja osaamislautakunnan toimintamenoihin lisättiin 400 000 euroa ja konsernihallinnon Vetovoima- ja edunvalvonta -yksikön toimintamenoihin 100 000 euroa vuoden 2026 talousarvioon. Palautusehdotus hylättiin äänestyksessä. Valtuustoaloitteet Kalevanharjun luonnonsuojelualueesta ja ilmoituskanavan laajentamisesta merkittiin tiedoksi ja todettiin loppuun käsitellyiksi. Ilmoituskanavasta hyväksyttiin toivomusponsi. Kokouksessa jätettiin viisi valtuustoaloitetta. Toiminnan ja talouden katsaus 4/2026 merkittiin tiedoksi. Elinvoima- ja osaamislautakunnan jäsenen luottamustoimi päättyi, ja Kari-Matti Hiltunen valittiin uudeksi jäseneksi.",
+      "sv": "Tammerfors stadsfullmäktige sammanträdde 8.6.2026. Patrick Itäniemens förtroendeuppdrag som suppleant i stadsfullmäktige samt som suppleant i elinvoima- ja osaamislautakunta och asunto- ja kiinteistölautakunta har upphört. Teemu Aaltonen valdes till ny suppleant i båda nämnderna för återstående mandatperiod. Beslutet från Keskusvaalilautakunta om att utse en suppleant till Keskustan valtuustoryhmä antecknades till kännedom. Valdistriktsindelningen ändrades enligt kartorna i bilagorna 1–5, och antalet distrikt är fortfarande 68. Förvaltningsstadgan och bilagan luottamushenkilöiden palkkiot ja korvaukset ändrades. Ändringarna träder i kraft 16.6.2026. Stadsfullmäktige godkände Tammerfors stads bokslut för 2025 och beviljade ansvarsfrihet för medlemmarna i organen och ledande tjänstemän för 1.1.–31.12.2025. Resultatet var 32 536 953,34 euro underskott. Stadsfullmäktige godkände också bokslutet för Tampereen kaupunkiseudun kuntayhtymä och beviljade ansvarsfrihet. Driftkostnaderna ökade med 400 000 euro för elinvoima- ja osaamislautakunta och med 100 000 euro för Vetovoima- ja edunvalvonta -yksikkö i konsernihallinto i budgeten för 2026. Återremissförslaget avslogs i en omröstning. Fullmäktigeinitiativen om ett naturskyddsområde på Kalevanharju och om att utöka anmälningskanalen antecknades till kännedom och förklarades slutbehandlade. Ett önskemål om att utreda användningen av den etiska anmälningskanalen godkändes. Fem fullmäktigeinitiativ lämnades under sammanträdet. Översikten över verksamhet och ekonomi 4/2026 antecknades till kännedom. Medlemmens förtroendeuppdrag i elinvoima- ja osaamislautakunta har upphört, och Kari-Matti Hiltunen valdes till ny medlem för återstående mandatperiod."
+    }
+  },
   "tampere/kaupunginvaltuusto/2026-08-24": {
     "highlights": {
       "en": [
@@ -4723,6 +5297,39 @@
       "en": "Tampere City Council met on 16 November 2026. The Council noted the discussion on the 2027 budget and the financial plan for 2027–2030. It confirmed the municipal tax rate for 2027 at 7.60 percent and the property tax rates according to the proposal. The Council approved the 2027 budget and the financial plan for 2027–2030. The Group Executive Director was authorised to decide on, among other things, appropriation transfers related to organisational changes and short-term loans. The Council noted the Administrative Court of Hämeenlinna decision of 20 August 2026 (case 1823/2026) concerning detailed plan no 8773. It approved the Tampere Building Regulations and their map appendices; the regulations enter into force on 1 January 2027. The council motion on a new commuter train station at the site of the old Epilä station (Jouni Markkanen et al.) was noted and concluded as processed. Two new council motions were submitted at the meeting. The meeting reports are appended to the minutes.",
       "fi": "Tampereen kaupunginvaltuusto kokoontui 16.11.2026. Valtuusto merkitsi tiedoksi keskustelun vuoden 2027 talousarviosta ja vuosien 2027–2030 taloussuunnitelmasta. Se vahvisti vuoden 2027 tuloveroprosentiksi 7,60 ja kiinteistöveroprosentit päätösehdotuksen mukaisesti. Valtuusto hyväksyi vuoden 2027 talousarvion ja vuosien 2027–2030 taloussuunnitelman. Konsernijohtajalle annettiin oikeus päättää muun muassa organisaatiomuutoksiin liittyvistä määrärahojen siirroista ja lyhytaikaisista lainoista. Valtuusto merkitsi tiedoksi Hämeenlinnan hallinto-oikeuden päätöksen 20.8.2026 (asia 1823/2026) ranta-asemakaavaa nro 8773 koskevassa asiassa. Se hyväksyi Tampereen kaupungin rakennusjärjestyksen ja sen liitekartat; rakennusjärjestys tulee voimaan 1.1.2027. Valtuustoaloite Epilän vanhan seisakkeen paikalle uudesta lähijunaseisakkeesta (Jouni Markkanen ym.) merkittiin tiedoksi ja todettiin loppuun käsitellyksi. Kokouksessa jätettiin kaksi uutta valtuustoaloitetta. Kokousraportit liitetään pöytäkirjaan.",
       "sv": "Tammerfors stadsfullmäktige sammanträdde 16.11.2026. Fullmäktige antecknade till kännedom diskussionen om budgeten för 2027 och finansplanen för åren 2027–2030. Det fastställde kommunalskattesatsen för 2027 till 7,60 procent och fastighetsskattesatserna enligt förslaget. Fullmäktige godkände budgeten för 2027 och finansplanen för åren 2027–2030. Koncernchefen fick rätt att besluta om bland annat överföringar av anslag som hänför sig till organisationsförändringar och kortfristiga lån. Fullmäktige antecknade till kännedom Förvaltningsdomstolen i Tavastehus beslut 20.8.2026 (ärende 1823/2026) i ärendet om stranddetaljplan nr 8773. Det godkände Tammerfors stads byggnadsordning och dess kartbilagor; byggnadsordningen träder i kraft 1.1.2027. Fullmäktigemotion om en ny närtågsstation på platsen för den gamla Epilä-stationen (Jouni Markkanen ym.) antecknades till kännedom och förklarades slutbehandlad. Två nya fullmäktigemotioner lämnades under sammanträdet. Sammanträdesrapporterna fogas till protokollet som bilagor."
+    }
+  },
+  "tampere/kaupunginvaltuuston-kyselytunti/2026-06-08": {
+    "highlights": {
+      "en": [
+        "The council noted the council question on rising construction costs."
+      ],
+      "fi": [
+        "Valtuusto merkitsi valtuustokyselyn rakennushankkeiden kustannusten nousemisesta."
+      ],
+      "sv": [
+        "Fullmäktige antecknade fullmäktigfrågan om stigande byggnadskostnader."
+      ]
+    },
+    "input_sha256": "ac85ea90b6f92795449f00a8b75cd823be7e96474ff6ef5f1797016600378a44",
+    "items": {
+      "1": {
+        "brief": {
+          "en": "The council noted the council question on rising construction costs.",
+          "fi": "Valtuusto merkitsi valtuustokyselyn rakennushankkeiden kustannusten nousemisesta.",
+          "sv": "Fullmäktige antecknade fullmäktigfrågan om stigande byggnadskostnader."
+        },
+        "sha": "57750dccd0484069a4cc4b3ea0527f5694d74d13d94cf9a63a4ed511063ca010"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 5,
+    "stage": "minutes",
+    "summary": {
+      "en": "Tampere City Council's question hour was held on June 8, 2026. One council question concerning rising construction costs was considered. The asker wondered why costs are increasing, whether there are deficiencies in planning or condition surveys, and how cost overruns will be prevented. The asker also emphasized that the city should adopt a stricter line on construction costs so that services are spared from cuts. The council noted the matter. According to the deputy mayor's answer, the city's investment programs for 2025–2026 do not show general or ongoing uncontrolled cost growth. The original budget for 2025 building projects was EUR 85.1 million, and budget changes totaling EUR 11.5 million were made during 2025.",
+      "fi": "Tampereen kaupunginvaltuuston kyselytunti pidettiin 8. kesäkuuta 2026. Käsiteltävänä oli yksi valtuustokysely rakennushankkeiden kustannusten nousemisesta. Kysyjä tiedusteli, miksi kustannukset paisuvat, onko suunnittelussa tai kuntokartoituksessa puutteita ja miten ylityksiä ehkäistään. Kysyjä esitti myös, että kaupungin tulisi ottaa rakentamisen kustannuskuriin tiukempi linja, jotta palvelut säästetään leikkauksilta. Valtuusto merkitsi asian. Apulaispormestarin vastauksen mukaan kaupungin investointiohjelmien vuosien 2025–2026 hankkeiden tarkastelu ei osoita yleistä tai jatkuvaa kustannusten hallitsematonta kasvua. Vuoden 2025 talonrakennushankkeiden alkuperäinen talousarvio oli 85,1 miljoonaa euroa, ja vuoden 2025 aikana tehtiin talousarviomuutoksia yhteensä 11,5 miljoonaa euroa.",
+      "sv": "Tampere stadsfullmäktiges frågetimme hölls den 8 juni 2026. Behandlingen gällde en fullmäktigfråga om stigande byggnadskostnader. Frågaren undrade varför kostnaderna ökar, om det finns brister i planeringen eller konditionsutredningarna och hur kostnadsöverskridanden ska förebyggas. Frågaren framhöll också att staden bör ha en strängare linje för byggnadskostnaderna så att tjänster sparar från nedskärningar. Fullmäktige antecknade ärendet. Biträdande borgmästares svar var att stadens investeringsprogram för åren 2025–2026 inte visar någon allmän eller pågående okontrollerad kostnadsökning. Det ursprungliga anslaget för 2025 års byggnadsprojekt var 85,1 miljoner euro, och under 2025 gjordes budgetändringar på sammanlagt 11,5 miljoner euro."
     }
   },
   "tampere/kaupunginvaltuuston-kyselytunti/2026-08-24": {
@@ -6193,6 +6800,64 @@
       "sv": "Tampereen kaupunkiseudun joukkoliikennelautakunta sammanträdde 28.10.2026. Lautakunta godkände upphandlingsbeslutet: Koiviston Auto Tampere Oy får trafikavtalet för område K93 för perioden 7.8.2028–ca 5.8.2040. Avtalets värde är 91,1 miljoner euro (moms 0 %) inklusive optioner. Nya biljettpriser godkändes från och med 4.1.2027. 90 dygns periodbiljett för vuxna till tre zoner kostar 215 euro. 360 dygns studentperiodbiljett i Nysse Mobiili kostar 340 euro för två zoner och 470 euro för tre zoner. Sommartrafikplanen för 2027 godkändes för perioden 7.6.–10.8.2027. Spårvagnens söndagsturer glesas ut till var tionde minut och sommartidtabellerna förlängs med två vardagar, vilket sparar ca 120 000 euro. Halvårsrapporten för verksamhetsplanen 1–8/2026 godkändes. Lautakunta föreslog stadsstyrelsen och vidare stadsfullmäktige att initiativet om fler spårvagnsturer antecknas till kännedom och förklaras slutbehandlat. Vårsäsongens 2027 sammanträdesdatum godkändes."
     }
   },
+  "tampere/tarkastuslautakunta/2026-06-09": {
+    "highlights": {
+      "en": [
+        "Declarations of interest and register are noted for information and published on the website.",
+        "The current affairs review is noted for information.",
+        "The work programme for 2026 was approved.",
+        "The work programme is based on the evaluation plan 2026–2029."
+      ],
+      "fi": [
+        "Sidonnaisuusilmoitukset ja -rekisteri merkitään tiedoksi ja julkaistaan verkkosivuilla.",
+        "Ajankohtaiskatsaus merkitään tiedoksi.",
+        "Vuoden 2026 työohjelma hyväksyttiin.",
+        "Työohjelma perustuu arviointisuunnitelmaan 2026–2029."
+      ],
+      "sv": [
+        "Intresseanmälningar och -register antecknas till kännedom och publiceras på webbplatsen.",
+        "Den aktuella översikten antecknas till kännedom.",
+        "Arbetsprogrammet för 2026 godkändes.",
+        "Arbetsprogrammet bygger på utvärderingsplanen 2026–2029."
+      ]
+    },
+    "input_sha256": "9d77adcdfe7e421e7d7c0c7bbb425431510deec1bd8aa06b4e2809ea4dd1dabf",
+    "items": {
+      "3": {
+        "brief": {
+          "en": "The Committee noted for information the declarations of interest received, which will be published on the city's website.",
+          "fi": "Lautakunta merkitsi tiedoksi saapuneet sidonnaisuusilmoitukset, jotka julkaistaan kaupungin verkkosivuilla.",
+          "sv": "Nämnden antecknade till kännedom de inkomna intresseanmälningarna, som publiceras på stadens webbplats."
+        },
+        "sha": "7da2311ba9b289637fe4e7863b8d8b6aaeb53fb314616d4cc49396924ea8f4ab"
+      },
+      "4": {
+        "brief": {
+          "en": "The Committee noted for information the current affairs review held.",
+          "fi": "Lautakunta merkitsi tiedoksi käydyn ajankohtaiskeskustelun.",
+          "sv": "Nämnden antecknade till kännedom den aktuella diskussion som förts."
+        },
+        "sha": "df9f7bed254ee17a5939972dd7a0f8576370b0c07dfcae6d5fb74cd48a75edd9"
+      },
+      "5": {
+        "brief": {
+          "en": "The Committee approved the work programme for 2026. The work programme is based on the evaluation plan for 2026–2029.",
+          "fi": "Lautakunta hyväksyi vuoden 2026 työohjelman. Työohjelma perustuu arviointisuunnitelmaan vuosille 2026–2029.",
+          "sv": "Nämnden godkände arbetsprogrammet för 2026. Arbetsprogrammet bygger på utvärderingsplanen för åren 2026–2029."
+        },
+        "sha": "8a6d721604f546bc16cc6cbf997d8b1ef2bc3fb54ddc59bb7819e2f8260bf8e0"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 5,
+    "stage": "minutes",
+    "summary": {
+      "en": "Tampere Audit Committee met 2026-06-09. The Committee approved the proposals for decision in all three matters considered. The matters were declarations of interest and register, the current affairs review, and the work programme for 2026. It noted for information the declarations of interest received, which will be published on the city's website. It also noted for information the current affairs review held. In addition, it approved the work programme for 2026. The work programme is based on the evaluation plan for 2026–2029. Related to the work programme are the evaluation report and the evaluation report. They deal, for example, with finance, achievement of annual objectives, and the annual objectives of Tampereen Seudun Keskuspuhdistamo Oy and Tampereen Vuokra-asunnot Oy.",
+      "fi": "Tampereen tarkastuslautakunta kokoontui 2026-06-09. Lautakunta hyväksyi päätösehdotukset kaikissa kolmessa käsitellyssä asiassa. Käsitellyt asiat olivat sidonnaisuusilmoitukset ja -rekisteri, ajankohtaiskatsaus sekä vuoden 2026 työohjelma. Lautakunta merkitsi tiedoksi saapuneet sidonnaisuusilmoitukset, jotka julkaistaan kaupungin verkkosivuilla. Lautakunta merkitsi tiedoksi myös käydyn ajankohtaiskeskustelun. Lisäksi se hyväksyi vuoden 2026 työohjelman. Työohjelma perustuu arviointisuunnitelmaan vuosille 2026–2029. Työohjelmaan liittyviä kokonaisuuksia ovat arviointikertomus ja arviointiraportti. Niissä käsitellään esimerkiksi taloutta, vuositavoitteiden toteutumista sekä Tampereen Seudun Keskuspuhdistamo Oy:n ja Tampereen Vuokra-asunnot Oy:n vuositavoitteita.",
+      "sv": "Tammerfors revisionsnämnd sammanträdde 2026-06-09. Nämnden godkände förslagen till beslut i alla de tre ärenden som behandlades. Ärendena var intresseanmälningar och -register, den aktuella översikten samt arbetsprogrammet för 2026. Nämnden antecknade till kännedom de inkomna intresseanmälningarna, som publiceras på stadens webbplats. Nämnden antecknade även till kännedom den aktuella diskussion som förts. Dessutom godkände den arbetsprogrammet för 2026. Arbetsprogrammet bygger på utvärderingsplanen för åren 2026–2029. Till arbetsprogrammet hör utvärderingsberättelsen och utvärderingsrapporten. I dem behandlas till exempel ekonomi, uppfyllelse av årliga mål samt Tampereen Seudun Keskuspuhdistamo Oy:s och Tampereen Vuokra-asunnot Oy:s årliga mål."
+    }
+  },
   "tampere/tarkastuslautakunta/2026-08-11": {
     "highlights": {
       "en": [
@@ -6695,6 +7360,64 @@
       "en": "The Urban Environment Committee's Regional Environmental Health Subcommittee met on 20 August 2026. The committee considered four matters. The committee noted for information a current report on security practices at the city hall and current matters concerning veterinary care, food safety and health protection. The committee approved the budget proposal for 2027 according to the appendices for further processing. The matter concerning the abolition of the general grant for animal protection work was removed from the agenda because the presenter withdrew the proposal. The Urban Environment Committee approved the draft decision and rejected Marko Strand Oy's (ID 1495027-7) request for rectification concerning the annual supervision fee under the Tobacco Act for K-Citymarket Lielahti, Harjuntausta 7, 33400 Tampere. The fee was EUR 7,160.00.",
       "fi": "Yhdyskuntalautakunnan alueellisen ympäristöterveydenhuollon jaosto kokoontui 20.8.2026. Jaosto käsitteli neljä asiaa. Jaosto merkitsi tiedoksi ajankohtaiskatsauksen kaupungintalon turvallisuuskäytännöistä sekä eläinlääkintähuollon, elintarviketurvallisuuden ja terveydensuojelun ajankohtaisista asioista. Jaosto hyväksyi vuoden 2027 talousarvioesityksen liitteiden mukaisena jatkokäsittelyä varten. Eläinsuojelutyön yleisavustuksen lakkauttamista koskeva asia poistettiin esityslistalta, koska esittelijä peruutti ehdotuksensa. Lautakunta hyväksyi päätösehdotuksen ja hylkäsi Marko Strand Oy:n (ID 1495027-7) oikaisuvaatimuksen K-Citymarket Lielahden, Harjuntausta 7, 33400 Tampere, tupakkalain mukaisesta vuosittaisesta valvontamaksusta. Maksun summa oli 7 160,00 euroa.",
       "sv": "Stadsbyggnadsnämndens regionala miljöhälsovårdsnämnd sammanträddes 20.8.2026. Nämnden behandlade fyra ärenden. Nämnden antecknade en aktuell rapport om säkerhetsrutiner på rådhuset samt aktuella frågor inom veterinärvård, livsmedelssäkerhet och hälsoskydd som kända. Nämnden godkände budgetförslaget för 2027 enligt bilagorna för fortsatt beredning. Ärendet om att avskaffa det allmänna stödet för djurskyddsarbete togs bort från föredragningslistan eftersom föredragaren drog tillbaka sitt förslag. Stadsbyggnadsnämnden godkände beslutsförslaget och avslog Marko Strand Oy:s (ID 1495027-7) omprövningsbegäran om den årliga tillsynsavgiften enligt tobakslagen för K-Citymarket Lielahti, Harjuntausta 7, 33400 Tammerfors. Avgiften var 7 160,00 euro."
+    }
+  },
+  "tampere/yhdyskuntalautakunnan-ymparisto-ja-rakennusjaosto/2026-06-02": {
+    "highlights": {
+      "en": [
+        "Maintenance subsidies for private roads are granted to 72 applicants, subsidy rate 49 percent.",
+        "Värmäläntie and Kintulammentie receive subsidies based on special circumstances.",
+        "Installing an outdoor unit of an air-to-air heat pump in a semi-detached house does not require a permit.",
+        "The committee noted an overview of current matters."
+      ],
+      "fi": [
+        "Yksityisteiden kunnossapitoavustuksia myönnetään 72 hakijalle, avustusprosentti 49.",
+        "Värmäläntie ja Kintulammentie saavat avustusta erityistilanteen perusteella.",
+        "Ilmalämpöpumpun ulkoyksikön asentaminen paritalossa ei edellytä lupaa.",
+        "Jaosto merkitsi ajankohtaiskatsauksen tiedoksi."
+      ],
+      "sv": [
+        "Underhållsstöd för privata vägar beviljas till 72 sökande, stödsats 49 procent.",
+        "Värmäläntie och Kintulammentie får stöd på grund av särskilda omständigheter.",
+        "Installation av en utomhusenhet för en luftvärmepump i ett parhus kräver inte tillstånd.",
+        "Utskottet antecknade en översikt över aktuella ärenden till kännedom."
+      ]
+    },
+    "input_sha256": "e7a64f9b9b8e7b645dd3ab79d0a3397d21cfdacd6df7f64d120c25809fec7eba",
+    "items": {
+      "4": {
+        "brief": {
+          "en": "The committee noted an overview of current environmental and building matters.",
+          "fi": "Jaosto merkitsi tiedoksi ajankohtaiskatsauksen ympäristö- ja rakennusasioista.",
+          "sv": "Utskottet antecknade en översikt över aktuella miljö- och byggnadsärenden till kännedom."
+        },
+        "sha": "dee5465f65b22e882b161aac649b117778d93cda8d65128042a11dc9229a9a25"
+      },
+      "5": {
+        "brief": {
+          "en": "The committee decided to grant maintenance subsidies for private roads in 2026 to a total of 72 applicants. The subsidy rate is 49 percent, and Värmäläntie and Kintulammentie receive subsidies based on special circumstances.",
+          "fi": "Jaosto päätti myöntää kunnossapitoavustusta vuonna 2026 yhteensä 72 hakijalle. Avustusprosentti on 49, ja Värmäläntie sekä Kintulammentie saavat avustusta erityistilanteen perusteella.",
+          "sv": "Utskottet beslutade bevilja underhållsstöd för privata vägar år 2026 till sammanlagt 72 sökande. Stödsatsen är 49 procent, och Värmäläntie och Kintulammentie får stöd på grund av särskilda omständigheter."
+        },
+        "sha": "fd03837d64533d1ed92fe82bc00b3a1c86402f7cafd766409bbd1879ffc13e10"
+      },
+      "6": {
+        "brief": {
+          "en": "The committee decided that installing an outdoor unit of an air-to-air heat pump in a semi-detached house does not require a permit. The decision concerns a neighbor's request for action and an earlier decision by Länsi- ja Sisä-Suomen aluehallintovirasto.",
+          "fi": "Jaosto päätti, että paritalon ilmalämpöpumpun ulkoyksikön asentaminen ei edellytä lupaa. Päätös liittyy naapurin toimenpidepyyntöön ja aluehallintoviraston aiempaan ratkaisuun.",
+          "sv": "Utskottet beslutade att installationen av en utomhusenhet för en luftvärmepump i ett parhus inte kräver tillstånd. Beslutet gäller en grannes åtgärdsbegäran och ett tidigare avgörande av Länsi- ja Sisä-Suomen aluehallintovirasto."
+        },
+        "sha": "dd5a5358fad51c8a478d4d87197a511a4e4685677d13004b134a743bc50c4824"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 5,
+    "stage": "minutes",
+    "summary": {
+      "en": "The meeting dealt with three matters. Yhdyskuntalautakunnan ympäristö- ja rakennusjaosto noted an overview of current environmental and building matters. It decided to grant maintenance subsidies for private roads in 2026 to a total of 72 applicants. The subsidy rate is 49 percent. Värmäläntie and Kintulammentie receive subsidies based on special circumstances. Subsidies can be granted, for example, for ditch digging, road surface maintenance, and winter maintenance. The subsidies are paid according to the attachment from account 472000, network 4013247 and phase 4160. In addition, the committee decided that installing an outdoor unit of an air-to-air heat pump in a semi-detached house does not require a permit. The decision concerns a neighbor's request for action and an earlier decision by Länsi- ja Sisä-Suomen aluehallintovirasto. All proposals were approved.",
+      "fi": "Kokouksessa käsiteltiin kolmea asiaa. Jaosto merkitsi tiedoksi ajankohtaiskatsauksen ympäristö- ja rakennusasioista. Se päätti myöntää yksityisteiden kunnossapitoavustusta vuonna 2026 yhteensä 72 hakijalle. Avustusprosentti on 49. Värmäläntie ja Kintulammentie saavat avustusta erityistilanteen perusteella. Avustuksia voi saada esimerkiksi ojien kaivamiseen, tienpinnan hoitoon ja talvihoitoon. Avustukset maksetaan liitteen mukaisesti tililtä 472000, verkolta 4013247 ja vaiheelta 4160. Lisäksi jaosto päätti, että paritalon ilmalämpöpumpun ulkoyksikön asentaminen ei edellytä lupaa. Päätös liittyy naapurin tekemään toimenpidepyyntöön ja aluehallintoviraston aiempaan ratkaisuun. Kaikki päätösehdotukset hyväksyttiin.",
+      "sv": "Mötet behandlade tre ärenden. Yhdyskuntalautakunnan ympäristö- ja rakennusjaosto antecknade en översikt över aktuella miljö- och byggnadsärenden till kännedom. Det beslutade att bevilja underhållsstöd för privata vägar år 2026 till sammanlagt 72 sökande. Stödsatsen är 49 procent. Värmäläntie och Kintulammentie får stöd på grund av särskilda omständigheter. Stöd kan beviljas till exempel för dikesgrävning, ytunderhåll av vägen och vinterunderhåll. Stöden betalas enligt bilagan från konto 472000, nätverk 4013247 och skede 4160. Dessutom beslutade utskottet att installationen av en utomhusenhet för en luftvärmepump i ett parhus inte kräver tillstånd. Beslutet gäller en grannes åtgärdsbegäran och ett tidigare avgörande av Länsi- ja Sisä-Suomen aluehallintovirasto. Alla förslag godkändes."
     }
   },
   "tampere/yhdyskuntalautakunnan-ymparisto-ja-rakennusjaosto/2026-06-16": {
