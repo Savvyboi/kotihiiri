@@ -72,7 +72,13 @@ const ld = (Array.isArray(jsonld) ? jsonld : jsonld ? [jsonld] : []).map((o) => 
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {/* Favicons: /favicon.ico for old browsers and crawlers that only try the root, a 96 px PNG
+         (a multiple of 48, as Google Search asks) and the SVG for everything modern. */}
+    <link rel="icon" href={assetPath('/favicon.ico')} sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="96x96" href={assetPath('/favicon-96x96.png')} />
     <link rel="icon" type="image/svg+xml" href={assetPath('/favicon.svg')} />
+    <link rel="apple-touch-icon" href={assetPath('/apple-touch-icon.png')} />
+    <link rel="manifest" href={assetPath('/site.webmanifest')} />
     <link rel="preload" href={sourceSansLatin} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={bitterLatin} as="font" type="font/woff2" crossorigin />
     {robots && <meta name="robots" content={robots} />}
