@@ -179,18 +179,20 @@ jobs:
                   --stats-one-line --stats 60s --stats-log-level NOTICE $REUPLOAD)
           hashed=(--include "/_astro/**" --include "/pagefind/fragment/**" --include "/pagefind/index/**"
                   --include "/pagefind/filter/**" --include "/pagefind/*.pf_meta")
-          images=(--include "/images/**" --include "/favicon.svg")
+          images=(--include "/images/**" --include "/favicon*" --include "/apple-touch-icon.png"
+                  --include "/icon-*.png" --include "/site.webmanifest")
           # 1. Content-hashed files, uploaded first and kept for a year.
           rclone copy site/dist r2:kotihiiri-site "${common[@]}" "${hashed[@]}" \
             --header-upload "Cache-Control: public, max-age=31536000, immutable"
-          # 2. City photos, coats of arms, favicon: fixed names that change only with config/images.yaml.
+          # 2. City photos, coats of arms (fixed names that change only with config/images.yaml), favicons, manifest.
           rclone copy site/dist r2:kotihiiri-site "${common[@]}" "${images[@]}" \
             --header-upload "Cache-Control: public, max-age=86400"
           # 3. Everything else, deleting pages gone from the build (excluded paths are left alone).
           rclone sync site/dist r2:kotihiiri-site "${common[@]}" --max-delete 5000 \
             --exclude "/_astro/**" --exclude "/pagefind/fragment/**" --exclude "/pagefind/index/**" \
             --exclude "/pagefind/filter/**" --exclude "/pagefind/*.pf_meta" \
-            --exclude "/images/**" --exclude "/favicon.svg" \
+            --exclude "/images/**" --exclude "/favicon*" --exclude "/apple-touch-icon.png" \
+            --exclude "/icon-*.png" --exclude "/site.webmanifest" \
             --header-upload "Cache-Control: public, max-age=300"
           # 4. Now that no new page refers to them, delete search chunks and images gone from the build.
           #    Old /_astro/ files stay: they are small, and a page a browser or the edge still holds
