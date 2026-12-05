@@ -27823,6 +27823,72 @@
       "sv": "Mötet behandlade Taloushallintopalveluliikelaitoksen årsbudgetens genomförandeprognos 3/2026 för år 2026. Taloushallintopalveluliikelaitoksen johtokunta beslutade godkänna prognosen enligt bilaga 1. Enligt prognosen blir räkenskapsårets överskott cirka 0,1 miljoner euro, vilket överstiger budgetens resultatmål med 10 000 euro. Personalkostnaderna är lägre eftersom antalet årsarbetskrafter har minskat. Detta minskar kostnaderna med cirka 1,5 miljoner euro. Talpa gör kundåterbetalningar på 0,5 miljoner euro under slutet av året, eftersom bolaget har lyckats sänka kostnaderna. Omsättningen beräknas bli nästan 1 miljon euro lägre än budgeten. Orsaker är lägre debiterade timmar inom projektfaktureringen, SAP-projektets snabbare genomförande och uppdateringar inom Majakka-projektet. Tjänsteinköpen beräknas bli 0,2 miljoner euro högre än tidigare väntat."
     }
   },
+  "helsinki/tarkastuslautakunta/2026-03-03": {
+    "highlights": {
+      "en": [
+        "The Committee noted for information reports on the implementation of binding objectives in the City Chancery and the Culture and Leisure Division.",
+        "It approved the Audit Committee and Audit Office annual report for 2025.",
+        "It noted for information KPMG Oy Ab's special assignments 11–12/2026.",
+        "It noted for information that the Chair and the Audit Director had made no decisions during 24 February–2 March 2026."
+      ],
+      "fi": [
+        "Lautakunta merkitsi tiedoksi talousarvion sitovien tavoitteiden toteutumisen selostukset kaupunginkansliassa ja kulttuurin ja vapaa-ajan toimialalla.",
+        "Lautakunta hyväksyi tarkastuslautakunnan ja -viraston vuoden 2025 toimintakertomuksen.",
+        "Lautakunta merkitsi tiedoksi KPMG Oy Ab:n erityistoimeksiannot 11–12/2026.",
+        "Lautakunta merkitsi tiedoksi, ettei puheenjohtajan ja tarkastusjohtajan päätöksiä ollut 24.2.–2.3.2026."
+      ],
+      "sv": [
+        "Utskottet antecknade till kännedom redogörelser om måluppfyllelse i stadskansliet och på kultur- och fritidssektorn.",
+        "Utskottet godkände årsberättelsen för revisionsutskottet och -verket för 2025.",
+        "Utskottet antecknade till kännedom KPMG Oy Ab:s särskilda uppdrag 11–12/2026.",
+        "Utskottet antecknade till kännedom att inga beslut hade fattats av ordföranden och revisionsdirektören under perioden 24.2.–2.3.2026."
+      ]
+    },
+    "input_sha256": "5c22301a4be72af83c132102bfacd4ffd0a338d1f1bb685a0f29c887ce2c869c",
+    "items": {
+      "2": {
+        "brief": {
+          "en": "The Audit Committee decided to note for information the reports on the implementation of the binding objectives set by the City Council in the 2025 budget in the City Chancery and the Culture and Leisure Division, as well as current reviews.",
+          "fi": "Tarkastuslautakunta päätti merkitä tiedoksi selostukset valtuuston vuoden 2025 talousarviossa asettamien sitovien tavoitteiden toteutumisesta kaupunginkansliassa ja kulttuurin ja vapaa-ajan toimialalla sekä ajankohtaiskatsaukset.",
+          "sv": "Revisionsutskottet beslutade att anteckna till kännedom redogörelserna om fullmäktiges bindande mål för budgetåret 2025 i stadskansliet och på kultur- och fritidssektorn samt aktuella översikter."
+        },
+        "sha": "2554e37a4d8565ef3452aff8334d10ae122b5bd92c794405f2c4248740f0b032"
+      },
+      "3": {
+        "brief": {
+          "en": "The Audit Committee decided to approve the Audit Committee and Audit Office annual report for 2025.",
+          "fi": "Tarkastuslautakunta päätti hyväksyä tarkastuslautakunnan ja -viraston vuoden 2025 toimintakertomuksen.",
+          "sv": "Revisionsutskottet beslutade godkänna revisionsutskottets och -verkets årsberättelse för 2025."
+        },
+        "sha": "5d2f6db12a6f1a7e6372fd6804168cbd48b367d34f7198c09ffe32d380d29f47"
+      },
+      "4": {
+        "brief": {
+          "en": "The Audit Committee decided to note for information KPMG Oy Ab's special assignments 11–12/2026.",
+          "fi": "Tarkastuslautakunta päätti merkitä tiedoksi KPMG Oy Ab:n erityistoimeksiannot 11–12/2026.",
+          "sv": "Revisionsutskottet beslutade att anteckna till kännedom KPMG Oy Ab:s särskilda uppdrag 11–12/2026."
+        },
+        "sha": "34e469c9a68cf0b9b0002968e77c5333e6759bfe4ab10fbd70fa083fb4f44d96"
+      },
+      "5": {
+        "brief": {
+          "en": "The Audit Committee decided to note for information that the Chair of the Audit Committee and the Audit Director had made no decisions during the period 24 February–2 March 2026.",
+          "fi": "Tarkastuslautakunta päätti merkitä tiedoksi, ettei tarkastuslautakunnan puheenjohtajan ja tarkastusjohtajan päätöksiä ollut ajalta 24.2.–2.3.2026.",
+          "sv": "Revisionsutskottet beslutade att anteckna till kännedom att ordföranden för revisionsutskottet och revisionsdirektören inte hade fattat några beslut under perioden 24.2.–2.3.2026."
+        },
+        "sha": "fed7d1d6c20d71413c51e390a2020f2f8a86cfb65770e94a51c88e0bcd60e61e"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 5,
+    "stage": "minutes",
+    "summary": {
+      "en": "The Audit Committee of the City of Helsinki met on 3 March 2026. The Committee decided to note for information the reports on the implementation of the binding objectives set by the City Council in the 2025 budget in the City Chancery and the Culture and Leisure Division, as well as current reviews. It approved the Audit Committee and Audit Office annual report for 2025. The report covers activities, achievement of objectives, finances, personnel, and organisation, as well as significant changes in activities and organisation. The report is sent to the City Board for information. The Committee noted for information KPMG Oy Ab's special assignments 11–12/2026. In addition, it noted for information that the Chair of the Audit Committee and the Audit Director had made no decisions during the period 24 February–2 March 2026.",
+      "fi": "Helsingin tarkastuslautakunta kokoontui 3.3.2026. Lautakunta päätti merkitä tiedoksi selostukset valtuuston vuoden 2025 talousarviossa asettamien sitovien tavoitteiden toteutumisesta kaupunginkansliassa ja kulttuurin ja vapaa-ajan toimialalla sekä ajankohtaiskatsaukset. Se hyväksyi tarkastuslautakunnan ja -viraston vuoden 2025 toimintakertomuksen. Toimintakertomuksessa kerrotaan toiminnasta, tavoitteiden toteutumisesta, taloudesta, henkilöstöstä ja organisaatiosta sekä olennaisista toiminnan ja organisaation muutoksista. Kertomus lähetetään kaupunginhallitukselle tiedoksi. Lautakunta merkitsi tiedoksi KPMG Oy Ab:n erityistoimeksiannot 11–12/2026. Lisäksi se merkitsi tiedoksi, ettei tarkastuslautakunnan puheenjohtajan ja tarkastusjohtajan päätöksiä ollut ajalta 24.2.–2.3.2026.",
+      "sv": "Revisionsutskottet i Helsingfors sammanträdde 3.3.2026. Utskottet beslutade att anteckna till kännedom redogörelserna om fullmäktiges bindande mål för budgetåret 2025 i stadskansliet och på kultur- och fritidssektorn samt aktuella översikter. Det godkände revisionsutskottets och -verkets årsberättelse för 2025. Berättelsen redogör för verksamheten, måluppfyllelsen, ekonomin, personalen och organisationen samt väsentliga förändringar i verksamheten och organisationen. Berättelsen skickas till stadsstyrelsen till kännedom. Utskottet antecknade till kännedom KPMG Oy Ab:s särskilda uppdrag 11–12/2026. Dessutom antecknade det till kännedom att ordföranden för revisionsutskottet och revisionsdirektören inte hade fattat några beslut under perioden 24.2.–2.3.2026."
+    }
+  },
   "helsinki/tarkastuslautakunta/2026-03-17": {
     "highlights": {
       "en": [
