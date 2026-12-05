@@ -2,18 +2,19 @@
   "items": [
     {
       "attachments": [],
-      "content_sha256": "8579c8003994e1c27ee11cb1cdcd2b96fd7fa7161ae88bb8ee283f769f0d4f34",
+      "content_sha256": "0e34b74cfb5e5f16a241dccefca92d36d8abd4d4ce94f46da23f39d3d8fc333a",
       "disqualified": [],
       "id": "espoo/kaupunginhallituksen-konserni-ja-tilajaosto/2026-11-30/1",
       "meeting_id": "espoo/kaupunginhallituksen-konserni-ja-tilajaosto/2026-11-30",
       "motions": [],
       "ordinal": 1,
       "preparers": [],
+      "pykala": 150,
       "sections": [
         {
-          "heading": "Päätösehdotus",
-          "text": "Puheenjohtaja toteaa kokouksen laillisesti koolle kutsutuksi ja päätösvaltaiseksi.",
-          "type": "proposal"
+          "heading": "Päätös",
+          "text": "Puheenjohtaja totesi kokouksen laillisesti koolle kutsutuksi ja päätösvaltaiseksi.",
+          "type": "decision"
         },
         {
           "heading": "Selostus",
@@ -33,18 +34,19 @@
     },
     {
       "attachments": [],
-      "content_sha256": "e0beacb45f9de495d0fb5372952ea3476ac58df49ee36c979f1c26d0e860ae2b",
+      "content_sha256": "1df93fd910ba0edda9c3c6055465c1347885ee140c5dbdaa2dd4c105f16c12fc",
       "disqualified": [],
       "id": "espoo/kaupunginhallituksen-konserni-ja-tilajaosto/2026-11-30/2",
       "meeting_id": "espoo/kaupunginhallituksen-konserni-ja-tilajaosto/2026-11-30",
       "motions": [],
       "ordinal": 2,
       "preparers": [],
+      "pykala": 151,
       "sections": [
         {
-          "heading": "Päätösehdotus",
-          "text": "Pöytäkirjan tarkastajiksi valitaan Noora Fagerström ja Jussi Holma.",
-          "type": "proposal"
+          "heading": "Päätös",
+          "text": "Pöytäkirjan tarkastajiksi valittiin Noora Fagerström ja Jussi Holma.",
+          "type": "decision"
         }
       ],
       "source_ids": {
@@ -76,7 +78,7 @@
         }
       ],
       "case_number": "1935/07.01.05/2026",
-      "content_sha256": "17c66e11ed694d62f2b7eb1eb96684515300c536f69299479da6830ec736a60e",
+      "content_sha256": "cd46bc0b909025aa522a6f63ff320c89a725497147550fb50b4069baaf549c7f",
       "disqualified": [],
       "id": "espoo/kaupunginhallituksen-konserni-ja-tilajaosto/2026-11-30/3",
       "meeting_id": "espoo/kaupunginhallituksen-konserni-ja-tilajaosto/2026-11-30",
@@ -87,11 +89,17 @@
         "Rinne Tuulia Nieppola Tommi"
       ],
       "presenter": "Kaupunginjohtaja Mykkänen Kai",
+      "pykala": 152,
       "sections": [
         {
           "heading": "Päätösehdotus",
           "text": "Kaupunginhallituksen konserni- ja tilajaosto merkitsee konserniraportin tammi-syyskuu 2026 tiedoksi.",
           "type": "proposal"
+        },
+        {
+          "heading": "Päätös",
+          "text": "Kaupunginhallituksen konserni- ja tilajaosto:\n\nEsittelijän ehdotus hyväksyttiin yksimielisesti.",
+          "type": "decision"
         },
         {
           "heading": "Selostus",
@@ -114,7 +122,12 @@
         {
           "kind": "attachment",
           "title": "Liite 1 Omistajalinjaukset Pääkaupunkiseudun Kierrätyskeskus Oy KoTi-jaosto 30.11.2026",
-          "url": "https://espoo.oncloudos.com/kokous/20261768-4-387054.PDF"
+          "url": "https://espoo.oncloudos.com/kokous/20261768-4-388859.PDF"
+        },
+        {
+          "kind": "attachment",
+          "title": "Liite 2 Äänestyslistat § 153",
+          "url": "https://espoo.oncloudos.com/kokous/20261768-4-388867.PDF"
         },
         {
           "kind": "supplementary",
@@ -123,22 +136,58 @@
         }
       ],
       "case_number": "4954/00.01.02/2026",
-      "content_sha256": "1ca3cb7c00274d63b5869d5b69c0aef1345d2652dd445408dc0100bec30ebf75",
+      "content_sha256": "46219ff3cb11b424d658b71489413f8db34954131d91c649e2e4d26c3d075d33",
       "disqualified": [],
       "id": "espoo/kaupunginhallituksen-konserni-ja-tilajaosto/2026-11-30/4",
       "meeting_id": "espoo/kaupunginhallituksen-konserni-ja-tilajaosto/2026-11-30",
-      "motions": [],
+      "motions": [
+        {
+          "kind": "counter_proposal",
+          "proposer_ref": {
+            "raw": "Partanen"
+          },
+          "seconder_refs": [
+            {
+              "raw": "Hagerlundin"
+            }
+          ],
+          "text": "seuraavan muutosesityksen 4.1: Poistetaan kohta: Omistuksesta voidaan tarvittaessa luopua, mikäli yhtiön toiminta ei tuota kaupungille strategista lisäarvoa."
+        },
+        {
+          "kind": "counter_proposal",
+          "proposer_ref": {
+            "raw": "Partanen"
+          },
+          "seconder_refs": [
+            {
+              "raw": "Hagerlundin"
+            }
+          ],
+          "text": "seuraavan muutosesityksen 4.4: Muutetaan kohtaa \"Markkinatilanne\" kuulumaan seuraavasti: Alalla markkinatoimijoita, mutta osa toiminnasta yleishyödyllistä ja yhteiskunnallista."
+        }
+      ],
       "ordinal": 4,
       "preparers": [
         "Nieppola Tommi",
         "Heino Waltteri Rinne Tuulia"
       ],
       "presenter": "Kaupunginjohtaja Mykkänen Kai",
+      "pykala": 153,
       "sections": [
         {
           "heading": "Päätösehdotus",
           "text": "Kaupunginhallituksen konserni- ja tilajaosto esittää, että kaupunginhallitus hyväksyy liitteenä olevat Pääkaupunkiseudun Kierrätyskeskus Oy:n omistajalinjaukset.\n\nOmistajalinjaukset päivitetään ja hyväksytään valtuustokausittain.",
           "type": "proposal"
+        },
+        {
+          "heading": "Käsittely",
+          "text": "Partanen Hagerlundin kannattamana teki seuraavan muutosesityksen 4.1: Poistetaan kohta: Omistuksesta voidaan tarvittaessa luopua, mikäli yhtiön toiminta ei tuota kaupungille strategista lisäarvoa.\n\nPartanen Hagerlundin kannattamana teki seuraavan muutosesityksen 4.4: Muutetaan kohtaa \"Markkinatilanne\" kuulumaan seuraavasti: Alalla markkinatoimijoita, mutta osa toiminnasta yleishyödyllistä ja yhteiskunnallista.\n\nEsittelijän kokouksessa tekemät muutokset on huomioitu pöytäkirjassa.\n\nKeskustelun päätyttyä puheenjohtaja totesi, että on tehty esittelijän esityksestä poikkeavat kannatetut ehdotukset 4.1 ja 4.4, joiden johdosta on äänestettävä.\n\nKaupunginhallituksen konserni- ja tilajaosto hyväksyi puheenjohtajan äänestysjärjestysehdotuksen.\n\nPuheenjohtaja totesi kaupunginhallituksen konserni- ja tilajaoston 5 äänellä 4 ääntä vastaan hylänneen Partasen ehdotuksen 4.1. Äänestyslista on pöytäkirjan liitteenä.\n\nPuheenjohtaja totesi kaupunginhallituksen konserni- ja tilajaoston 5 äänellä 4 ääntä vastaan hylänneen Partasen ehdotuksen 4.4. Äänestyslista on pöytäkirjan liitteenä.",
+          "type": "deliberation"
+        },
+        {
+          "heading": "Päätös",
+          "text": "Kaupunginhallituksen konserni- ja tilajaosto:\n\nEsittelijän kokouksessa tarkistama ehdotus hyväksyttiin äänestyksen jälkeen.",
+          "type": "decision"
         },
         {
           "heading": "Selostus",
@@ -154,7 +203,150 @@
       "statements": [],
       "status": "active",
       "title": "Omistajalinjaus: Pääkaupunkiseudun Kierrätyskeskus Oy (Kh-asia)",
-      "votes": []
+      "votes": [
+        {
+          "ballots": [
+            {
+              "choice": "ei",
+              "person_ref": {
+                "raw": "Schauman Ari"
+              }
+            },
+            {
+              "choice": "ei",
+              "person_ref": {
+                "raw": "Hagerlund Tony"
+              }
+            },
+            {
+              "choice": "ei",
+              "person_ref": {
+                "raw": "Tiitinen Helena"
+              }
+            },
+            {
+              "choice": "ei",
+              "person_ref": {
+                "raw": "Partanen Henna"
+              }
+            },
+            {
+              "choice": "jaa",
+              "person_ref": {
+                "raw": "Sammallahti Tere"
+              }
+            },
+            {
+              "choice": "jaa",
+              "person_ref": {
+                "raw": "af Hällström Nina"
+              }
+            },
+            {
+              "choice": "jaa",
+              "person_ref": {
+                "raw": "Fagerström Noora"
+              }
+            },
+            {
+              "choice": "jaa",
+              "person_ref": {
+                "raw": "Kilpijoki Kerttu-Liisa"
+              }
+            },
+            {
+              "choice": "jaa",
+              "person_ref": {
+                "raw": "Holma Jussi"
+              }
+            }
+          ],
+          "counts": {
+            "ei": 4,
+            "jaa": 5,
+            "poissa": 0,
+            "tyhja": 0
+          },
+          "ei_label": "muutosesitys 4.1",
+          "jaa_label": "pohjaesitys",
+          "needs_review": false,
+          "ordinal": 1,
+          "result_text": "Puheenjohtaja totesi kaupunginhallituksen konserni- ja tilajaoston 5 äänellä 4 ääntä vastaan hylänneen Partasen ehdotuksen 4.1.",
+          "source": "pdf",
+          "source_url": "https://espoo.oncloudos.com/kokous/20261768-4-388867.PDF"
+        },
+        {
+          "ballots": [
+            {
+              "choice": "ei",
+              "person_ref": {
+                "raw": "Partanen Henna"
+              }
+            },
+            {
+              "choice": "ei",
+              "person_ref": {
+                "raw": "Schauman Ari"
+              }
+            },
+            {
+              "choice": "ei",
+              "person_ref": {
+                "raw": "Hagerlund Tony"
+              }
+            },
+            {
+              "choice": "ei",
+              "person_ref": {
+                "raw": "Tiitinen Helena"
+              }
+            },
+            {
+              "choice": "jaa",
+              "person_ref": {
+                "raw": "Kilpijoki Kerttu-Liisa"
+              }
+            },
+            {
+              "choice": "jaa",
+              "person_ref": {
+                "raw": "Fagerström Noora"
+              }
+            },
+            {
+              "choice": "jaa",
+              "person_ref": {
+                "raw": "Holma Jussi"
+              }
+            },
+            {
+              "choice": "jaa",
+              "person_ref": {
+                "raw": "af Hällström Nina"
+              }
+            },
+            {
+              "choice": "jaa",
+              "person_ref": {
+                "raw": "Sammallahti Tere"
+              }
+            }
+          ],
+          "counts": {
+            "ei": 4,
+            "jaa": 5,
+            "poissa": 0,
+            "tyhja": 0
+          },
+          "ei_label": "muutosesitys 4.4",
+          "jaa_label": "pohjaesitys",
+          "needs_review": false,
+          "ordinal": 2,
+          "result_text": "Puheenjohtaja totesi kaupunginhallituksen konserni- ja tilajaoston 5 äänellä 4 ääntä vastaan hylänneen Partasen ehdotuksen 4.4.",
+          "source": "pdf",
+          "source_url": "https://espoo.oncloudos.com/kokous/20261768-4-388867.PDF"
+        }
+      ]
     },
     {
       "attachments": [
@@ -175,7 +367,7 @@
         }
       ],
       "case_number": "1908/00.04.00/2026",
-      "content_sha256": "5cdd8648e29cea7584cc31395f8c93cf95618ad951e1f8085ba25be3d9aaa2ae",
+      "content_sha256": "93b4d800dd3c57bbf326cfdcc633a8ea92b3f5e2c413e5e9fca98f28e86d4992",
       "disqualified": [],
       "id": "espoo/kaupunginhallituksen-konserni-ja-tilajaosto/2026-11-30/5",
       "meeting_id": "espoo/kaupunginhallituksen-konserni-ja-tilajaosto/2026-11-30",
@@ -185,12 +377,18 @@
         "Talmat Maarit",
         "Rinne Tuulia Pullinen Paula"
       ],
-      "presenter": "Kasvun ja oppimisen toimialajohtaja Narvo-Akkola Merja",
+      "presenter": "Kaupunginjohtaja Mykkänen Kai",
+      "pykala": 154,
       "sections": [
         {
           "heading": "Päätösehdotus",
           "text": "Kaupunginhallituksen konserni- ja tilajaosto nimeää Espoon kaupungin edustajaksi Espoon seudun koulutuskuntayhtymä Omnian 8.12.2026 pidettävään yhtymäkokoukseen kasvun ja oppimisen toimialan hallinto- ja lakiasiainpäällikkö Tiina Pesosen tai hänen määräämänsä sekä antaa yhtymäkokousedustajalle toimiohjeeksi:\n\n1\n\nkannattaa Omnian hallituksen esitystä talousarviosta 2027 ja taloussuunnitelmasta 2028–2029 sekä toteaa, että Espoon kaupunki edellyttää, että kuntayhtymän raportoinnissa kiinnitetään erityistä huomiota investointisuunnitelmiin ja muihin tilaratkaisuihin sekä niiden perusteena oleviin oppilasmäärä- ja läsnäopetusennusteisiin oppialoittain ja koulukiinteistöittäin,\n\n2\n\nkannattaa hallituksen esitystä merkitä tiedoksi Omnian hallituksen antama vastine tarkastuslautakunnan vuoden 2025 arviointikertomuksessa esitettyihin havaintoihin,\n\n3\n\nkannattaa hallituksen esitystä merkitä sidonnaisuusilmoitukset tiedoksi,\n\n4\n\nkannattaa hallituksen esitystä yhtymähallituksen varajäsenen erosta ja uuden varajäsenen valinnasta,\n\n5\n\npäättää muista kokouskutsussa esitetyistä kohdista sekä varmistaa mahdollisesti kantaa edellyttävissä asioissa harkintansa mukaan, että Espoon kaupungin kokonaisetu toteutuu.",
           "type": "proposal"
+        },
+        {
+          "heading": "Päätös",
+          "text": "Kaupunginhallituksen konserni- ja tilajaosto:\n\nEsittelijän ehdotus hyväksyttiin yksimielisesti.",
+          "type": "decision"
         },
         {
           "heading": "Selostus",
@@ -222,7 +420,7 @@
         }
       ],
       "case_number": "4522/02.02.02/2025",
-      "content_sha256": "9e073464839bed52179d395667afb262d3b284ce2d53f86b657be2acba9a21f4",
+      "content_sha256": "fd93c0522b2049a2006a24047ccefc3910853e601c2511932c6a70ac0b02374e",
       "disqualified": [],
       "id": "espoo/kaupunginhallituksen-konserni-ja-tilajaosto/2026-11-30/6",
       "meeting_id": "espoo/kaupunginhallituksen-konserni-ja-tilajaosto/2026-11-30",
@@ -233,11 +431,17 @@
         "Hyväri Heli"
       ],
       "presenter": "Toimitusjohtaja Kalliokoski Taneli",
+      "pykala": 155,
       "sections": [
         {
           "heading": "Päätösehdotus",
           "text": "Kaupunginhallituksen konserni- ja tilajaosto (johtokunta) merkitsee tiedoksi Tilapalvelut -liikelaitoksen osavuosikatsauksen 1–10/2026.",
           "type": "proposal"
+        },
+        {
+          "heading": "Päätös",
+          "text": "Kaupunginhallituksen konserni- ja tilajaosto:\n\nEsittelijän ehdotus hyväksyttiin yksimielisesti.",
+          "type": "decision"
         },
         {
           "heading": "Selostus",
@@ -279,7 +483,7 @@
         }
       ],
       "case_number": "4934/10.03.02/2026",
-      "content_sha256": "83965a21d8da49d352207cab520dfd7845028220473577df6eadf39ff27249c2",
+      "content_sha256": "a14ade726db4f5f1536df000581bfc3c8cfacc484c7b3fc35b1184a77b97fa34",
       "disqualified": [],
       "id": "espoo/kaupunginhallituksen-konserni-ja-tilajaosto/2026-11-30/7",
       "meeting_id": "espoo/kaupunginhallituksen-konserni-ja-tilajaosto/2026-11-30",
@@ -290,11 +494,17 @@
         "Routto Elina"
       ],
       "presenter": "Toimitusjohtaja Kalliokoski Taneli",
+      "pykala": 156,
       "sections": [
         {
           "heading": "Päätösehdotus",
           "text": "Kaupunginhallituksen konserni- ja tilajaosto (johtokunta) hyväksyy rakennusten kunnossapidon vuosiohjelman 2027 ohjeellisena noudatettavaksi.",
           "type": "proposal"
+        },
+        {
+          "heading": "Päätös",
+          "text": "Kaupunginhallituksen konserni- ja tilajaosto:\n\nEsittelijän ehdotus hyväksyttiin yksimielisesti.",
+          "type": "decision"
         },
         {
           "heading": "Selostus",
@@ -336,7 +546,7 @@
         }
       ],
       "case_number": "4641/02.05.05/2025",
-      "content_sha256": "2164b05cffd948e9d3a725f647efb1150b5dd01fbe09b648844438d862e1ab7b",
+      "content_sha256": "e0e712cee60928647c4f34181cf02e310f5e09a37659080e3d73bd34ff35cc48",
       "disqualified": [],
       "id": "espoo/kaupunginhallituksen-konserni-ja-tilajaosto/2026-11-30/8",
       "meeting_id": "espoo/kaupunginhallituksen-konserni-ja-tilajaosto/2026-11-30",
@@ -346,11 +556,17 @@
         "Mehtonen Miika"
       ],
       "presenter": "Kaupunkiympäristön toimialajohtaja Isotalo Olli",
+      "pykala": 157,
       "sections": [
         {
           "heading": "Päätösehdotus",
           "text": "Kaupunginhallituksen konserni- ja tilajaosto antaa liitteenä olevat puoltavat lausunnot pitkäaikaisella korkotukilainalla toteutettavista Asuntosäätiön Asumisoikeus Oy:n perusparannushankkeista osoitteissa Espoontie 10, Espoontie 12 ja Leppävaarankatu 18.",
           "type": "proposal"
+        },
+        {
+          "heading": "Päätös",
+          "text": "Kaupunginhallituksen konserni- ja tilajaosto:\n\nEsittelijän ehdotus hyväksyttiin yksimielisesti.",
+          "type": "decision"
         },
         {
           "heading": "Selostus",
@@ -377,7 +593,7 @@
         }
       ],
       "case_number": "3631/02.08.00/2025",
-      "content_sha256": "b62d30d5c7f4bc673b1dd0a248a75e759ac242dd38389bc650059c1e716a4416",
+      "content_sha256": "eb5695bef3e4f286ff4e7f251ff8eb3a5fa35c910f1d67fcd89c494cdfdf04ad",
       "disqualified": [],
       "id": "espoo/kaupunginhallituksen-konserni-ja-tilajaosto/2026-11-30/9",
       "meeting_id": "espoo/kaupunginhallituksen-konserni-ja-tilajaosto/2026-11-30",
@@ -388,11 +604,17 @@
         "Pyy Vesa"
       ],
       "presenter": "Kaupunkiympäristön toimialajohtaja Isotalo Olli",
+      "pykala": 158,
       "sections": [
         {
           "heading": "Päätösehdotus",
           "text": "Kaupunginhallituksen konserni- ja tilajaosto esittää kaupunginhallitukselle ja edelleen valtuustolle, että valtuusto merkitsee selostusosan tiedoksi vastauksena valtuutettu Mia Noresin sekä 38 muun valtuutetun 15.9.2025 jättämään valtuustoaloitteeseen Espoo selvittää mahdollisuutta liittyä mukaan valtakunnalliseen Rakentamisen muovit Green deal -sopimukseen ja toteaa valtuustoaloitteen loppuun käsitellyksi.",
           "type": "proposal"
+        },
+        {
+          "heading": "Päätös",
+          "text": "Kaupunginhallituksen konserni- ja tilajaosto:\n\nEsittelijän ehdotus hyväksyttiin yksimielisesti.",
+          "type": "decision"
         },
         {
           "heading": "Selostus",
@@ -419,7 +641,7 @@
         }
       ],
       "case_number": "3646/02.02.00/2025",
-      "content_sha256": "d6378f6cf9660f76f3ad7c482fe75eb8f5a3fa36e262b4b675da7e066ea85535",
+      "content_sha256": "b48daf765c9434351e4b376cd3dd72f25a25665bb1ee3091f167d8ad8e4889a2",
       "disqualified": [],
       "id": "espoo/kaupunginhallituksen-konserni-ja-tilajaosto/2026-11-30/10",
       "meeting_id": "espoo/kaupunginhallituksen-konserni-ja-tilajaosto/2026-11-30",
@@ -430,11 +652,17 @@
         "Lundell Jani"
       ],
       "presenter": "Kaupunkiympäristön toimialajohtaja Isotalo Olli",
+      "pykala": 159,
       "sections": [
         {
           "heading": "Päätösehdotus",
           "text": "Kaupunginhallituksen tila- ja asuntojaosto esittää kaupunginhallitukselle, että kaupunginhallitus merkitsee selostusosan tiedoksi vastauksena valtuutettu Mika-Erik Wallsin sekä 10 muun valtuutetun 15.9.2025 jättämään valtuustokysymykseen Espoon sisäiset tilavuokrat ja Tilapalvelut (liikelaitos) tulostavoitteet. Vastaus toimitetaan tiedoksi muille valtuutetuille valtuuston seuraavan kokouskutsun yhteydessä.",
           "type": "proposal"
+        },
+        {
+          "heading": "Päätös",
+          "text": "Kaupunginhallituksen konserni- ja tilajaosto:\n\nEsittelijän ehdotus hyväksyttiin yksimielisesti.",
+          "type": "decision"
         },
         {
           "heading": "Selostus",
@@ -453,19 +681,50 @@
       "votes": []
     },
     {
-      "attachments": [],
-      "content_sha256": "34c61fbfebde7410e0aeeaaa9ee05a2bd2ab1878a979c4c869d09de1502c9721",
+      "attachments": [
+        {
+          "kind": "supplementary",
+          "title": "Oheismateriaali 1 Ajankohtaiset tila- ja sisäilma-asiat 30.11.2026",
+          "url": "https://espoo.oncloudos.com/kokous/20261768-11-388875.PDF"
+        }
+      ],
+      "content_sha256": "d022078b46d983251fd8506da91acd3190a8a31be805bdfe397d7dcdf95f24b0",
       "disqualified": [],
       "id": "espoo/kaupunginhallituksen-konserni-ja-tilajaosto/2026-11-30/11",
       "meeting_id": "espoo/kaupunginhallituksen-konserni-ja-tilajaosto/2026-11-30",
-      "motions": [],
+      "motions": [
+        {
+          "kind": "counter_proposal",
+          "outcome": "adopted",
+          "proposer_ref": {
+            "raw": "Partanen"
+          },
+          "seconder_refs": [
+            {
+              "raw": "Tiitisen"
+            }
+          ],
+          "text": "Jaoston seuraavaan kokoukseen jaostolle tuodaan tiedoksi koko luettelo kohteista, joiden myyntiä Tilapalvelut on valmistelemassa."
+        }
+      ],
       "ordinal": 11,
       "preparers": [],
+      "pykala": 160,
       "sections": [
         {
           "heading": "Päätösehdotus",
           "text": "Kaupunginhallituksen konserni- ja tilajaosto merkitsee tiedoksi selostusosassa mainitut päätökset ja kirjelmät sekä kokouksessa kuultavat selostukset.",
           "type": "proposal"
+        },
+        {
+          "heading": "Käsittely",
+          "text": "Partanen Tiitisen kannattamana teki seuraavan lisäysesityksen:\n\nJaoston seuraavaan kokoukseen jaostolle tuodaan tiedoksi koko luettelo kohteista, joiden myyntiä Tilapalvelut on valmistelemassa.\n\nKeskustelun päätyttyä puheenjohtaja tiedusteli, voidaanko Partasen ehdotus yksimielisesti hyväksyä. Koska ehdotusta ei vastustettu, puheenjohtaja totesi kaupunginhallituksen konserni- ja tilajaoston hyväksyneen sen.",
+          "type": "deliberation"
+        },
+        {
+          "heading": "Päätös",
+          "text": "Kaupunginhallituksen konserni- ja tilajaosto:\n\nEsittelijän ehdotus hyväksyttiin yksimielisesti lisäyksin.",
+          "type": "decision"
         },
         {
           "heading": "Selostus",
@@ -485,18 +744,24 @@
     },
     {
       "attachments": [],
-      "content_sha256": "942d1ba1b5b53ce30fa9b2a1beb35d0c6fe0ee9d7dfd304928074bc9883a4027",
+      "content_sha256": "fadb0bc33f4819bb449defa2d74daf7d32626f99ce1fcc7956e21cc4cd5e357c",
       "disqualified": [],
       "id": "espoo/kaupunginhallituksen-konserni-ja-tilajaosto/2026-11-30/12",
       "meeting_id": "espoo/kaupunginhallituksen-konserni-ja-tilajaosto/2026-11-30",
       "motions": [],
       "ordinal": 12,
       "preparers": [],
+      "pykala": 161,
       "sections": [
         {
           "heading": "Päätösehdotus",
           "text": "Tilapalvelut-liikelaitoksen toimitusjohtaja\n\nKaupunginhallituksen konserni- ja tilajaosto ei käytä kuntalain 92 §:n mukaista otto-oikeuttaan seuraaviin päätöksiin:\n\nTilapalvelut-liikelaitoksen toimitusjohtaja\n\n- Tilapalvelut-liikelaitoksen toimitusjohtajan päätöspöytäkirja\n\n(Hankinta-asiat) 19.11.2026 § 75\n\nHankintaa koskeva sopimusmuutos; Karhusaaren Taidekeskus Riihen ja Varaston korjaustyöt (2912/2023)\n\nTilapalvelut-liikelaitoksen toimitilapäällikkö\n\n- Tilapalvelut-liikelaitoksen toimitilapäällikön päätöspöytäkirja\n\n(Hankinta-asiat) 19.11.2026 § 29\n\nLeppävaaran Elä ja Asu Seniorikeskuksen vuokraamisen jatkaminen Länsi-Uudenmaan hyvinvointialueelle (6501/2022)\n\n- Tilapalvelut-liikelaitoksen toimitilapäällikön päätöspöytäkirja\n\n(Hankinta-asiat) 20.11.2026 § 30\n\nLeppävaaran Elä ja Asu Seniorikeskuksen vuokraamisen jatkaminen Länsi-Uudenmaan hyvinvointialueelle (6501/2022)\n\nTilapalvelut-liikelaitoksen korjauspäällikkö\n\n- Tilapalvelut-liikelaitoksen korjauspäällikön päätöspöytäkirja\n\n(Hankinta-asiat) 19.11.2026 § 34\n\nHankintaa koskeva sopimusmuutos; Kaupunginpuutarhan sosiaalirakennuksen julkisivukorjaukset (2912/2023)",
           "type": "proposal"
+        },
+        {
+          "heading": "Päätös",
+          "text": "Kaupunginhallituksen konserni- ja tilajaosto:\n\nEsittelijän ehdotus hyväksyttiin yksimielisesti.",
+          "type": "decision"
         }
       ],
       "source_ids": {
@@ -511,9 +776,165 @@
     }
   ],
   "meeting": {
-    "attendance": [],
+    "attendance": [
+      {
+        "person_ref": {
+          "raw": "Partanen Henna"
+        },
+        "present": true,
+        "role_text": "puheenjohtaja"
+      },
+      {
+        "person_ref": {
+          "raw": "Fagerström Noora"
+        },
+        "present": true,
+        "role_text": "jäsen"
+      },
+      {
+        "person_ref": {
+          "raw": "Hagerlund Tony"
+        },
+        "present": true,
+        "role_text": "jäsen"
+      },
+      {
+        "person_ref": {
+          "raw": "Holma Jussi"
+        },
+        "present": true,
+        "role_text": "jäsen"
+      },
+      {
+        "person_ref": {
+          "raw": "af Hällström Nina"
+        },
+        "present": true,
+        "role_text": "jäsen"
+      },
+      {
+        "person_ref": {
+          "raw": "Kilpijoki Kerttu-Liisa"
+        },
+        "present": true,
+        "role_text": "jäsen"
+      },
+      {
+        "person_ref": {
+          "raw": "Tiitinen Helena"
+        },
+        "present": true,
+        "role_text": "varajäsen"
+      },
+      {
+        "person_ref": {
+          "raw": "Sammallahti Tere"
+        },
+        "present": true,
+        "role_text": "jäsen"
+      },
+      {
+        "person_ref": {
+          "raw": "Schauman Ari"
+        },
+        "present": true,
+        "role_text": "jäsen"
+      },
+      {
+        "person_ref": {
+          "raw": "Katainen Mervi"
+        },
+        "present": true,
+        "role_text": "kaupunginhallituksen puheenjohtaja"
+      },
+      {
+        "person_ref": {
+          "raw": "Sistonen Markku"
+        },
+        "present": true,
+        "role_text": "kaupunginhallituksen 2. varapuheenjohtaja"
+      },
+      {
+        "person_ref": {
+          "raw": "Caesar Aatos"
+        },
+        "present": true,
+        "role_text": "nuorisovaltuuston edustaja"
+      },
+      {
+        "person_ref": {
+          "raw": "Heinaro Mervi"
+        },
+        "present": true,
+        "role_text": "elinvoimajohtaja"
+      },
+      {
+        "person_ref": {
+          "raw": "Isotalo Olli"
+        },
+        "present": true,
+        "role_text": "Kaupunkiympäristön toimialajohtaja"
+      },
+      {
+        "person_ref": {
+          "raw": "Heino Waltteri"
+        },
+        "present": true,
+        "role_text": "konserninohjauksen johtaja"
+      },
+      {
+        "person_ref": {
+          "raw": "Kivinen Harri"
+        },
+        "present": true,
+        "role_text": "hallinto- ja kehittämisjohtaja"
+      },
+      {
+        "person_ref": {
+          "raw": "Konttas Ari"
+        },
+        "present": true,
+        "role_text": "rahoitusjohtaja"
+      },
+      {
+        "person_ref": {
+          "raw": "Kalliokoski Taneli"
+        },
+        "present": true,
+        "role_text": "toimitusjohtaja"
+      },
+      {
+        "person_ref": {
+          "raw": "Mykkänen Kai"
+        },
+        "present": true,
+        "role_text": "kaupunginjohtaja"
+      },
+      {
+        "person_ref": {
+          "raw": "Pajakoski Johanna"
+        },
+        "present": true,
+        "role_text": "viestintäjohtaja"
+      },
+      {
+        "person_ref": {
+          "raw": "Savolainen Anne M"
+        },
+        "present": true,
+        "role_text": "asuntopäällikkö"
+      },
+      {
+        "person_ref": {
+          "raw": "Aaltonen Matti"
+        },
+        "present": true,
+        "role_text": "juristi, sihteeri"
+      }
+    ],
     "body_id": "espoo/kaupunginhallituksen-konserni-ja-tilajaosto",
     "date": "2026-11-30",
+    "end_time": "11:07",
     "id": "espoo/kaupunginhallituksen-konserni-ja-tilajaosto/2026-11-30",
     "items": [
       "espoo/kaupunginhallituksen-konserni-ja-tilajaosto/2026-11-30/1",
@@ -530,12 +951,13 @@
       "espoo/kaupunginhallituksen-konserni-ja-tilajaosto/2026-11-30/12"
     ],
     "location": "Kaupunginhallitus (30), Virastopiha 2C, 1. krs",
+    "minutes_pdf_url": "https://espoo.oncloudos.com/kokous/20261768.PDF",
     "source_ids": {
       "meeting_id": "20261768",
       "pdf": "https://espoo.oncloudos.com/kokous/20261768.PDF"
     },
     "source_url": "https://espoo.oncloudos.com/cgi/DREQUEST.PHP?page=meeting&id=20261768",
-    "stage": "agenda",
+    "stage": "minutes",
     "start_time": "09:00"
   }
 }
