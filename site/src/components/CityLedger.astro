@@ -1,0 +1,79 @@
+---
+// The city's recent meetings as a ledger (site/DESIGN.md, "Ledger"): one row per meeting, newest
+// first. The day in large figures, the body and stage, the meeting's main items, and its votes with
+// the score in large figures, so a reader sees what happened without opening each meeting.
+// A filter (public/enhance.js, form[data-row-filter]) narrows the rows to the council and board or
+// to meetings with votes; without JavaScript every row shows.
+import { useI18n, type Key, type Locale } from '../i18n';
+import { bodies, bodyName, itemUrl, meetingFiles, meetingUrl, voteOutcome, type MeetingFile } from '../lib/data';
+import { meetingBrief, summaryVariants } from '../lib/briefs';
+interface Props { city: string; locale: Locale; limit?: number }
+const { city, locale, limit = 12 } = Astro.props;
+const { t, path, num, shared } = useI18n(locale);
+const files = meetingFiles(city);
+const rows = files.slice(0, limit);
+const kindOf = new Map(bodies(city).map((b) => [b.id, b.kind]));
+const tag = locale === 'fi' ? 'fi-FI' : locale === 'sv' ? 'sv-FI' : 'en-GB';
+const weekday = new Intl.DateTimeFormat(tag, { weekday: 'long', timeZone: 'UTC' });
+const month = new Intl.DateTimeFormat(tag, { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const day = (d: string) => String(Number(d.slice(8, 10)));
+const noon = (d: string) => new Date(`${d}T12:00:00Z`);
+const clip = (s: string, n = 120) => (s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s);
+// Opening formalities are on every agenda; they are not what a meeting is about.
+const FORMAL = /kokouksen (avaa|laillisuu|päätösvaltai)|laillisuus ja päätösvaltaisuus|pöytäkirjan tarkast|esityslistan hyväksy|työjärjestyks|ilmoitusasi|läsnäolo|kokouksen järjestäytym|sihteerin valinta|tiedoksi saatet/i;
+function points(mf: MeetingFile): { text: string; lang: string }[] {
+  const brief = meetingBrief(mf.meeting.id, mf.meeting.stage);
+  const v = brief ? summaryVariants(brief, locale)[0] : undefined;
+  if (v?.highlights?.length) return v.highlights.slice(0, 3).map((text) => ({ text, lang: v.lang }));
+  const items = [...mf.items].sort((a, b) => a.ordinal - b.ordinal);
+  const voted = items.filter((i) => i.votes.length);
+  const rest = items.filter((i) => !i.votes.length && !FORMAL.test(i.title));
+  return [...voted, ...rest].slice(0, 3).map((i) => ({ text: clip(i.title), lang: 'fi' }));
+}
+const view = rows.map((mf) => {
+  const votes = [...mf.items].sort((a, b) => a.ordinal - b.ordinal)
+    .flatMap((item) => item.votes.map((vote) => ({ item, vote, outcome: voteOutcome(vote) })));
+  const kind = kindOf.get(mf.meeting.body_id);
+  return { mf, votes, main: kind === 'council' || kind === 'board', points: points(mf) };
+});
+---
+{rows.length > 0 && (
+  <section class="ledger" aria-labelledby="ledger-h">
+    <div class="ledger-head">
+      <h2 id="ledger-h">{t('ledger.title')}</h2>
+      <a href={path(`/${city}/kokoukset/`)}>{t('city.allMeetings', { n: num(files.length) })}</a>
+    </div>
+    <p class="muted ledger-lead">{t('ledger.lead')}</p>
+    <form class="row-filter ledger-filter" data-row-filter="[data-ledger-rows] > .ledger-row" hidden>
+      <label>{t('ledger.kind')}
+        <select name="kind"><option value="">{t('votes.all')}</option><option value="main">{t('ledger.kind.main')}</option><option value="other">{t('ledger.kind.other')}</option></select>
+      </label>
+      <label class="check"><input type="checkbox" name="votes" /> {t('meeting.onlyVotes')}</label>
+      <p class="small muted" role="status" data-status data-tpl={t('meetings.shown', { n: '{n}' })}></p>
+    </form>
+    <div data-ledger-rows>
+      {view.map(({ mf, votes, main, points }) => (
+        <article class="ledger-row" data-kind={main ? 'main' : 'other'} data-votes={votes.length ? '1' : undefined}>
+          <p class="ledger-date"><time datetime={mf.meeting.date}><b>{day(mf.meeting.date)}</b><span>{weekday.format(noon(mf.meeting.date))}</span><span>{month.format(noon(mf.meeting.date))}</span></time></p>
+          <div class="ledger-main">
+            <h3><a href={path(meetingUrl(mf.meeting))}>{bodyName(mf.meeting.body_id)}</a></h3>
+            <p class="ledger-meta small muted">{`${t(`meeting.stage.${mf.meeting.stage}` as Key)} · ${num(mf.items.length)} ${t('city.stats.items')}`}</p>
+            {points.length > 0 && <ul>{points.map((p) => <li lang={p.lang}>{p.text}</li>)}</ul>}
+          </div>
+          <div class="ledger-votes">
+            {votes.length ? (
+              <>
+                <a class="ledger-vote" href={shared(itemUrl(votes[0].item))} data-shared>
+                  <span class="lv-title">{clip(votes[0].item.title, 70)}</span>
+                  <span class="lv-score" aria-label={t('vote.summary', votes[0].vote.counts)}><b class="jaa">{votes[0].vote.counts.jaa}</b>–<b class="ei">{votes[0].vote.counts.ei}</b></span>
+                  <span class="lv-won">{t(`vote.won.${votes[0].outcome}` as Key)}</span>
+                </a>
+                {votes.length > 1 && <p class="small muted">{t('ledger.moreVotes', { n: num(votes.length - 1) })}</p>}
+              </>
+            ) : <p class="small muted">{t('ledger.noVotes')}</p>}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+)}

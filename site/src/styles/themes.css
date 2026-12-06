@@ -1,13 +1,16 @@
-/* City themes (drafts, see src/lib/themes.ts). Each city sets primary, its text colour,
-   accent and a tint used for hero and card backgrounds. Contrast of --c-on-primary on
-   --c-primary is ≥ 4.5:1 for every city. */
+/* Page colours (site/DESIGN.md). --c-primary is the colour field of the page header: cadmium red
+   nationally, the city's own colour on city pages. --c-zip is the narrow stripe through it: white
+   nationally (yellow at night), the city's second colour (--c-accent) on city pages. Contrast of
+   --c-on-primary on --c-primary is ≥ 4.5:1 everywhere. */
 :root {
-  --c-primary: #1d3f73;      /* Kotihiiri: heraldic azure */
+  --c-primary: #c4221b;      /* Kotihiiri: cadmium red, after Vir Heroicus Sublimis */
   --c-on-primary: #ffffff;
-  --c-accent: #d9a521;       /* or */
-  --c-tint: #e6e9ee;
-  --c-link: #1d3f73;
+  --c-accent: #f2c230;
+  --c-zip: #ffffff;
+  --c-tint: #f6f1ec;
+  --c-link: #a3150f;
 }
+[data-city] { --c-zip: var(--c-accent); }
 [data-city="helsinki"] { --c-primary: #0000bf; --c-on-primary: #fff; --c-accent: #ffc61e; --c-tint: #e8edff; --c-link: #0000bf; }
 [data-city="espoo"]    { --c-primary: #00664a; --c-on-primary: #fff; --c-accent: #f2a900; --c-tint: #e6f3ec; --c-link: #00664a; }
 [data-city="tampere"]  { --c-primary: #8c2318; --c-on-primary: #fff; --c-accent: #2a4d7a; --c-tint: #f8ebe6; --c-link: #8c2318; }
@@ -16,7 +19,7 @@
 [data-city="turku"]    { --c-primary: #9e1b32; --c-on-primary: #fff; --c-accent: #d4a62a; --c-tint: #f8e9ea; --c-link: #9e1b32; }
 
 @media (prefers-color-scheme: dark) {
-  :root { --c-tint: #1a2130; --c-link: #9fbbe8; }
+  :root:not([data-city]) { --c-primary: #a01b14; --c-zip: #f2c230; --c-tint: #241c1a; --c-link: #ff9a8f; }
   [data-city="helsinki"] { --c-tint: #10183a; --c-link: #9fb0ff; }
   [data-city="espoo"]    { --c-tint: #0f2a21; --c-link: #7fd1b0; }
   [data-city="tampere"]  { --c-tint: #2e1714; --c-link: #f0a493; }

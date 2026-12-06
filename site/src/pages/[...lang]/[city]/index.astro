@@ -7,6 +7,7 @@ import Hemicycle from '../../../components/Hemicycle.astro';
 import PartyLegend from '../../../components/PartyLegend.astro';
 import MunicipalityFacts from '../../../components/MunicipalityFacts.astro';
 import CityDigest from '../../../components/CityDigest.astro';
+import CityLedger from '../../../components/CityLedger.astro';
 import { localized, useI18n, assetPath } from '../../../i18n';
 import { cities, activeBodies, meetingFiles, recentVotes, cityStats, bodyName, meetingUrl, bodySlug, cityName, disabledKey, type City } from '../../../lib/data';
 import { councilRoster } from '../../../lib/people';
@@ -23,7 +24,6 @@ const s = cityStats(city.id);
 const kinds = ['council', 'board', 'section', 'committee', 'enterprise_board'];
 const sortedBodies = [...activeBodies(city.id)].sort((a, b) =>
   kinds.indexOf(a.kind) - kinds.indexOf(b.kind) || a.name_fi.localeCompare(b.name_fi, 'fi'));
-const recent = meetingFiles(city.id).slice(0, 10);
 const votes = recentVotes(city.id, 6);
 const roster = councilRoster(city.id);
 const name = cityName(city, locale);
@@ -45,6 +45,7 @@ const description = city.enabled ? t('seo.cityDesc', { city: name, meetings: num
   </CityHero>
   <div class="wrap">
     <CityTabs city={city} locale={locale} current="overview" />
+    <CityLedger city={city.id} locale={locale} />
     <CityDigest city={city.id} locale={locale} />
     {city.enabled && s.meetings === 0 && <p class="empty" style="margin-top:2rem">{t('city.empty')}</p>}
 
@@ -76,28 +77,6 @@ const description = city.enabled ? t('seo.cityDesc', { city: name, meetings: num
 
     <div class="two-col">
       <section>
-        {recent.length > 0 && <>
-          <h2>{t('city.recentMeetings')}</h2>
-          <ul class="list">
-            {recent.map(({ meeting, items }) => (
-              <li><span class="date">{date(meeting.date)}</span>
-                <span><a href={path(meetingUrl(meeting))}>{bodyName(meeting.body_id)}</a>
-                <span class="badge">{t(`meeting.stage.${meeting.stage}`)}</span><br />
-                <span class="small muted">{items.length} {t('city.stats.items')}</span></span></li>
-            ))}
-          </ul>
-          <p class="small"><a href={path(`/${city.id}/kokoukset/`)}>{t('city.allMeetings', { n: num(meetingFiles(city.id).length) })}</a></p>
-        </>}
-      </section>
-      <aside>
-        {sortedBodies.length > 0 && <>
-          <h2>{t('city.bodies')}</h2>
-          <ul class="list">
-            {sortedBodies.map((b) => (
-              <li><a href={path(`/${city.id}/${bodySlug(b.id)}/`)}>{b.name_fi}</a></li>
-            ))}
-          </ul>
-        </>}
         {inits.length > 0 && <>
           <h2>{t('initiatives.recent')}</h2>
           <ul class="list">
@@ -108,6 +87,16 @@ const description = city.enabled ? t('seo.cityDesc', { city: name, meetings: num
             ))}
           </ul>
           <p class="small"><a href={path(`/${city.id}/aloitteet/`)}>{t('initiatives.allCity')} ({num(inits.length)}) →</a></p>
+        </>}
+      </section>
+      <aside>
+        {sortedBodies.length > 0 && <>
+          <h2>{t('city.bodies')}</h2>
+          <ul class="list">
+            {sortedBodies.map((b) => (
+              <li><a href={path(`/${city.id}/${bodySlug(b.id)}/`)}>{b.name_fi}</a></li>
+            ))}
+          </ul>
         </>}
         <h2>{t('city.source')}</h2>
         <p><a href={city.base_urls[0]} rel="external noopener">{city.source_name ?? city.base_urls[0]}</a></p>

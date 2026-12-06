@@ -1,24 +1,37 @@
-# Kotihiiri look: "vaakuna"
+# Kotihiiri look: "Vir Heroicus"
 
-The site takes its look from Finnish municipal coats of arms, which every municipality page
-already shows. Five decisions, made once; change them here first, then in `src/styles/`.
+Since 2026-12-06 the site takes its look from Barnett Newman's colour-field paintings (*Vir
+Heroicus Sublimis*, *Onement*): large flat fields of one colour, cut by a narrow vertical stripe,
+the "zip". It replaced the heraldic "vaakuna" look. Five decisions, made once; change them here
+first, then in `src/styles/`.
 
-1. **Theme.** Finnish civic heraldry: flat tinctures, no shading, a few large clear shapes. The
-   site is a public record, so it reads like a printed register rather than an app. No gradients
-   except the shade that keeps text readable over a city photo.
-2. **Colour.** Two metals and one colour, as in a coat of arms. Argent paper (`--c-bg #f4f4f0`),
-   sable ink (`--c-text #15171c`), and one tincture per page: heraldic azure `#1d3f73` for the
-   national pages, the city's own colour on city pages (`themes.css`). Gold (`--c-or`) is the only
-   second accent: the current page in navigation. Vote colours stay vert (jaa) and gules (ei).
-3. **Type.** Bitter (slab serif) for headings, the brand and figures: sturdy like lettering on a
-   municipal sign, and its numerals read well large. Source Sans 3 for text and tables. Both are
-   self-hosted from npm (`@fontsource-variable/*`), so no font request leaves the site.
-4. **Layout.** One 1120 px column. Navigation is a text bar with a gold underline for the current
-   page, not pills. Pages open with a tinted header that ends in a fir-tree-top line
-   (`--koro`, the *kuusikoro* partition Finnish heraldry invented); city cards use the same line
-   between photo and name.
-5. **Tone.** Square corners (`--radius: 0`, no pills or rounded boxes; since 2026-11-26), 1 px rules instead of shadows, a 2 px ink rule under
-   table headings and above the footer, no hover lift, no all-caps labels. Quiet and exact.
+1. **Theme.** Every page opens on a colour field: the page header (`.hero`) is one flat colour, a
+   10 px zip at about three quarters of the width, and a darker field beyond it. No gradients, no
+   shading, no texture. Below the field the page is plain paper and ink, read like a printed
+   register.
+2. **Colour.** The field is cadmium red `#c4221b` on national pages and the city's own colour on
+   city pages (`themes.css`). The zip is white nationally (yellow at night) and the city's second
+   colour on city pages (`--c-accent` as `--c-zip`). On city pages the city photo sits in the
+   darker field beyond the zip. Paper is white `#fff`, ink a warm black `#1c0b09`, a warm grey band
+   (`--c-surface2`) under the city row. Vote colours stay green (jaa) and red (ei) and always come
+   with their numbers and words.
+3. **Type.** Schibsted Grotesk (heavy, 800–900, tight) for headings, the brand and figures;
+   Source Sans 3 for text and tables. Both self-hosted from npm (`@fontsource-variable/*`), so no
+   font request leaves the site. Schibsted's tabular figures space out dots and commas, so figures
+   in it use proportional digits.
+4. **Layout.** One 1120 px column. Header: the name and main menu on paper, a band with the
+   cities, the theme button and the languages. The meetings of a city are a **ledger**
+   (`CityLedger.astro`), the first thing under the city tabs: one row per meeting with the day in
+   large figures, the body, stage and item count, up to three main items (the meeting brief's
+   highlights, else the voted and non-formal items), and the meeting's vote with its score in large
+   figures. The home page has the same ledger with one row per large city (`HomeLedger.astro`), its
+   colour field on the left.
+5. **Tone and themes.** Square corners, 1 px rules instead of shadows, a 4 px ink rule under a
+   ledger's title, no hover lift, no all-caps. Light and dark themes: the system setting decides,
+   and the button in the header switches between them and remembers the pick in this browser only
+   (`localStorage`, no cookie). Stylesheets write dark colours once in
+   `@media (prefers-color-scheme: dark)`; `postcss.config.mjs` makes the button able to override
+   them.
 
 **Long text (added 2026-11-26).** Minutes text is never shown as one pre-formatted block:
 `src/lib/structure.ts` splits it into headings, paragraphs, lists, label rows and quotes, and
