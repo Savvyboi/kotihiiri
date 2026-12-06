@@ -30,7 +30,8 @@ def test_override_in_the_committed_config():
     # Switched on by Savvas on 2026-11-15, with Oulu and Turku added.
     assert ro.enabled is True
     assert ro.approved_by and ro.approved_on
-    assert ro.min_interval_s >= 5
+    # Lowered from 5 s to 3 s, approved by Savvas on 2026-12-06.
+    assert ro.min_interval_s >= 3
     # The 26 municipalities the audit found disallowed or partial, plus Oulu and Turku.
     assert len(ro.municipalities) == 28
     assert {"oulu", "turku"} <= set(ro.municipalities)

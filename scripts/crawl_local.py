@@ -3,7 +3,7 @@
 Their hosts do not answer GitHub's servers (Turku since the M10 audit; the 13 *.tweb.fi hosts, the
 4 *.triplancloud.fi hosts, Ylivieska and Nivala since the 2026-11-15 robots-override crawl), so this
 does on Savvas's computer what the weekly workflow's crawl and commit jobs do. Same polite client,
-same robots-override limits (one request per 5 s per host, stop a host on its first refusal), same
+same robots-override limits (one request per 3 s per host, stop a host on its first refusal), same
 User-Agent. For each municipality: crawl, roster, validate, then
 
 - six-city municipalities (Turku): commit data/{city}, its crawl state and body config, and push;
