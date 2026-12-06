@@ -1,12 +1,7 @@
 {
-  "input_sha256": "3228ab0a964728e38d6335ca5dbd4854a65a265c398296d12a169535ceac3b17",
+  "input_sha256": "5de45643bbf457903dd345f0e514498533128651c43cf6c451f8ba7125fbb711",
   "lang": "fi",
   "meetings": [
-    "espoo/kasvun-ja-oppimisen-lautakunta/2026-10-28",
-    "espoo/kaupunkisuunnittelulautakunta/2026-10-28",
-    "espoo/namnden-svenska-rum/2026-10-29",
-    "espoo/ymparisto-ja-rakennuslautakunta/2026-10-29",
-    "espoo/kaupunginhallituksen-elinkeino-ja-kilpailukykyjaosto/2026-11-02",
     "espoo/tarkastuslautakunta/2026-11-04",
     "espoo/kaupunginhallituksen-tyollisyys-ja-kotoutumisjaosto/2026-11-09",
     "espoo/kaupunginhallitus/2026-11-09",
@@ -18,65 +13,69 @@
     "espoo/tekninen-lautakunta/2026-11-18",
     "espoo/ymparisto-ja-rakennuslautakunta/2026-11-19",
     "espoo/kaupunginhallitus/2026-11-23",
-    "espoo/kaupunkisuunnittelulautakunta/2026-11-25"
+    "espoo/kasvun-ja-oppimisen-lautakunta/2026-11-25",
+    "espoo/kaupunkisuunnittelulautakunta/2026-11-25",
+    "espoo/liikunta-ja-hyvinvointilautakunta/2026-11-26",
+    "espoo/namnden-svenska-rum/2026-11-26",
+    "espoo/valtuusto/2026-12-03"
   ],
   "model": "nvidia/nemotron-3.5-super-vl:free",
-  "period_end": "2026-11-25",
-  "period_start": "2026-10-26",
+  "period_end": "2026-12-03",
+  "period_start": "2026-11-03",
   "points": [
     {
       "meeting_id": "espoo/kaupunginhallitus/2026-11-09",
       "text": {
-        "en": "The City Board unanimously proposed to the City Council that the council approves the 2027 budget and financial plan 2028–2029 and the updated Carbon Neutral Espoo roadmap. The roadmap's target is a 90 per cent emission reduction by 2040.",
-        "fi": "Kaupunginhallitus esitti yksimielisesti valtuustolle, että valtuusto hyväksyy vuoden 2027 talousarvion ja taloussuunnitelman 2028–2029 sekä päivitetyn Hiilineutraali Espoo -tiekartan. Tiekartan tavoite on 90 prosentin päästövähennys vuoteen 2040 mennessä.",
-        "sv": "Esbo stadsstyrelse föreslog enhälligt för Esbo stadsfullmäktige att fullmäktige godkänner budgeten för 2027 och finansplanen 2028–2029 samt den uppdaterade Hiilineutraali Espoo -tiekartan. Färdplanens mål är 90 procents utsläppsminskning till 2040."
+        "en": "Espoo City Board proposed to the City Council that the post of elinvoiman toimialajohtaja be established on 1.1.2027 and that Mervi Heinaro be appointed without open recruitment. Monthly salary is EUR 11,735.93.",
+        "fi": "Kaupunginhallitus esitti valtuustolle elinvoiman toimialajohtajan viran perustamista 1.1.2027 ja Mervi Heinaron nimittämistä ilman julkista hakua. Kuukausipalkka on 11 735,93 euroa.",
+        "sv": "Esbo stadsstyrelse föreslog stadsfullmäktige att tjänsten som elinvoiman toimialajohtaja inrättas 1.1.2027 och att Mervi Heinaro utses utan offentlig ansökan. Månadslönen är 11 735,93 euro."
       }
     },
     {
-      "meeting_id": "espoo/kasvun-ja-oppimisen-lautakunta/2026-10-28",
+      "meeting_id": "espoo/valtuusto/2026-12-03",
       "text": {
-        "en": "The Growth and Learning Committee approved the needs assessment for Karaportin lukio: about 1,200 students, premises in use in autumn 2029. Lahnuksen koulu ends on 31.7.2027, and pupils will move mainly to Kalajärven koulu on 1.8.2027.",
-        "fi": "Kasvun ja oppimisen lautakunta hyväksyi Karaportin lukion tarveselvityksen: noin 1 200 opiskelijaa, tilat käyttöön syksyllä 2029. Lahnuksen koulun toiminta päättyy 31.7.2027, ja oppilaat siirtyvät pääosin Kalajärven kouluun 1.8.2027.",
-        "sv": "Tillväxt- och lärandenämnden godkände behovsutredningen för Karaportin lukio: cirka 1 200 elever, lokaler i bruk hösten 2029. Lahnuksen koulu upphör 31.7.2027, och eleverna flyttar i huvudsak till Kalajärven koulu 1.8.2027."
-      }
-    },
-    {
-      "meeting_id": "espoo/kaupunkisuunnittelulautakunta/2026-10-28",
-      "text": {
-        "en": "The Urban Planning Committee proposed to the City Board that Espoon yleiskaava 2060 be put on display.",
-        "fi": "Kaupunkisuunnittelulautakunta ehdotti kaupunginhallitukselle, että Espoon yleiskaava 2060 asetetaan nähtäville.",
-        "sv": "Esbo stadsplaneringsnämnden föreslog för Esbo stadsstyrelse att Espoon yleiskaava 2060 läggs fram för granskning."
-      }
-    },
-    {
-      "meeting_id": "espoo/kaupunginhallituksen-elinkeino-ja-kilpailukykyjaosto/2026-11-02",
-      "text": {
-        "en": "The Business and Competitiveness Committee decided to sell four detached-house plots, including plot 49-47-505-7 in Mikkola for EUR 152,977.",
-        "fi": "Elinkeino- ja kilpailukykyjaosto päätti myydä neljä omakotitonttia, muun muassa Mikkolan tontin 49-47-505-7 hintaan 152 977 euroa.",
-        "sv": "Näringslivs- och konkurrenskraftsutskottet beslöt sälja fyra småhustomter, bland annat tomten 49-47-505-7 i Mikkola för 152 977 euro."
+        "en": "Espoo City Council approved the 2027 budget and the financial plan for 2028–2029. The city manager may take out a loan of up to EUR 15 million if it is cheaper than the returns from the funds.",
+        "fi": "Valtuusto hyväksyi vuoden 2027 talousarvion ja taloussuunnitelman 2028–2029. Kaupunginjohtaja saa ottaa enintään 15 miljoonan euron lainan, jos se on edullisempaa kuin rahastojen tuotot.",
+        "sv": "Esbo stadsfullmäktige godkände budgeten för 2027 och finansplanen för 2028–2029. Stadsdirektören får ta upp till 15 miljoner euro i lån om det är billigare än fondernas avkastning."
       }
     },
     {
       "meeting_id": "espoo/kaupunginhallitus/2026-11-23",
       "text": {
-        "en": "The City Council unanimously approved the City Board's proposal and appointed Mervi Heinaro as Director of Vitality from 1.1.2027 without open recruitment. The position-specific salary is EUR 11,735.93 per month.",
-        "fi": "Valtuusto hyväksyi kaupunginhallituksen ehdotuksen yksimielisesti ja nimitti Mervi Heinaron elinvoiman toimialajohtajaksi 1.1.2027 alkaen ilman julkista hakumenettelyä. Tehtäväkohtainen palkka on 11 735,93 euroa kuukaudessa.",
-        "sv": "Esbo stadsfullmäktige godkände enhälligt Esbo stadsstyrelses förslag och utnämnde Mervi Heinaro till direktör för livskraft från 1.1.2027 utan offentlig rekrytering. Lönen är 11 735,93 euro i månaden."
+        "en": "Espoo City Board decided to close the fixed Espoo-info service point in Kalajärvi on 31.12.2026. Customers are served by Liikkuva palvelu.",
+        "fi": "Kaupunginhallitus päätti lakkauttaa Kalajärven Espoo-infon kiinteän asiointipisteen 31.12.2026. Asiakkaita palvellaan Liikkuvalla palvelulla.",
+        "sv": "Esbo stadsstyrelse beslutade att stänga Kalajärvi Espoo-infos fasta servicepunkt 31.12.2026. Kunderna betjänas av Liikkuva palvelu."
       }
     },
     {
-      "meeting_id": "espoo/kaupunkisuunnittelulautakunta/2026-11-25",
+      "meeting_id": "espoo/kaupunginhallitus/2026-11-23",
       "text": {
-        "en": "The Urban Planning Committee approved after a vote with changes the starting points and goals for planning in Oittaa and Viiskorpi. The detailed plan change for Itäranta was tabled. Planning and permit fees will be revised from 1.1.2027.",
-        "fi": "Kaupunkisuunnittelulautakunta hyväksyi Oittaan ja Viiskorven kaavoituksen lähtökohdat ja tavoitteet äänestyksen jälkeen muutoksilla. Itärannan asemakaavan muutos jätettiin pöydälle. Kaavoitus- ja lupamaksuja tarkistetaan 1.1.2027 alkaen.",
-        "sv": "Esbo stadsplaneringsnämnden godkände efter omröstning med ändringar utgångspunkterna och målen för planeringen av Oittaa och Viiskorpi. Detaljplanändringen för Itäranta bordlades. Planerings- och tillståndsavgifterna justeras från 1.1.2027."
+        "en": "Espoo City Board proposed to the City Council the updated Carbon Neutral Espoo roadmap and additional measures. The target is a 90 percent emission reduction by 2040.",
+        "fi": "Kaupunginhallitus esitti valtuustolle päivitetyn Hiilineutraali Espoo -tiekartan ja lisätoimenpiteet. Tavoite on 90 prosentin päästövähennys vuoteen 2040 mennessä.",
+        "sv": "Esbo stadsstyrelse föreslog stadsfullmäktige den uppdaterade Hiilineutraali Espoo -tiekartan och ytterligare åtgärder. Målet är 90 procents utsläppsminskning till 2040."
+      }
+    },
+    {
+      "meeting_id": "espoo/kaupunginhallitus/2026-11-09",
+      "text": {
+        "en": "The project plan for Kera's new lower secondary school, daycare and youth facilities was presented to the City Council. The target price is EUR 43 million.",
+        "fi": "Keran uuden yläkoulun, päiväkodin ja nuorisotilojen hankesuunnitelma esitettiin valtuustolle. Tavoitehinta on 43 miljoonaa euroa.",
+        "sv": "Kera nya högstadieskola, daghem och ungdomslokaler lades fram för stadsfullmäktige. Målpriset är 43 miljoner euro."
+      }
+    },
+    {
+      "meeting_id": "espoo/kaupunginhallitus/2026-11-09",
+      "text": {
+        "en": "Espoo City Board approved the new property delivery fee rate. It enters into force on 1.1.2027.",
+        "fi": "Kaupunginhallitus hyväksyi uuden kiinteistötoimitusmaksutaksan. Se tulee voimaan 1.1.2027.",
+        "sv": "Esbo stadsstyrelse godkände den nya kiinteistötoimitusmaksutaksan. Den träder i kraft 1.1.2027."
       }
     }
   ],
   "prompt": 5,
   "summary": {
-    "en": "Espoo's committees and board made several decisions last weeks on schools, plot transfers, planning and economy. The Growth and Learning Committee approved the needs assessment for Karaportin lukio for about 1,200 students and taking into use in autumn 2029. Lahnuksen koulu ends on 31.7.2027, and pupils will move mainly to Kalajärven koulu. The City Board proposed to the City Council the 2027 budget and the updated Carbon Neutral Espoo roadmap, targeting a 90 per cent emission reduction by 2040. Mervi Heinaro was appointed Director of Vitality from 1.1.2027. The Business and Competitiveness Committee decided to sell detached-house plots and lease plots for 60 years, including in Matinkylä, Otaniemi and for a fire station project. The Urban Planning Committee proposed that Espoon yleiskaava 2060 be put on display and approved the planning goals for Oittaa and Viiskorpi.",
-    "fi": "Espoon toimielimet tekivät viime viikoilla useita päätöksiä kouluista, tonttien luovutuksista, kaavoituksesta ja taloudesta. Kasvun ja oppimisen lautakunta hyväksyi Karaportin lukion tarveselvityksen: noin 1 200 opiskelijaa, tilat käyttöön syksyllä 2029. Lahnuksen koulun toiminta päättyy 31.7.2027, ja oppilaat siirtyvät Kalajärven kouluun. Kaupunginhallitus esitti valtuustolle vuoden 2027 talousarviota ja Hiilineutraali Espoo -tiekarttaa, jonka tavoite on 90 prosentin päästövähennys vuoteen 2040 mennessä. Mervi Heinaro nimitettiin elinvoiman toimialajohtajaksi 1.1.2027 alkaen. Elinkeino- ja kilpailukykyjaosto päätti myydä omakotitontteja ja vuokrata tontteja 60 vuodeksi muun muassa Matinkylässä, Otaniemessä ja paloasemahanketta varten. Kaupunkisuunnittelulautakunta esitti yleiskaava 2060:n nähtäville asettamista ja hyväksyi Oittaan ja Viiskorven kaavoitustavoitteet.",
-    "sv": "Esbos nämnder och styrelse fattade förra veckorna flera beslut om skolor, tomtöverlåtelser, planering och ekonomi. Tillväxt- och lärandenämnden godkände behovsplanen för Karaportin lukio för cirka 1 200 elever och ibruktagande hösten 2029. Lahnuksen koulu upphör 31.7.2027, och eleverna flyttar i huvudsak till Kalajärven koulu 1.8.2027. Esbo stadsstyrelse föreslog för Esbo stadsfullmäktige budgeten för 2027 och den uppdaterade Hiilineutraali Espoo -tiekartan med målet 90 procents utsläppsminskning till 2040. Mervi Heinaro utnämndes till direktör för livskraft från 1.1.2027. Näringslivs- och konkurrenskraftsutskottet beslöt sälja småhustomter och hyra ut tomter i 60 år, bland annat i Mattvik, Otnäs och för en brandstationsprojekt. Esbo stadsplaneringsnämnden föreslog att Espoon yleiskaava 2060 läggs fram för granskning och godkände planeringsmålen för Oittaa och Viiskorpi."
+    "en": "Espoo City Board proposed on 9.11.2026 that Mervi Heinaro be appointed elinvoiman toimialajohtaja from 1.1.2027 without open recruitment. Monthly salary is EUR 11,735.93. The City Council confirmed the appointment on 16.11.2026. The City Council approved on 3.12.2026 the 2027 budget and the financial plan for 2028–2029. The city manager may take out a loan of up to EUR 15 million if it is cheaper than the returns from the funds. Espoo City Board decided on 23.11.2026 to close the fixed Espoo-info service point in Kalajärvi on 31.12.2026. Customers are served by Liikkuva palvelu. The City Board proposed to the City Council the updated Carbon Neutral Espoo roadmap and additional measures. The target is a 90 percent emission reduction by 2040. The project plan for Kera's new lower secondary school, daycare and youth facilities was presented to the City Council. The target price is EUR 43 million. The new property delivery fee rate enters into force on 1.1.2027.",
+    "fi": "Espoon kaupunginhallitus esitti 9.11.2026, että Mervi Heinaro nimitetään elinvoiman toimialajohtajaksi 1.1.2027 alkaen ilman julkista hakua. Kuukausipalkka on 11 735,93 euroa. Valtuusto vahvisti nimityksen 16.11.2026. Valtuusto hyväksyi 3.12.2026 vuoden 2027 talousarvion ja taloussuunnitelman 2028–2029. Kaupunginjohtaja saa ottaa enintään 15 miljoonan euron lainan, jos se on edullisempaa kuin rahastojen tuotot. Kaupunginhallitus päätti 23.11.2026 lakkauttaa Kalajärven Espoo-infon kiinteän asiointipisteen 31.12.2026. Asiakkaita palvellaan Liikkuvalla palvelulla. Kaupunginhallitus esitti valtuustolle päivitetyn Hiilineutraali Espoo -tiekartan, jonka tavoite on 90 prosentin päästövähennys vuoteen 2040 mennessä. Keran uuden yläkoulun, päiväkodin ja nuorisotilojen hankesuunnitelma esitettiin valtuustolle. Tavoitehinta on 43 miljoonaa euroa. Uusi kiinteistötoimitusmaksutaksa tulee voimaan 1.1.2027.",
+    "sv": "Esbo stadsstyrelse föreslog 9.11.2026 att Mervi Heinaro utses till elinvoiman toimialajohtaja 1.1.2027 utan offentlig ansökan. Månadslönen är 11 735,93 euro. Esbo stadsfullmäktige bekräftade utnämningen 16.11.2026. Stadsfullmäktige godkände 3.12.2026 budgeten för 2027 och finansplanen för 2028–2029. Stadsdirektören får ta upp till 15 miljoner euro i lån om det är billigare än fondernas avkastning. Esbo stadsstyrelse beslutade 23.11.2026 att stänga Kalajärvi Espoo-infos fasta servicepunkt 31.12.2026. Kunderna betjänas av Liikkuva palvelu. Stadsstyrelsen föreslog stadsfullmäktige den uppdaterade Hiilineutraali Espoo -tiekartan och ytterligare åtgärder. Målet är 90 procents utsläppsminskning till 2040. Kera nya högstadieskola, daghem och ungdomslokaler lades fram för stadsfullmäktige. Målpriset är 43 miljoner euro. Den nya kiinteistötoimitusmaksutaksan träder i kraft 1.1.2027."
   }
 }
