@@ -19,11 +19,13 @@
 [data-city="turku"]    { --c-primary: #9e1b32; --c-on-primary: #fff; --c-accent: #d4a62a; --c-tint: #f8e9ea; --c-link: #9e1b32; }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-city]) { --c-primary: #a01b14; --c-zip: #f2c230; --c-tint: #241c1a; --c-link: #ff9a8f; }
-  [data-city="helsinki"] { --c-tint: #10183a; --c-link: #9fb0ff; }
-  [data-city="espoo"]    { --c-tint: #0f2a21; --c-link: #7fd1b0; }
-  [data-city="tampere"]  { --c-tint: #2e1714; --c-link: #f0a493; }
-  [data-city="vantaa"]   { --c-tint: #0f2a2e; --c-link: #7fd3dd; }
-  [data-city="oulu"]     { --c-tint: #141d2b; --c-link: #9fd9c8; }
-  [data-city="turku"]    { --c-tint: #2e1218; --c-link: #f3a0ae; }
+  /* Every page, the smaller municipalities too (they use the national colours); the six cities
+     set their own below. */
+  :root { --c-primary: #a01b14; --c-zip: #f2c230; --c-tint: #241c1a; --c-link: #ff9a8f; }
+  [data-city="helsinki"] { --c-primary: #0000bf; --c-zip: var(--c-accent); --c-tint: #10183a; --c-link: #9fb0ff; }
+  [data-city="espoo"]    { --c-primary: #00664a; --c-zip: var(--c-accent); --c-tint: #0f2a21; --c-link: #7fd1b0; }
+  [data-city="tampere"]  { --c-primary: #8c2318; --c-zip: var(--c-accent); --c-tint: #2e1714; --c-link: #f0a493; }
+  [data-city="vantaa"]   { --c-primary: #006b7a; --c-zip: var(--c-accent); --c-tint: #0f2a2e; --c-link: #7fd3dd; }
+  [data-city="oulu"]     { --c-primary: #1b2a41; --c-zip: var(--c-accent); --c-tint: #141d2b; --c-link: #9fd9c8; }
+  [data-city="turku"]    { --c-primary: #9e1b32; --c-zip: var(--c-accent); --c-tint: #2e1218; --c-link: #f3a0ae; }
 }
