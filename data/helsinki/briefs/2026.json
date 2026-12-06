@@ -5430,6 +5430,80 @@
       "sv": "Helsingfors stadsstyrelsens näringslivsutskott sammanträdde 2.11.2026. Utskottet reserverade ett område i Lauttasaari för Lauttasaaren Vapaaehtoinen Palokunta rys brandstationsprojekt för planering och genomförande. Reservationen gäller fastigheterna 91-31-9906-18 (31L18, cirka 993 m²) och 91-31-9903-73 (31P17, cirka 617 m²) och är giltig till 31.12.2027. Brandstationen planeras vara cirka 690 k-m² stor, och projektet kräver en planändring. Utskottet beslutade även att anteckna en lägesrapport om Helsingfors syselsättning och syselsättningsfrämjande tjänster till kännedom. Enligt lägesrapporten fanns det 49 610 arbetslösa arbetssökande i slutet av september, och ungdomsarbetslösheten har vänt till nedgång."
     }
   },
+  "helsinki/kaupunginhallituksen-konsernijaosto/2026-02-09": {
+    "highlights": {
+      "en": [
+        "The current review of DigiHelsinki Oy was noted.",
+        "Kai Huotari was appointed chair and four members to the Board of Kiinteistöosakeyhtiö Helsingin Maria.",
+        "Tuomas Hakala was appointed to the Board of REDIn käyttöyhtiö Oy.",
+        "The updating of subsidiary-specific ownership strategies was tabled."
+      ],
+      "fi": [
+        "DigiHelsinki Oy:n ajankohtaiskatsaus merkittiin tiedoksi.",
+        "Kiinteistöosakeyhtiö Helsingin Marian hallitukseen nimitettiin puheenjohtaja ja neljä jäsentä.",
+        "Tuomas Hakala nimitettiin REDIn käyttöyhtiö Oy:n hallitukseen.",
+        "Tytäryhteisökohtaisten omistajastrategioiden päivittäminen pantiin pöydälle."
+      ],
+      "sv": [
+        "DigiHelsinki Oy:s aktuella översikt antecknades för kännedom.",
+        "Kai Huotari utnämndes till ordförande och fyra ledamöter till Kiinteistöosakeyhtiö Helsingin Marias styrelse.",
+        "Tuomas Hakala utnämndes till ledamot i REDIn käyttöyhtiö Oy:s styrelse.",
+        "Uppdateringen av dotterbolagsspecifika ägarstrategier bordlades."
+      ]
+    },
+    "input_sha256": "89bbbcad458fc310ca6c21b03f002c66e1f3bf273e51b3269f04f24c49d6d6c6",
+    "items": {
+      "2": {
+        "brief": {
+          "en": "The Group Division decided to note the current review of DigiHelsinki Oy.",
+          "fi": "Konsernijaosto päätti merkitä tiedoksi DigiHelsinki Oy:n ajankohtaiskatsauksen.",
+          "sv": "Koncernjaostan beslöt anteckna för kännedom DigiHelsinki Oy:s aktuella översikt."
+        },
+        "sha": "92bf6c93819289b85ded8555c2d810ff1bad4637a38b261813a07fa4423a11e4"
+      },
+      "3": {
+        "brief": {
+          "en": "The Group Division appointed Kai Huotari as chair and Outi Sänti, Ville Vastamäki, Timo Reiniluoto and Antti Tuomela as members of the Board of Kiinteistöosakeyhtiö Helsingin Maria.",
+          "fi": "Konsernijaosto nimesi Kiinteistöosakeyhtiö Helsingin Marian hallituksen puheenjohtajaksi Kai Huotarin ja jäseniksi Outi Säntin, Ville Vastamäen, Timo Reiniluodon ja Antti Tuomelan.",
+          "sv": "Koncernjaostan utnämnde Kai Huotari till ordförande och Outi Sänti, Ville Vastamäki, Timo Reiniluoto och Antti Tuomela till ledamöter i Kiinteistöosakeyhtiö Helsingin Marias styrelse."
+        },
+        "sha": "29ceacb69c41818c19c487a1b0bef0a5282db237fdc8b73b4cbcc65c54f0badb"
+      },
+      "4": {
+        "brief": {
+          "en": "The Group Division decided to appoint Project Director Tuomas Hakala as a member of the Board of REDIn käyttöyhtiö Oy.",
+          "fi": "Konsernijaosto päätti nimetä projektijohtaja Tuomas Hakalan REDIn käyttöyhtiö Oy:n hallituksen jäseneksi.",
+          "sv": "Koncernjaostan beslöt utse projektledare Tuomas Hakala till ledamot i REDIn käyttöyhtiö Oy:s styrelse."
+        },
+        "sha": "14927d5cb18fe4579da306f1c5cf3b7bea2f1d09c5475b187cdcaf3876706d4e"
+      },
+      "5": {
+        "brief": {
+          "en": "The Group Division decided to table the matter.",
+          "fi": "Konsernijaosto päätti panna asian pöydälle.",
+          "sv": "Koncernjaostan beslöt bordlägga ärendet."
+        },
+        "sha": "21dfaa8344fc9335e3ab68251b6c08ef7e9ff80b214168f64353f2416951fb85"
+      },
+      "6": {
+        "brief": {
+          "en": "The Group Division decided to note the PKS report for the period January–December 2025.",
+          "fi": "Konsernijaosto päätti merkitä tiedoksi PKS-raportin ajalta tammikuu–joulukuu 2025.",
+          "sv": "Koncernjaostan beslöt anteckna för kännedom PKS-rapporten för perioden januari–december 2025."
+        },
+        "sha": "bf5de5eb46de4d6a85606611e58dfc60df3a8458253b5dc67e8e1c67faf567ee"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 5,
+    "stage": "minutes",
+    "summary": {
+      "en": "The City Board's Group Division met on 9 February 2026 and considered five items. It decided to note the current review of DigiHelsinki Oy. The company produces, develops and sells digital services to the Helsinki City Group. The Group Division appointed Kai Huotari as chair of the to-be-established Kiinteistöosakeyhtiö Helsingin Maria and Outi Sänti, Ville Vastamäki, Timo Reiniluoto and Antti Tuomela as members. It also decided to appoint Project Director Tuomas Hakala as a member of the Board of REDIn käyttöyhtiö Oy. The updating of subsidiary-specific ownership strategies was tabled. The Group Division also noted the PKS report for the period January–December 2025. The report covers the operations and finances of Helsingin seudun liikenne -kuntayhtymä and HSY Helsingin seudun ympäristöpalvelut -kuntayhtymä.",
+      "fi": "Kaupunginhallituksen konsernijaosto kokoontui 9.2.2026 ja käsitteli viisi asiaa. Se päätti merkitä tiedoksi DigiHelsinki Oy:n ajankohtaiskatsauksen. Yhtiö tuottaa, kehittää ja myy digitaalisia palveluita Helsingin kaupunkikonsernille. Jaosto nimesi perustettavan Kiinteistöosakeyhtiö Helsingin Marian hallituksen puheenjohtajaksi Kai Huotarin ja jäseniksi Outi Säntin, Ville Vastamäen, Timo Reiniluodon ja Antti Tuomelan. Se päätti myös nimetä projektijohtaja Tuomas Hakalan REDIn käyttöyhtiö Oy:n hallituksen jäseneksi. Tytäryhteisökohtaisten omistajastrategioiden päivittäminen pantiin pöydälle. Jaosto myös merkitsi tiedoksi PKS-raportin ajalta tammikuu–joulukuu 2025. Raportissa esitetään Helsingin seudun liikenne -kuntayhtymän ja HSY Helsingin seudun ympäristöpalvelut -kuntayhtymän toimintaa ja taloutta.",
+      "sv": "Stadsstyrelsens koncernjaosto sammanträdde 9.2.2026 och behandlade fem ärenden. Det beslöt anteckna för kännedom DigiHelsinki Oy:s aktuella översikt. Bolaget producerar, utvecklar och säljer digitala tjänster till Helsingfors stadskoncern. Koncernjaostan utnämnde Kai Huotari till ordförande för det blivande Kiinteistöosakeyhtiö Helsingin Maria samt Outi Sänti, Ville Vastamäki, Timo Reiniluoto och Antti Tuomela till ledamöter. Det beslöt även utse Tuomas Hakala till ledamot i REDIn käyttöyhtiö Oy:s styrelse. Uppdateringen av dotterbolagsspecifika ägarstrategier bordlades. Koncernjaostan antecknade även för kännedom PKS-rapporten för perioden januari–december 2025. Rapporten redogör för verksamhet och ekonomi hos Helsingin seudun liikenne -kuntayhtymä och HSY Helsingin seudun ympäristöpalvelut -kuntayhtymä."
+    }
+  },
   "helsinki/kaupunginhallituksen-konsernijaosto/2026-02-26": {
     "highlights": {
       "en": [
@@ -6381,6 +6455,414 @@
       "en": "The City Board's Group Division met on 16.11.2026. It noted for information the current affairs review of Helsingin kaupungin asunnot Oy and the subsidiaries' operations and economy Q3/2026 review. The Group Division proposed to the City Board that the ownership strategy of Helsinki Partners Oy be updated according to the attached draft. It also decided, without a general meeting, to appoint Sanna Forsström as a board member from 3.12.2026, and urged the City Chancery's legal services to record, date, number and sign the shareholder's decision. The Group Division urged the city's representative to support the Helsinki Region Environmental Services Authority's autumn assembly meeting on 20.11.2026 on the water and waste management investment programmes 2027–2046, the 2035 strategy and the operations and finance plan 2027–2029. It urged the representative to support the Helsinki Regional Transport Authority's autumn assembly meeting on 24.11.2026 on the 2027 budget, the operations and finance plan 2027–2029 and the update of the administrative regulations. Paavo Arhinmäen's counter-proposal was adopted unanimously: the representative was to point out that the real prices of tickets for Helsinki residents must fall compared with 2026. The Group Division urged the city's general meeting representative to act at the extraordinary general meeting of Kiinteistö Oy Maatullinaukion on 23.11.2026 so that the meeting notes the audit findings, grants discharge to the board and managing director and authorizes the board to decide on not collecting the VAT charge and on collecting the maintenance charge for at most four months or…",
       "fi": "Kaupunginhallituksen konsernijaosto kokoontui 16.11.2026. Se merkitsi tiedoksi Helsingin kaupungin asunnot Oy:n ajankohtaiskatsauksen ja tytäryhteisöjen toiminnan ja talouden Q3/2026-katsauksen. Konsernijaosto esitti kaupunginhallitukselle Helsinki Partners Oy:n omistajastrategian päivittämistä liitteenä olevan luonnoksen mukaisesti. Se päätti nimetä Sanna Forsströmin hallituksen jäseneksi 3.12.2026 lukien ilman yhtiökokousta ja kehotti kaupunginkanslian oikeuspalveluita kirjaamaan, päiväämään, numeroimaan ja allekirjoittamaan osakkeenomistajan päätöksen. Konsernijaosto kehotti kaupungin edustajaa kannattamaan Helsingin seudun ympäristöpalvelut -kuntayhtymän syysyhtymäkokouksessa 20.11.2026 vesihuollon ja jätehuollon investointiohjelmia 2027–2046, strategiaa 2035 sekä toiminta- ja taloussuunnitelmaa 2027–2029. Se kehotti edustajaa kannattamaan Helsingin seudun liikenne -kuntayhtymän syysyhtymäkokouksessa 24.11.2026 talousarviota 2027, toiminta- ja taloussuunnitelmaa 2027–2029 sekä hallintosäännön päivitystä. Paavo Arhinmäen vastaehdotus hyväksyttiin yksimielisesti: edustajan tuli tuoda esille, että helsinkiläisten lippujen reaalihintojen tulee laskea vuoteen 2026 verrattuna. Konsernijaosto kehotti kaupungin yhtiökokousedustajaa toimimaan Kiinteistö Oy Maatullinaukion ylimääräisessä yhtiökokouksessa 23.11.2026 niin, että kokous merkitsee tiedoksi tilintarkastuksen havainnot, myöntää vastuuvapauden hallitukselle ja toimitusjohtajalle sekä valtuuttaa hallituksen päättämään alv-vastikkeen perimättä jättämisestä ja enintään neljän kuukauden hoitovastikkeen perimisestä tai…",
       "sv": "Stadsstyrelsens koncernutskott sammanträdde 16.11.2026. Det antecknade till kännedom Helsingin kaupungin asunnot Oy:s aktualitetsöversikt och dottersamfundens verksamhet och ekonomi Q3/2026. Koncernutskottet föreslog för stadsstyrelsen att Helsinki Partners Oy:s ägarstrategi uppdateras enligt det bifogade utkastet. Det beslutade dessutom att utan bolagsstämma utse Sanna Forsström till styrelseledamot från och med 3.12.2026 och uppmanade stadskansliets rättstjänster att anteckna, datumföra, numrera och underteckna ägarens beslut. Koncernutskottet uppmanade stadens representant att stödja Helsingforsregionens miljötjänster -kommunförbunds höstsamkommunfullmäktige 20.11.2026 investeringsprogrammen för vatten- och avfallshantering 2027–2046, strategin 2035 samt verksamhets- och ekonomisk plan 2027–2029. Det uppmanade representanten att stödja Helsingforsregionens trafiks höstsamkommunfullmäktige 24.11.2026 budgeten för 2027, verksamhets- och ekonomisk plan 2027–2029 samt uppdateringen av förvaltningsstadgan. Paavo Arhinmäens motförslag godkändes enhälligt: representanten skulle framföra att helsingforsarnas biljettprisers realpriser ska sjunka jämfört med 2026. Koncernutskottet uppmanade stadens bolagsstämmorepresentant att verka vid Kiinteistö Oy Maatullinaukions extra bolagsstämma 23.11.2026 så att stämman antecknar revisionsberättelsens iakttagelser, beviljar ansvarsfrihet för styrelsen och verkställande direktören samt bemyndigar styrelsen att besluta om att inte ta ut momsavgift och om att ta ut underhållsavgift i högst fyra månader eller…"
+    }
+  },
+  "helsinki/kaupunginhallitus/2026-02-02": {
+    "highlights": {
+      "en": [
+        "The initiatives on replacement activities and premises for Kontulan Symppis were considered concluded; a replacement health advice point was opened at Naapurintie 14.",
+        "The City Board proposed to the City Council that detailed plan amendments no. 12959 (Stoa and Puhos in Itäkeskus) and no. 12895 (Sepänmäki in Ala-Malmi) be approved.",
+        "The City Board allocated EUR 500,000 to climate budget emission reduction measures and EUR 500,000 to maritime Helsinki measures and appointed Pia Ojavuo to act as Director of Finance from 1 February 2026.",
+        "Kiinteistöosakeyhtiö Helsingin Maria was established with EUR 1,500,000; the personnel equality and non-discrimination plan was approved and the service plan was tabled."
+      ],
+      "fi": [
+        "Valtuutettujen aloitteet Kontulan Symppiksen korvaavasta toiminnasta ja tilasta katsottiin loppuun käsitellyiksi; korvaava terveysneuvontapiste avattiin osoitteeseen Naapurintie 14.",
+        "Kaupunginhallitus esitti kaupunginvaltuustolle asemakaavan muutosten nro 12959 (Stoa ja Puhos, Itäkeskus) ja nro 12895 (Sepänmäki, Ala-Malmi) hyväksymistä.",
+        "Kaupunginhallitus osoitti 500 000 euroa ilmastobudjetin päästövähennystoimiin ja 500 000 euroa merellisen Helsingin toimenpiteisiin sekä määräsi Pia Ojavuon hoitamaan rahoitusjohtajan avointa virkaa 1.2.2026 alkaen.",
+        "Kiinteistöosakeyhtiö Helsingin Maria perustettiin sille osoitetulla 1 500 000 eurolla; henkilöstön tasa-arvo- ja yhdenvertaisuussuunnitelma hyväksyttiin ja palvelujen suunnitelma pantiin pöydälle."
+      ],
+      "sv": [
+        "Initiativen om ersättande verksamhet och lokal för Kontulan Symppis ansågs slutbehandlade; en ersättande hälsorådgivningspunkt öppnades på Naapurintie 14.",
+        "Stadsstyrelsen föreslog för stadsfullmäktige att detaljplanändringarna nr 12959 (Stoa och Puhos i Itäkeskus) och nr 12895 (Sepänmäki i Ala-Malmi) godkänns.",
+        "Stadsstyrelsen anvisade 500 000 euroa till klimatbudgetens utsläppsminskningsåtgärder och 500 000 euroa till maritima Helsingfors-åtgärder samt förordnade Pia Ojavuo att sköta det lediga finansdirektörsämbetet från 1.2.2…",
+        "Kiinteistöosakeyhtiö Helsingin Maria grundades med 1 500 000 euroa; jämställdhets- och likabehandlingsplanen för personalen godkändes och planen för tjänster bordlades."
+      ]
+    },
+    "input_sha256": "1ce8b00d7ace4c38c8f8c120216b66f5acc664e06e7f0e1a2c0bfbb602517fba",
+    "items": {
+      "10": {
+        "brief": {
+          "en": "The City Board decided to appoint Budget Director, tradenomi (YAMK) Pia Ojavuo to act as Finance Director from 1.2.2026.",
+          "fi": "Kaupunginhallitus päätti määrätä talousarviojohtaja, tradenomi (YAMK) Pia Ojavuon hoitamaan rahoitusjohtajan avointa virkaa 1.2.2026 alkaen.",
+          "sv": "Stadsstyrelsen beslöt att utse budgetchefen, tradenomi (YAMK) Pia Ojavuo till tf. finansdirektör från och med 1.2.2026."
+        },
+        "sha": "8cd32a154302bd51d1b8ec9ee20758302ab1ccd92bf827fb68c6f9ffaa1e1909"
+      },
+      "11": {
+        "brief": {
+          "en": "The City Board decided to approve a gratuitous investment of EUR 7,500,000 into Kiinteistöosakeyhtiö Laakson yhteissairaala's invested unrestricted equity fund and grant EUR 7,500,000 from the 2026 budget appropriations for payment of the investment from account 8 06 02.",
+          "fi": "Kaupunginhallitus päätti hyväksyä 7 500 000 euron vastikkeettoman sijoituksen Kiinteistöosakeyhtiö Laakson yhteissairaalan sijoitetun vapaan oman pääoman rahastoon ja myöntää 7 500 000 euroa vuoden 2026 talousarviomäärärahoja sijoituksen maksamiseen tililtä 8 06 02.",
+          "sv": "Stadsstyrelsen beslöt godkänna en villkorslös investering på 7 500 000 euroa till Kiinteistöosakeyhtiö Laakson yhteissairaalas investerade fria egna kapitalfond och bevilja 7 500 000 euroa från år 2026 budgetanslag för betalning av investeringen från konto 8 06 02."
+        },
+        "sha": "225b0eb67479d09b27856d8ce418eb88ea856371f6f6bd272ec88bef6a420654"
+      },
+      "12": {
+        "brief": {
+          "en": "The City Board approved the City of Helsinki's personnel equality and non-discrimination plan for 2026–2029.",
+          "fi": "Kaupunginhallitus hyväksyi Helsingin kaupungin henkilöstön tasa-arvo- ja yhdenvertaisuussuunnitelman vuosille 2026–2029.",
+          "sv": "Stadsstyrelsen godkände Helsingfors stads personaljämställdhets- och likabehandlingsplan för åren 2026–2029."
+        },
+        "sha": "48c7b6926633098e26a91f0cef2e8b9b45de720ae80955c7d93b5cdfc40b7615"
+      },
+      "13": {
+        "brief": {
+          "en": "The City Board decided to table the City of Helsinki's services equality and non-discrimination plan for 2026–2029.",
+          "fi": "Kaupunginhallitus päätti panna Helsingin kaupungin palvelujen tasa-arvo- ja yhdenvertaisuussuunnitelman vuosille 2026–2029 pöydälle.",
+          "sv": "Stadsstyrelsen beslöt att bordlägga ärendet om Helsingfors stads tjänsternas jämställdhets- och likabehandlingsplan för 2026–2029."
+        },
+        "sha": "a9e17d8f02c4f20ff0bacbea7e3a05ae022300c05a23846ad1163eb7c6f9b9f6"
+      },
+      "14": {
+        "brief": {
+          "en": "The City Board decided to note the information received on the renewed European Charter for Equality.",
+          "fi": "Kaupunginhallitus päätti merkitä tiedoksi tiedon uudistuneesta Eurooppalaisesta tasa-arvon peruskirjasta.",
+          "sv": "Stadsstyrelsen beslöt att anteckna information om den förnyade europeiska jämställdhetsstadgan till kännedom."
+        },
+        "sha": "8ffe43139742cc6f5743120fe79a19c253883e4994eb5bbf0787dcc21760bf44"
+      },
+      "15": {
+        "brief": {
+          "en": "The City Board decided to submit a statement to the Ministry of the Interior on the draft government proposal to Parliament on amending the Nationality Act and related acts. Two counter-proposals were approved in the votes.",
+          "fi": "Kaupunginhallitus päätti antaa sisäministeriölle lausunnon luonnoksesta hallituksen esitykseksi eduskunnalle kansalaisuuslain muuttamisesta ja siihen liittyviksi laeiksi. Äänestyksissä hyväksyttiin kaksi vastaehdotusta.",
+          "sv": "Stadsstyrelsen beslöt lämna ett utlåtande till inrikesministeriet om utkastet till regeringsproposition till riksdagen om ändring av medborgarskapslagen och relaterade lagar. Två motförslag godkändes i omröstningarna."
+        },
+        "sha": "300a8a7f9f4d5023974aef1cc1112538fa34e09784460ca4b62781ee14beea05",
+        "votes": {
+          "1": {
+            "en": "The vote was on the City Board's proposal and Mia Haglund's counter-proposal; Yes meant approval of the proposal and No approval of the counter-proposal; the City Board approved Mia Haglund's counter-proposal with votes 5–9 (1 blank).",
+            "fi": "Äänestettiin kaupunginhallituksen esityksestä ja Mia Haglundin vastaehdotuksesta; Ja tarkoitti esityksen hyväksymistä ja Ei vastaehdotuksen hyväksymistä; kaupunginhallitus hyväksyi Mia Haglundin vastaehdotuksen äänin 5–9 (1 tyhjä).",
+            "sv": "Omröstning hölls om stadsstyrelsens förslag och Mia Haglunds motförslag; Ja betydde godkännande av förslaget och Nej godkännande av motförslaget; stadsstyrelsen godkände Mia Haglunds motförslag med rösterna 5–9 (1 blank)."
+          },
+          "2": {
+            "en": "The vote was on the City Board's proposal and Suvi Pulkkinen's second counter-proposal; Yes meant approval of the proposal and No approval of the counter-proposal; the City Board approved Suvi Pulkkinen's second counter-proposal with votes 4–11.",
+            "fi": "Äänestettiin kaupunginhallituksen esityksestä ja Suvi Pulkkisen toisesta vastaehdotuksesta; Ja tarkoitti esityksen hyväksymistä ja Ei vastaehdotuksen hyväksymistä; kaupunginhallitus hyväksyi Suvi Pulkkisen toisen vastaehdotuksen äänin 4–11.",
+            "sv": "Omröstning hölls om stadsstyrelsens förslag och Suvi Pulkkisens andra motförslag; Ja betydde godkännande av förslaget och Nej godkännande av motförslaget; stadsstyrelsen godkände Suvi Pulkkisens andra motförslag med rösterna 4–11."
+          }
+        }
+      },
+      "16": {
+        "brief": {
+          "en": "The City Board established the company Kiinteistöosakeyhtiö Helsingin Maria and allocated EUR 1,500,000 from budget item 8 06 02 Arvopaperit, Khn.",
+          "fi": "Kaupunginhallitus perusti Kiinteistöosakeyhtiö Helsingin Maria -nimisen osakeyhtiön ja osoitti sille 1 500 000 euroa talousarvion kohdasta 8 06 02 Arvopaperit, Khn.",
+          "sv": "Stadsstyrelsen grundade bolaget Fastighetsaktiebolaget Helsingfors Maria och anvisade 1 500 000 euro från budgetposten 8 06 02 Arvopaperit, Khn."
+        },
+        "sha": "825e4bc4809520a4f5d5f320aed3c6e5079d23bd9f37f2d382d99328c7b63f6c"
+      },
+      "17": {
+        "brief": {
+          "en": "The City Board approved the project plan for renewing the level transfer equipment at platform level at Sörnäinen Metro Station. The project's maximum price excluding VAT is EUR 5,450,000 at the November 2025 cost level.",
+          "fi": "Kaupunginhallitus hyväksyi Sörnäisten metroaseman laituritason tasonvaihtolaitteiden uusimisen hankesuunnitelman. Hankkeen arvonlisäveroton enimmäishinta on 5 450 000 euroa marraskuu 2025 kustannustasossa.",
+          "sv": "Stadsstyrelsen godkände projektplanen för förnyelse av planskiftningsanordningarna på plannivån vid Sörnäs metrostation. Projektets momsfria högsta pris är 5 450 000 euroa i november 2025 års kostnadsnivå."
+        },
+        "sha": "4176590d63ae3f63450d3e51ec49589d8ecb5896883ece3c362433b5434f0664"
+      },
+      "18": {
+        "brief": {
+          "en": "The City Board noted the report on the motion and sent it to the mover and other council members. It unanimously approved Suvi Pulkkinen's counter-proposal, according to which the preparation of a production incentive for the audiovisual industry continues and a model clearly profitable for Helsinki is evaluated.",
+          "fi": "Kaupunginhallitus merkitsi tiedoksi selvityksen toivomusponnesta ja toimitti sen ehdottajalle ja muille valtuutetuille. Se hyväksyi yksimielisesti Suvi Pulkkisen vastaehdotuksen, jonka mukaan audiovisuaalisen alan tuotantokannustimen valmistelua jatketaan ja arvioidaan Helsingin kannalta selkeästi kokonaistaloudellisesti kannattava malli.",
+          "sv": "Stadsstyrelsen antecknade utredningen om motionen till kännedom och sände den till motionären och övriga fullmäktigeledamöter. Den enhälligt godkände Suvi Pulkkisens motförslag, enligt vilket beredningen av ett produktionsstöd för den audiovisuella branschen fortsätter och en tydligt lönsam modell för Helsingfors utvärderas."
+        },
+        "sha": "c4bdf0fc9ff24a405d596adf934ff0c2c76b0cb7c54a62813992fe1b87e989eb"
+      },
+      "19": {
+        "brief": {
+          "en": "The City Board noted the report on the motion and sent it to the mover and other council members. It unanimously approved Marcus Rantala's counter-proposal, according to which it supports increased transparency of supported projects but requires reforms of the grant system and the Hel.fi website.",
+          "fi": "Kaupunginhallitus merkitsi tiedoksi selvityksen toivomusponnesta ja toimitti sen ehdottajalle ja muille valtuutetuille. Se hyväksyi yksimielisesti Marcus Rantalan vastaehdotuksen, jonka mukaan se kannattaa hankkeiden läpinäkyvyyden lisäämistä mutta edellyttää avustusjärjestelmän ja Hel.fi-sivuston uudistamista.",
+          "sv": "Stadsstyrelsen antecknade utredningen om motionen till kännedom och sände den till motionären och övriga fullmäktigeledamöter. Den enhälligt godkände Marcus Rantalas motförslag, enligt vilket den stöder ökad transparens för stödda projekt men förutsätter reformer av stödssystemet och Hel.fi-webbplatsen."
+        },
+        "sha": "156aa2abec335d7f83416c394287b967bfe9469265a854d1276744963b4a0e01"
+      },
+      "2": {
+        "brief": {
+          "en": "The City Board proposed to the City Council that a City Council member's initiative on replacement activities for Kontulan Symppis during the closure be considered concluded. The city has opened a replacement health advice point at Naapurintie 14.",
+          "fi": "Kaupunginhallitus esitti kaupunginvaltuustolle, että valtuutetun aloite Kontulan Symppiksen korvaavasta toiminnasta sulun ajaksi katsotaan loppuun käsitellyksi. Kaupunki on avannut korvaavan terveysneuvontapisteen osoitteeseen Naapurintie 14.",
+          "sv": "Stadsstyrelsen föreslog för stadsfullmäktige att ett fullmäktigeledamots initiativ om ersättande verksamhet för Kontulan Symppis under stängningen anses slutbehandlat. Staden har öppnat en ersättande hälsorådgivningspunkt på Naapurintie 14."
+        },
+        "sha": "aa70a02d678cfdafb8920f1a4df409a029acc5f8f7523a624cd3c1d6af6b0d1e"
+      },
+      "20": {
+        "brief": {
+          "en": "The City Board noted the report on the motion and sent it to the mover and other council members.",
+          "fi": "Kaupunginhallitus merkitsi tiedoksi selvityksen toivomusponnesta ja toimitti sen ehdottajalle ja muille valtuutetuille.",
+          "sv": "Stadsstyrelsen antecknade utredningen om motionen till kännedom och sände den till motionären och övriga fullmäktigeledamöter."
+        },
+        "sha": "decfa06d8142de91b79b9f9abb2a57d03f21b4721b67972bad3a4d6da47bd12d"
+      },
+      "21": {
+        "brief": {
+          "en": "The City Board decided how to respond to the 11 motions submitted to the City Council on January 21, 2026. The motions were assigned for response to the City Board, the City Council, the Urban Environment Committee, and the Education Committee.",
+          "fi": "Kaupunginhallitus päätti, miten kaupunginvaltuuston 21.1.2026 jättämiin 11 aloitteeseen vastataan. Aloitteet jaettiin vastaaviksi kaupunginhallitukselle, kaupunginvaltuustolle, kaupunkiympäristölautakunnalle ja kasvatus- ja koulutuslautakunnalle.",
+          "sv": "Stadsstyrelsen beslutade hur man svarar på de 11 motioner som stadsfullmäktige lämnade 21.1.2026. Motionerna delades ut för besvar till stadsstyrelsen, stadsfullmäktige, stadsmiljönämnden och utbildningsnämnden."
+        },
+        "sha": "6fd9faf408c650f8e3ffea924aaa17d1abd6a33c4cbf1210162e6c80cd7f9ebb"
+      },
+      "22": {
+        "brief": {
+          "en": "The City Board decided not to consider matters in which authorities had made decisions during week 5, in accordance with the proposal.",
+          "fi": "Kaupunginhallitus päätti, ettei se ota käsiteltäväkseen asioita, joissa viranomaiset ovat tehneet päätöksen viikolla 5, päätösehdotuksen mukaisesti.",
+          "sv": "Stadsstyrelsen beslutade att inte ta upp ärenden där myndigheter har fattat beslut under vecka 5, i enlighet med förslaget."
+        },
+        "sha": "cc324ef4a82e5bf4fd01404ff3fb609fb3194ab8a26f50aa7068e343825d10bd"
+      },
+      "3": {
+        "brief": {
+          "en": "The City Board proposed to the City Council that a City Council member's initiative on a replacement space for Kontulan Symppis be considered concluded.",
+          "fi": "Kaupunginhallitus esitti kaupunginvaltuustolle, että valtuutetun aloite korvaavasta tilasta Kontulan Symppikselle katsotaan loppuun käsitellyksi.",
+          "sv": "Stadsstyrelsen föreslog för stadsfullmäktige att ett fullmäktigeledamots initiativ om ett ersättande utrymme för Kontulan Symppis anses slutbehandlat."
+        },
+        "sha": "166063c461a226bf567c5439cad1a63bea124f391a7abf50a15420baff3518e6"
+      },
+      "4": {
+        "brief": {
+          "en": "The City Board gave the Ministry of Social Affairs and Health a statement on clarifying research legislation. The statement assesses the proposal's impact on data processing and the workload of authority work.",
+          "fi": "Kaupunginhallitus antoi sosiaali- ja terveysministeriölle lausunnon tutkimuslainsäädännön selkeyttämisestä. Lausunnossa arvioidaan ehdotuksen vaikutuksia tietojenkäsittelyyn ja viranomaistyön kuormitukseen.",
+          "sv": "Stadsstyrelsen gav social- och hälsovårdsministeriet ett utlåtande om tydliggörande av forskningslagstiftningen. Utlåtandet utvärderar förslagets inverkan på databehandling och myndighetsarbetets arbetsbörda."
+        },
+        "sha": "b06eac16640a48e0c584b71fabb0509995f87ddcb7c32733c78228e6d7edc898"
+      },
+      "5": {
+        "brief": {
+          "en": "The City Board decided unanimously to table the matter.",
+          "fi": "Kaupunginhallitus päätti yksimielisesti panna asian pöydälle.",
+          "sv": "Stadsstyrelsen beslöt enhälligt att bordlägga ärendet."
+        },
+        "sha": "1ab04de886ed1ddb7efaa4f26327d6410837f0fbf3933ba24252ec35923c0c83"
+      },
+      "6": {
+        "brief": {
+          "en": "The City Board gave the Ministry of Social Affairs and Health a statement on amending the Alcohol Act. In the statement, Helsinki supports extending the sales rights of small producers.",
+          "fi": "Kaupunginhallitus antoi sosiaali- ja terveysministeriölle lausunnon alkoholilain muuttamisesta. Lausunnossa Helsinki kannattaa pientuottajien ulosmyyntioikeuden laajentamista.",
+          "sv": "Stadsstyrelsen gav social- och hälsovårdsministeriet ett utlåtande om ändring av alkoholLagen. I utlåtandet stöder Helsingfors utökad försäljningsrätt för småproducenter."
+        },
+        "sha": "1d0a95f65552972d20e0096ab01212fc008ac45ff5f69a9b24831a140537e651"
+      },
+      "7": {
+        "brief": {
+          "en": "The City Board proposed to the City Council that the local detailed plan change no 12959 for the Stoa and Puhos area in Itäkeskus be approved. The change concerns blocks 45068 and 45071 and park, protection green, rail traffic and street areas in district 45 (Vartiokylä).",
+          "fi": "Kaupunginhallitus esitti kaupunginvaltuustolle, että Itäkeskuksen Stoan ja Puhoksen alueen asemakaavan muutos nro 12959 hyväksytään. Muutos koskee kortteleita 45068 ja 45071 sekä puisto-, suojaviher-, raideliikenne- ja katualueita 45. kaupunginosassa (Vartiokylä).",
+          "sv": "Stadsstyrelsen föreslog för stadsfullmäktige att detaljplanändringen nr 12959 för området kring Stoa och Puhos i Itäkeskus godkänns. Ändringen gäller kvarteren 45068 och 45071 samt park-, skyddsgrön-, spårtrafik- och gatuområden i 45. stadsdelen (Vartiokylä)."
+        },
+        "sha": "b619db5d65d053dd6dcb63600f9470db99e546c70b02a2f9e9002d70e8f86d2c"
+      },
+      "8": {
+        "brief": {
+          "en": "The City Board proposed to the City Council that the local detailed plan change no 12895 for Sepänmäki in Ala-Malmi be approved. The change concerns block 38165 plot 16 and street, park and nearby recreation areas in district 38 (Malmi, Ala-Malmi). The new blocks are 38372–38379.",
+          "fi": "Kaupunginhallitus esitti kaupunginvaltuustolle, että Ala-Malmin Sepänmäen asemakaavan muutos nro 12895 hyväksytään. Muutos koskee korttelia 38165 tontin 16 sekä katu-, puisto- ja lähivirkistysalueita 38. kaupunginosassa (Malmi, Ala-Malmi). Uusia kortteleita ovat 38372–38379.",
+          "sv": "Stadsstyrelsen föreslog för stadsfullmäktige att detaljplanändringen nr 12895 för Sepänmäki i Ala-Malmi godkänns. Ändringen gäller kvarter 38165 tomt 16 samt gatu-, park- och närrekreationsområden i 38. stadsdelen (Malmi, Ala-Malmi). Nya kvarter är 38372–38379."
+        },
+        "sha": "37d5f2ae251c70aef4e52d1618108b05b37210163671de83335c0c483bc189b2"
+      },
+      "9": {
+        "brief": {
+          "en": "The City Board decided to allocate EUR 500,000 to climate budget emission reduction measures and EUR 500,000 to maritime Helsinki measures for the Urban Environment Division from the 2026 budget item 1 30 01 City Board's discretionary funds.",
+          "fi": "Kaupunginhallitus päätti osoittaa 500 000 euroa ilmastobudjetin päästövähennystoimiin ja 500 000 euroa merellisen Helsingin toimenpiteisiin kaupunkiympäristön toimialalle vuoden 2026 talousarvion kohdalta 1 30 01 Kaupunginhallituksen käyttövarat.",
+          "sv": "Stadsstyrelsen beslöt att anvisa 500 000 euroa till klimatbudgetsutsläppsminskningsåtgärder och 500 000 euroa till åtgärder för maritim Helsingfors för stadsmiljösektorn från år 2026 budgetpost 1 30 01 Stadsstyrelsens disponeringsmedel."
+        },
+        "sha": "8719809515a502106e8a133a0d0e3281d7cc6f687631a56f341693efb57ad31c"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 5,
+    "stage": "minutes",
+    "summary": {
+      "en": "The City Board considered several initiatives, statements, plans and financial matters at its meeting on 2 February 2026. It proposed to the City Council that the initiatives by elected members on replacement activities and premises for Kontulan Symppis be considered concluded. The city has opened a replacement health advice point at Naapurintie 14. The City Board gave statements to the Ministry of Social Affairs and Health on clarifying research legislation and on amending the Alcohol Act. The matter concerning amendments to the subsidy legislation and the language test legislation was tabled. Two counter-proposals were adopted in the votes on the statement on amending the Citizenship Act. The City Board proposed to the City Council that the detailed plan amendment for the Stoa and Puhos area in Itäkeskus, no. 12959, and the detailed plan amendment for Sepänmäki in Ala-Malmi, no. 12895, be approved. It decided to allocate EUR 500,000 to climate budget emission reduction measures and EUR 500,000 to maritime Helsinki measures. It also appointed Pia Ojavuo to act as Director of Finance from 1 February 2026, established Kiinteistöosakeyhtiö Helsingin Maria and allocated EUR 1,500,000 to it. The personnel equality and non-discrimination plan 2026–2029 was approved, and the service plan was tabled.",
+      "fi": "Kaupunginhallitus käsitteli kokouksessaan 2.2.2026 useita aloitteita, lausuntoja, kaavoja ja talousasioita. Se esitti kaupunginvaltuustolle, että valtuutettujen aloitteet Kontulan Symppiksen korvaavasta toiminnasta ja tilasta katsotaan loppuun käsitellyiksi. Kaupunki on avannut korvaavan terveysneuvontapisteen osoitteeseen Naapurintie 14. Kaupunginhallitus antoi lausunnot sosiaali- ja terveysministeriölle tutkimuslainsäädännön selkeyttämisestä ja alkoholilain muuttamisesta. Yleistukilain ja kielitutkintolain muutosta koskeva asia pantiin pöydälle. Kansalaisuuslain muutoksesta annettuun lausuntoon hyväksyttiin kaksi vastaehdotusta äänestyksissä. Kaupunginhallitus esitti valtuustolle Itäkeskuksen Stoan ja Puhoksen asemakaavan muutoksen nro 12959 sekä Ala-Malmin Sepänmäen asemakaavan muutoksen nro 12895 hyväksymistä. Se päätti osoittaa 500 000 euroa ilmastobudjetin päästövähennystoimiin ja 500 000 euroa merellisen Helsingin toimenpiteisiin. Lisäksi se määräsi Pia Ojavuon hoitamaan rahoitusjohtajan avointa virkaa 1.2.2026 alkaen, perusti Kiinteistöosakeyhtiö Helsingin Marian ja osoitti sille 1 500 000 euroa. Henkilöstön tasa-arvo- ja yhdenvertaisuussuunnitelma 2026–2029 hyväksyttiin, palvelujen tasa-arvo- ja yhdenvertaisuussuunnitelma pantiin pöydälle.",
+      "sv": "Stadsstyrelsen behandlade i sitt möte 2.2.2026 flera initiativ, utlåtanden, planer och finansiella ärenden. Den föreslog för stadsfullmäktige att de valda ledamöternas initiativ om ersättande verksamhet och lokal för Kontulan Symppis skulle anses slutbehandlade. Staden har öppnat en ersättande hälsorådgivningspunkt på Naapurintie 14. Stadsstyrelsen gav utlåtanden till social- och hälsovårdsministeriet om tydliggörande av forskningslagstiftningen och om ändring av alkohollagen. Ärendet om ändring av stödlagstiftningen och språktestlagen bordlades. I utlåtandet om ändring av medborgarskapslagen godkändes två motförslag i omröstningarna. Stadsstyrelsen föreslog för stadsfullmäktige att ändringarna av detaljplanen för området Stoa och Puhos i Itäkeskus, nr 12959, och detaljplanen för Sepänmäki i Ala-Malmi, nr 12895, godkänns. Den beslutade att anvisa 500 000 euroa till klimatbudgetens utsläppsminskningsåtgärder och 500 000 euroa till åtgärder för ett maritimt Helsingfors. Dessutom förordnade den Pia Ojavuo att sköta det lediga finansdirektörsämbetet från och med 1.2.2026, grundade Kiinteistöosakeyhtiö Helsingin Maria och anvisade den 1 500 000 euroa. Jämställdhets- och likabehandlingsplanen för personalen 2026–2029 godkändes, planen för tjänster bordlades."
+    }
+  },
+  "helsinki/kaupunginhallitus/2026-02-09": {
+    "highlights": {
+      "en": [
+        "The Green City Council group's Alfa-PVP initiative was tabled unanimously.",
+        "Budget proposal: overruns of EUR 160,000 and EUR 1,350,000 and new budget lines for 2026.",
+        "Local plans: Puotilanranta (no. 12832) and Laajasalo Yliskylä (no. 12964) proposed to the Council for approval.",
+        "Pia Ojavuo was appointed Financing Director with a six-month probation period."
+      ],
+      "fi": [
+        "Vihreän valtuustoryhmän Alfa-PVP-aloite pantiin pöydälle yksimielisesti.",
+        "Talousarvioesitys: ylitys 160 000 euroa ja 1 350 000 euroa sekä uusia talousarviokohtia vuodelle 2026.",
+        "Asemakaavat: Puotilanranta (nro 12832) ja Laajasalon Yliskylä (nro 12964) esitetään valtuustolle hyväksyttäviksi.",
+        "Pia Ojavuo valittiin rahoitusjohtajaksi 6 kuukauden koeajalla."
+      ],
+      "sv": [
+        "Gröna fullmäktigegruppens initiativ om Alfa-PVP bordlades enhälligt.",
+        "Budgetförslag: överskridande med 160 000 euro och 1 350 000 euro samt nya budgetposter för 2026.",
+        "Detaljplaner: Puotilanranta (nr 12832) och Laajasalo Yliskylä (nr 12964) föreslås för fullmäktiges godkännande.",
+        "Pia Ojavuo utsågs till finansdirektör med sex månaders provanställning."
+      ]
+    },
+    "input_sha256": "b62697a47de522573064783820157c51d5b92f42ebd214f49b5d9c49e00ef980",
+    "items": {
+      "10": {
+        "brief": {
+          "en": "The City Board proposed to the City Council that it note the municipal members' initiatives and the measures taken as a result.",
+          "fi": "Kaupunginhallitus esitti kaupunginvaltuustolle, että se merkitsee tiedoksi kunnan jäsenten aloitteet ja niiden johdosta suoritetut toimenpiteet.",
+          "sv": "Stadsstyrelsen föreslog för stadsfullmäktige att den antecknar till kännedom kommunmedlemmarnas initiativ och de åtgärder som vidtagits till följd av dem."
+        },
+        "sha": "fbdc41242e4acf3d9091b574b7fe528cf1a90971e1887c70d0a1b2ec1792cf44"
+      },
+      "11": {
+        "brief": {
+          "en": "The City Board proposed to the City Council that it consider the initiative to expand the summer job voucher as finally handled.",
+          "fi": "Kaupunginhallitus esitti kaupunginvaltuustolle, että se katsoo aloitteen kesätyösetelin laajentamisesta loppuun käsitellyksi.",
+          "sv": "Stadsstyrelsen föreslog för stadsfullmäktige att den anser initiativet om att utvidga sommarjobbsedeln slutbehandlat."
+        },
+        "sha": "23b673878035c6946fbc22f3eb3c7039e83cde3736d151b45772d4945806af69"
+      },
+      "12": {
+        "brief": {
+          "en": "The City Board appointed Pia Ojavuo as Finance Director. A six-month probation period applies to the position.",
+          "fi": "Kaupunginhallitus otti rahoitusjohtajan virkaan Pia Ojavuon. Virassa noudatetaan 6 kuukauden koeaikaa.",
+          "sv": "Stadsstyrelsen antog Pia Ojavuo till tjänsten som finansdirektör. I tjänsten tillämpas en sex månaders prövotid."
+        },
+        "sha": "330f615ee57a787a8f389f90723e13a0dcac4fa7e1e2c8674d467f2448e7a925"
+      },
+      "13": {
+        "brief": {
+          "en": "The City Board approved the City of Helsinki's equality and non-discrimination plan for services for 2026–2029 and noted the final report of the previous plan for 2022–2025.",
+          "fi": "Kaupunginhallitus hyväksyi Helsingin kaupungin palvelujen tasa-arvo- ja yhdenvertaisuussuunnitelman vuosille 2026–2029 ja merkitsi tiedoksi edellisen suunnitelman loppuraportin vuosilta 2022–2025.",
+          "sv": "Stadsstyrelsen godkände Helsingfors stads plan för jämställdhet och likabehandling av tjänster för åren 2026–2029 och antecknade föregående plans slutrapport för åren 2022–2025 till kännedom."
+        },
+        "sha": "25b7421866104115678b3fe2c2fc65e45139908c17dcf808c456e0f74409d1af"
+      },
+      "14": {
+        "brief": {
+          "en": "The City Board tabled the matter until the meeting on 12 February 2026.",
+          "fi": "Kaupunginhallitus panti asian pöydälle 12.2.2026 kokoukseen.",
+          "sv": "Stadsstyrelsen bordlade ärendet till mötet den 12 februari 2026."
+        },
+        "sha": "6e3bc7031eedd8fbaf1293b8970ae2c5019b282e5a0efe848ca8db7f8217a405"
+      },
+      "15": {
+        "brief": {
+          "en": "The City Board gave a statement to the Ministry of Economic Affairs and Employment on the amendment of the Act on the Promotion of Immigrant Integration.",
+          "fi": "Kaupunginhallitus antoi lausunnon työ- ja elinkeinoministeriölle kotoutumisen edistämisestä annetun lain muuttamisesta.",
+          "sv": "Stadsstyrelsen gav ett utlåtande till arbets- och näringsministeriet om ändring av lagen om främjande av integration."
+        },
+        "sha": "93e507f411a157bb191b2da0730081798fe6567f198e0d224b0c8e41d17ebeab"
+      },
+      "16": {
+        "brief": {
+          "en": "The City Board tabled the matter.",
+          "fi": "Kaupunginhallitus panti asian pöydälle.",
+          "sv": "Stadsstyrelsen bordlade ärendet."
+        },
+        "sha": "7c18731cf2f62119a3ea6167d1dce49cf497536663812a4fff7e11ef73349642"
+      },
+      "17": {
+        "brief": {
+          "en": "The City Board proposed to the Uusimaa Regional Development Centre that it establish the Varisluodonkarin nature conservation area and approve the area's management and use plan.",
+          "fi": "Kaupunginhallitus esitti Uudenmaan elinvoimakeskukselle, että se perustaa Varisluodonkarin luonnonsuojelualueen ja hyväksyy alueen hoito- ja käyttösuunnitelman.",
+          "sv": "Stadsstyrelsen föreslog för Uudenmaan elinvoimakeskus att den inrättar naturskyddsområdet Varisluodonkarin och godkänner områdets skötsel- och användningsplan."
+        },
+        "sha": "ad1e0be62d5fe364b9f29f0bf9878dd0b2b9231a70ad8228e9bdb8050feccc2f"
+      },
+      "18": {
+        "brief": {
+          "en": "The City Board noted a report on the measures taken following the wish approved by the City Council on 26 March 2025 and sent the report to the proposer of the wish.",
+          "fi": "Kaupunginhallitus merkitsi tiedoksi selvityksen toimenpiteistä, joihin kaupunginvaltuuston 26.3.2025 hyväksymän toivomusponnin johdosta on ryhdytty, ja toimittaa selvityksen ponnen ehdottajalle.",
+          "sv": "Stadsstyrelsen antecknade till kännedom en utredning om de åtgärder som vidtagits till följd av det önskemål som stadsfullmäktige godkände den 26 mars 2025 och sänder utredningen till önskemålets föreslägare."
+        },
+        "sha": "34ccf6f154844e17fde4340726b6cb4b3e1c7b54295fc94c660976c89c486269"
+      },
+      "19": {
+        "brief": {
+          "en": "The City Board tabled the matter.",
+          "fi": "Kaupunginhallitus panti asian pöydälle.",
+          "sv": "Stadsstyrelsen bordlade ärendet."
+        },
+        "sha": "cd6b0fedd6a6a99022324e9d1182a69d3d44dae9c2a2685d20e4367527d720e4"
+      },
+      "2": {
+        "brief": {
+          "en": "The City Board decided unanimously to table the matter.",
+          "fi": "Kaupunginhallitus päätti panna asian pöydälle yksimielisesti.",
+          "sv": "Stadsstyrelsen beslöt enhälligt att bordlägga ärendet."
+        },
+        "sha": "e42b6f9444f92733557bd8e41d28f7d6c77dbf681946469940eef3aa5b436e5a"
+      },
+      "20": {
+        "brief": {
+          "en": "The City Board decided that the decisions made by the City Council on 4 February 2026 will be implemented after the minutes have been reviewed.",
+          "fi": "Kaupunginhallitus päätti, että kaupunginvaltuuston 4.2.2026 tekemät päätökset pannaan täytäntöön pöytäkirjan tarkastamisen jälkeen.",
+          "sv": "Stadsstyrelsen beslutade att stadsfullmäktiges beslut den 4 februari 2026 verkställs efter att protokollet har granskats."
+        },
+        "sha": "6d4f450061525df99f53beaf051f1980b1ff4e12c4d6e9fb48f1b6cfd3d6d35a"
+      },
+      "21": {
+        "brief": {
+          "en": "The City Board decided not to consider matters in which the following authorities made decisions during week 6.",
+          "fi": "Kaupunginhallitus päätti, ettei se ota käsiteltäväkseen asioita, joissa seuraavat viranomaiset ovat tehneet päätöksen viikolla 6.",
+          "sv": "Stadsstyrelsen beslutade att inte ta upp ärenden där följande myndigheter har fattat beslut under vecka 6."
+        },
+        "sha": "ad1404d7eca845246fb14b744662149951a310d13c0049bd453478dad3904b4b"
+      },
+      "3": {
+        "brief": {
+          "en": "The City Board proposed to the City Council that the initiative Kalasataman terveys- ja hyvinvointikeskus be considered concluded.",
+          "fi": "Kaupunginhallitus esitti kaupunginvaltuustolle, että aloite Kalasataman terveys- ja hyvinvointikeskus katsotaan loppuun käsitellyksi.",
+          "sv": "Stadsstyrelsen föreslog för stadsfullmäktige att initiativet Kalasataman terveys- ja hyvinvointikeskus anses vara slutbehandlat."
+        },
+        "sha": "5c40a8d4cb10620cc468b36a6965a4e3bdfc16214a152a33d187f71d6073eded"
+      },
+      "4": {
+        "brief": {
+          "en": "The City Board gave the Ministry of Social Affairs and Health a statement on amendments to the yleistukilaki act, the integration act and the language examination act.",
+          "fi": "Kaupunginhallitus antoi sosiaali- ja terveysministeriölle lausunnon yleistukilain, kotoutumislain ja kielitutkintolain muutoksista.",
+          "sv": "Stadsstyrelsen gav social- och hälsovårdsministeriet ett utlåtande om ändringarna i yleistukilaki, kotoutumislaki och kielitutkintolaki."
+        },
+        "sha": "0a3c34545db5c74c7c31cb6f0c7a1c9b5e58ef8c19fad3c9abd9aa5508300e45"
+      },
+      "5": {
+        "brief": {
+          "en": "The City Board proposed to the City Council that budget item 1 50 01 Toimielinten toimintakustannukset, pormestarin ja kaupunginkanslian käytettäväksi may be exceeded by EUR 160,000 and budget item 2 10 03 Korvaukset ja avustukset by EUR 1,350,000. The proposal also includes new budget items, transfers of appropriations and overrun rights for 2026.",
+          "fi": "Kaupunginhallitus esitti kaupunginvaltuustolle, että talousarviokohtaan 1 50 01 Toimielinten toimintakustannukset, pormestarin ja kaupunginkanslian käytettäväksi saa ylittää 160 000 euroa ja talousarviokohtaan 2 10 03 Korvaukset ja avustukset 1 350 000 euroa. Lisäksi esitetään uusia talousarviokohtia, määrärahojen siirtoja ja ylitysoikeuksia vuodelle 2026.",
+          "sv": "Stadsstyrelsen föreslog för stadsfullmäktige att budgetposten 1 50 01 Toimielinten toimintakustannukset, pormestarin ja kaupunginkanslian käytettäväksi får överskridas med 160 000 euro och budgetposten 2 10 03 Korvaukset ja avustukset med 1 350 000 euro. Dessutom föreslås nya budgetposter, överföringar av anslag och överskottsrättigheter för 2026."
+        },
+        "sha": "12e8186eff7cf99bbb6ecc09493a8755d7490ac2bbb1b8419f2f89ee3f50b84e"
+      },
+      "6": {
+        "brief": {
+          "en": "The City Board proposed to the City Council that Niina Marleena Isomaa be elected as lay judge.",
+          "fi": "Kaupunginhallitus esitti kaupunginvaltuustolle, että Niina Marleena Isomaa valitaan käräjäoikeuden lautamieheksi.",
+          "sv": "Stadsstyrelsen föreslog för stadsfullmäktige att Niina Marleena Isomaa väljs till nämndeman."
+        },
+        "sha": "26f4dbe4bd6d2ae98e29f6cef9ca50f40e091524bd221d848881890c9c1aa7f5"
+      },
+      "7": {
+        "brief": {
+          "en": "The City Board proposed to the City Council that it approve the Puotilanranta detailed plan and detailed plan amendment (no. 12832) in Vartiokylä, Puotila and Marjaniemi. The plan forms new blocks 45586–45591.",
+          "fi": "Kaupunginhallitus esitti kaupunginvaltuustolle, että se hyväksyy Puotilanrannan asemakaavan ja asemakaavan muutoksen (nro 12832) Vartiokylässä, Puotilassa ja Marjaniemessä. Kaavalla muodostuu uusia kortteleita 45586–45591.",
+          "sv": "Stadsstyrelsen föreslog för stadsfullmäktige att den godkänner Puotilanranta-områdets detaljplan och detaljplanändring (nr 12832) i Vartiokylä, Puotila och Marjaniemi. Med planen bildas nya kvarter 45586–45591."
+        },
+        "sha": "73f20ee0a609fcede5992d5e3f28f92a3eb10188d9869f87ca237d36bc4a858e"
+      },
+      "8": {
+        "brief": {
+          "en": "The City Board proposed to the City Council that it approve the detailed plan amendment for Yliskylä service blocks in Laajasalo (no. 12964). The amendment concerns plot 6 in block 49023, plot 1 in block 49026, plot 3 in block 49027 as well as park and parking areas.",
+          "fi": "Kaupunginhallitus esitti kaupunginvaltuustolle, että se hyväksyy Laajasalon Yliskylän palvelukortteleiden asemakaavan muutoksen (nro 12964). Muutos koskee korttelin 49023 tonttia 6, korttelin 49026 tonttia 1, korttelin 49027 tonttia 3 sekä puisto- ja pysäköintialueita.",
+          "sv": "Stadsstyrelsen föreslog för stadsfullmäktige att den godkänner detaljplanändringen för Yliskylä-servicekvarteren i Laajasalo (nr 12964). Ändringen gäller tomt 6 i kvarter 49023, tomt 1 i kvarter 49026, tomt 3 i kvarter 49027 samt park- och parkeringsområden."
+        },
+        "sha": "6ed92324815a680fad9f0c7c51a4bea87db6a9631ba52a7ae02479e465f92027"
+      },
+      "9": {
+        "brief": {
+          "en": "The City Board reserved planned plots 30112/9 and 30112/10 in Munkkivuori for Munkki Holding Oy for planning of a commercial and residential project until 31.12.2027. It also proposed to the City Council that the leasing and sales principles for the plots be confirmed.",
+          "fi": "Kaupunginhallitus varasi Munkki Holding Oy:lle Munkkivuoresta suunnitellut tontit 30112/9 ja 30112/10 liike- ja asuntohankkeen suunnittelua varten 31.12.2027 saakka. Se esitti myös kaupunginvaltuustolle, että tonttien vuokraus- ja myyntiperiaatteet vahvistetaan.",
+          "sv": "Stadsstyrelsen reserverade för Munkki Holding Oy planerade tomter 30112/9 och 30112/10 i Munkkivuori för planering av ett affärs- och bostadsprojekt till 31.12.2027. Den föreslog också för stadsfullmäktige att tomternas uthyrnings- och försäljningsprinciper fastställs."
+        },
+        "sha": "75d00f77c02920b609bccacc7b2b86245d4eb2c4e08d660d20b8c3158b2b7ae9"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 5,
+    "stage": "minutes",
+    "summary": {
+      "en": "The City Board met on 2026-02-09. It decided to table the Green City Council group's initiative on responding to the crisis caused by Alfa-PVP and strengthening substance abuse services. It proposed to the City Council that the initiative on the temporary transfer of services at Kalasatama Health and Wellbeing Centre be considered concluded. It gave statements to the Ministry of Social Affairs and Health and the Ministry of Economic Affairs and Employment on laws. It proposed to the Council budget overruns of EUR 160,000 for the bodies' operating costs and EUR 1,350,000 for compensations and grants. It proposed a person as lay judge of the district court. It proposed to the Council approval of the Puotilanranta local plan (no. 12832) and the Laajasalo Yliskylä service blocks local plan amendment (no. 12964). It reserved plots 30112/9 and 30112/10 in Munkkivuori for Munkki Holding Oy until 31.12.2027. It appointed Pia Ojavuo as Financing Director with a six-month probation period and approved the equality and non-discrimination plan 2026–2029. Other matters were tabled or noted.",
+      "fi": "Kaupunginhallitus kokoontui 2026-02-09. Se päätti panna pöydälle Vihreän valtuustoryhmän aloitteen Alfa-PVP:n aiheuttamaan kriisiin vastaamisesta ja päihdepalveluiden vahvistamisesta. Hallitus esitti kaupunginvaltuustolle, että aloite Kalasataman terveys- ja hyvinvointikeskuksen palvelujen tilapäisestä siirtämisestä katsotaan loppuun käsitellyksi. Se antoi lausunnot sosiaali- ja terveysministeriölle sekä työ- ja elinkeinoministeriölle laeista. Hallitus esitti valtuustolle talousarvioylityksiä: 160 000 euroa toimielinten toimintakustannuksiin ja 1 350 000 euroa korvauksiin ja avustuksiin. Se esitti henkilöä käräjäoikeuden lautamieheksi. Hallitus esitti valtuustolle Puotilanrannan asemakaavan (nro 12832) ja Laajasalon Yliskylän palvelukortteleiden asemakaavan muutoksen (nro 12964) hyväksymistä. Se varasi Munkki Holding Oy:lle Munkkivuoren tontit 30112/9 ja 30112/10 31.12.2027 asti. Hallitus otti Pia Ojavuon rahoitusjohtajan virkaan 6 kuukauden koeajalla ja hyväksyi tasa-arvo- ja yhdenvertaisuussuunnitelman 2026–2029. Muita asioita pantiin pöydälle tai merkittiin tiedoksi.",
+      "sv": "Stadsstyrelsen sammanträdde 2026-02-09. Den beslöt att bordlägga Gröna fullmäktigegruppens initiativ om att svara på krisen orsakad av Alfa-PVP och stärka missbrukarvården. Styrelsen föreslog för stadsfullmäktige att initiativet om tillfällig flyttning av tjänster vid Kalasatamas hälso- och välfärdscentrum anses slutbehandlat. Den gav utlåtanden till social- och hälsovårdsministeriet och arbets- och näringsministeriet om lagar. Styrelsen föreslog för fullmäktige budgetöverskridanden: 160 000 euro till funktionernas driftskostnader och 1 350 000 euro till ersättningar och understöd. Den föreslog en person som nämndeman i tingsrätten. Styrelsen föreslog för fullmäktige godkännande av detaljplanen för Puotilanranta (nr 12832) och detaljplanändringen för Laajasalo Yliskyläs servicekvarter (nr 12964). Den reserverade tomterna 30112/9 och 30112/10 i Munkkivuori för Munkki Holding Oy till 31.12.2027. Styrelsen anställde Pia Ojavuo som finansdirektör med sex månaders provanställning och godkände jämställdhets- och icke-diskrimineringsplanen 2026–2029. Andra ärenden bordlades eller antecknades till kännedom."
     }
   },
   "helsinki/kaupunginhallitus/2026-02-12": {
@@ -13456,6 +13938,236 @@
       "sv": "Helsingfors stadsstyrelse sammanträddes 30.11.2026. Styrelsen beslutade ge utlåtanden till Social- och hälsovårdsministeriet om skydd av barn och unga för skador från sociala medier samt till Miljöministeriet om översyn av riksomfattande mål för markanvändning. Styrelsen godkände Helsinki Partners Oy:s ägarstrategiuppdatering och Kauniimpi Helsinki -programmet 2026–2029. Styrelsen beslutade att flera fullmäktigeinitiativ anses slutbehandlade och att inte ta upp myndighetsbeslut från perioden 23.11.–29.11.2026. Styrelsen föreslog för stadsfullmäktige bland annat att utvärderingsberättelsen antecknas till kännedom, att förvaltningsstadgan ändras, att två detaljplaner godkänns, att renoverings- och tilläggsbyggnadsplanen för Sophie Mannerheimin pääkoulu godkänns, att genomförandeavtalet för trafikplatsen Lahdenväylä och Ilmasilta godkänns samt att tomterna säljs i Hakaniemenranta. Styrelsen utsåg Urban Partners Oy till vinnare i prisutmaningen."
     }
   },
+  "helsinki/kaupunginvaltuusto/2026-02-04": {
+    "highlights": {
+      "en": [
+        "Maaret Castrén was elected deputy member of the City Board and the City Board’s Enterprise Committee for the remaining term of office.",
+        "The detailed plan amendment for plots 15 and 16 in block 20 in Kruununhagen (No. 12855) was approved.",
+        "The renovation and extension project for the Meri-Rastila multipurpose building was approved; maximum price EUR 45,630,000.",
+        "The vote rejected the proposal to return the Satamatunneli motion to the City Board for new preparation."
+      ],
+      "fi": [
+        "Maaret Castrén valittiin kaupunginhallituksen varajäseneksi ja kaupunginhallituksen elinkeinojaoston varajäseneksi jäljellä olevaksi toimikaudeksi.",
+        "Kruununhaan korttelin 20 tonttien 15 ja 16 asemakaavan muutos (nro 12855) hyväksyttiin.",
+        "Meri-Rastilan monitoimitalon perusparannus- ja laajennushanke hyväksyttiin; enimmäishinta 45 630 000 euroa.",
+        "Äänestyksessä hylättiin ehdotus palauttaa satamatunnelialoite kaupunginhallitukselle uudelleen valmisteltavaksi."
+      ],
+      "sv": [
+        "Maaret Castrén valdes till vice ledamot i stadsstyrelsen och stadsstyrelsens näringsutskott för återstående mandatperiod.",
+        "Detaljplanändringen för tomterna 15 och 16 i kvarter 20 i Kruununhagen (nr 12855) godkändes.",
+        "Grundreparations- och tillbyggnadsprojektet för Meri-Rastilas flerändamålshus godkändes; högsta priset 45 630 000 euro.",
+        "I omröstningen avslogs förslaget att återremittera satamatunnelialoitet till stadsstyrelsen för ny beredning."
+      ]
+    },
+    "input_sha256": "3cc1f2eca9dde34a043037928ba7899b623ef6d0e73f64b70ecf859242c95f32",
+    "items": {
+      "10": {
+        "brief": {
+          "en": "The City Council considered the initiative concluded.",
+          "fi": "Kaupunginvaltuusto katsoi aloitteen loppuun käsitellyksi.",
+          "sv": "Stadsfullmäktige ansåg initiativet slutbehandlat."
+        },
+        "sha": "2e8ce46d33b7c61f61c5ffd8229bf1e7a521241c1f725a806594123f00a0165f"
+      },
+      "11": {
+        "brief": {
+          "en": "The City Council considered the initiative concluded and approved a recommendation that the city's ownership policy guidelines for buildings and premises be clarified so that they also enable small-scale and early-stage business activities.",
+          "fi": "Kaupunginvaltuusto katsoi aloitteen loppuun käsitellyksi ja hyväksyi toivomusponnen, jonka mukaan kaupungin omistajapoliittisia linjauksia rakennuksista ja tiloista selvennetään siten, että ne mahdollistavat myös pienimuotoisen ja alkuvaiheen yritystoiminnan.",
+          "sv": "Stadsfullmäktige ansåg initiativet slutbehandlat och godkände ett önskemål om att stadens ägarpolitiska riktlinjer för byggnader och lokaler tydliggörs så att de även möjliggör småskalig och nystartad företagsverksamhet."
+        },
+        "sha": "24fd5421c8108c8790b9542d96bd1b531a71833bbeaccbeccea75523cc365c42",
+        "votes": {
+          "1": {
+            "en": "The vote concerned the recommendation; 69 voted in favour, none against, and 11 votes were blank, so the recommendation was approved.",
+            "fi": "Äänestettiin toivomusponnesta; hyväksyntää kannatti 69 jäsentä, vastustusta ei kukaan, 11 ääntä oli tyhjiä, joten toivomusponni hyväksyttiin.",
+            "sv": "Omröstning gällde önskemålet; 69 röstade för, ingen röstade emot och 11 röster var blanka, så önskemålet godkändes."
+          }
+        }
+      },
+      "12": {
+        "brief": {
+          "en": "The City Council considered the initiative concluded and approved a recommendation that Helsinki should seek to influence HSL so that students and other discount groups are offered discounts on all ticket types, including single tickets.",
+          "fi": "Kaupunginvaltuusto katsoi aloitteen loppuun käsitellyksi ja hyväksyi toivomusponnen, jonka mukaan Helsinkiä esitetään vaikuttamaan HSL:ään siten, että opiskelijoille ja muille alennusryhmille tarjotaan alennuksia kaikkiin lipputyyppeihin, myös kertalippuihin.",
+          "sv": "Stadsfullmäktige ansåg initiativet slutbehandlat och godkände ett önskemål om att Helsinki ska verka för att HSL ger studenter och andra rabattgrupper rabatter på alla slags biljetter, även enkelbiljetter."
+        },
+        "sha": "644888451ef29f169a66e00c485daf8919998b1124eae6615d2feeb855b37448",
+        "votes": {
+          "1": {
+            "en": "The vote concerned the recommendation; 53 voted in favour, 5 against, and 27 votes were blank, so the recommendation was approved.",
+            "fi": "Äänestettiin toivomusponnesta; hyväksyntää kannatti 53 jäsentä ja vastustusta 5, 27 ääntä oli tyhjiä, joten toivomusponni hyväksyttiin.",
+            "sv": "Omröstning gällde önskemålet; 53 röstade för, 5 emot och 27 röster var blanka, så önskemålet godkändes."
+          }
+        }
+      },
+      "13": {
+        "brief": {
+          "en": "The City Council considered the initiative finally handled. The initiative proposed that Villa Novilla be rented out at cost price against operating costs or sold for a nominal price.",
+          "fi": "Kaupunginvaltuusto katsoi aloitteen loppuun käsitellyksi. Aloitteessa esitettiin, että Villa Novilla vuokrataan omakustannushintaan käyttökuluja vastaan tai myydään nimelliseen hintaan.",
+          "sv": "Stadsfullmäktige ansåg att initiativet var slutbehandlat. I initiativet föreslogs att Villa Novilla hyrs ut till självkostnadspris mot användningskostnader eller säljs till en symbolisk summa."
+        },
+        "sha": "bee947b55dd29a17ed64d80c0351f574390ab41777bbfd8b5097ec79728d4b3f"
+      },
+      "14": {
+        "brief": {
+          "en": "The City Council considered the initiative finally handled and approved a wish motion calling for an investigation into the possibility of introducing mandatory parking areas for shared e-scooters, bicycles and other similar electric vehicles in the micro-mobility licence across the whole city.",
+          "fi": "Kaupunginvaltuusto katsoi aloitteen loppuun käsitellyksi ja hyväksyi toivomusponnen, jonka mukaan mahdollisuutta pakollisten pysäköintialueiden käyttöönotolle yhteiskäyttöisille sähköpotkulautoille, polkupyörille ja muille vastaaville sähköisille liikkumisvälineille mikroliikenneluvassa selvitetään koko kaupungissa.",
+          "sv": "Stadsfullmäktige ansåg att initiativet var slutbehandlat och godkände en önskelmotion om att möjligheten till obligatoriska parkeringsområden för delade elsparkcyklar, cyklar och andra motsvarande elektriska fordon i mikromobilitetstillståndet utreds i hela staden."
+        },
+        "sha": "bc74e798af042e17f937dd68609c72c49b522aa9d7df5398deb4278a81b6bbea"
+      },
+      "15": {
+        "brief": {
+          "en": "The City Council considered the Left Alliance council group's group initiative finally handled. The initiative contained a total of 10 measure proposals to improve the employment situation.",
+          "fi": "Kaupunginvaltuusto katsoi Vasemmistoliiton valtuustoryhmän ryhmäaloitteen loppuun käsitellyksi. Aloitteessa esitettiin yhteensä 10 toimenpide-ehdotusta työllisyystilanteen parantamiseksi.",
+          "sv": "Stadsfullmäktige ansåg att Vänsterförbundets fullmäktigegrupps gruppinitiativ var slutbehandlat. Initiativet innehöll sammanlagt 10 åtgärdsförslag för att förbättra sysselsättningsläget."
+        },
+        "sha": "b32e39bdbeee7a9b3831b57ac03f20ae7b19b7518d970a87e441eebddb83fffa"
+      },
+      "16": {
+        "brief": {
+          "en": "The City Council tabled the initiative. The initiative proposed measures to solve mass unemployment.",
+          "fi": "Kaupunginvaltuusto pani aloitteen pöydälle. Aloitteessa esitettiin toimia suurtyöttömyyden ratkomiseksi.",
+          "sv": "Stadsfullmäktige bordlade initiativet. I initiativet föreslogs åtgärder för att lösa massarbetslösheten."
+        },
+        "sha": "5b68bdd26bcf741340755266bcc7d3edf87656492c53c142a2ad00c1c39912cf"
+      },
+      "17": {
+        "brief": {
+          "en": "The City Council tabled the initiative. The initiative proposed updating the Carbon-neutral Helsinki programme so that the programme gets its own section for consumption-based emission calculations and measures to achieve them.",
+          "fi": "Kaupunginvaltuusto pani aloitteen pöydälle. Aloitteessa esitettiin Hiilineutraali Helsinki -ohjelman päivittämistä siten, että ohjelmaan luodaan oma osionsa kulutuksen päästöjen laskelmille ja toimenpiteille.",
+          "sv": "Stadsfullmäktige bordlade initiativet. I initiativet föreslogs att programmet Kolneutrala Helsingfors uppdateras så att programmet får en egen sektion för beräkningar av konsumtionsbaserade utsläpp och åtgärder för att uppnå dem."
+        },
+        "sha": "66b6d7145cf2b8e137f6f71c9d5f9018ee7e1556e27972272626e0b6fe256812"
+      },
+      "18": {
+        "brief": {
+          "en": "The City Council tabled the initiative. The initiative proposed that Helsinki's meat and dairy purchases be halved by 2030 and replaced with plant-based alternatives.",
+          "fi": "Kaupunginvaltuusto pani aloitteen pöydälle. Aloitteessa esitettiin, että Helsingin liha- ja maitohankinnat puolitetaan vuoteen 2030 mennessä ja korvataan kasvipohjaisilla vaihtoehdoilla.",
+          "sv": "Stadsfullmäktige bordlade initiativet. I initiativet föreslogs att Helsingfors inköp av kött och mejeriprodukter halveras till 2030 och ersätts med växtbaserade alternativ."
+        },
+        "sha": "2a2f405862b81ba4ec7cb15acf64a6e939a2f321ddbd2e7c30c9dba228b5f531"
+      },
+      "19": {
+        "brief": {
+          "en": "At the meeting, 11 councillors' initiatives and one budget initiative were left.",
+          "fi": "Kokouksessa jätettiin 11 valtuutettujen aloitetta ja yksi talousarvioaloite.",
+          "sv": "Vid mötet lämnades 11 fullmäktigeledamöters initiativ och ett budgetinitiativ kvar."
+        },
+        "sha": "61905484d60420527bc99b121bce1a770cdb44038ec6c3d1ff89fc8569a8f63e"
+      },
+      "3": {
+        "brief": {
+          "en": "The City Council held a question hour. The questions concerned street winter maintenance and the safety of service homes.",
+          "fi": "Kaupunginvaltuusto järjesti kyselytunnin. Kysymykset koskivat katujen talvikunnossapitoa ja palvelutalojen turvallisuutta.",
+          "sv": "Stadsfullmäktige ordnade en frågetimme. Frågorna gällde gatuarnas vinterunderhåll och serviceboendens säkerhet."
+        },
+        "sha": "61394dc2f2110a7d07c960d5162259e7ebe8e2dbbb5dc7a3bef1d7c393164f31"
+      },
+      "4": {
+        "brief": {
+          "en": "The City Council granted leave from the positions of deputy member of the City Board and deputy member of the City Board's Economic Affairs Committee. It elected Maaret Castrén as deputy member of the City Board (the mayor's personal deputy) and as deputy member of the City Board's Economic Affairs Committee for the remainder of the City Board's term of office.",
+          "fi": "Kaupunginvaltuusto myönsi eron kaupunginhallituksen varajäsenen ja kaupunginhallituksen elinkeinojaoston varajäsenen luottamustoimista. Se valitsi Maaret Castrénin kaupunginhallituksen varajäseneksi (pormestarin henkilökohtainen varajäsen) sekä kaupunginhallituksen elinkeinojaoston varajäseneksi kaupunginhallituksen jäljellä olevaksi toimikaudeksi. Valtuusto tarkasti pöytäkirjan tämän asian osalta heti.",
+          "sv": "Stadsfullmäktige beviljade avsked från uppdragen som suppleant i stadsstyrelsen och suppleant i stadsstyrelsens näringsutskott. Det valde Maaret Castrén till suppleant i stadsstyrelsen (borgmästares personliga suppleant) samt till suppleant i stadsstyrelsens näringsutskott för återstående del av stadsstyrelsens mandatperiod. Fullmäktige granskade protokollet för detta ärende omedelbart."
+        },
+        "sha": "605c2de9a2793b0ff6bd0be6e0189f9e7a41707fb35d52545e0cc2f0a1d270bf"
+      },
+      "5": {
+        "brief": {
+          "en": "The City Council approved the amendment to the detailed plan for block 20, lots 15 and 16 in Kruununhaka according to drawing number 12855 dated 29.10.2024. The amendment enables new residential construction along Maurinkatu and in the block's inner courtyard.",
+          "fi": "Kaupunginvaltuusto hyväksyi Kruununhaan korttelin 20 tonttien 15 ja 16 asemakaavan muutoksen piirustuksen numero 12855 mukaisena. Muutos mahdollistaa uutta asuinrakentamista Maurinkadun varrella ja korttelin sisäpihalla.",
+          "sv": "Stadsfullmäktige godkände ändringen av detaljplanen för kvarter 20 tomterna 15 och 16 i Kråghagen enligt ritning nummer 12855 daterad 29.10.2024. Ändringen möjliggör ny bostadsbebyggelse längs Maurinkatu och på kvarterets innergård."
+        },
+        "sha": "09f5265165c2e2e690ea3d87b926a7b5c53fa7028ef35d1225e225c5e15fa019"
+      },
+      "6": {
+        "brief": {
+          "en": "The City Council approved the project plan for the renovation and extension of the multipurpose building in Meri-Rastila at Jaluspolku 3. The project size is approximately 9,137 brm² and the maximum price is EUR 45,630,000 excluding VAT at the August 2025 cost level. The Council also approved five motions.",
+          "fi": "Kaupunginvaltuusto hyväksyi Meri-Rastilan monitoimitalon perusparannus- ja laajennushankkeen hankesuunnitelman osoitteessa Jaluspolku 3. Hankkeen laajuus on noin 9 137 brm² ja enimmäishinta 45 630 000 euroa elokuun 2025 kustannustasossa. Valtuusto hyväksyi myös viisi toivomusponttia.",
+          "sv": "Stadsfullmäktige godkände hankesplanen för renovering och tillbyggnad av flerändamålshuset i Meri-Rastila på adressen Jaluspolku 3. Projektets omfattning är cirka 9 137 brm² och högsta priset är 45 630 000 euro exklusive moms i augusti 2025 års kostnadsnivå. Fullmäktige godkände också fem motionsförslag."
+        },
+        "sha": "528db29dfca79d8459040373195264962035ebe99672914d9a1d575e9e1c3dd2",
+        "votes": {
+          "1": {
+            "en": "The vote concerned the first motion proposed by Antti Vuorela; yes meant support and no meant opposition, and the proposal won 81–0.",
+            "fi": "Äänestettiin valtuutettu Antti Vuorelan ehdottamasta ensimmäisestä toivomusponnesta. Jaa tarkoitti kannatusta ja Ei vastustusta; ehdotus voitti äänin 81–0.",
+            "sv": "Omröstningen gällde den första motionen som Antti Vuorela föreslagit; ja betydde stöd och nej motstånd, och förslaget vann med 81–0 röster."
+          },
+          "2": {
+            "en": "The vote concerned the second motion proposed by Antti Vuorela; yes meant support and no meant opposition, and the proposal won 82–0.",
+            "fi": "Äänestettiin valtuutettu Antti Vuorelan ehdottamasta toisesta toivomusponnesta. Jaa tarkoitti kannatusta ja Ei vastustusta; ehdotus voitti äänin 82–0.",
+            "sv": "Omröstningen gällde den andra motionen som Antti Vuorela föreslagit; ja betydde stöd och nej motstånd, och förslaget vann med 82–0 röster."
+          },
+          "3": {
+            "en": "The vote concerned the first motion proposed by Outi Alanko-Kahiluoto; yes meant support and no meant opposition, and the proposal won 76–0.",
+            "fi": "Äänestettiin valtuutettu Outi Alanko-Kahiluodon ehdottamasta ensimmäisestä toivomusponnesta. Jaa tarkoitti kannatusta ja Ei vastustusta; ehdotus voitti äänin 76–0.",
+            "sv": "Omröstningen gällde den första motionen som Outi Alanko-Kahiluoto föreslagit; ja betydde stöd och nej motstånd, och förslaget vann med 76–0 röster."
+          },
+          "4": {
+            "en": "The vote concerned the second motion proposed by Outi Alanko-Kahiluoto; yes meant support and no meant opposition, and the proposal won 68–0.",
+            "fi": "Äänestettiin valtuutettu Outi Alanko-Kahiluodon ehdottamasta toisesta toivomusponnesta. Jaa tarkoitti kannatusta ja Ei vastustusta; ehdotus voitti äänin 68–0.",
+            "sv": "Omröstningen gällde den andra motionen som Outi Alanko-Kahiluoto föreslagit; ja betydde stöd och nej motstånd, och förslaget vann med 68–0 röster."
+          },
+          "5": {
+            "en": "The vote concerned the motion proposed by Maija Karhunen; yes meant support and no meant opposition, and the proposal won 75–0.",
+            "fi": "Äänestettiin valtuutettu Maija Karhusen ehdottamasta toivomusponnesta. Jaa tarkoitti kannatusta ja Ei vastustusta; ehdotus voitti äänin 75–0.",
+            "sv": "Omröstningen gällde den motion som Maija Karhunen föreslagit; ja betydde stöd och nej motstånd, och förslaget vann med 75–0 röster."
+          }
+        }
+      },
+      "7": {
+        "brief": {
+          "en": "The City Council considered the matter concluded and approved two motions.",
+          "fi": "Kaupunginvaltuusto katsoi aloitteen loppuun käsitellyksi ja hyväksyi kaksi toivomusponttia.",
+          "sv": "Stadsfullmäktige ansåg motionen vara slutbehandlad och godkände två motionsförslag."
+        },
+        "sha": "7c5f79a68ce10d919e9e3df99278174de8b0041030a1e8a4ce65d168922c5e06",
+        "votes": {
+          "1": {
+            "en": "The vote concerned the motion proposed by Outi Alanko-Kahiluoto; yes meant support and no meant opposition, and the proposal won 64–0.",
+            "fi": "Äänestettiin valtuutettu Outi Alanko-Kahiluodon ehdottamasta toivomusponnesta. Jaa tarkoitti kannatusta ja Ei vastustusta; ehdotus voitti äänin 64–0.",
+            "sv": "Omröstningen gällde den motion som Outi Alanko-Kahiluoto föreslagit; ja betydde stöd och nej motstånd, och förslaget vann med 64–0 röster."
+          },
+          "2": {
+            "en": "The vote concerned the motion proposed by Pirjo Lonka; yes meant support and no meant opposition, and the proposal won 63–1.",
+            "fi": "Äänestettiin valtuutettu Pirjo Lonkan ehdottamasta toivomusponnesta. Jaa tarkoitti kannatusta ja Ei vastustusta; ehdotus voitti äänin 63–1.",
+            "sv": "Omröstningen gällde den motion som Pirjo Lonka föreslagit; ja betydde stöd och nej motstånd, och förslaget vann med 63–1 röster."
+          }
+        }
+      },
+      "8": {
+        "brief": {
+          "en": "The City Council considered the initiative concluded. According to the city, residents' access to information and guidance can be strengthened through communication, and suitable methods will be examined in the preparation of the next budget proposal.",
+          "fi": "Kaupunginvaltuusto katsoi aloitteen loppuun käsitellyksi. Kaupungin mukaan asukkaiden tiedonsaantia ja neuvontaa voidaan vahvistaa viestinnän keinoin, ja menetelmiä selvitetään seuraavan talousarvioesityksen valmistelussa.",
+          "sv": "Stadsfullmäktige ansåg initiativet slutbehandlat. Enligt staden kan invånarnas tillgång till information och vägledning stärkas genom kommunikation, och lämpliga metoder utreds i beredningen av nästa budgetförslag."
+        },
+        "sha": "bfa95f588cc7f541fc8e7b856ea197a8e14ef7bba976b1fb0da93765c42707a7"
+      },
+      "9": {
+        "brief": {
+          "en": "The City Council continued consideration of the initiative on the harbour tunnel in Jätkäsaari. A proposal to return the matter to the City Board for new preparation lost the vote.",
+          "fi": "Kaupunginvaltuusto jatkoi satamatunnelialoitteen käsittelyä. Ehdotus palauttaa asia kaupunginhallitukselle uudelleen valmisteltavaksi hävisi äänestyksessä.",
+          "sv": "Stadsfullmäktige fortsatte handläggningen av initiativet om satatunneln i Jätkäsaari. Ett förslag att återremittera ärendet till stadsstyrelsen för ny beredning förlorade omröstningen."
+        },
+        "sha": "c455b73125850274c0fc4a4c3e2dd1989e199d94ce3e46656221b6ea51af1101",
+        "votes": {
+          "1": {
+            "en": "The vote concerned a proposal to return the matter to the City Board for new preparation; 44 voted for continued consideration and 40 for return, one vote was blank, so consideration continued.",
+            "fi": "Äänestettiin ehdotuksesta palauttaa asia kaupunginhallitukselle uudelleen valmisteltavaksi; jatkamista kannatti 44 ja palautusta 40, yksi ääni oli tyhjä, joten käsittelyä jatkettiin.",
+            "sv": "Omröstning gällde ett förslag att återremittera ärendet till stadsstyrelsen för ny beredning; 44 röstade för fortsatt handläggning och 40 för återremiss, en röst var blank, så handläggningen fortsattes."
+          }
+        }
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 5,
+    "stage": "minutes",
+    "summary": {
+      "en": "Helsinki City Council met on 4 February 2026. The meeting included a question hour with questions about winter street maintenance and safety in service homes. The Council granted leave from the positions of deputy member of the City Board and deputy member of the City Board’s Enterprise Committee, and elected Maaret Castrén as deputy member in both bodies for the City Board’s remaining term of office. The minutes were checked immediately in this part.\n\nThe Council approved the detailed plan amendment for plots 15 and 16 in block 20 in Kruununhagen according to drawing number 12855. It also approved the project plan for the renovation and extension of the Meri-Rastila multipurpose building at Jaluspolku 3. The project size is approximately 9,137 brm² and the maximum price is EUR 45,630,000 at the August 2025 cost level.\n\nIn addition, the Council considered several motions concluded, approved related wishes, and tabled three motions. The Council continued processing the Satamatunneli motion by rejecting in a vote the proposal to return the matter to the City Board for new preparation: yes meant return and no meant rejection, and the no side won. During the meeting, 11 councillor motions and one budget motion were submitted.",
+      "fi": "Helsingin kaupunginvaltuusto kokoontui 4. helmikuuta 2026. Kokouksessa järjestettiin kyselytunti, jonka kysymykset koskivat katujen talvikunnossapitoa ja palvelutalojen turvallisuutta. Valtuusto myönsi eron kaupunginhallituksen varajäsenen ja kaupunginhallituksen elinkeinojaoston varajäsenen luottamustoimista ja valitsi Maaret Castrénin molempiin varajäsenyksiin kaupunginhallituksen jäljellä olevaksi toimikaudeksi. Pöytäkirja tarkastettiin tämän asian osalta heti.\n\nValtuusto hyväksyi Kruununhaan korttelin 20 tonttien 15 ja 16 asemakaavan muutoksen piirustuksen numero 12855 mukaisena. Se hyväksyi myös Meri-Rastilan monitoimitalon perusparannus- ja laajennushankkeen hankesuunnitelman osoitteessa Jaluspolku 3. Hankkeen laajuus on noin 9 137 brm² ja enimmäishinta 45 630 000 euroa elokuun 2025 kustannustasossa.\n\nLisäksi valtuusto katsoi useita aloitteita loppuun käsitellyiksi, hyväksyi niihin liittyviä toivomuspanteja ja pani kolme aloitetta pöydälle. Valtuusto jatkoi satamatunnelialoitteen käsittelyä hylkäämällä äänestyksessä ehdotuksen palauttaa asia kaupunginhallitukselle uudelleen valmisteltavaksi: jaa tarkoitti palautusta ja ei sen hylkäämistä, ja ei-äänet voittivat. Kokouksessa jätettiin 11 valtuutettujen aloitetta ja yksi talousarvioaloite.",
+      "sv": "Helsingfors stadsfullmäktige sammanträdde den 4 februari 2026. Under mötet hölls en frågestund vars frågor gällde vinterunderhåll av gator och säkerhet i serviceboenden. Fullmäktige beviljade avsked från förtroendeuppdragen som vice ledamot i stadsstyrelsen och vice ledamot i stadsstyrelsens näringsutskott samt valde Maaret Castrén till vice ledamot i båda organen för stadsstyrelsens återstående mandatperiod. Protokollet justerades omedelbart i denna del.\n\nFullmäktige godkände ändringen av detaljplanen för tomterna 15 och 16 i kvarter 20 i Kruununhagen enligt ritning nummer 12855. Det godkände också projektplanen för grundreparation och tillbyggnad av Meri-Rastilas flerändamålshus på Jaluspolku 3. Projektets omfattning är cirka 9 137 brm² och högsta priset 45 630 000 euro i augusti 2025 års kostnadsnivå.\n\nDessutom ansåg fullmäktige flera motioner slutbehandlade, godkände tillhörande önskemål och bordlade tre motioner. Fullmäktige fortsatte behandlingen av satamatunnelialoitet genom att i omröstning avslå förslaget att återremittera ärendet till stadsstyrelsen för ny beredning: ja betydde återremiss och nej avslag, och nej-sidan vann. Under mötet lämnades 11 ledamotsmotioner och ett budgetmotion."
+    }
+  },
   "helsinki/kaupunginvaltuusto/2026-02-25": {
     "highlights": {
       "en": [
@@ -16504,6 +17216,80 @@
       "sv": "Stadsfullmäktiges möte den 2.12.2026 innehåller förslag om att ordna en frågestund. Stadsfullmäktige antecknar förtroendevaldas och tjänstemäns intresseanmälningar till kännedom. Anmälningarna lämnas till revisionsnämnden, som övervakar dem minst två gånger om året. Förslaget är att Sami Määtä väljs till medlem i utbildningsnämndens finska sektion och Matti Rutanen till suppleant, när Nicholas Walters beviljas avsked. Protokollet granskas omedelbart i denna del. Flera fullmäktigeinitiativ, till exempel om stöd till studier för unga inom barnskyddet, utomhusmotion för alla grundskolor, anonym rekrytering, Olympiastadionin etukenttä, spårvagnarnas färg, fertilitetsbehandlingar och stöd till hemlösa utan missbruk, föreslås avslutas som behandlade. Mötets dagordning innehåller också andra fullmäktigeinitiativ."
     }
   },
+  "helsinki/kaupunkiymparistolautakunnan-rakennusten-ja-yleisten-alueiden-jaosto/2026-02-05": {
+    "highlights": {
+      "en": [
+        "Renovation and extension of Porolahden peruskoulun yläaste proposed for approval, maximum price EUR 28,700,000.",
+        "Dredging and filling contract at Hernesaaren itäranta, area 5, awarded to GRK Suomi Oy, value EUR 7,533,000.",
+        "Framework agreements for architecture and 3D planning signed with 13 consultants (7 + 6).",
+        "Kannelmäki daycare centre maximum price raised by EUR 266,189; Eiranranta 1 pavilion rented as temporary premises for at most EUR 2,070,000."
+      ],
+      "fi": [
+        "Porolahden peruskoulun yläasteen perusparannus ja laajennus esitetään hyväksyttäväksi, enimmäishinta enintään 28 700 000 euroa.",
+        "Hernesaaren itärannan ruoppaus- ja täyttöurakka, alue 5, annetaan GRK Suomi Oy:lle, arvo 7 533 000 euroa.",
+        "Arkkitehti- ja 3D-suunnittelun puitesopimukset tehdään 13 konsultin kanssa (7 + 6).",
+        "Päiväkoti Kannelmäen enimmäishintaa korotetaan 266 189 eurolla; Eiranrannan paviljonkia vuokrataan väistötilaksi enintään 2 070 000 eurolla."
+      ],
+      "sv": [
+        "Renovering och tillbyggnad av Porolahden peruskoulun yläaste föreslås godkännas, högsta pris 28 700 000 euro.",
+        "Muddring- och fyllnadsarbete vid Hernesaaren itäranta, område 5, tilldelas GRK Suomi Oy, värde 7 533 000 euro.",
+        "Ramavtal för arkitekt- och 3D-planering tecknas med 13 konsulter (7 + 6).",
+        "Daghemmet Kannelmäkis högsta pris höjs med 266 189 euro; paviljongen på Eiranranta 1 hyrs som tillfälliga lokaler för högst 2 070 000 euro."
+      ]
+    },
+    "input_sha256": "8f525a8ebdfb35727e5d733fc181dfb6a3160d33537a728f3e5a85add203b946",
+    "items": {
+      "3": {
+        "brief": {
+          "en": "The Section proposed to the City Board that the project plan for the renovation and extension of Porolahden peruskoulun yläaste be approved. The maximum price estimate is EUR 28,700,000 and the area is 6,686 brm².",
+          "fi": "Jaosto esitti kaupunginhallitukselle Porolahden peruskoulun yläasteen perusparannuksen ja laajennuksen hankesuunnitelman hyväksymistä. Hankkeen enimmäishinta on 28 700 000 euroa ja laajuus 6 686 brm².",
+          "sv": "Sektionen föreslog för stadsstyrelsen att godkänna projektplanen för renovering och tillbyggnad av Porolahden peruskoulun yläaste. Högsta prisuppskattning är 28 700 000 euro och ytan 6 686 brm²."
+        },
+        "sha": "cee28b15d4cfe54080cacbc25aec497234d37a66c4264f13d08b84eef385853d"
+      },
+      "4": {
+        "brief": {
+          "en": "The Section accepted GRK Suomi Oy's tender for the dredging and filling contract at Hernesaaren itäranta, area 5. The procurement value is EUR 7,533,000 (VAT 0 %).",
+          "fi": "Jaosto hyväksyi GRK Suomi Oy:n tarjouksen Hernesaaren itärannan ruoppaus- ja täyttöurakkaan, alue 5. Hankinnan arvo on 7 533 000 euroa (alv 0 %).",
+          "sv": "Sektionen godkände GRK Suomi Oy:s anbud för muddring- och fyllnadsarbete vid Hernesaaren itäranta, område 5. Upphandlingens värde är 7 533 000 euro (moms 0 %)."
+        },
+        "sha": "1fb22cef1753f8a1d19d9ea70819014b1e1b17254396a7b661ae8630c3ae2466"
+      },
+      "5": {
+        "brief": {
+          "en": "The Section accepted the most economically advantageous tenders and framework agreements with seven consultants in area 1 and six consultants in area 2.",
+          "fi": "Jaosto hyväksyi kokonaistaloudellisesti edullisimmat tarjoukset ja oikeutti tekemään puitesopimukset seitsemän konsultin kanssa osa-alueella 1 ja kuuden konsultin kanssa osa-alueella 2.",
+          "sv": "Sektionen godkände de ekonomiskt mest fördelaktiga anbuden och ramavtal med sju konsulter inom delområde 1 och sex konsulter inom delområde 2."
+        },
+        "sha": "3aaf176b76c9a60f993bff3aead7f387f1e3399867602bf88882f1794a597548"
+      },
+      "6": {
+        "brief": {
+          "en": "The Section raised the maximum price estimate for Kannelmäki daycare centre by EUR 266,189 to EUR 4,056,189 (VAT 0, August 2023 cost level).",
+          "fi": "Jaosto korotti päiväkoti Kannelmäen hankkeen enimmäishintaa 266 189 eurolla 4 056 189 euroon (alv 0, elokuun 2023 kustannustaso).",
+          "sv": "Sektionen höjde högsta prisuppskattningen för daghemmet Kannelmäki med 266 189 euro till 4 056 189 euro (moms 0, kostnadsnivå augusti 2023)."
+        },
+        "sha": "957a14c8048e592da8d434185767ed7aa2278be35a57ecd98ac219f08e77f385"
+      },
+      "7": {
+        "brief": {
+          "en": "The Section decided to continue renting the Eiranranta 1 pavilion from Parmaco Oy as temporary premises for Katajanokan ala-aste and Eira daycare centre from 1 July 2026 to 31 December 2028 for at most EUR 2,070,000.",
+          "fi": "Jaosto päätti jatkovuokrata Eiranrannan paviljonin Parmaco Oy:ltä Katajanokan ala-asteen ja päiväkodin Eiran väistötilaksi 1.7.2026–31.12.2028 enintään 2 070 000 eurolla.",
+          "sv": "Sektionen beslutade att hyra ut paviljongen på Eiranranta 1 från Parmaco Oy som tillfälliga lokaler för Katajanokan ala-aste och daghemmet Eira 1.7.2026–31.12.2028 för högst 2 070 000 euro."
+        },
+        "sha": "7d4f6b58afea479944d03e1a873347bbc4b8309c3594b5372b29a7f3d022784e"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 5,
+    "stage": "minutes",
+    "summary": {
+      "en": "The Buildings and Public Areas Section of the Urban Environment Committee met on 5.2.2026. The Section proposed to the City Board that the project plan for the renovation and extension of Porolahden peruskoulun yläaste be approved. The maximum price estimate is EUR 28,700,000 and the area is 6,686 brm². The Section selected GRK Suomi Oy for the dredging and filling contract at Hernesaaren itäranta, area 5, at a price of EUR 7,533,000. Framework agreements were approved with seven consultants in area 1 and six in area 2. The maximum price for Kannelmäki daycare centre was raised by EUR 266,189 to EUR 4,056,189. The Eiranranta 1 pavilion is rented as temporary premises for the school and daycare centre from 1 July 2026 to 31 December 2028 for at most EUR 2,070,000.",
+      "fi": "Kaupunkiympäristölautakunnan rakennusten ja yleisten alueiden jaosto kokoontui 5.2.2026. Se esitti kaupunginhallitukselle Porolahden peruskoulun yläasteen perusparannuksen ja laajennuksen hankesuunnitelman hyväksymistä. Hankkeen enimmäishinta on 28 700 000 euroa ja laajuus 6 686 brm². Jaosto valitsi GRK Suomi Oy:n Hernesaaren itärannan ruoppaus- ja täyttöurakkaan alueella 5 hintaan 7 533 000 euroa. Se hyväksyi myös arkkitehti- ja 3D-suunnittelun puitesopimukset seitsemän ja kuuden konsultin kanssa. Päiväkoti Kannelmäen enimmäishintaa korotettiin 266 189 eurolla 4 056 189 euroon. Lisäksi Eiranrannan paviljonkia jatkovuokrataan Parmaco Oy:ltä koulun ja päiväkodin väistötilaksi 1.7.2026–31.12.2028 enintään 2 070 000 eurolla.",
+      "sv": "Stadsmiljönämndens byggnads- och allmänna områden-sektion sammanträdde 5.2.2026. Sektionen föreslog för stadsstyrelsen att godkänna projektplanen för renovering och tillbyggnad av Porolahden peruskoulun yläaste. Högsta prisuppskattning är 28 700 000 euro och ytan 6 686 brm². Sektionen valde GRK Suomi Oy för muddring- och fyllnadsarbete vid Hernesaaren itäranta, område 5, till priset 7 533 000 euro. Ramavtal godkändes med sju konsulter inom delområde 1 och sex inom delområde 2. Högsta priset för daghemmet Kannelmäki höjdes med 266 189 euro till 4 056 189 euro. Paviljongen på Eiranranta 1 hyrs ut som tillfälliga lokaler för skola och daghem 1.7.2026–31.12.2028 för högst 2 070 000 euro."
+    }
+  },
   "helsinki/kaupunkiymparistolautakunnan-rakennusten-ja-yleisten-alueiden-jaosto/2026-03-05": {
     "highlights": {
       "en": [
@@ -17637,6 +18423,266 @@
       "en": "The Urban Environment Committee’s Buildings and Public Areas Section met on 26 November 2026. The Section decided to table item 3, which concerns a council initiative to reduce the load on the Fastholma area by using Vantaa’s snow melting plant. The decision was made unanimously on a member’s proposal. For item 4, the Section decided to raise the maximum price estimate in the project plan for the backup cooling system at Malmi Hospital, building 2, by EUR 280,000 excluding VAT. The new maximum price estimate is EUR 1,200,000 excluding VAT at the November 2026 cost level. The increase is due to tenders and necessary additional work, such as separating the MRI machine’s cooling water line from the new network. Building 2 provides emergency, imaging and laboratory services and internal medicine wards.",
       "fi": "Kaupunginympäristölautakunnan rakennusten ja yleisten alueiden jaosto kokoontui 26.11.2026. Jaosto päätti panna pöydälle asian 3, joka koskee valtuutetun toivomusponnetta Fastholman alueen kuormituksen vähentämisestä Vantaan lumensulatuslaitoksen avulla. Päätös tehtiin yksimielisesti jäsenen ehdotuksesta. Asian 4 jaosto päätti korottaa Malmin sairaalan rakennuksen 2 varajäähdytysjärjestelmän hankesuunnitelman enimmäishintaa 280 000 eurolla. Uusi enimmäishinta on 1 200 000 euroa alvittomana marraskuun 2026 kustannustasossa. Korotus johtuu urakkatarjouksista ja välttämättömistä lisätöistä, kuten MRI-laitteen jäähdytysvesilinjan eriyttämisestä. Sairaalan rakennuksessa 2 on päivystys-, kuvantamis- ja laboratoriopalveluja sekä sisätautien vuodeosastoja.",
       "sv": "Stadsmiljönämndens byggnads- och allmänna områdessektion sammanträdde 26.11.2026. Sektionen beslöt att bordlägga ärende 3, som gäller ett fullmäktigeinitiativ om att minska belastningen på Fastholma genom Vanda snösmältningsanläggning. Beslutet fattades enhälligt på ett medlems förslag. För ärende 4 beslöt sektionen att höja högsta prisuppskattningen i projektplanen för reservkylsystemet i Malms sjukhus, byggnad 2, med 280 000 euro exklusive moms. Den nya högsta prisuppskattningen är 1 200 000 euro exklusive moms vid november 2026 års prisnivå. Höjningen beror på anbud och nödvändiga tilläggsarbeten, till exempel att separera magnetkamerans kylvattenledning från det nya nätet. I byggnad 2 finns jour-, avbildnings- och laboratorietjänster samt internmedicinska vårdavdelningar."
+    }
+  },
+  "helsinki/kaupunkiymparistolautakunta/2026-02-03": {
+    "input_sha256": "03c956e95d3d4197c9336e36ed7bbb04735d170673dfbbd2f461f09db894ea42",
+    "items": {
+      "10": {
+        "brief": {
+          "en": "The Urban Environment Committee approved six street plans along Itäväylä, Itäbaana, Roihuvuorentie and Viilarintie. The Committee emphasized tree preservation and piloting the Miyawaki method for replacement plantings.",
+          "fi": "Kaupunkiympäristölautakunta hyväksyi kuusi katusuunnitelmaa Itäväylän, Itäbaanan, Roihuvuorentien ja Viilarintien varsilla. Lautakunta edellytti puiden säilyttämistä ja miyawaki-menetelmän kokeilua korvaavien istutusten osalta.",
+          "sv": "Stadsmiljönämnden godkände sex gatuplaner längs Itäväylä, Itäbaana, Roihuvuorentie och Viilarintie. Nämnden betonade bevarande av träd och provning av miyawakimetoden för ersättningsplanteringar."
+        },
+        "sha": "babcb438e31daf442da824abe5e37283d4cce036a1beba7968b676a42eb92e0a"
+      },
+      "11": {
+        "brief": {
+          "en": "The Urban Environment Committee approved the street plan for Stansvikin rantakatu (plan drawing no. 32471/1) in Laajasalo and ordered the decision to enter into force before gaining legal force.",
+          "fi": "Kaupunkiympäristölautakunta hyväksyi Stansvikin rantakadun katusuunnitelman (suunnitelmapiirustus nro 32471/1) Laajasalossa ja määräsi päätöksen tulemaan voimaan ennen lainvoimaa.",
+          "sv": "Stadsmiljönämnden godkände gatuplanen för Stansvikin rantakatu (planritning nr 32471/1) i Laajasalo och beslutade att beslutet träder i kraft innan det vinner laga kraft."
+        },
+        "sha": "496ac7c7afc0d1eee352311c47b275a7e9b0c15b21b42d864aa68b8d50e61134"
+      },
+      "12": {
+        "brief": {
+          "en": "The committee approved the park plan for western Stansvikinranta, Huttuvadinpuisto and related VL areas (plan drawing no. VIO 6093/4) in Laajasalo.",
+          "fi": "Lautakunta hyväksyi Stansvikinrannan länsiosan, Huttuvadinpuiston ja liittyvien VL-alueiden puistosuunnitelman (suunnitelmapiirustus nro VIO 6093/4) Laajasalossa.",
+          "sv": "Nämnden godkände parkuplanen för västra Stansvikinranta, Huttuvadinpuisto och motsvarande VL-områden (planritning nr VIO 6093/4) i Laajasalo."
+        },
+        "sha": "651d81dadc162930bff76b73e881acfdac0bd8a364be6b26e27451133a0d4b99"
+      },
+      "13": {
+        "brief": {
+          "en": "The committee gave the City Board an opinion on the floor material of the sports hall at Jätkäsaaren uinti- ja liikuntakeskus. In the opinion, the committee agrees with the Culture and Leisure Committee that parquet flooring is the most suitable floor material.",
+          "fi": "Lautakunta antoi kaupunginhallitukselle lausunnon Jätkäsaaren uinti- ja liikuntakeskuksen palloiluhallin lattiamateriaalista. Lausunnossa lautakunta yhtyi kulttuuri- ja vapaa-aikalautakunnan kantaan, että parkettilattia on soveltuvin lattiamateriaali.",
+          "sv": "Nämnden gav stadsstyrelsen ett utlåtande om golvmaterialet i Jätkäsaaren uinti- ja liikuntakeskuksen bollhall. I utlåtandet instämmer nämnden i kultur- och fritidsnämndens ståndpunkt att parkettgolv är det mest lämpade golvmaterialet."
+        },
+        "sha": "af304a29b98092183e7b5f43f7a7c2200a5662bf0309088ec7a77296172b8e5a"
+      },
+      "14": {
+        "brief": {
+          "en": "The committee approved the arrangements according to traffic plan no. 8005 as planning principles for Eteläesplanadi. It rejected Veli-Pekka Dufva's counter-proposal on compensating parking spaces and approved the presenter's proposal by 9 - 4 votes.",
+          "fi": "Lautakunta hyväksyi liikennesuunnitelman numero 8005 mukaiset järjestelyt Eteläesplanadin liikennejärjestelyjen suunnitteluperiaatteiksi. Se hylkäsi Veli-Pekka Dufvan vastaehdotuksen autopaikkojen kompensoinnista ja hyväksyi esittelijän ehdotuksen äänin 9 - 4.",
+          "sv": "Nämnden godkände arrangemangen enligt trafikplan nr 8005 som planeringsprinciper för Eteläesplanadi. Nämnden avvisade Veli-Pekka Dufvas motförslag om kompensation för parkeringsplatser och godkände föredragandens förslag med rösterna 9 - 4."
+        },
+        "sha": "2c8f376759f8848bc803466cadc599675c20b18af96dccfb6b16944155af076d",
+        "votes": {
+          "1": {
+            "en": "The vote concerned the presenter's proposal and Veli-Pekka Dufva's counter-proposal; yes meant support for the presenter's proposal and no for the counter-proposal, and the presenter's proposal won 9 - 4.",
+            "fi": "Äänestettiin esittelijän ehdotuksesta ja Veli-Pekka Dufvan vastaehdotuksesta; jaa tarkoitti esittelijän ehdotuksen kannattamista ja ei vastaehdotuksen kannattamista, ja esittelijän ehdotus voitti äänin 9 - 4.",
+            "sv": "Röstningen gällde föredragandens förslag och Veli-Pekka Dufvas motförslag; ja betydde stöd för föredragandens förslag och nej stöd för motförslaget, och föredragandens förslag vann med 9 - 4."
+          }
+        }
+      },
+      "15": {
+        "brief": {
+          "en": "The committee decided to table the matter.",
+          "fi": "Lautakunta päätti panna asian pöydälle.",
+          "sv": "Nämnden beslutade att bordlägga ärendet."
+        },
+        "sha": "e123f535b4d08b4bd55d2c4221a2344b6d7b6df1ff0f1736c68e39edf0855600"
+      },
+      "16": {
+        "brief": {
+          "en": "The committee rejected the request for rectification regarding the compensation decision of 18.12.2025 (§ 272) concerning the car damage on Lapinmäentie on 28.4.2025.",
+          "fi": "Lautakunta hylkäsi oikaisuvaatimuksen vahingonkorvauspäätöksestä 18.12.2025 (§ 272) koskien 28.4.2025 Lapinmäentiellä tapahtunutta autovauriota.",
+          "sv": "Nämnden avslog omprövningsbegäran om skadeståndsbeslutet 18.12.2025 (§ 272) angående bilskadan på Lapinmäentie den 28.4.2025."
+        },
+        "sha": "297752dcc36a1a72c1024b0e238788abf8629b9aac955458da37c670d5ac480a"
+      },
+      "17": {
+        "brief": {
+          "en": "The committee decided not to consider the decisions made by officials between 22.1. and 28.1.2026.",
+          "fi": "Lautakunta päätti olla ottamatta käsiteltäväkseen viranhaltijoiden 22.1. - 28.1.2026 tekemiä päätöksiä.",
+          "sv": "Nämnden beslutade att inte ta upp tjänstemännens beslut från 22.1. - 28.1.2026 till behandling."
+        },
+        "sha": "cc06e93edf1ecceaa40db7c9c42abad56a95ab1babed15db686c800ea6653e5c"
+      },
+      "3": {
+        "brief": {
+          "en": "The Urban Environment Committee decided to put detailed plan amendment proposal No. 13016 on public display for 30 days. The amendment concerns block 2012 lot 1 in Kluuvi and street areas above level -11.0.",
+          "fi": "Kaupunkiympäristölautakunta päätti asettaa asemakaavan muutosehdotuksen nro 13016 julkisesti nähtäville 30 päiväksi. Muutos koskee Kluuvin korttelin 2012 tonttia 1 ja katualueita tason -11.0 yläpuolella.",
+          "sv": "Stadsmiljönämnden beslutade att lägga fram detaljplanändringsförslag nr 13016 offentligt i 30 dagar. Ändringen gäller kvarter 2012 tomt 1 i Kluuvi samt gatuområden ovanför nivå -11,0."
+        },
+        "sha": "5605e08eb7a55a0737771699e463ca64b025bf4efb794aebc6bea774f30569b0",
+        "votes": {
+          "1": {
+            "en": "The vote concerned whether to continue processing the matter or return it according to Titta Hiltunen's proposal. Yes meant continued processing and No meant return; continuation won 9–3 (1 blank).",
+            "fi": "Äänestettiin, jatketaanko asian käsittelyä vai palautetaanko se Titta Hiltusen ehdotuksen mukaisesti. Jaa tarkoitti käsittelyn jatkamista ja Ei palautusehdotusta; jatkaminen voitti äänin 9–3 (1 tyhjä).",
+            "sv": "Omröstningen gällde om ärendets handläggning skulle fortsätta eller återremitteras enligt Titta Hiltunens förslag. Ja betydde fortsatt handläggning och Nej återremiss; fortsättningen vann med 9–3 (1 tom röst)."
+          }
+        }
+      },
+      "4": {
+        "brief": {
+          "en": "The Urban Environment Committee approved Helsinki's Littering Prevention Programme 2026–2029 as advisory. The programme was supplemented with requirements to reduce cigarette litter and provide sufficient litter bins.",
+          "fi": "Kaupunkiympäristölautakunta hyväksyi Helsingin Roskaantumisen hillinnän toimenpideohjelman 2026–2029 ohjeellisena noudatettavaksi. Ohjelmaan lisättiin vaatimukset tupakkaroskien vähentämisestä ja riittävistä roska-astioista.",
+          "sv": "Stadsmiljönämnden godkände Helsingfors skräpningsbekämpningsprogram 2026–2029 som vägledande att följa. Programmet kompletterades med krav på minskning av fimpskräp och tillräckligt med skräpkorgar."
+        },
+        "sha": "1e021985659313529bd24da0183019cf9ce65f8e70864bb3bf14b521c368c25a"
+      },
+      "5": {
+        "brief": {
+          "en": "The Urban Environment Committee decided to table the matter unanimously. The matter concerns carpet washing places and the service network plan.",
+          "fi": "Kaupunkiympäristölautakunta päätti panna asian pöydälle yksimielisesti. Asia koskee matonpesupaikkoja ja palveluverkostosuunnitelmaa.",
+          "sv": "Stadsmiljönämnden beslutade bordlägga ärendet enhälligt. Ärendet gäller mattvättplatser och servicenätverksplan."
+        },
+        "sha": "d611a0d4eb46b64d5479a4f21fc29d1b4c99740d9ffd84bf5bb1bac5ef23293e"
+      },
+      "6": {
+        "brief": {
+          "en": "The Urban Environment Committee proposed to the City Board that detailed plan amendment proposal No. 12946 be approved. The amendment concerns lots 13 and 18 in block 29073 in Southern Haaga and street areas.",
+          "fi": "Kaupunkiympäristölautakunta esitti kaupunginhallitukselle asemakaavan muutosehdotuksen nro 12946 hyväksymistä. Muutos koskee Etelä-Haagan korttelin 29073 tontteja 13 ja 18 sekä katualueita.",
+          "sv": "Stadsmiljönämnden föreslog för stadsstyrelsen att detaljplanändringsförslag nr 12946 godkänns. Ändringen gäller kvarter 29073 tomter 13 och 18 i Södra Haaga samt gatuområden."
+        },
+        "sha": "c73dd245e19403fd4c2080a053b1102001e621ef4d4ef3493cdeeb3c83da8e35"
+      },
+      "7": {
+        "brief": {
+          "en": "The Urban Environment Committee proposed to the City Board that detailed plan amendment proposal No. 12994 be approved. The amendment concerns lot 1 in block 38177 and a protected green area in Tattariharju, Malmi.",
+          "fi": "Kaupunkiympäristölautakunta esitti kaupunginhallitukselle asemakaavan muutosehdotuksen nro 12994 hyväksymistä. Muutos koskee Tattariharjun korttelin 38177 tonttia 1 ja suojaviheraluetta.",
+          "sv": "Stadsmiljönämnden föreslog för stadsstyrelsen att detaljplanändringsförslag nr 12994 godkänns. Ändringen gäller kvarter 38177 tomt 1 och skyddat grönområde i Tattarbacka i Malmo."
+        },
+        "sha": "212149b03a9756f4b960d58f2e199465f5f72ac750a15a19be13b88693b67b34"
+      },
+      "8": {
+        "brief": {
+          "en": "The Urban Environment Committee decided to table the matter unanimously. The sales plan concerns ten built properties around Helsinki.",
+          "fi": "Kaupunkiympäristölautakunta päätti panna asian pöydälle yksimielisesti. Myyntisuunnitelma koskee kymmentä rakennettua kohdetta eri puolilla Helsinkiä.",
+          "sv": "Stadsmiljönämnden beslutade bordlägga ärendet enhälligt. Försäljningsplanen omfattar tio byggda fastigheter runt om i Helsingfors."
+        },
+        "sha": "e70ca3fb9479156fc008ae1e658e478e5cf43df006f431e703b89846e33cbd37"
+      },
+      "9": {
+        "brief": {
+          "en": "The Urban Environment Committee decided to table the matter unanimously. The matter concerns the decision on the concept competition for Haltiala animal farm in Tuomarinkylä.",
+          "fi": "Kaupunkiympäristölautakunta päätti panna asian pöydälle yksimielisesti. Asia koskee Haltialan kotieläintilan konseptikilpailun ratkaisemista Tuomarinkylässä.",
+          "sv": "Stadsmiljönämnden beslutade bordlägga ärendet enhälligt. Ärendet gäller avgörandet av konkurrensen för Haltialan kotieläintila i Tuomarinkylä."
+        },
+        "sha": "ef584dbe4761678d3fce32627c4a92c1729fc90c67ee498eceb767fec1a62506"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 5,
+    "stage": "minutes",
+    "summary": {
+      "fi": "Kaupunkiympäristölautakunta päätti asettaa Elielinaukion ja Asema-aukion (Kluuvi) asemakaavan muutosehdotuksen nro 13016 julkisesti nähtäville 30 päiväksi. Muutos koskee korttelin 2012 tonttia 1 ja katualueita tason -11.0 yläpuolella. Lautakunta hyväksyi Helsingin roskaantumisen hillinnän toimenpideohjelman 2026–2029 ohjeellisena noudatettavaksi. Ohjelmaan lisättiin tupakkaroskien vähentäminen ja riittävät roska-astiat.\n\nLautakunta esitti kaupunginhallitukselle asemakaavan muutosehdotusten nro 12946 ja 12994 hyväksymistä. Nro 12946 koskee Etelä-Haagan korttelin 29073 tontteja 13 ja 18 sekä katualueita. Nro 12994 koskee Tattariharjun korttelin 38177 tonttia 1 ja suojaviheraluetta.\n\nLautakunta hyväksyi kuusi katusuunnitelmaa Itäväylän, Itäbaanan, Roihuvuorentien ja Viilarintien varsilla Herttoniemessä ja Vartiokylässä. Se edellytti puiden säilyttämistä ja miyawaki-menetelmän kokeilua. Stansvikin rantakadun katusuunnitelma hyväksyttiin Laajasalossa, ja se tulee voimaan ennen lainvoimaa. Stansvikinrannan länsiosan, Huttuvadinpuiston ja liittyvien VL-alueiden puistosuunnitelma hyväksyttiin myös Laajasalossa.\n\nLautakunta antoi kaupunginhallitukselle lausunnon Jätkäsaaren uinti- ja liikuntakeskuksen palloiluhallin lattiamateriaalista ja yhtyi siinä kulttuuri- ja vapaa-aikalautakuntaan: parketti on soveltuvin. Eteläesplanadin liikennesuunnitelma numero 8005 hyväksyttiin, ja vastaehdotus autopaikkojen kompensoinnista hylättiin äänin 9–4.\n\nUseita asioita pantiin pöydälle yksimielisesti: matonpesupaikat ja palveluverkostosuunnitelma, rakennettujen kiinteistöjen myyntisuunnitelma kymmenestä kohteesta, Haltialan kotieläintilan konseptikilpailu Tuomarinkylässä ja Satamasaarentie 3:n lämpövoimalaitoksen lunastusaloite."
+    }
+  },
+  "helsinki/kaupunkiymparistolautakunta/2026-02-10": {
+    "highlights": {
+      "en": [
+        "The sales and development plan for built properties was approved; properties for sale include Helsinginkatu 24, Puistolan vanha koulu and Jollebo.",
+        "Lännentila Oy won the Haltiala animal farm concept competition with the proposal \"Haltiala elämyksien maatila\"; approximately 5.8 hectares will be leased to the winner.",
+        "Detailed plan amendment No 12989 was proposed to the City Board; it concerns block 217 in Kympissä and the street area in Etu-Töölö.",
+        "Helsinki's water supply development plan 2025–2034 was approved with its action programme."
+      ],
+      "fi": [
+        "Rakennettujen kiinteistöjen myynti- ja kehittämissuunnitelma hyväksytty; myyntiin tulevat muun muassa Helsinginkatu 24, Puistolan vanha koulu ja Jollebo.",
+        "Haltialan kotieläintilan konseptikilpailun voitti Lännentila Oy ehdotuksella \"Haltiala elämyksien maatila\"; noin 5,8 hehtaaria vuokrataan voittajalle.",
+        "Asemakaavan muutosehdotus nro 12989 esitetään kaupunginhallitukselle; koskee korttelia 217 Kympissä ja Etu-Töölöä.",
+        "Helsingin kaupungin vesihuollon kehittämissuunnitelma 2025–2034 hyväksyttiin toimenpideohjelmineen."
+      ],
+      "sv": [
+        "Försäljnings- och utvecklingsplanen för byggda fastigheter godkändes; till försäljning kommer bland annat Helsinginkatu 24, Puistolan vanha koulu och Jollebo.",
+        "Lännentila Oy vann koncepttävlingen för Haltialas gårdsdjursgård med förslaget \"Haltiala elämyksien maatila\"; cirka 5,8 hektar hyrs ut till vinnaren.",
+        "Detaljplanändring nr 12989 föreslås för stadsstyrelsen; gäller kvarter 217 i Kympissä och gatuområdet i Etu-Töölö.",
+        "Helsingfors stads utvecklingsplan för vattenförsörjning 2025–2034 godkändes med åtgärdsprogrammet."
+      ]
+    },
+    "input_sha256": "de9f74fd4b416abee28e198eb5e0a95f2bde81de8e62ecd5db8e58b1771ad3dc",
+    "items": {
+      "10": {
+        "brief": {
+          "en": "The Urban Environment Committee accepted Helsinki's water supply development plan with action programme for the years 2025-2034.",
+          "fi": "Kaupunkiympäristölautakunta hyväksyi Helsingin kaupungin vesihuollon kehittämissuunnitelman toimenpideohjelmineen vuosille 2025-2034.",
+          "sv": "Stadsmiljönämnden godkände Helsingfors stads vattenvårdsutvecklingsplan med åtgärdsprogram för åren 2025-2034."
+        },
+        "sha": "41758d283e9a5ff13f2eb791220608caa1830efdf016b6b919e04a9a78b6fa71"
+      },
+      "11": {
+        "brief": {
+          "en": "The Urban Environment Committee decided to table the matter. The matter concerns City Council member Mia Haglund's motion on temporary residents' facilities in Malminkartano during the construction of the new school and library.",
+          "fi": "Kaupunkiympäristölautakunta päätti panna asian pöydälle. Asia koskee valtuutettu Mia Haglundin toivomusponnea väliaikaisista asukastiloista Malminkartanoon uuden koulun ja kirjaston rakentamisen ajaksi.",
+          "sv": "Stadsmiljönämnden beslutade att bordlägga ärendet. Ärendet gäller fullmäktigeledamoten Mia Haglunds motion om tillfälliga medborgarlokaler i Malminkartano under byggnaden av den nya skolan och biblioteket."
+        },
+        "sha": "b69523c14ac3f76d8fe5b3e9942d4b8d400432b434f8e44e3e643d97d5fea87b"
+      },
+      "12": {
+        "brief": {
+          "en": "The Urban Environment Committee decided not to consider decisions made by officials on 29.1.–4.2.2026.",
+          "fi": "Kaupunkiympäristölautakunta päätti, ettei se ota käsiteltäväkseen viranhaltijoiden 29.1.–4.2.2026 tekemiä päätöksiä.",
+          "sv": "Stadsmiljönämnden beslutade att inte ta upp tjänstemännens beslut som fattats 29.1.–4.2.2026 till behandling."
+        },
+        "sha": "c06a5055155aba5d5cda740dc732b05427ba5a8487f1bbe475da8ed4a6f94b75"
+      },
+      "3": {
+        "brief": {
+          "en": "The Committee decided to approve the sales and development plan for buildings. Properties for sale include Helsinginkatu 24, Puistolan vanha koulu and Jollebo. The Committee also approved both counter-proposals, which require contact with operators active in the premises and negotiations on the purchase of Puistolan kansakoulu.",
+          "fi": "Lautakunta päätti hyväksyä rakennusten myynti- ja kehittämissuunnitelman. Myyntiin tulevat muun muassa Helsinginkatu 24, Puistolan vanha koulu ja Jollebo. Lautakunta hyväksyi myös kaksi vastaehdotusta, joilla edellytetään yhteydenottoja tiloissa toimiviin toimijoihin ja neuvotteluja Puistolan kansakoulun ostamisesta.",
+          "sv": "Nämnden beslutade godkänna försäljnings- och utvecklingsplanen för byggnader. Till försäljning kommer bland annat Helsinginkatu 24, Puistolan vanha koulu och Jollebo. Nämnden godkände också båda motförslagen, som föreskriver kontakt med aktörer som är verksamma i lokalerna samt förhandlingar om köp av Puistolan kansakoulu."
+        },
+        "sha": "4b6f19ec92a20c55d5819602ceeeb06c5fea6ac16949f054e42ffd22571cd060"
+      },
+      "4": {
+        "brief": {
+          "en": "The Committee selected Lännentila Oy competition group's proposal \"Haltiala elämyksien maatila\" as the winner of the concept competition for Haltiala animal farm and as the area developer. The late proposal was left unconsidered. The winning group rents approximately 5.8 hectares of land. The Committee unanimously approved Elina Kauppila's counter-proposal on monitoring animal ethics principles.",
+          "fi": "Lautakunta valitsi Haltialan kotieläintilan konseptikilpailun voittajaksi Lännentila Oy -kilpailuryhmän ehdotuksen \"Haltiala elämyksien maatila\". Myöhästynyt ehdotus jätettiin tutkimatta. Voittajaryhmälle vuokrataan noin 5,8 hehtaarin alueet. Lautakunta hyväksyi yksimielisesti Elina Kauppilan vastaehdotuksen eläineettisten periaatteiden valvonnasta.",
+          "sv": "Nämnden valde Lännentila Oy -tävlingsgruppens förslag \"Haltiala elämyksien maatila\" till vinnare av koncepttävlingen för Haltialan kotieläintila och till områdesutvecklare. Det försenade förslaget lämnades utan prövning. Vinnargruppen hyr cirka 5,8 hektar mark. Nämnden godkände enhälligt Elina Kauppilas motförslag om uppföljning av djuretiska principer."
+        },
+        "sha": "568d27d253a64941d652ce9e972a3f435fcf1aa5d4f38c7b3380de853446108b"
+      },
+      "5": {
+        "brief": {
+          "en": "The Committee proposed to the City Board that detailed plan amendment proposal no. 12989 be approved. The amendment concerns properties 3 and 4 in block 217 in Kamppi and street areas in Kamppi and Etu-Töölö. The Committee also decided that the proposal is not put on display again and that responses to objections are given.",
+          "fi": "Lautakunta esitti kaupunginhallitukselle asemakaavan muutosehdotuksen nro 12989 hyväksyttäväksi. Muutos koskee korttelia 217 Kympissä ja katualuetta Etu-Töölössä. Lautakunta päätti lisäksi, ettei ehdotusta aseteta uudelleen nähtäville ja että vastineet huomautuksiin annetaan.",
+          "sv": "Nämnden föreslog för stadsstyrelsen att detaljplanändringsförslag nr 12989 godkänns. Ändringen gäller fastigheterna 3 och 4 i kvarter 217 i Kampen samt gatuområde i Kampen och Främre Tölö. Nämnden beslutade också att förslaget inte läggs fram på nytt för granskning och att svar ges på anmärkningarna."
+        },
+        "sha": "7aefd6514179313dfb07ac5bf95475aff50bb9e4ee20247704a980227d9767c7"
+      },
+      "6": {
+        "brief": {
+          "en": "The Committee decided to note for information the study on Helsinki residents' travel habits in 2025.",
+          "fi": "Lautakunta päätti merkitä tiedoksi tutkimuksen helsinkiläisten liikkumistottumuksista vuonna 2025.",
+          "sv": "Nämnden beslutade anteckna en undersökning av helsingforsbornas resvanor år 2025 till kännedom."
+        },
+        "sha": "e533ac59ba84911181821812f5b7442e609a0bb2a644b4ba96bd5a522f5fa74f"
+      },
+      "7": {
+        "brief": {
+          "en": "The Urban Environment Committee decided to table the matter on Isaac Jyväsjärvi's proposal. The work instructions guiding the management of meadows and landscape fields will be updated by the end of 2026.",
+          "fi": "Kaupunkiympäristölautakunta päätti panna asian pöydälle Isaac Jyväsjärven ehdotuksesta. Niittyjen ja maisemapeltojen hoitoa ohjaavat työohjeet päivitetään vuoden 2026 loppuun mennessä.",
+          "sv": "Stadsmiljönämnden beslöt att bordlägga ärendet på Isaac Jyväsjärvens förslag. Skötselanvisningarna för ängar och landskapsåkrar uppdateras senast vid utgången av 2026."
+        },
+        "sha": "aa332013b2c89d0eb025b8f33640e06f503799ced442e7f9df3bc7bfd897733b"
+      },
+      "8": {
+        "brief": {
+          "en": "The Urban Environment Committee decided to table the matter on Matti Lehto's proposal.",
+          "fi": "Kaupunkiympäristölautakunta päätti panna asian pöydälle Matti Lehdon ehdotuksesta.",
+          "sv": "Stadsmiljönämnden beslöt att bordlägga ärendet på Matti Lehtons förslag."
+        },
+        "sha": "af4e84e904a8081f562376dd21d59449f473e75751dca08ff9b61a9432252eab"
+      },
+      "9": {
+        "brief": {
+          "en": "The Urban Environment Committee considered the council initiative finally processed and unanimously accepted the modified proposal according to Jenni Hjelt's counter-proposal.",
+          "fi": "Kaupunkiympäristölautakunta katsoi valtuustoaloitteen loppuun käsitellyksi ja hyväksyi Jenni Hjeltin vastaehdotuksen mukaan muutetun ehdotuksen yksimielisesti.",
+          "sv": "Stadsmiljönämnden ansåg att fullmäktigeinitiativet var slutbehandlat och godkände enhälligt det ändrade förslaget enligt Jenni Hjelts motförslag."
+        },
+        "sha": "e1f3ff27968fc3d223bfd6d3f4fdbfec7cfc34fec5a1313da6878f80c66baa33"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 5,
+    "stage": "minutes",
+    "summary": {
+      "en": "The Urban Environment Committee met on February 10, 2026. The Committee decided to approve the sales and development plan for built properties. Properties for sale include Helsinginkatu 24, Puistolan vanha koulu and Jollebo. The Committee also approved two counter-proposals concerning contacts with operators in the premises and negotiations on the purchase of Puistolan kansakoulu. The Haltiala animal farm concept competition was won by the Lännentila Oy competition group with the proposal \"Haltiala elämyksien maatila\". The late proposal was left unexamined. The winning group will lease approximately 5.8 hectares of land. The Committee unanimously approved the counter-proposal on monitoring animal ethics principles. The Committee proposed to the City Board that detailed plan amendment No 12989 be approved. The amendment concerns block 217 in Kympissä and the street area in Etu-Töölö. The proposal will not be put on display again, and responses to objections will be given. The Committee decided to note the study on Helsinki residents' travel habits in 2025. The matter concerning nature management principles, meadows and landscape fields was tabled. The matter concerning washing places and the service network plan was also tabled. The initiative on the acquisition of the discontinued power plant at Satamasaarentie 3 was considered concluded, and the amended proposal according to the counter-proposal was approved unanimously. Helsinki's water supply development plan 2025–2034 was approved with its action programme. The motion on temporary meeting places in Malminkartano for a new school and library was tabled. The Committee decided not to consider officials' decisions from January 29–February 4, 2026.",
+      "fi": "Kaupunkiympäristölautakunta kokoontui 10.2.2026. Lautakunta päätti hyväksyä rakennettujen kiinteistöjen myynti- ja kehittämissuunnitelman. Myyntiin tulevat muun muassa Helsinginkatu 24, Puistolan vanha koulu ja Jollebo. Lautakunta hyväksyi myös kaksi vastaehdotusta, jotka koskevat yhteydenottoja tiloissa toimiviin toimijoihin ja neuvotteluja Puistolan kansakoulun ostamisesta. Haltialan kotieläintilan konseptikilpailun voitti Lännentila Oy -kilpailuryhmä ehdotuksellaan \"Haltiala elämyksien maatila\". Myöhästynyt ehdotus jätettiin tutkimatta. Voittajaryhmälle vuokrataan noin 5,8 hehtaarin alueet. Lautakunta hyväksyi yksimielisesti vastaehdotuksen eläineettisten periaatteiden valvonnasta. Lautakunta esitti kaupunginhallitukselle asemakaavan muutosehdotuksen nro 12989 hyväksyttäväksi. Muutos koskee korttelia 217 Kympissä ja katualuetta Etu-Töölössä. Ehdotusta ei aseteta uudelleen nähtäville, ja vastineet huomautuksiin annetaan. Lautakunta päätti merkitä tiedoksi tutkimuksen helsinkiläisten liikkumistottumuksista vuonna 2025. Luonnonhoidon periaatteita, niittyjä ja maisemapeltoja koskeva asia pantiin pöydälle. Myös matonpesupaikkojen ja palveluverkostosuunnitelman asia pantiin pöydälle. Satamasaarentie 3:ssa sijaitsevan lakanneen lämpövoimalaitoksen lunastamista koskeva valtuustoaloite katsottiin loppuun käsitellyksi, ja vastaehdotuksen mukaan muutettu ehdotus hyväksyttiin yksimielisesti. Helsingin kaupungin vesihuollon kehittämissuunnitelma 2025–2034 hyväksyttiin toimenpideohjelmineen. Toivomusponnea väliaikaisista asukastiloista Malminkartanoon koskeva asia pantiin pöydälle. Lautakunta päätti, ettei se ota käsiteltäväkseen viranhaltijoiden 29.1.–4.2.2026 tekemiä päätöksiä.",
+      "sv": "Stadsmiljönämnden sammanträdde 10.2.2026. Nämnden beslutade godkänna försäljnings- och utvecklingsplanen för byggda fastigheter. Till försäljning kommer bland annat Helsinginkatu 24, Puistolan vanha koulu och Jollebo. Nämnden godkände också två motförslag som gäller kontakter med verksamma i lokalerna och förhandlingar om köp av Puistolan kansakoulu. Haltialas gårdsdjursgårds koncepttävling vanns av Lännentila Oy -tävlingsgrupp med förslaget \"Haltiala elämyksien maatila\". Det försenade förslaget lämnades utan behandling. Vinnargruppen hyr cirka 5,8 hektar mark. Nämnden enhälligt godkände motförslaget om övervakning av djuretiska principer. Nämnden föreslog stadsstyrelsen att detaljplanändring nr 12989 godkänns. Ändringen gäller kvarter 217 i Kympissä och gatuområdet i Etu-Töölö. Förslaget läggs inte fram på nytt, och svar på anmärkningar ges. Nämnden beslutade att anteckna till kännedom undersökningen om helsingforsarnas rörelsevanor år 2025. Ärendet om skötselprinciper för ängar och landskapsåkrar bordlades. Även ärendet om tvättplatser och servicenätverksplan bordlades. Initiativet om inlösen av det nedlagda kraftverket på Satamasaarentie 3 ansågs slutbehandlat, och det ändrade förslaget enligt motförslaget godkändes enhälligt. Helsingfors stads utvecklingsplan för vattenförsörjning 2025–2034 godkändes med åtgärdsprogrammet. Motionen om tillfälliga samlingslokaler i Malminkartano för en ny skola och ett bibliotek bordlades. Nämnden beslutade att inte ta upp tjänstemännens beslut från 29.1.–4.2.2026 till behandling."
     }
   },
   "helsinki/kaupunkiymparistolautakunta/2026-02-24": {
@@ -22605,6 +23651,234 @@
       "sv": "Stadsmiljönämnden esitti stadsstyrelsen att detaljplaneförslag 13032 godkänns i Vallila kvarter 697. Nämnden päätti hyra ut tomterna 47021/11 och 47021/12 i Kontula centrum till Kontulan Ostoskeskus Oy och Kiint. Oy Kontulan Asemakeskus för tiden 1.1.2027–31.12.2056. Den hyväksyi parkuppgiften för Eugen Schaumanin puisto i Kulosaari och beviljade Helsingin kaupungin asunnot Oy 500 000 euroa för laddningsinfrastruktur för elbilar. Nämnden esitti stadsstyrelsen att tomt i Malm reserveras för Kiinteistö Oy Helsingin Malminkaari 13-15 samt att principerna för Makasiiniranta och tomter i Kaartinkaupunki fastställs. Nämnden päätti också om uthyrning av terrass- och parkletområden från 1.4.2027 samt hyväksyi detaljplanändring 12826 på Meritullinkatu i Kruununhaka. Den päätti hyra ut en industritomt i Vartiokylä på Pulttitie 17 på nytt. Flera initiativ och utlåtanden pantiin pöydälle, och Amazon Mixs oikaisuvaatimus hylättiin."
     }
   },
+  "helsinki/kaupunkiymparistolautakunta/2026-11-24": {
+    "highlights": {
+      "en": [
+        "Detailed plan amendment No. 13024 in Northern Haaga and Kannelmäki approved.",
+        "Micromobility licence conditions approved, valid 1 March 2027–29 February 2028.",
+        "Price competition, lease and sale of plot 8184/6 in Katajanokka approved.",
+        "Extraordinary meeting decided to be held on 22 December 2026."
+      ],
+      "fi": [
+        "Asemakaavan muutos 13024 Pohjois-Haagassa ja Kannelmäessä hyväksytty.",
+        "Mikroliikenteen lupaehdot hyväksytty voimassa 1.3.2027–29.2.2028.",
+        "Katajanokan tontin 8184/6 hintakilpailu, vuokraus ja myynti hyväksytty.",
+        "Ylimääräinen kokous päätetty pitää 22.12.2026."
+      ],
+      "sv": [
+        "Detaljplansändringen 13024 i Norra Haaga och Kannelmäki godkänd.",
+        "Mikromobilitetsvillkoren godkända, giltiga 1.3.2027–29.2.2028.",
+        "Priskonkurrensen, uthyrningen och försäljningen av tomt 8184/6 i Katajanokka godkända.",
+        "Extra sammanträde beslutat hållas 22.12.2026."
+      ]
+    },
+    "input_sha256": "c0f8626cbf8aab24b53d59d35364aaaea0a615efdcd1cf02070357f286a893ae",
+    "items": {
+      "10": {
+        "brief": {
+          "en": "The Committee considered the councillor's motion on amending night-time noise regulations finally dealt with.",
+          "fi": "Lautakunta katsoi valtuustoaloitteen yömelumääräysten muuttamisesta loppuun käsitellyksi.",
+          "sv": "Utskottet ansåg att fullmäktigeinitiativet om ändring av nattbullerbestämmelser var slutbehandlat."
+        },
+        "sha": "eb2681fa77788a47ca19b3d434fc8c9590b1cb4fccac31afa47a8d03da3bdc82"
+      },
+      "11": {
+        "brief": {
+          "en": "The Urban Environment Committee decided to table the matter. The matter concerns the principles for selling plots and apartment building plots 10672/3 and 10672/4 in the Nihti block in Kalasatama.",
+          "fi": "Kaupunkiympäristölautakunta päätti panna asian pöydälle. Asia koskee tonttien myyntiperiaatteita ja asuinkerrostalotontteja 10672/3 ja 10672/4 Nihti-korttelissa Kalasatamassa.",
+          "sv": "Stadsmiljönämnden beslutade att bordlägga ärendet. Ärendet gäller principer för tomtförsäljning och bostadshustomterna 10672/3 och 10672/4 i Nihti-kvarteret i Fiskehamnen."
+        },
+        "sha": "c04a79c308aa005db37d9b6def1bcfd0fb4e7eadd0734a5dfa5fb8d3c1c3cce8"
+      },
+      "12": {
+        "brief": {
+          "en": "The Urban Environment Committee decided to table the matter. The statement would concern the environmental impact assessment programme for Helen Ydinvoima Oy's planned nuclear power plant.",
+          "fi": "Kaupunkiympäristölautakunta päätti panna asian pöydälle. Lausunto koskisi Helen Ydinvoima Oy:n suunnitteleman ydinvoimalaitoksen ympäristövaikutusten arviointiohjelmaa.",
+          "sv": "Stadsmiljönämnden beslutade att bordlägga ärendet. Utlåtandet skulle gälla miljökonsekvensbeskrivningsprogrammet för Helen Ydinvoima Oy:s planerade kärnkraftverk."
+        },
+        "sha": "ac759a5998145960e6ec661b7d31070828b9315c51d52a3277534883735b24aa"
+      },
+      "13": {
+        "brief": {
+          "en": "The Urban Environment Committee decided to hold an extraordinary meeting on 22.12.2026 at 15:30 in the committee room Horisontti, Työpajankatu 8, 00580 Helsinki.",
+          "fi": "Kaupunkiympäristölautakunta päätti pitää ylimääräisen kokouksen tiistaina 22.12.2026 klo 15:30 alkaen lautakuntasali Horisontissa, Työpajankatu 8, 00580 Helsinki.",
+          "sv": "Stadsmiljönämnden beslutade att hålla ett extra möte tisdagen den 22.12.2026 kl. 15.30 i nämndssalen Horisontti, Työpajankatu 8, 00580 Helsingfors."
+        },
+        "sha": "b603f703297528a5236aea973614a75d65eec03a4a15b6f48188a9a0589a6b32"
+      },
+      "14": {
+        "brief": {
+          "en": "The Urban Environment Committee decided to reject the request for rectification. The decision concerned the building tender at Armas Lindgrenin tie 2, 00570 Helsinki, where all auction bids had been rejected on 16.6.2026.",
+          "fi": "Kaupunkiympäristölautakunta päätti hylätä oikaisuvaatimuksen. Päätös koski rakennuksen tarjouskilpailua osoitteessa Armas Lindgrenin tie 2, 00570 Helsinki, jossa kaikki huutokauppatarjoukset oli hylätty 16.6.2026.",
+          "sv": "Stadsmiljönämnden beslutade att avslå omprövningsbegäran. Beslutet gällde byggnadsupphandlingen på Armas Lindgrenin tie 2, 00570 Helsingfors, där alla auktionsbud hade avslåtts den 16.6.2026."
+        },
+        "sha": "622ad4d815c2368227ecc0705559677643a235a3e8831b525df9acf8629578b3"
+      },
+      "15": {
+        "brief": {
+          "en": "The Urban Environment Committee decided not to consider the decisions made by officials on 12.11.–18.11.2026.",
+          "fi": "Kaupunkiympäristölautakunta päätti, ettei se ota käsiteltäväkseen viranhaltijoiden 12.11.–18.11.2026 tekemiä päätöksiä.",
+          "sv": "Stadsmiljönämnden beslutade att inte ta upp tjänstemännens beslut som fattats den 12.11.–18.11.2026 till behandling."
+        },
+        "sha": "28c8d558061957b7a04852b2201ec5c61593d432d8eb31dd6d30b529b54547ff"
+      },
+      "3": {
+        "brief": {
+          "en": "The Urban Environment Committee approved detailed plan amendment no. 13024 in Pohjois-Haaga and Kannelmäki. The amendment concerns the Kaupintie and Kantelettarentie intersection area and blocks 29158 and 33204. It enables the Länsiratikat light rail line and a new bridge over Kehä I. Building rights remain unchanged.",
+          "fi": "Kaupunkiympäristölautakunta hyväksyi asemakaavan muutoksen nro 13024 Pohjois-Haagassa ja Kannelmäessä. Muutos koskee Kaupintien ja Kantelettarentien risteysaluetta sekä kortteleita 29158 ja 33204. Se mahdollistaa Länsiratikat-pikaraitiotien ja uuden sillan Kehä I:n yli. Rakennusoikeudet eivät muutu.",
+          "sv": "Stadsmiljönämnden godkände detaljplanändring nr 13024 i Pohjois-Haaga och Kannelmäki. Ändringen gäller korsningsområdet för Kaupintie och Kantelettarentie samt kvarter 29158 och 33204. Den möjliggör snabbspårvagnen Länsiratikat och en ny bro över Kehä I. Byggerätterna ändras inte."
+        },
+        "sha": "7a70ab4d81914483948415fe0c7898f12953b4ea99ec92085970afe24e505667"
+      },
+      "4": {
+        "brief": {
+          "en": "The Committee tabled the matter. It concerns the revised draft detailed plan no. 13019 for Siltamäki centre in Suutarila. The proposal will not be put on public display again.",
+          "fi": "Lautakunta panti asian pöydälle. Asia koskee tarkistettua asemakaavan muutosehdotusta nro 13019 Siltamäen keskuksessa Suutarilassa. Ehdotusta ei aseteta uudelleen nähtäville.",
+          "sv": "Utskottet bordlade ärendet. Det gäller det ändrade detaljplaneförslaget nr 13019 för Siltamäkens centrum i Suutarila. Förslaget läggs inte fram på nytt."
+        },
+        "sha": "a1aa0e130c219c3a1643fec6911061991515833776973118a02dea10e9960dfe"
+      },
+      "5": {
+        "brief": {
+          "en": "The Committee proposed to the City Board that the revised draft detailed plan no. 12877 be approved for Itämerenkatu 5 in Länsisatama. The change enables construction of a 13-storey office building in block 20002.",
+          "fi": "Lautakunta esitti kaupunginhallitukselle asemakaavan muutosehdotuksen nro 12877 hyväksymistä Itämerenkatu 5:llä Länsisatamassa. Muutos mahdollistaa 13-kerroksisen toimitilarakennuksen rakentamisen korttelissa 20002.",
+          "sv": "Utskottet föreslog för stadsstyrelsen att ändrat detaljplaneförslag nr 12877 godkänns för Itämerenkatu 5 i Länsisatama. Ändringen möjliggör en 13 våningar hög kontorsbyggnad i kvarter 20002."
+        },
+        "sha": "fc052f0eed3dfd13b92c22f439d9a558b1d62c98bbbb0b74f433f1bf10a5ffc7"
+      },
+      "6": {
+        "brief": {
+          "en": "The Committee approved the micromobility licence conditions, valid from 1.3.2027 to 29.2.2028. The processing fee is EUR 250. The maximum number of vehicles in zone 2 may be increased to at most 5,000 vehicles. The Committee unanimously approved Sami Kuusela's counter-proposal on a contact channel.",
+          "fi": "Lautakunta hyväksyi mikroliikenteen lupaehdot, jotka ovat voimassa 1.3.2027–29.2.2028. Käsittelymaksu on 250 euroa. Vyöhykkeen 2 ajoneuvojen enimmäismäärää voidaan nostaa enintään 5000 ajoneuvoon. Lautakunta hyväksyi yksimielisesti Sami Kuuselan vastaehdotuksen yhteydenottokanavasta.",
+          "sv": "Utskottet godkände mikroliikentens villkor, som gäller 1.3.2027–29.2.2028. Behandlingsavgiften är 250 euro. Maxantalet fordon i zon 2 kan höjas till som mest 5000 fordon. Utskottet godkände enhälligt Sami Kuuselas motförslag om en kontaktkanal."
+        },
+        "sha": "a3e508adbf3bf1705a4cde40abba06a2f4a44a9dcd642a14ce5a509f98812e59"
+      },
+      "7": {
+        "brief": {
+          "en": "The Committee approved the result of the price competition for the Customs and Warehouse House in Katajanokka and selected the consortium of Finesco Capital Oy, Etson Advisory Oy and Kinos Partners Oy as the winner. Plot 8184/6 at Katajanokanlaituri 5 will be leased to TPH Helsinki Oy for 30 years and sold to it for approximately EUR 3,600,000.",
+          "fi": "Lautakunta hyväksyi Katajanokan Tullin ja pakkahuoneen hintakilpailun tuloksen ja valitsi voittajaksi Finesco Capital Oy:n, Etson Advisory Oy:n ja Kinos Partners Oy:n konsortion. Tontti 8184/6 osoitteessa Katajanokanlaituri 5 vuokrataan TPH Helsinki Oy:lle 30 vuodeksi ja myydään sille arviolta 3 600 000 eurolla.",
+          "sv": "Utskottet godkände resultatet av priskonkurrensen för Tull- och pakethuset i Skatudden och utsåg konsortiet Finesco Capital Oy, Etson Advisory Oy och Kinos Partners Oy till vinnare. Tomt 8184/6 på Katajanokanlaituri 5 hyrs ut till TPH Helsinki Oy i 30 år och säljs för cirka 3 600 000 euro."
+        },
+        "sha": "4d7c55768e9ec3225eca1e4239c9a262948650c010922def30431cefc79aeace"
+      },
+      "8": {
+        "brief": {
+          "en": "The Committee gave the City Board a statement on Councillor Suvi Pulkkinen's motion on a playground near Aleksanterinkatu. According to the statement, a playground will be investigated near Aleksanterinkatu, and Järnvägstorget, Centralgatan and Erotsplatsen are seen as suitable locations.",
+          "fi": "Lautakunta antoi kaupunginhallitukselle lausunnon valtuutettu Suvi Pulkkisen toivomusponnesta. Lausunnon mukaan leikkipistettä selvitetään Aleksanterinkadun läheisyydessä, ja Rautatientori, Keskuskatu ja Erottajanaukio nähdään luontevina paikoina.",
+          "sv": "Utskottet gav stadsstyrelsen ett utlåtande om fullmäktigeledamot Suvi Pulkkistens önskemål om en lekplats nära Alexandersgatan. Enligt utlåtandet utreds en lekplats nära Alexandersgatan, och Järnvägstorget, Centralgatan och Erotsplatsen ses som lämpliga platser."
+        },
+        "sha": "a49799a867aa2395abd8615f38c55156027e05796e81205ef8899178bfa44679"
+      },
+      "9": {
+        "brief": {
+          "en": "The Committee tabled the matter. It concerns a motion by Councillor Mari Holopainen and nine other councillors on evaluating and developing Helsinki's service company model.",
+          "fi": "Lautakunta panti asian pöydälle. Asia koskee valtuutettu Mari Holopaisen ja yhdeksän muun valtuutetun aloitetta Helsingin palveluyhtiömallin arvioimisesta ja kehittämisestä.",
+          "sv": "Utskottet bordlade ärendet. Det gäller fullmäktigeledamot Mari Holopainen och nio andra fullmäktigeledamöters initiativ om utvärdering och utveckling av Helsingins servicebolagsmodell."
+        },
+        "sha": "f1138237309bc1aa31929a1829125876187f47a4e7583bb8415cad60af10a153"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 5,
+    "stage": "minutes",
+    "summary": {
+      "en": "The Urban Environment Committee met on 24 November 2026. It approved detailed plan amendment No. 13024 in Northern Haaga and Kannelmäki. The amendment concerns the intersection of Kaupintie and Kantelettarentie and blocks 29158 and 33204. It enables the Länsiratikat tram line and a new bridge over Kehä I. Detailed plan amendment No. 13019 in Siltamäki in Suutarila was tabled. The Committee proposed to the City Board that detailed plan amendment No. 12877 be approved on Itämerenkatu in the West Harbour. The micromobility licence conditions were approved and are valid from 1 March 2027 to 29 February 2028. The processing fee is EUR 250. The maximum number of vehicles in zone 2 may be increased to at most 5,000 vehicles. The Committee approved the result of the price competition for the customs and warehouse building in Katajanokka. The winner is the consortium Finesco Capital Oy, Etson Advisory Oy and Kinos Partners Oy. Plot 8184/6 at Katajanokanlaituri 5 is leased to TPH Helsinki Oy for 30 years and sold to it for approximately EUR 3,600,000. The Committee gave the City Board a statement on an initiative concerning a playground near Aleksanterinkatu. Several matters were tabled, and one council initiative was considered concluded. The rectification request was rejected. An extraordinary meeting will be held on 22 December 2026.",
+      "fi": "Kaupunkiympäristölautakunta kokoontui 24.11.2026. Se hyväksyi asemakaavan muutoksen 13024 Pohjois-Haagassa ja Kannelmäessä. Muutos koskee Kaupintien ja Kantelettarentien risteystä ja kortteleita 29158 ja 33204. Se mahdollistaa Länsiratikat-pikaraitiotien ja uuden sillan Kehä I:n yli. Asemakaavan muutos 13019 Siltamäen keskuksessa Suutarilassa pantiin pöydälle. Lautakunta esitti kaupunginhallitukselle asemakaavan muutosehdotuksen 12877 hyväksymistä Itämerenkadulla Länsisatamassa. Mikroliikenteen lupaehdot hyväksytty voimassa 1.3.2027–29.2.2028. Käsittelymaksu on 250 euroa. Vyöhykkeen 2 ajoneuvojen enimmäismäärää voidaan nostaa enintään 5000 ajoneuvoon. Lautakunta hyväksyi Katajanokan Tullin ja pakkahuoneen hintakilpailun tuloksen. Voittaja on Finesco Capital Oy:n, Etson Advisory Oy:n ja Kinos Partners Oy:n konsortio. Tontti 8184/6 osoitteessa Katajanokanlaituri 5 vuokrataan TPH Helsinki Oy:lle 30 vuodeksi ja myydään sille arviolta 3 600 000 eurolla. Lautakunta antoi kaupunginhallitukselle lausunnon toivomusponnesta, joka koskee leikkipistettä Aleksanterinkadun läheisyydessä. Useita asioita pantiin pöydälle, ja yksi valtuustoaloite katsottiin loppuun käsitellyksi. Oikaisuvaatimus hylättiin. Ylimääräinen kokous pidetään 22.12.2026.",
+      "sv": "Stadsmiljönämnden sammanträdde 24.11.2026. Den godkände detaljplansändringen 13024 i Norra Haaga och Kannelmäki. Ändringen gäller korsningen Kaupintie–Kantelettarentie och kvarteren 29158 och 33204. Den möjliggör snabbspårvagnen Länsiratikat och en ny bro över Kehä I. Detaljplansändringen 13019 i Siltamäki i Suutarila bordlades. Nämnden föreslog för stadsstyrelsen att detaljplanförslaget 12877 godkänns på Itämerenkatu i Västra hamnen. Mikromobilitetsvillkoren godkändes och gäller 1.3.2027–29.2.2028. Behandlingsavgiften är 250 euroa. Hösta antalet fordon i zon 2 kan höjas till högst 5000 fordon. Nämnden godkände resultatet av priskonkurrensen för tull- och pakethuset i Katajanokka. Vinnare är konsortiet Finesco Capital Oy, Etson Advisory Oy och Kinos Partners Oy. Tomt 8184/6 på Katajanokanlaituri 5 hyrs ut till TPH Helsinki Oy i 30 år och säljs till bolaget för cirka 3 600 000 euro. Nämnden gav stadsstyrelsen ett utlåtande om ett initiativ som gäller en lekplats nära Aleksanterinkatu. Flera ärenden bordlades, och ett fullmäktigeinitiativ ansågs slutbehandlat. Rättelseyrkan avslogs. Ett extra sammanträde hålls 22.12.2026."
+    }
+  },
+  "helsinki/kulttuuri-ja-vapaa-aikalautakunnan-kulttuuri-ja-kirjastojaosto/2026-02-05": {
+    "highlights": {
+      "en": [
+        "The 2026 cultural grant appropriation plan was approved: EUR 21,476,000 for grants and EUR 25,900,000 for institution grants.",
+        "Operating grants of EUR 5,733,000 went to 25 performing arts operators and EUR 7,105,000 to other operators.",
+        "The teaching permit moved from Teatteriyhdistys Tuike ry to Ilmaisukoulu Valo ry until 31.12.2026.",
+        "Project grants of EUR 393,000 were granted to 34 applicants."
+      ],
+      "fi": [
+        "Vuoden 2026 kulttuurin avustusmäärärahojen käyttösuunnitelma hyväksytty: 21 476 000 euroa avustuksiin ja 25 900 000 euroa laitosavustuksiin.",
+        "Toiminta-avustuksia 5 733 000 euroa 25 esittävän taiteen toimijalle ja 7 105 000 euroa muille toimijoille.",
+        "Opetuslupa siirtyi Teatteriyhdistys Tuike ry:ltä Ilmaisukoulu Valo ry:lle 31.12.2026 saakka.",
+        "Projektiavustuksia 393 000 euroa 34 hakemukselle."
+      ],
+      "sv": [
+        "Användningsplanen för kulturens understödsmedel för 2026 godkändes: 21 476 000 euroa till understöd och 25 900 000 euroa till verksamhetsunderstöd.",
+        "Verksamhetsunderstöd på 5 733 000 euroa beviljades till 25 scenkonstaktörer och 7 105 000 euroa till andra aktörer.",
+        "Undervisningstillståndet flyttades från Teatteriyhdistys Tuike ry till Ilmaisukoulu Valo ry till 31.12.2026.",
+        "Projektunderstöd på 393 000 euroa beviljades till 34 sökande."
+      ]
+    },
+    "input_sha256": "16eeef550b4af7e4e4f5a9478ba88df9bcf87c24f87870637ff39903371ac8a2",
+    "items": {
+      "2": {
+        "brief": {
+          "en": "The Committee adopted the 2026 plan for the use of cultural grant appropriations according to appendix 1. Grants total EUR 21,476,000 and institutional grants EUR 25,900,000. In addition, the Committee distributes EUR 1,300,000 in state heritage appropriation.",
+          "fi": "Jaosto päätti vuoden 2026 kulttuurin avustusmäärärahojen käyttösuunnitelman liitteen 1 mukaisesti. Avustuksiin on varattu 21 476 000 euroa ja kulttuurin laitosavustuksiin 25 900 000 euroa. Jaosto jakaa lisäksi 1 300 000 euron valtionperintömäärärahan.",
+          "sv": "Nämnden fastställde användningsplanen för kulturens understödsmedel för 2026 enligt bilaga 1. Understöden uppgår till 21 476 000 euro och institutionsunderstöden till 25 900 000 euro. Nämnden fördelar dessutom 1 300 000 euro i statliga arvspengar."
+        },
+        "sha": "515e5e7e071c944c539b689021341d905a75ea5b7dda51e8c3c29ba6f88a0c57"
+      },
+      "3": {
+        "brief": {
+          "en": "The Committee granted operating grants totalling EUR 5,733,000 to 25 performing arts organisations receiving state subsidies. 22 organisations received multi-year grants and three received one-year grants. One member was disqualified due to conflict of interest.",
+          "fi": "Jaosto myönsi taide- ja kulttuuriavustusten toiminta-avustuksia yhteensä 5 733 000 euroa 25:lle esittävän taiteen valtionosuutta saavalle toimijalle. 22 toimijaa sai monivuotista ja kolme yksivuotista avustusta. Yksi jäsen oli esteellinen yhteisöjäävin.",
+          "sv": "Nämnden beviljade driftunderstöd inom konst- och kulturområdet totalt 5 733 000 euro till 25 scenkonstaktörer som får statsandelar. 22 aktörer fick flerårigt understöd och tre ettårigt. En medlem var jäv på grund av intressekonflikt."
+        },
+        "sha": "a254e3a9c063b82977ef2d07e66dd9c0384f2fd6ea7806a78f73899939919805"
+      },
+      "4": {
+        "brief": {
+          "en": "The Committee granted operating grants totalling EUR 7,105,000. EUR 25,000 was transferred to project grants. The Committee unanimously accepted three counter-proposals: Teatteriyhdistys Tuike ry's operating grant was increased by EUR 3,000 to EUR 30,000, Nuoren Voiman Liitto ry's by EUR 5,000 to EUR 40,000, and Myllyteatteri-yhdistys ry's by EUR 2,000 to EUR 15,000.",
+          "fi": "Jaosto myönsi taide- ja kulttuuriavustusten toiminta-avustuksia yhteensä 7 105 000 euroa. 25 000 euroa siirrettiin projektiavustuksiin. Jaosto hyväksyi yksimielisesti kolme vastaehdotusta: Teatteriyhdistys Tuike ry:n toiminta-avustusta korotettiin 3 000 eurolla 30 000 euroon, Nuoren Voiman Liitto ry:n 5 000 eurolla 40 000 euroon ja Myllyteatteri-yhdistys ry:n 2 000 eurolla 15 000 euroon.",
+          "sv": "Nämnden beviljade driftunderstöd totalt 7 105 000 euro. 25 000 euro överfördes till projektunderstöd. Nämnden godkände enhälligt tre motförslag: Teatteriyhdistys Tuike ry:s driftunderstöd höjdes med 3 000 euro till 30 000 euro, Nuoren Voiman Liitto ry:s med 5 000 euro till 40 000 euro och Myllyteatteri-yhdistys ry:s med 2 000 euro till 15 000 euro."
+        },
+        "sha": "368beb579739781d2a3dd642acedfbcacee10ea01c80b29966c7fd3fc61c473f"
+      },
+      "5": {
+        "brief": {
+          "en": "The Committee decided to terminate the teaching licence for Ilmaisukoulu Tuike granted to Teatteriyhdistys Tuike ry for the general syllabus of theatre art in basic arts education, granted on 9.6.2022 (§ 20). The Committee granted Ilmaisukoulu Valo ry (business ID 3571210-4) a corresponding teaching licence until 31.12.2026.",
+          "fi": "Jaosto päätti lopettaa Teatteriyhdistys Tuike ry:n Ilmaisukoulu Tuikkeen taiteen perusopetuksen teatteritaiteen yleisen oppimäärän opetusluvan, joka myönnettiin 9.6.2022 (§ 20). Jaosto myönsi Ilmaisukoulu Valo ry:lle (y-tunnus 3571210-4) vastaavan opetusluvan 31.12.2026 saakka.",
+          "sv": "Nämnden beslutade att avsluta Teatteriyhdistys Tuike ry:s Ilmaisukoulu Tuikes undervisningstillstånd för teaterkonstens allmänna läroplan inom grundläggande konstutbildning, som beviljades 9.6.2022 (§ 20). Nämnden beviljade Ilmaisukoulu Valo ry (företags-ID 3571210-4) ett motsvarande undervisningstillstånd till och med 31.12.2026."
+        },
+        "sha": "d7b3a7ecb77c183c13d082ce9eaff509e1faff368fe308d1087e8bb32c5a4724"
+      },
+      "6": {
+        "brief": {
+          "en": "The Committee granted operating grants for basic arts education for 2026 totaling EUR 5,693,000 to 44 operators according to attachment 1. The Committee decided to transfer Teatteriyhdistys Tuike ry's granted 2026 grant (2.12.2025, § 36) to Ilmaisukoulu Valo ry.",
+          "fi": "Jaosto myönsi taiteen perusopetuksen toiminta-avustuksia vuodelle 2026 yhteensä 5 693 000 euroa 44 toimijalle liitteen 1 mukaisesti. Jaosto päätti siirtää Teatteriyhdistys Tuike ry:lle myönnetyn vuoden 2026 avustuksen (2.12.2025, § 36) Ilmaisukoulu Valo ry:lle.",
+          "sv": "Nämnden beviljade driftunderstöd för grundläggande konstutbildning för år 2026 totalt 5 693 000 euro till 44 aktörer enligt bilaga 1. Nämnden beslutade att överföra Teatteriyhdistys Tuike ry:s beviljade understöd för 2026 (2.12.2025, § 36) till Ilmaisukoulu Valo ry."
+        },
+        "sha": "4e00fb0121127c1f6cfdfb15baaa31dad7232ed78e1da0b94a931129cbe3f1f3"
+      },
+      "7": {
+        "brief": {
+          "en": "The Committee decided to transfer Teatteriyhdistys Tuike ry's granted development grant for basic arts education EUR 30,000 (11.11.2025, § 28) for 2026 to Ilmaisukoulu Valo ry. The first instalment is 80 percent and the second 20 percent after the annual report. The final report must be submitted by 31.1.2027.",
+          "fi": "Jaosto päätti siirtää Teatteriyhdistys Tuike ry:lle myönnetyn taiteen perusopetuksen kehittämisavustuksen 30 000 euroa (11.11.2025, § 28) vuodelle 2026 Ilmaisukoulu Valo ry:lle. Ensimmäinen erä on 80 prosenttia ja toinen 20 prosenttia vuosiraportin jälkeen. Loppuraportti on toimitettava 31.1.2027 mennessä.",
+          "sv": "Nämnden beslutade att överföra Teatteriyhdistys Tuike ry:s beviljade utvecklingsunderstöd för grundläggande konstutbildning 30 000 euro (11.11.2025, § 28) för år 2026 till Ilmaisukoulu Valo ry. Den första delen är 80 procent och den andra 20 procent efter årsrapporten. Slutrapporten ska lämnas in senast 31.1.2027."
+        },
+        "sha": "0069893d67064d309062fa50f2454955c79b1a772f475f0eafafab7d816640bb"
+      },
+      "8": {
+        "brief": {
+          "en": "The Committee decided to grant project grants for art and culture for 2026 appropriations to 34 applications totaling EUR 393,000 according to attachment 1. The Committee accepted Pirjo Lonka's counter-proposal unanimously, raising AnimaVirtual ry's grant by EUR 1,000 to EUR 10,000.",
+          "fi": "Jaosto päätti myöntää taide- ja kulttuuriavustusten projektiavustuksia vuoden 2026 määrärahoista 34 hakemukselle yhteensä 393 000 euroa liitteen 1 mukaisesti. Jaosto hyväksyi Pirjo Lonkan vastaehdotuksen yksimielisesti, jolloin AnimaVirtual ry:n avustus nostettiin 1 000 eurolla 10 000 euroon.",
+          "sv": "Nämnden beslutade bevilja projektunderstöd för konst- och kulturstöd för år 2026 till 34 ansökningar totalt 393 000 euro enligt bilaga 1. Nämnden godkände Pirjo Lonkas motförslag enhälligt, varvid AnimaVirtual ry:s understöd höjdes med 1 000 euro till 10 000 euro."
+        },
+        "sha": "32fc1fa36cb64fd385b35b9e059830d9ee854eddb7a96c42131e42c522a7fc42"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 5,
+    "stage": "minutes",
+    "summary": {
+      "en": "The Culture and Library Subcommittee decided on the 2026 plan for the use of cultural grant appropriations. EUR 21,476,000 was reserved for grants and EUR 25,900,000 for cultural institution grants. In addition, EUR 1,300,000 in state heritage appropriation is distributed.\n\nThe subcommittee granted operating grants totaling EUR 5,733,000 to 25 performing arts operators receiving state subsidies. 22 received multi-year and three one-year grants. One member was disqualified due to conflict of interest.\n\nOperating grants totaling EUR 7,105,000 were granted. EUR 25,000 was transferred to project grants. Three counter-proposals were approved unanimously: Teatteriyhdistys Tuike ry's grant was raised to EUR 30,000, Nuoren Voiman Liitto ry's to EUR 40,000, and Myllyteatteri-yhdistys ry's to EUR 15,000.\n\nThe subcommittee ended Teatteriyhdistys Tuike ry's teaching permit and granted a corresponding permit to Ilmaisukoulu Valo ry until 31.12.2026. Basic arts education operating grants totaling EUR 5,693,000 were granted to 44 operators. Tuike ry's grant and development grant of EUR 30,000 were transferred to Ilmaisukoulu Valo ry.\n\nProject grants totaling EUR 393,000 were granted to 34 applicants. AnimaVirtual ry's grant was raised to EUR 10,000 according to Pirjo Lonka's counter-proposal.",
+      "fi": "Kulttuuri- ja kirjastojaosto päätti vuoden 2026 kulttuurin avustusmäärärahojen käyttösuunnitelmasta. Avustuksiin varattiin 21 476 000 euroa ja kulttuurin laitosavustuksiin 25 900 000 euroa. Lisäksi jaetaan 1 300 000 euron valtionperintömääräraha.\n\nJaosto myönsi taide- ja kulttuuriavustusten toiminta-avustuksia 5 733 000 euroa 25 esittävän taiteen valtionosuutta saavalle toimijalle. 22 sai monivuotista ja kolme yksivuotista avustusta. Yksi jäsen oli esteellinen.\n\nToiminta-avustuksia myönnettiin yhteensä 7 105 000 euroa. 25 000 euroa siirrettiin projektiavustuksiin. Kolme vastaehdotusta hyväksyttiin yksimielisesti: Teatteriyhdistys Tuike ry:n avustus nostettiin 30 000 euroon, Nuoren Voiman Liitto ry:n 40 000 euroon ja Myllyteatteri-yhdistys ry:n 15 000 euroon.\n\nJaosto lopetti Teatteriyhdistys Tuike ry:n opetusluvan ja myönsi uuden luvan Ilmaisukoulu Valo ry:lle 31.12.2026 saakka. Taiteen perusopetuksen toiminta-avustuksia myönnettiin 5 693 000 euroa 44 toimijalle. Tuike ry:n avustus ja kehittämisavustus 30 000 euroa siirrettiin Ilmaisukoulu Valo ry:lle.\n\nProjektiavustuksia myönnettiin 34 hakemukselle 393 000 euroa. AnimaVirtual ry:n avustus nostettiin 10 000 euroon Pirjo Lonkan vastaehdotuksen mukaisesti.",
+      "sv": "Kultur- och biblioteksutskottet beslöt om användningsplanen för kulturens understödsmedel för 2026. Till understöd anslogs 21 476 000 euroa och till kulturens verksamhetsunderstöd 25 900 000 euroa. Dessutom delas 1 300 000 euroa i statsarv medel ut.\n\nUtskottet beviljade verksamhetsunderstöd på sammanlagt 5 733 000 euroa till 25 aktörer inom scenkonsten som får statsandelar. 22 fick flerårigt understöd och tre ettårigt. En medlem var jäv.\n\nVerksamhetsunderstöd beviljades sammanlagt 7 105 000 euroa. 25 000 euroa överfördes till projektunderstöd. Tre motförslag godkändes enhälligt: Teatteriyhdistys Tuike ry:s understöd höjdes till 30 000 euroa, Nuoren Voiman Liitto ry:s till 40 000 euroa och Myllyteatteri-yhdistys ry:s till 15 000 euroa.\n\nUtskottet avslutade Teatteriyhdistys Tuike ry:s undervisningstillstånd och beviljade ett nytt tillstånd till Ilmaisukoulu Valo ry till 31.12.2026. Understöd för grundläggande konstutbildning beviljades till 44 aktörer på sammanlagt 5 693 000 euroa. Tuike ry:s understöd och utvecklingsunderstöd på 30 000 euroa överfördes till Ilmaisukoulu Valo ry.\n\nProjektunderstöd beviljades till 34 sökande på sammanlagt 393 000 euroa. AnimaVirtual ry:s understöd höjdes till 10 000 euroa enligt Pirjo Lonkas motförslag."
+    }
+  },
   "helsinki/kulttuuri-ja-vapaa-aikalautakunnan-kulttuuri-ja-kirjastojaosto/2026-03-17": {
     "highlights": {
       "en": [
@@ -23878,6 +25152,184 @@
       "en": "The Culture and Leisure Committee’s Youth Subcommittee met on 22 October 2026. The subcommittee decided not to grant Lasten ja nuorten yhdistys Pelikan ry an operating subsidy for 2026. City of Helsinki grants are discretionary, and the decision was based on the subcommittee’s overall assessment. The original proposal was EUR 10,000, but the youth subcommittee unanimously accepted the counter-proposal. The subcommittee also noted for information the reports on the 2024 financial audits of recipients of youth subsidies. The subcommittee handled the financial audit concerning 2024 for recipients of youth subsidies. The audit was conducted by KPMG Oy, and seven associations were audited. Audits will continue, and the 2025 results will be presented in autumn 2027.",
       "fi": "Kulttuuri- ja vapaa-aikalautakunnan nuorisojaosto kokoontui 22.10.2026. Jaosto päätti olla myöntämättä Lasten ja nuorten yhdistys Pelikan ry:lle toiminta-avustusta vuodelle 2026. Helsingin kaupungin avustukset ovat harkinnanvaraisia, ja päätös perustui jaoston kokonaisharkintaan. Alkuperäinen ehdotus oli 10 000 euroa, mutta nuorisojaosto hyväksyi vastaehdotuksen yksimielisesti. Jaosto merkitsi myös tiedoksi raportit vuoden 2024 avustusten tilinpidontarkastuksista. Jaosto käsitteli nuorisotoiminnan avustusta saaneiden tilinpidontarkastusta koskien vuotta 2024. Tarkastuksen toteutti KPMG Oy, ja kohteina oli seitsemän yhdistystä. Tarkastuksia jatketaan, ja vuoden 2025 tulokset esitellään syksyllä 2027.",
       "sv": "Kultur- och fritidsnämndens ungdomsutskott sammanträdde 22.10.2026. Utskottet beslutade att inte bevilja Lasten ja nuorten yhdistys Pelikan ry verksamhetsunderstöd för 2026. Helsingfors stads understöd är diskretionära, och beslutet grundade sig på utskottets samlade bedömning. Det ursprungliga förslaget var 10 000 euro, men ungdomsutskottet godkände motförslaget enhälligt. Utskottet antecknade också rapporterna om granskningen av redovisningen för 2024 för mottagare av ungdomsunderstöd till kännedom. Utskottet behandlade granskningen av redovisningen för mottagare av ungdomsunderstöd för 2024. Granskningen utfördes av KPMG Oy, och sju föreningar var föremål för granskning. Granskningarna fortsätter, och resultaten för 2025 presenteras på hösten 2027."
+    }
+  },
+  "helsinki/kulttuuri-ja-vapaa-aikalautakunta/2026-02-03": {
+    "highlights": {
+      "en": [
+        "The Committee approved the service network planning principles and four counter-proposals unanimously.",
+        "The Committee gave statements to the City Board on several council initiatives and requests.",
+        "Four matters were tabled unanimously.",
+        "The Committee rejected rectification requests and decided on the Aapelinkulma needs assessment and four land leases."
+      ],
+      "fi": [
+        "Lautakunta hyväksyi palveluverkkosuunnittelun periaatteet ja neljä vastaehdotusta yksimielisesti.",
+        "Lautakunta antoi kaupunginhallitukselle lausuntoja useista valtuustoaloitteista ja toivomusponneista.",
+        "Neljä asiaa pantiin pöydälle yksimielisesti.",
+        "Lautakunta hylkäsi oikaisuvaatimukset ja päätti Aapelinkulman tarveselvityksestä sekä neljästä maa-alueen vuokrauksesta."
+      ],
+      "sv": [
+        "Nämnden godkände principerna för servicenätverksplanering och fyra motförslag enhälligt.",
+        "Nämnden gav stadsstyrelsen utlåtanden om flera fullmäktigeinitiativ och önskemål.",
+        "Fyra ärenden bordlades enhälligt.",
+        "Nämnden avslog omprövningsbegäranden och beslutade om utredningen av Aapelinkulma samt fyra markuthyrningar."
+      ]
+    },
+    "input_sha256": "0c88e93d15c46065d123e69e04ec366fca5e0f0ee40297698bea598c4e1395b5",
+    "items": {
+      "10": {
+        "brief": {
+          "en": "The Culture and Leisure Committee gave a statement to the City Board on an action programme to prevent dating violence among young people.",
+          "fi": "Kulttuuri- ja vapaa-aikalautakunta antoi lausunnon kaupunginhallitukselle nuorten kokeman seurusteluväkivallan ehkäisemistä koskevasta toimenpideohjelmasta.",
+          "sv": "Kultur- och fritidsnämnden gav ett utlåtande till stadsstyrelsen om ett åtgärdsprogram för att förebygga våld i ungas dejtingförhållanden."
+        },
+        "sha": "bb05846805f04e8b14d409a99871c382eda41e44e451cfb1bbf17d873626d574"
+      },
+      "11": {
+        "brief": {
+          "en": "The Culture and Leisure Committee rejected Botnia-69 r.y.'s request for rectification concerning the Sports Committee's decision to recover grants for 2023 and 2024.",
+          "fi": "Kulttuuri- ja vapaa-aikalautakunta hylkäsi Botnia-69 r.y.:n oikaisuvaatimuksen liikuntajaoston päätöksestä periä takaisin vuosien 2023 ja 2024 avustukset.",
+          "sv": "Kultur- och fritidsnämnden avslog Botnia-69 r.y.:s omprövningsbegäran angående idrottssektionens beslut om återkrävande av bidrag för åren 2023 och 2024."
+        },
+        "sha": "4b58147ef2a21aafe30879143d23c2ae7a344b35e9cd437d4f39080481822756"
+      },
+      "12": {
+        "brief": {
+          "en": "The Culture and Leisure Committee rejected Montezuma ry's request for rectification concerning the Culture and Leisure Division's price list for 2026.",
+          "fi": "Kulttuuri- ja vapaa-aikalautakunta hylkäsi Montezuma ry:n oikaisuvaatimuksen kulttuurin ja vapaa-ajan toimialan hinnastosta vuodelle 2026.",
+          "sv": "Kultur- och fritidsnämnden avslog Montezuma ry:s omprövningsbegäran angående kultur- och fritidssektorns prislista för 2026."
+        },
+        "sha": "37099dce6c5d5cf7ba7edb2c83b31bfb496008d6e6a79fc344a075fe5dd6d0cb"
+      },
+      "13": {
+        "brief": {
+          "en": "The Culture and Leisure Committee decided on the needs assessment for the shared facility Aapelinkulma at Kontula library and community house.",
+          "fi": "Kulttuuri- ja vapaa-aikalautakunta päätti Kontulan kirjaston ja yhteisötalon yhteistila Aapelinkulman tarveselvityksestä.",
+          "sv": "Kultur- och fritidsnämnden fattade beslut om behovsutredningen för det gemensamma utrymmet Aapelinkulma i Kontula bibliotek och samlingslokal."
+        },
+        "sha": "3daa8d724f3ed152cfe2cbfb7e55f009cb04af7e8aeee54708ab13f9a7ad81a9"
+      },
+      "14": {
+        "brief": {
+          "en": "The Culture and Leisure Committee gave the City Board a statement on the initiative by City Councillor Isaac Jyväsjärvi and 24 other councillors to establish a permanent winter swimming place in front of Sompasauna.",
+          "fi": "Kulttuuri- ja vapaa-aikalautakunta antoi kaupunginhallitukselle lausunnon valtuutettu Isaac Jyväsjärven ja 24 muun valtuutetun aloitteesta perustaa pysyvä talviuintipaikka Sompasaunan eteen.",
+          "sv": "Kultur- och fritidsnämnden gav stadsstyrelsen ett utlåtande om fullmäktigeledamoten Isaac Jyväsjärvens och 24 andra fullmäktigeledamöters initiativ om att inrätta en permanent vinterbadplats framför Sompasauna."
+        },
+        "sha": "952e3b2318125622fb0766496b9e27d3d1b4370b9ff52c5d162fa0e091829863"
+      },
+      "15": {
+        "brief": {
+          "en": "The Culture and Leisure Committee gave the City Board a statement on the initiative by City Councillor Mari Holopainen and 25 other councillors on a swimming hall survey in Kaakkois-Helsinki. The Committee approved Mari Holopainen's counter-proposal unanimously.",
+          "fi": "Kulttuuri- ja vapaa-aikalautakunta antoi kaupunginhallitukselle lausunnon valtuutettu Mari Holopaisen ja 25 muun valtuutetun aloitteesta Kaakkois-Helsingin uimahalliselvityksestä. Lautakunta hyväksyi Mari Holopaisen vastaehdotuksen yksimielisesti.",
+          "sv": "Kultur- och fritidsnämnden gav stadsstyrelsen ett utlåtande om fullmäktigeledamoten Mari Holopaisen och 25 andra fullmäktigeledamöters initiativ om en simhallutredning i Kaakkois-Helsinki. Nämnden godkände Mari Holopaisens motförslag enhälligt."
+        },
+        "sha": "4148ab827cdd532f044aae21d6c9f25fa4652a6d79108d3d6fcfd3fe3600eedc"
+      },
+      "16": {
+        "brief": {
+          "en": "The Culture and Leisure Committee decided to lease 5,830 square metres of the Lemislahti marina land area to Lauttasaaren veneilijät ry from 1 January 2026 to 31 December 2034.",
+          "fi": "Kulttuuri- ja vapaa-aikalautakunta päätti vuokrata Lauttasaaren veneilijät ry:lle 5 830 neliömetriä Lemislahden venesataman maa-aluetta 1.1.2026–31.12.2034.",
+          "sv": "Kultur- och fritidsnämnden beslutade hyra ut 5 830 kvadratmeter av Lemislahden venesatama markområde till Lauttasaaren veneilijät ry för tiden 1.1.2026–31.12.2034."
+        },
+        "sha": "21a5f2ac79b5ac8c69ef47e8eb3c71a396deb05455949e5bae9dc3f6f00b24b4"
+      },
+      "17": {
+        "brief": {
+          "en": "The Culture and Leisure Committee decided to lease 2,450 square metres at Rajasaarenpenkere to Humallahden Venekerho ry from 1 January 2026 to 31 December 2034.",
+          "fi": "Kulttuuri- ja vapaa-aikalautakunta päätti vuokrata Humallahden Venekerho ry:lle 2 450 neliömetriä Rajasaarenpenkereeltä 1.1.2026–31.12.2034.",
+          "sv": "Kultur- och fritidsnämnden beslutade hyra ut 2 450 kvadratmeter på Rajasaarenpenkere till Humallahden Venekerho ry för tiden 1.1.2026–31.12.2034."
+        },
+        "sha": "5042cbaa822562e09fd4c416ca2afc5eb222141f3682957a016b670ed0b17dc6"
+      },
+      "18": {
+        "brief": {
+          "en": "The Culture and Leisure Committee decided to lease 1,710 square metres of Marjaniemi marina to Marjaniemen Venekerho ry from 1 January 2026 to 31 December 2034.",
+          "fi": "Kulttuuri- ja vapaa-aikalautakunta päätti vuokrata Marjaniemen Venekerho ry:lle 1 710 neliömetriä Marjaniemen venesatamasta 1.1.2026–31.12.2034.",
+          "sv": "Kultur- och fritidsnämnden beslutade hyra ut 1 710 kvadratmeter av Marjaniemens marina till Marjaniemen Venekerho ry för tiden 1.1.2026–31.12.2034."
+        },
+        "sha": "af63c14175e996c8c9a79d187e90bd362f7e460220f4f9cf273b163ca4e6359e"
+      },
+      "19": {
+        "brief": {
+          "en": "The Culture and Leisure Committee decided to lease 3,235 square metres of the Kuorekari marina land area to Helsingin Meriveneilijät ry from 1 January 2026 to 31 December 2034.",
+          "fi": "Kulttuuri- ja vapaa-aikalautakunta päätti vuokrata Helsingin Meriveneilijät ry:lle 3 235 neliömetriä Kuorekarin venesataman maa-aluetta 1.1.2026–31.12.2034.",
+          "sv": "Kultur- och fritidsnämnden beslutade hyra ut 3 235 kvadratmeter av Kuorekarins marina markområde till Helsingin Meriveneilijät ry för tiden 1.1.2026–31.12.2034."
+        },
+        "sha": "a2f724715dfac8abb54497ee9bd70bc57fee4cfcd3f20ce131a9ff53fa20d176"
+      },
+      "2": {
+        "brief": {
+          "en": "The Culture and Leisure Committee decided not to consider decisions made by officials.",
+          "fi": "Kulttuuri- ja vapaa-aikalautakunta päätti olla ottamatta käsiteltäväkseen viranhaltijoiden tekemiä päätöksiä.",
+          "sv": "Kultur- och fritidsnämnden beslutade att inte ta upp tjänstemännens beslut till behandling."
+        },
+        "sha": "058189f3df2101bd9f406b136fd4e55c134ac81270d133910b0fa2234d0d2d25"
+      },
+      "3": {
+        "brief": {
+          "en": "The Culture and Leisure Committee approved the service network planning principles according to appendix 1 and four counter-proposals unanimously.",
+          "fi": "Kulttuuri- ja vapaa-aikalautakunta hyväksyi palveluverkkosuunnittelun periaatteet liitteen 1 mukaisesti ja neljä vastaehdotusta yksimielisesti.",
+          "sv": "Kultur- och fritidsnämnden godkände principerna för servicenätverksplanering enligt bilaga 1 och fyra motförslag enhälligt."
+        },
+        "sha": "6568ebb3216f163087d91dd222e783ce87d239205940b4dfa193e18a8527bee2"
+      },
+      "4": {
+        "brief": {
+          "en": "The Culture and Leisure Committee gave a statement to the City Board on the financing, quality and schedule of the Stoa renovation and extension project.",
+          "fi": "Kulttuuri- ja vapaa-aikalautakunta antoi lausunnon kaupunginhallitukselle Stoan perusparannus- ja laajennushankkeen rahoituksesta, laadusta ja aikataulusta.",
+          "sv": "Kultur- och fritidsnämnden gav ett utlåtande till stadsstyrelsen om finansieringen, kvaliteten och tidtabellen för renoverings- och tillbyggnadsprojektet för Stoa."
+        },
+        "sha": "7d2ae46ca03c2e2265a8d6b059f2c4a603adfa36169a944d09e92f61a2e77c0e"
+      },
+      "5": {
+        "brief": {
+          "en": "The Culture and Leisure Committee tabled the matter unanimously.",
+          "fi": "Kulttuuri- ja vapaa-aikalautakunta päätti panna asian pöydälle yksimielisesti.",
+          "sv": "Kultur- och fritidsnämnden bordlade ärendet enhälligt."
+        },
+        "sha": "d72286b2b7d1ea792378db629ea2c3a6f9f635523a069322ef70432abc203246"
+      },
+      "6": {
+        "brief": {
+          "en": "The Culture and Leisure Committee tabled the matter unanimously.",
+          "fi": "Kulttuuri- ja vapaa-aikalautakunta päätti panna asian pöydälle yksimielisesti.",
+          "sv": "Kultur- och fritidsnämnden bordlade ärendet enhälligt."
+        },
+        "sha": "773ca74cb5784e08653c9ecf20abc39faccf21abe3ae756f2f9f88b8b40e33b4"
+      },
+      "7": {
+        "brief": {
+          "en": "The Culture and Leisure Committee gave a statement to the City Board on accelerating the implementation of the comprehensive school, daycare centre, playground and sports hall in Puistola.",
+          "fi": "Kulttuuri- ja vapaa-aikalautakunta antoi lausunnon kaupunginhallitukselle Puistolan peruskoulun, päiväkodin, leikkipuiston ja liikuntahallin toteuttamisen nopeuttamisesta.",
+          "sv": "Kultur- och fritidsnämnden gav ett utlåtande till stadsstyrelsen om att påskynda genomförandet av grundskola, daghem, lekpark och idrottshall i Puistola."
+        },
+        "sha": "5cec35292e9dd2382fdfe5e04ce0239442505fdc0bb8e43ebb711379522f48be"
+      },
+      "8": {
+        "brief": {
+          "en": "The Culture and Leisure Committee tabled the matter unanimously.",
+          "fi": "Kulttuuri- ja vapaa-aikalautakunta päätti panna asian pöydälle yksimielisesti.",
+          "sv": "Kultur- och fritidsnämnden bordlade ärendet enhälligt."
+        },
+        "sha": "f052df67d930447748a4eae61722783ce220d59bfb8483973ec892926fa7b491"
+      },
+      "9": {
+        "brief": {
+          "en": "The Culture and Leisure Committee tabled the matter unanimously.",
+          "fi": "Kulttuuri- ja vapaa-aikalautakunta päätti panna asian pöydälle yksimielisesti.",
+          "sv": "Kultur- och fritidsnämnden bordlade ärendet enhälligt."
+        },
+        "sha": "0aec6b30057356142d99efa039b433dd1e61a8a759de7f899261a4b66e102671"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 5,
+    "stage": "minutes",
+    "summary": {
+      "en": "The Culture and Leisure Committee met on 2026-02-03. The Committee decided not to consider officials' decisions. It approved the principles for service network planning in the culture and leisure sector according to appendix 1 and four counter-proposals unanimously. The Committee gave statements to the City Board on several council initiatives and requests. They concerned renovation of Stoa, temporary meeting facilities in Malminkartano, renovation of Puistola's old primary school, accelerating the implementation of Puistola primary school, daycare centre, playground and sports hall, youth and library facilities in Puistola, communication about Olympic buildings, prevention of dating violence among young people, a permanent winter swimming place in front of Sompasauna, and a swimming hall survey in eastern Helsinki. One counter-proposal was approved unanimously. Four matters were tabled unanimously. The Committee rejected the rectification requests of Botnia-69 r.y. and Montezuma ry. It decided on the needs assessment of the shared facility Aapelinkulma in Kontula library and community centre and on leasing land areas to Lauttasaaren veneilijät ry, Humallahden Venekerho ry, Marjaniemen Venekerho ry and Helsingin Meriveneilijät ry.",
+      "fi": "Kulttuuri- ja vapaa-aikalautakunta kokoontui 2026-02-03. Lautakunta päätti olla ottamatta käsiteltäväkseen viranhaltijoiden tekemiä päätöksiä. Se hyväksyi kulttuurin ja vapaa-ajan toimialan palveluverkkosuunnittelun periaatteet liitteen 1 mukaisesti ja neljä vastaehdotusta yksimielisesti. Lautakunta antoi kaupunginhallitukselle lausunnot useista valtuustoaloitteista ja toivomusponneista. Ne koskivat Stoan perusparannusta, väliaikaisia kokoontumistiloja Malminkartanoon, Puistolan vanhan kansakoulun kunnostamista, Puistolan peruskoulun, päiväkodin, leikkipuiston ja liikuntahallin toteuttamisen nopeuttamista, Puistolan alueen nuoriso- ja kirjastotiloja, olympiarakennusten viestintää, nuorten seurusteluväkivallan ehkäisemistä, pysyvää talviuintipaikkaa Sompasaunan edessä ja Kaakkois-Helsingin uimahalliselvitystä. Yksi vastaehdotus hyväksyttiin yksimielisesti. Neljä asiaa pantiin pöydälle yksimielisesti. Lautakunta hylkäsi Botnia-69 r.y.:n ja Montezuma ry:n oikaisuvaatimukset. Se päätti Kontulan kirjaston ja yhteisötalon yhteistila Aapelinkulman tarveselvityksestä sekä maa-alueiden vuokraamisesta Lauttasaaren veneilijät ry:lle, Humallahden Venekerho ry:lle, Marjaniemen Venekerho ry:lle ja Helsingin Meriveneilijät ry:lle.",
+      "sv": "Kulturnämnden sammanträdde 2026-02-03. Nämnden beslutade att inte ta upp tjänstemännens beslut till behandling. Den godkände principerna för planering av servicenätverket inom kultur- och fritidssektorn enligt bilaga 1 och fyra motförslag enhälligt. Nämnden gav stadsstyrelsen utlåtanden om flera fullmäktigeinitiativ och önskemål. De gällde renovering av Stoa, tillfälliga samlingslokaler i Malminkartano, renovering av Puistolas gamla folkskola, påskyndande av byggandet av Puistolas lågstadieskola, daghem, lekplats och idrottshall, ungdoms- och biblioteksutrymmen i Puistola, information om OS-anläggningar, förebyggande av våld i unga parrelationer, en permanent vinterbadplats framför Sompasauna samt en simhallutredning i östra Helsingfors. Ett motförslag godkändes enhälligt. Fyra ärenden bordlades enhälligt. Nämnden avslog Botnia-69 r.y.:s och Montezuma ry:s omprövningsbegäranden. Den beslutade om utredningen av behovet av den gemensamma lokalen Aapelinkulma i Kontula bibliotek och samlingshus samt om uthyrning av markområden till Lauttasaaren veneilijät r.y, Humallahden Venekerho r.y, Marjaniemen Venekerho r.y och Helsingin Meriveneilijät r.y."
     }
   },
   "helsinki/kulttuuri-ja-vapaa-aikalautakunta/2026-02-24": {
@@ -31110,6 +32562,80 @@
       "en": "The meeting dealt with Taloushallintopalveluliikelaitos's implementation forecast 3/2026 for the 2026 budget. Taloushallintopalveluliikelaitoksen johtokunta decided to approve the forecast according to attachment 1. According to the forecast, the surplus for the financial year is about EUR 0.1 million, which exceeds the budget result target by EUR 10,000. Personnel costs are lower because the number of person-years has decreased. This reduces costs by about EUR 1.5 million. Talpa will make customer refunds of EUR 0.5 million at the end of the year because it has succeeded in reducing costs. Turnover is estimated to be nearly EUR 1 million lower than the budget. Reasons are lower invoiced hours in project billing, faster implementation of the SAP project, and updates in the Majakka project. Service purchases are estimated to be EUR 0.2 million higher than previously expected.",
       "fi": "Kokouksessa käsiteltiin Taloushallintopalveluliikelaitoksen vuoden 2026 talousarvion toteutumisennustetta 3/2026. Taloushallintopalveluliikelaitoksen johtokunta päätti hyväksyä ennusteen oheismateriaalin 1 mukaisesti. Ennusteen mukaan tilikauden ylijäämä on noin 0,1 miljoonaa euroa, mikä ylittää budjetin tulostavoitteen 10 000 eurolla. Henkilöstökustannukset ovat alhaisemmat, koska henkilötyövuosien määrä on laskenut. Tämä vähentää kuluja noin 1,5 miljoonalla eurolla. Talpa tekee asiakaspalautuksia 0,5 miljoonalla eurolla loppuvuonna, koska se on onnistunut kustannusten laskussa. Liikevaihto arvioidaan vajaaksi 1 miljoonalla eurolla budjettia alemmaksi. Syitä ovat projektilaskutuksen alhaisempi tuntimäärä, SAP-projektin nopeampi toteutus ja Majakka-hankkeen päivitykset. Palveluostojen arvioidaan olevan 0,2 miljoonaa euroa aiemmin ennakoitua korkeammat.",
       "sv": "Mötet behandlade Taloushallintopalveluliikelaitoksen årsbudgetens genomförandeprognos 3/2026 för år 2026. Taloushallintopalveluliikelaitoksen johtokunta beslutade godkänna prognosen enligt bilaga 1. Enligt prognosen blir räkenskapsårets överskott cirka 0,1 miljoner euro, vilket överstiger budgetens resultatmål med 10 000 euro. Personalkostnaderna är lägre eftersom antalet årsarbetskrafter har minskat. Detta minskar kostnaderna med cirka 1,5 miljoner euro. Talpa gör kundåterbetalningar på 0,5 miljoner euro under slutet av året, eftersom bolaget har lyckats sänka kostnaderna. Omsättningen beräknas bli nästan 1 miljon euro lägre än budgeten. Orsaker är lägre debiterade timmar inom projektfaktureringen, SAP-projektets snabbare genomförande och uppdateringar inom Majakka-projektet. Tjänsteinköpen beräknas bli 0,2 miljoner euro högre än tidigare väntat."
+    }
+  },
+  "helsinki/tarkastuslautakunta/2026-02-03": {
+    "highlights": {
+      "en": [
+        "The Audit Committee noted reports on occupational health services, artificial intelligence, and school facilities.",
+        "The audit agreement was amended: 405 audit days and EUR 169,695 for financial year 2026.",
+        "The Committee proposed to the City Council that KPMG Oy Ab be selected as auditor for financial year 2026.",
+        "Neither the Chair nor the Audit Director made decisions between 13 January and 2 February 2026."
+      ],
+      "fi": [
+        "Tarkastuslautakunta merkitsi tiedoksi selostukset työterveyspalveluista, tekoälyn käytöstä ja koulujen tiloista.",
+        "Tilintarkastussopimusta tarkistettiin: 405 tarkastuspäivää ja 169 695 euroa tilikaudelle 2026.",
+        "Lautakunta esitti valtuustolle KPMG Oy Ab:n valintaa tilikauden 2026 tilintarkastajaksi.",
+        "Puheenjohtajan ja tarkastusjohtajan päätöksiä ei ollut 13.1.–2.2.2026."
+      ],
+      "sv": [
+        "Revisionsnämnden antecknade till kännedom redogörelser om företagshälsovård, artificiell intelligens och skolors lokaler.",
+        "Revisionsavtalet justerades: 405 revisionsdagar och 169 695 euro för räkenskapsåret 2026.",
+        "Nämnden föreslog för stadsfullmäktige att KPMG Oy Ab väljs till revisor för räkenskapsåret 2026.",
+        "Ordföranden och revisionschefen hade inga beslut 13.1.–2.2.2026."
+      ]
+    },
+    "input_sha256": "0e6daa728a1aee5f492ca0eaf81e6e5ce129a0c48d0904692fcb2167efe1a871",
+    "items": {
+      "2": {
+        "brief": {
+          "en": "The Audit Committee noted for information reports on the achievement of occupational health service objectives, the use of artificial intelligence in the City of Helsinki, and school planning and renovation schedules, communication, and temporary facilities.",
+          "fi": "Tarkastuslautakunta merkitsi tiedoksi selostukset työterveyspalveluiden tavoitteiden toteutumisesta, tekoälyn käytöstä Helsingin kaupungissa ja koulujen suunnittelu- ja remonttiaikatauluista, viestinnästä sekä väistötiloista.",
+          "sv": "Revisionsnämnden antecknade till kännedom redogörelser om måluppfyllelse för företagshälsovården, användningen av artificiell intelligens i Helsingfors samt skolornas planerings- och renoveringsschema, kommunikation och tillfälliga lokaler."
+        },
+        "sha": "b6cde5607f9699911929dc76d08713f418df048cc56ec60b1574d4ee828f563c"
+      },
+      "3": {
+        "brief": {
+          "en": "The Committee decided to amend the audit agreement so that the number of audit days for financial year 2026 is 405 and the price is EUR 169,695. It also decided to inspect the minutes for this item immediately.",
+          "fi": "Lautakunta päätti tarkistaa tilintarkastussopimusta siten, että tilikaudelle 2026 tarkastuspäiviä on 405 ja hinta 169 695 euroa. Se päätti myös tarkastaa pöytäkirjan tämän asian osalta heti.",
+          "sv": "Nämnden beslutade att justera revisionsavtalet så att antalet revisionsdagar för räkenskapsåret 2026 är 405 och priset 169 695 euro. Nämnden beslutade också att genast granska protokollet för detta ärende."
+        },
+        "sha": "7bec94e219f0c42ae8b090037b5e9c9469665af2412585d2cce3cdd07d2343d5"
+      },
+      "4": {
+        "brief": {
+          "en": "The Committee proposed to the City Council that the Council use the second option in the procurement agreement and select KPMG Oy Ab as the City's auditor for financial year 2026, with Authorised Public Auditor JHT, KHT Juha Huuskonen as the responsible auditor.",
+          "fi": "Lautakunta esitti kaupunginvaltuustolle, että valtuusto käyttää hankintasopimuksen toisen option ja valitsee KPMG Oy Ab:n tilikauden 2026 tilintarkastajaksi. Vastuunalaisena tilintarkastajana olisi JHT, KHT Juha Huuskonen.",
+          "sv": "Nämnden föreslog för stadsfullmäktige att fullmäktige använder det andra alternativet i upphandlingsavtalet och väljer KPMG Oy Ab till stadens revisor för räkenskapsåret 2026. Ansvarig revisor skulle vara JHT, KHT Juha Huuskonen."
+        },
+        "sha": "54f264915d2e73396457f5ac816a485d99e9280cf37791d2ae84092662d33d71"
+      },
+      "5": {
+        "brief": {
+          "en": "The Committee noted for information KPMG Oy Ab's special assignments 2–5/2026.",
+          "fi": "Lautakunta merkitsi tiedoksi KPMG Oy Ab:n erityistoimeksiannot 2–5/2026.",
+          "sv": "Nämnden antecknade till kännedom KPMG Oy Ab:s särskilda uppdrag 2–5/2026."
+        },
+        "sha": "8eef197ba4b67235aa99c41de78fc9d0599ceb49d0da46d8ea3e48596b958d62"
+      },
+      "6": {
+        "brief": {
+          "en": "The Committee noted for information that neither the Chair nor the Audit Director had made any decisions between 13 January and 2 February 2026.",
+          "fi": "Lautakunta merkitsi tiedoksi, ettei puheenjohtajan ja tarkastusjohtajan päätöksiä ollut ajalta 13.1.–2.2.2026.",
+          "sv": "Nämnden antecknade till kännedom att varken ordföranden eller revisionschefen hade fattat några beslut 13.1.–2.2.2026."
+        },
+        "sha": "efc353b730fa51b213f2d1376a356dd0aca1265c86558f10f07f16fbf3d265b3"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 5,
+    "stage": "minutes",
+    "summary": {
+      "en": "The Helsinki Audit Committee met on 3 February 2026. The Committee noted for information reports on the achievement of occupational health service objectives, the use of artificial intelligence in the City of Helsinki, and school planning and renovation schedules, communication, and the appropriateness and costs of temporary facilities. The Committee decided to amend the audit agreement concluded on 30 May 2023 so that the number of statutory audit days for the financial year 2026 is 405 and the price is EUR 169,695. The Committee proposed to the City Council that the Council use the second option in the procurement agreement and select KPMG Oy Ab as the City's auditor for the financial year 2026, with Authorised Public Auditor JHT, KHT Juha Huuskonen as the responsible auditor. The Committee also noted for information KPMG Oy Ab's special assignments 2–5/2026 and that neither the Chair nor the Audit Director had made any decisions between 13 January and 2 February 2026.",
+      "fi": "Helsingin tarkastuslautakunta kokoontui 3.2.2026. Lautakunta merkitsi tiedoksi selostukset työterveyspalveluiden tavoitteiden toteutumisesta, tekoälyn käytöstä sekä koulujen suunnittelu- ja remonttiaikatauluista, viestinnästä ja väistötiloista. Se päätti tarkistaa tilintarkastussopimusta niin, että tilikaudelle 2026 tarkastuspäiviä on 405 ja hinta 169 695 euroa. Lautakunta esitti kaupunginvaltuustolle, että valtuusto käyttää hankintasopimuksen toisen option ja valitsee KPMG Oy Ab:n tilikauden 2026 tilintarkastajaksi. Vastuunalaisena tilintarkastajana olisi JHT, KHT Juha Huuskonen. Lisäksi lautakunta merkitsi tiedoksi KPMG Oy Ab:n erityistoimeksiannot 2–5/2026 sekä tiedon, ettei puheenjohtajan eikä tarkastusjohtajan päätöksiä ollut 13.1.–2.2.2026.",
+      "sv": "Helsingfors revisionsnämnd sammanträdde 3.2.2026. Nämnden antecknade till kännedom redogörelser om måluppfyllelse för företagshälsovården, användningen av artificiell intelligens samt skolornas planerings- och renoveringsschema, kommunikation och tillfälliga lokaler. Nämnden beslutade att justera revisionsavtalet så att antalet revisionsdagar för räkenskapsåret 2026 är 405 och priset 169 695 euro. Nämnden föreslog för stadsfullmäktige att fullmäktige använder det andra alternativet i upphandlingsavtalet och väljer KPMG Oy Ab till stadens revisor för räkenskapsåret 2026. Ansvarig revisor skulle vara JHT, KHT Juha Huuskonen. Dessutom antecknade nämnden till kännedom KPMG Oy Ab:s särskilda uppdrag 2–5/2026 samt att varken ordföranden eller revisionschefen hade fattat några beslut 13.1.–2.2.2026."
     }
   },
   "helsinki/tarkastuslautakunta/2026-02-24": {
