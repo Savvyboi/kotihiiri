@@ -1,4 +1,78 @@
 {
+  "turku/hyvinvoinnin-yhteisvaikuttava-toimikunta/2026-02-10": {
+    "highlights": {
+      "en": [
+        "The committee approved the food aid change application and EUR 103,850 for Länsi-Suomen Diakonialaitoksen säätiö.",
+        "Operating grants totalling EUR 1,419,700 were granted and rejected within four focus areas.",
+        "The decisions are enforced without waiting for legal force.",
+        "The total grant appropriation for public-benefit associations is EUR 1,629,937."
+      ],
+      "fi": [
+        "Toimikunta hyväksyi ruoka-avun muutoshakemuksen ja 103 850 euron avustuksen Länsi-Suomen Diakonialaitoksen säätiölle.",
+        "Toiminta-avustuksia myönnettiin ja hylättiin yhteensä 1 419 700 euroa neljään painopisteeseen.",
+        "Päätökset pannaan täytäntöön odottamatta lainvoimaa.",
+        "Yleishyödyllisten yhdistysten avustusmääräraha on yhteensä 1 629 937 euroa."
+      ],
+      "sv": [
+        "Nämnden godkände ändringsansökan om matshjälp och 103 850 euroa till Länsi-Suomen Diakonialaitoksen säätiö.",
+        "Driftsbidrag på totalt 1 419 700 euroa beviljades och avslogs inom fyra inriktningar.",
+        "Besluten verkställs utan att vänta på laga kraft.",
+        "Bidragsanslaget för allmännyttiga föreningar är totalt 1 629 937 euroa."
+      ]
+    },
+    "input_sha256": "859878b01a3e75e135e58af701942875cbc108dddc3935eb0feb41e2d06407e1",
+    "items": {
+      "3": {
+        "brief": {
+          "en": "The committee approved the proposal: the City of Turku will submit a change application to the Finnish Institute for Health and Welfare, and EUR 103,850 is allocated to Länsi-Suomen Diakonialaitoksen säätiö for food aid logistics costs in 2026. The city will conclude a cooperation agreement with the foundation.",
+          "fi": "Toimikunta hyväksyi ehdotuksen: Turun kaupunki toimittaa muutoshakemuksen Terveyden ja hyvinvoinninlaitokselle, ja Länsi-Suomen Diakonialaitoksen säätiölle osoitetaan 103 850 euroa ruoka-avun logistiikkakustannuksiin vuodelle 2026. Kaupunki solmii säätiön kanssa yhteistyösopimuksen.",
+          "sv": "Nämnden godkände förslaget: Åbo stad lämnar en ändringsansökan till Institutet för hälsa och välfärd, och 103 850 euroa anvisas till Länsi-Suomen Diakonialaitoksen säätiö för matshjälpens logistikkostnader år 2026. Staden ingår ett samarbetsavtal med stiftelsen."
+        },
+        "sha": "70cb513fb661b1d90f5f35648b9180b82321d5d7691d8caff68bdaa02f82a490"
+      },
+      "4": {
+        "brief": {
+          "en": "The committee decided to grant and reject operating grants to public-benefit associations for the focus area of promoting participation and community in residential areas in 2026 according to appendix 2.",
+          "fi": "Toimikunta päätti myöntää ja hylätä toiminta-avustuksia yleishyödyllisille yhdistyksille painopisteeseen asuinalueiden osallisuuden ja yhteisöllisyyden edistäminen vuodelle 2026 liitteen 2 mukaisesti.",
+          "sv": "Nämnden beslutade att bevilja och avslå driftsbidrag till allmännyttiga föreningar för inriktningen att främja delaktighet och gemenskap i bostadsområden år 2026 enligt bilaga 2."
+        },
+        "sha": "20c432037e2a74fcd162774284d11361aaa566fa2ee983bc2fe92f85fb080a3a"
+      },
+      "5": {
+        "brief": {
+          "en": "The committee decided to grant and reject operating grants to public-benefit associations for the focus area of preventing loneliness and exclusion in 2026 according to appendix 2.",
+          "fi": "Toimikunta päätti myöntää ja hylätä toiminta-avustuksia yleishyödyllisille yhdistyksille painopisteeseen yksinäisyyden ja syrjäytymisen ehkäiseminen vuodelle 2026 liitteen 2 mukaisesti.",
+          "sv": "Nämnden beslutade att bevilja och avslå driftsbidrag till allmännyttiga föreningar för inriktningen att förebygga ensamhet och utanförskap år 2026 enligt bilaga 2."
+        },
+        "sha": "dfc3e38cec99955700c03e77ee0ac09b1311882eab4a9cbfe6b1bb8a4a6e2431"
+      },
+      "6": {
+        "brief": {
+          "en": "The committee decided to grant and reject operating grants to public-benefit associations for the focus area of promoting integration and equality in 2026 according to appendix 2.",
+          "fi": "Toimikunta päätti myöntää ja hylätä toiminta-avustuksia yleishyödyllisille yhdistyksille painopisteeseen kotoutumisen ja yhdenvertaisuuden edistäminen vuodelle 2026 liitteen 2 mukaisesti.",
+          "sv": "Nämnden beslutade att bevilja och avslå driftsbidrag till allmännyttiga föreningar för inriktningen att främja integration och likabehandling år 2026 enligt bilaga 2."
+        },
+        "sha": "53e8caa5b49c40760d6db094100ddaf192234ee6d3c0323c25de1f683cdb862f"
+      },
+      "7": {
+        "brief": {
+          "en": "The committee decided to grant and reject operating grants to public-benefit associations for the focus area of promoting active leisure or nature connection in 2026 according to appendix 2.",
+          "fi": "Toimikunta päätti myöntää ja hylätä toiminta-avustuksia yleishyödyllisille yhdistyksille painopisteeseen aktiivisen vapaa-ajan tai luontoyhteyden edistäminen vuodelle 2026 liitteen 2 mukaisesti.",
+          "sv": "Nämnden beslutade att bevilja och avslå driftsbidrag till allmännyttiga föreningar för inriktningen att främja aktiv fritid eller naturkontakt år 2026 enligt bilaga 2."
+        },
+        "sha": "82f073ec273be0fa598af99d4f62c041cbb2113e903ecb73d9229eb24a62c89f"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 5,
+    "stage": "minutes",
+    "summary": {
+      "en": "The Hyvinvoinnin yhteisvaikuttava toimikunta of the City of Turku met on 10 February 2026. The committee approved the proposal that the City of Turku submits a change application to the Finnish Institute for Health and Welfare concerning the food aid actor network. Länsi-Suomen Diakonialaitoksen säätiö is allocated EUR 103,850 for food aid logistics costs in 2026, and the city will conclude a cooperation agreement with the foundation. The committee decided to grant and reject operating grants to public-benefit associations within four focus areas: participation and community in residential areas, prevention of loneliness and exclusion, integration and equality, and active leisure or nature connection. The grants total EUR 1,419,700 according to appendix 2. The decisions are enforced without waiting for legal force.",
+      "fi": "Turun hyvinvoinnin yhteisvaikuttava toimikunta kokoontui 10.2.2026. Toimikunta hyväksyi ehdotuksen, jonka mukaan Turun kaupunki toimittaa Terveyden ja hyvinvoinninlaitokselle muutoshakemuksen ruoka-avun toimijaverkostosta. Länsi-Suomen Diakonialaitoksen säätiölle osoitetaan 103 850 euroa ruoka-avun logistiikkakustannuksiin vuodelle 2026, ja kaupunki solmii säätiön kanssa yhteistyösopimuksen. Toimikunta päätti myöntää ja hylätä toiminta-avustuksia yleishyödyllisille yhdistyksille neljään painopisteeseen: asuinalueiden osallisuuden ja yhteisöllisyyden edistäminen, yksinäisyyden ja syrjäytymisen ehkäiseminen, kotoutumisen ja yhdenvertaisuuden edistäminen sekä aktiivisen vapaa-ajan tai luontoyhteyden edistäminen. Avustuksia jaetaan yhteensä 1 419 700 euroa liitteen 2 mukaisesti. Päätökset pannaan täytäntöön odottamatta lainvoimaa.",
+      "sv": "Hyvinvoinnin yhteisvaikuttava toimikunta i Åbo stad sammanträddes 10.2.2026. Nämnden godkände förslaget att Åbo stad lämnar en ändringsansökan till Institutet för hälsa och välfärd om matshjälpens aktörsnätverk. Länsi-Suomen Diakonialaitoksen säätiö tilldelas 103 850 euroa för matshjälpens logistikkostnader år 2026, och staden ingår ett samarbetsavtal med stiftelsen. Nämnden beslutade att bevilja och avslå driftsbidrag till allmännyttiga föreningar inom fyra inriktningar: delaktighet och gemenskap i bostadsområden, förebyggande av ensamhet och utanförskap, integration och likabehandling samt aktiv fritid eller naturkontakt. Bidragen uppgår sammanlagt till 1 419 700 euroa enligt bilaga 2. Besluten verkställs utan att vänta på laga kraft."
+    }
+  },
   "turku/hyvinvoinnin-yhteisvaikuttava-toimikunta/2026-03-19": {
     "highlights": {
       "en": [
@@ -5346,6 +5420,232 @@
       "sv": "Åbo stadsstyrelse sammanträdde 30.11.2026 och behandlade fem ärenden. Den godkände serviceverksplanen för Varissuo, där bland annat en ny småbarnspedagogik- och förskolebyggnad ska byggas på Varissuo gamla skoltomt och grundutbildning ordnas enligt en skolmodell från och med augusti 2028 i samarbete med Åbo universitetets normalskola. Styrelsen anslöt sig till det offentliga sektorns energieffektivitetsavtal för perioden 2026–2035 och tillsatte en stadsbildsarbetsgrupp för valperioden 2025–2029s utgång. Kanslichefens tjänstes totala lön justerades från och med 1.12.2026, och fortsättningsvis betalas inga separata mötesarvoden. Slutligen antecknade styrelsen flera nämnders och tjänstemäns protokoll samt utlåtanden till kännedom utan behandling."
     }
   },
+  "turku/kaupunginvaltuusto/2026-02-23": {
+    "highlights": {
+      "en": [
+        "The City Council approved a preliminary property sale agreement with Elomatic Oy in Kupittaan Kärki, Itäharju (plot Itäharju-32-19, 2,303 m2, 14,500 k-m2).",
+        "The Council decided to lease plot 853-12-81-2 in Itäharju to Turun Taito-kampus Oy (1 March 2026–31 December 2075, rent EUR 412,500 per year).",
+        "The charge for moving vehicles was revised; the new charge enters into force on 1 March 2026.",
+        "Several council initiatives were noted and considered processed; some were referred for preparation."
+      ],
+      "fi": [
+        "Kaupunginvaltuusto hyväksyi kiinteistökaupan esisopimuksen Elomatic Oy:n kanssa Kupittaan Kärjessä Itäharjussa (tontti Itäharju-32-19, 2 303 m2, 14 500 k-m2).",
+        "Valtuusto päätti vuokrata tontin 853-12-81-2 Itäharjussa Turun Taito-kampus Oy:lle (1.3.2026–31.12.2075, vuokra 412.500 euroa/vuosi).",
+        "Ajoneuvojen siirtotaksa tarkistettiin; uusi taksa voimaan 1.3.2026.",
+        "Useita valtuustoaloitteita merkittiin tiedoksi ja käsitellyksi; osa lähetettiin valmisteltavaksi."
+      ],
+      "sv": [
+        "Stadsfullmäktige godkände förhandsavtal om fastighetsköp med Elomatic Oy i Kupittaan Kärki i Itäharju (tomt Itäharju-32-19, 2 303 m2, 14 500 k-m2).",
+        "Fullmäktige beslutade hyra ut tomt 853-12-81-2 i Itäharju till Turun Taito-kampus Oy (1.3.2026–31.12.2075, hyra 412.500 euroa per år).",
+        "Taxan för flyttning av fordon justerades; den nya taxan träder i kraft 1.3.2026.",
+        "Flera fullmäktigeinitiativ antecknades till kännedom och ansågs behandlade; vissa skickades till beredning."
+      ]
+    },
+    "input_sha256": "4d1a430193a286830b6155722880e957915a8da03b85389915e6c37ea0e77a17",
+    "items": {
+      "10": {
+        "brief": {
+          "en": "The City Council of Turku noted the response to the initiative on the forest area in southern Jäkärlä in the LUMO programme and considered the initiative handled.",
+          "fi": "Kaupunginvaltuusto merkitsi tiedoksi vastauksen aloitteeseen Jäkärlän eteläosan metsäalueesta LUMO-ohjelmassa ja katsoi aloitteen käsitellyksi.",
+          "sv": "Åbo stadsfullmäktige antecknade svaret på initiativet om skogsområdet i södra Jäkärlä i LUMO-ohjelma till kännedom och ansåg initiativet behandlat."
+        },
+        "sha": "b556c54d560dcdcec1d1fd949abf4492ba8f65186bae556889df7b979bba6c6d"
+      },
+      "11": {
+        "brief": {
+          "en": "The City Council of Turku noted the response to the initiative on one hour of free street parking during the busiest Christmas season and considered the initiative handled.",
+          "fi": "Kaupunginvaltuusto merkitsi tiedoksi vastauksen aloitteeseen tunnin maksuttomasta kadunvarsipysäköinnistä joulusesongin aikana ja katsoi aloitteen käsitellyksi.",
+          "sv": "Åbo stadsfullmäktige antecknade svaret på initiativet om en timmes avgiftsfri gatuparkering under den mest intensiva julsäsongen till kännedom och ansåg initiativet behandlat."
+        },
+        "sha": "4274305aeee68195ccd1480655ef032c24bbfeb4e8c3d6b18e6ba4a41b78a17a"
+      },
+      "12": {
+        "brief": {
+          "en": "The City Council of Turku noted the response to the initiative on a \"living room\" and advice point for foreign students and experts and considered the initiative handled.",
+          "fi": "Kaupunginvaltuusto merkitsi tiedoksi vastauksen aloitteeseen ulkomaisten opiskelijoiden ja osaajien olohuoneesta ja neuvontapisteestä ja katsoi aloitteen käsitellyksi.",
+          "sv": "Åbo stadsfullmäktige antecknade svaret på initiativet om ett \"vardagsrum\" och en rådgivningspunkt för utländska studenter och experter till kännedom och ansåg initiativet behandlat."
+        },
+        "sha": "6e728e1d30024c3f1627317332d5f3e314cc6c6449d9369d9966cd93c7d400b6"
+      },
+      "13": {
+        "brief": {
+          "en": "The City Council noted the response and considered the matter handled. Additionally, it was decided to bring the motion to the City Board's information under section 169 of the administrative regulations.",
+          "fi": "Kaupunginvaltuusto merkitsi vastauksen tiedoksi ja aloitteen käsitellyksi. Lisäksi päätettiin saattaa ponsi kaupunginhallituksen tietoon hallintosäännön 169 §:n mukaisesti.",
+          "sv": "Stadsfullmäktige antecknade svaret till kännedom och ärendet som behandlat. Dessutom beslöts att motionen skulle föras till stadsstyrelsens kännedom enligt 169 § i förvaltningsreglementet."
+        },
+        "sha": "eb9b0d9cfb6f1d96db46adeefa7d9a93bd458244aea129b27a8bc127afe42f36"
+      },
+      "14": {
+        "brief": {
+          "en": "The City Council noted the response and considered the matter handled.",
+          "fi": "Kaupunginvaltuusto merkitsi vastauksen tiedoksi ja aloitteen käsitellyksi.",
+          "sv": "Stadsfullmäktige antecknade svaret till kännedom och ärendet som behandlat."
+        },
+        "sha": "6aad8d6d081be368a4b4492e32eaa8ae04c7bfa279b52d5aff579efc2217c941"
+      },
+      "15": {
+        "brief": {
+          "en": "The City Council noted the response and considered the matter handled.",
+          "fi": "Kaupunginvaltuusto merkitsi vastauksen tiedoksi ja aloitteen käsitellyksi.",
+          "sv": "Stadsfullmäktige antecknade svaret till kännedom och ärendet som behandlat."
+        },
+        "sha": "bdbc883fd23994d97a91db7137cadd2d8c3658b2fdc56aff25e13e93fc69dcc5"
+      },
+      "16": {
+        "brief": {
+          "en": "The City Council noted the response and considered the matter handled.",
+          "fi": "Kaupunginvaltuusto merkitsi vastauksen tiedoksi ja aloitteen käsitellyksi.",
+          "sv": "Stadsfullmäktige antecknade svaret till kännedom och ärendet som behandlat."
+        },
+        "sha": "32b15346b049800dee388745afd33e3f5a00ce821b5059f9ff81d1cbffa7d413"
+      },
+      "17": {
+        "brief": {
+          "en": "The City Council noted the response and considered the matter handled.",
+          "fi": "Kaupunginvaltuusto merkitsi vastauksen tiedoksi ja aloitteen käsitellyksi.",
+          "sv": "Stadsfullmäktige antecknade svaret till kännedom och ärendet som behandlat."
+        },
+        "sha": "dbbb0ec396af4305f6cfd7f389f28af37485be4f75ebab084046ce2132c71450"
+      },
+      "18": {
+        "brief": {
+          "en": "The initiative was decided to be sent for preparation.",
+          "fi": "Aloite päätettiin lähettää valmisteltavaksi.",
+          "sv": "Initiativet beslutades skickas till beredning."
+        },
+        "sha": "7b6cd89ec12dfb654edc93f2405fa76892383aff8ed9ac225a7822f5115fb1cf"
+      },
+      "19": {
+        "brief": {
+          "en": "The initiative was decided to be sent for preparation.",
+          "fi": "Aloite päätettiin lähettää valmisteltavaksi.",
+          "sv": "Initiativet beslutades skickas till beredning."
+        },
+        "sha": "b21bcda38cfc7f26d25b63b3cdeb56fc02e0e586448d27edf62a4419064dca51"
+      },
+      "20": {
+        "brief": {
+          "en": "The initiative was decided to be sent for preparation.",
+          "fi": "Aloite päätettiin lähettää valmisteltavaksi.",
+          "sv": "Initiativet beslutades skickas till beredning."
+        },
+        "sha": "229fe1f3cfb4ddbe9647e1332bc1cac00f2cbb6b062e8d7d775dd938306e6a7c"
+      },
+      "21": {
+        "brief": {
+          "en": "The initiative was decided to be sent for preparation.",
+          "fi": "Aloite päätettiin lähettää valmisteltavaksi.",
+          "sv": "Initiativet beslutades skickas till beredning."
+        },
+        "sha": "73c8ee010e259fd3d4f84fb768449e6bcbf32930da35aff9c5a9630f4bc4bc8e"
+      },
+      "22": {
+        "brief": {
+          "en": "The initiative was decided to be sent for preparation.",
+          "fi": "Aloite päätettiin lähettää valmisteltavaksi.",
+          "sv": "Initiativet beslutades skickas till beredning."
+        },
+        "sha": "2850cebc5b5ec0619cb9a256fdd19e8b48ff8c48bd3d0118fe410901eae0d61c"
+      },
+      "23": {
+        "brief": {
+          "en": "The council initiative on ecological compensation was sent to preparation.",
+          "fi": "Valtuustoaloite ekologisesta kompensaatioista lähetettiin valmisteltavaksi.",
+          "sv": "Fullmäktigeinitiativet om ekologisk kompensation skickades till beredning."
+        },
+        "sha": "34ea4cc7b7fff94a2d5daa1ea4dfefd469853382e46a06a97492c9848d616736"
+      },
+      "24": {
+        "brief": {
+          "en": "The council initiative on removing December parking fees was sent to preparation.",
+          "fi": "Valtuustoaloite joulukuun parkkimaksujen poistamisesta lähetettiin valmisteltavaksi.",
+          "sv": "Fullmäktigeinitiativet om att slopa parkeringsavgifterna i december skickades till beredning."
+        },
+        "sha": "8b2d6c8b9bb65e09f61a2b2a42035d444dfe8aa936027124ef68b7e72d28f101"
+      },
+      "25": {
+        "brief": {
+          "en": "The council initiative on performance-based remuneration for trustees was sent to preparation.",
+          "fi": "Valtuustoaloite luottamushenkilöiden palkkioiden tulosperusteisuudesta lähetettiin valmisteltavaksi.",
+          "sv": "Fullmäktigeinitiativet om resultatbaserade arvoden för förtroendevalda skickades till beredning."
+        },
+        "sha": "89526baa1eddf9b6e0b6f10a8d5f3e282257c2c00925aa550db70b74b8e12480"
+      },
+      "26": {
+        "brief": {
+          "en": "The council initiative on making the main library more family-friendly was sent to preparation.",
+          "fi": "Valtuustoaloite pääkirjaston lapsiperheystävällisyydestä lähetettiin valmisteltavaksi.",
+          "sv": "Fullmäktigeinitiativet om att göra huvudbiblioteket mer barnfamiljsvänligt skickades till beredning."
+        },
+        "sha": "4d9c55f1cdcbda47f1d8d18ea172001a5bbcf08045a7bdbf8d181d1dea8b7e9f"
+      },
+      "3": {
+        "brief": {
+          "en": "The City Council decided to accept the proposal for a preliminary agreement on the sale of property with Elomatic Oy in the Kupittaan Kärki area in Itäharju. The agreement concerns plot Itäharju-32-19, with an area of 2 303 m2 and a building right of 14 500 k-m2. The city development director was authorized to sign the preliminary agreement no later than 30.4.2026.",
+          "fi": "Kaupunginvaltuusto päätti hyväksyä ehdotuksen kiinteistökaupan esisopimuksesta Elomatic Oy:n kanssa Kupittaan Kärjen alueella Itäharjussa. Sopimus koskee tonttia Itäharju-32-19, jonka pinta-ala on 2 303 m2 ja rakennusoikeus 14 500 k-m2. Kaupunkikehitysjohtaja valtuutettiin allekirjoittamaan esisopimus viimeistään 30.4.2026.",
+          "sv": "Stadsfullmäktige beslutade att godkänna förslaget om ett förhandsavtal om fastighetsförsäljning med Elomatic Oy på Kupittaan Kärki-området i Itäharju. Avtalet gäller tomten Itäharju-32-19, som har en area på 2 303 m2 och en byggrätt på 14 500 k-m2. Stadsutvecklingsdirektören bemyndigades att underteckna förhandsavtalet senast den 30.4.2026."
+        },
+        "sha": "4b8dec9c60f502809c02d7b0eb35f29f956f7bcfd44d61cd9bfdc39372fca263"
+      },
+      "4": {
+        "brief": {
+          "en": "The City Council decided to accept the proposal to lease plot 853-12-81-2 to Turun Taito-kampus Oy. The lease period is 1.3.2026–31.12.2075 and the annual base rent is EUR 412,500. The plot area is 7407 m2 and the building right is 25000 k-m2. The decision is to be implemented without waiting for its validity.",
+          "fi": "Kaupunginvaltuusto päätti hyväksyä ehdotuksen tontin 853-12-81-2 vuokraamisesta Turun Taito-kampus Oy:lle. Vuokra-aika on 1.3.2026–31.12.2075 ja perusvuosivuokra 412.500 euroa. Tontin pinta-ala on 7407 m2 ja rakennusoikeus 25000 k-m2. Päätös pannaan täytäntöön odottamatta lainvoimaisuutta.",
+          "sv": "Stadsfullmäktige beslutade att godkänna förslaget om att hyra ut tomten 853-12-81-2 till Turun Taito-kampus Oy. Hyresperioden är 1.3.2026–31.12.2075 och årsbasen för hyran är 412.500 euroa. Tomtens area är 7407 m2 och byggrätten 25000 k-m2. Beslutet verkställs utan att vänta på laga kraft."
+        },
+        "sha": "2b5e4d8bc6dee1d971ab76827cacf2f71b76b1cce3ebd87d081aad3b51bab45a"
+      },
+      "5": {
+        "brief": {
+          "en": "The City Council decided to accept the proposal to adjust the vehicle transfer fee schedule. The new fee schedule enters into force on 1.3.2026. The decision is to be implemented without waiting for its validity.",
+          "fi": "Kaupunginvaltuusto päätti hyväksyä ehdotuksen ajoneuvojen siirtämistä koskevan taksan tarkistamisesta. Uusi taksa tulee voimaan 1.3.2026. Päätös pannaan täytäntöön odottamatta lainvoimaisuutta.",
+          "sv": "Stadsfullmäktige beslutade att godkänna förslaget om att justera taxan för fordonstransporter. Den nya taxan träder i kraft den 1.3.2026. Beslutet verkställs utan att vänta på laga kraft."
+        },
+        "sha": "58a69c30bc86727f7cd5cc458a952066329b76acdabd4888738c5245c489e8dc"
+      },
+      "6": {
+        "brief": {
+          "en": "The City Council decided to accept the proposal, according to which the response is noted for information and the initiative is considered handled. The initiative requested a review of the functioning of Föli transport to the city's swimming halls and other sports venues.",
+          "fi": "Kaupunginvaltuusto päätti hyväksyä ehdotuksen, jonka mukaan vastaus merkitään tiedoksi ja aloitteen katsotaan käsitellyksi. Aloitteessa toivottiin selvitystä Föli-liikenteen toimivuudesta kaupungin uimahalleihin ja muihin liikuntapaikkoihin.",
+          "sv": "Stadsfullmäktige beslutade att godkänna förslaget, enligt vilket svaret antecknas till kännedom och initiativet anses behandlat. Initiativet begärde en utredning om Föli-trafikens fungerande till stadens simhallar och andra motionsplatser."
+        },
+        "sha": "82b4f3dc533cf7e97654080ef7a0208f61a17d7023708708910d9e5504aeb831"
+      },
+      "7": {
+        "brief": {
+          "en": "The City Council decided to accept the proposal, according to which the response is noted for information and the initiative is considered handled. The initiative proposed that the city does not give up the outdoor recreation islands and that operators are offered sufficiently long lease agreements.",
+          "fi": "Kaupunginvaltuusto päätti hyväksyä ehdotuksen, jonka mukaan vastaus merkitään tiedoksi ja aloitteen katsotaan käsitellyksi. Aloitteessa esitettiin, ettei kaupunki luovu ulkoilusaarista ja että toimijoille tarjotaan riittävän pitkiä vuokrasopimuksia.",
+          "sv": "Stadsfullmäktige beslutade att godkänna förslaget, enligt vilket svaret antecknas till kännedom och initiativet anses behandlat. Initiativet framställde att staden inte ska ge upp friluftsöarna och att aktörer ska erbjudas tillräckligt långa hyresavtal."
+        },
+        "sha": "96dcfd37a1fa1ce5ef0d55a36d8c955722bb9727971a6bfe91957a59260a5b29"
+      },
+      "8": {
+        "brief": {
+          "en": "The City Council of Turku noted the response to the initiative on the effects of the trunk network reform on school transport and considered the initiative handled.",
+          "fi": "Kaupunginvaltuusto merkitsi tiedoksi vastauksen aloitteeseen runkolinjasto-uudistuksen vaikutuksista koulumatkaliikenteeseen ja katsoi aloitteen käsitellyksi.",
+          "sv": "Åbo stadsfullmäktige antecknade svaret på initiativet om runkolinjastoändringarnas inverkan på skoltransporterna till kännedom och ansåg initiativet behandlat."
+        },
+        "sha": "c8b03007eb647307c51bdfa8263746b8a5516bf64fdc5be82735375ec54e743b"
+      },
+      "9": {
+        "brief": {
+          "en": "The City Council of Turku noted the response to the initiative on Föli drivers' toilets and considered the initiative handled. In addition, the counter-proposal was decided to be brought to the City Board's information.",
+          "fi": "Kaupunginvaltuusto merkitsi tiedoksi vastauksen aloitteeseen Föli-kuskien vessoista ja katsoi aloitteen käsitellyksi. Lisäksi vastaehdotus päätettiin saattaa kaupunginhallituksen tietoon.",
+          "sv": "Åbo stadsfullmäktige antecknade svaret på initiativet om Föli-förarnas toaletter till kännedom och ansåg initiativet behandlat. Dessutom beslutades att motförslaget skulle föras till stadsstyrelsens kännedom."
+        },
+        "sha": "6356052fcdbca5ddc7ab83387580f198d61fb62050ad5ba1d5094533132c3486"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 5,
+    "stage": "minutes",
+    "summary": {
+      "en": "The City Council decided to approve a preliminary agreement for a property sale with Elomatic Oy in the Kupittaan Kärki area in Itäharju. The agreement concerns plot Itäharju-32-19, with an area of 2,303 m2 and a building right of 14,500 k-m2. The preliminary agreement must be signed by 30 April 2026 at the latest. The Council also decided to lease plot 853-12-81-2 in Itäharju to Turun Taito-kampus Oy. The lease period is 1 March 2026–31 December 2075 and the basic annual rent is EUR 412,500. The plot area is 7,407 m2 and the building right is 25,000 k-m2. In addition, the Council approved an adjustment of the charge for moving vehicles. The new charge enters into force on 1 March 2026. Several council initiatives were processed. Responses were noted and the initiatives were considered processed, for example concerning accessibility to sports facilities, outdoor recreation islands, school transport, toilets for Föli drivers, the forest area in southern Jäkärlä, free street parking during the busiest Christmas season, a living room and advice point for foreign students and experts, swimwear in shower facilities, development of schoolyards as exercise and play oases, a plan for public transport and access to services in exceptional conditions, the restoration and placement of a Wärtsilä engine at the shipyard shore, and piloting a low-threshold “neighbourhood hall” as part of outreach youth work.",
+      "fi": "Kaupunginvaltuusto päätti hyväksyä kiinteistökaupan esisopimuksen Elomatic Oy:n kanssa Kupittaan Kärjen alueella Itäharjussa. Sopimus koskee tonttia Itäharju-32-19, jonka pinta-ala on 2 303 m2 ja rakennusoikeus 14 500 k-m2. Esisopimus on allekirjoitettava viimeistään 30.4.2026. Valtuusto päätti myös vuokrata tontin 853-12-81-2 Itäharjussa Turun Taito-kampus Oy:lle. Vuokra-aika on 1.3.2026–31.12.2075 ja perusvuosivuokra 412.500 euroa. Tontin pinta-ala on 7407 m2 ja rakennusoikeus 25000 k-m2. Lisäksi valtuusto hyväksyi ajoneuvojen siirtotaksan tarkistamisen. Uusi taksa tulee voimaan 1.3.2026. Useita valtuustoaloitteita käsiteltiin. Vastaukset merkittiin tiedoksi ja aloitteen katsottiin käsitellyksi esimerkiksi liikuntapaikkojen saavutettavuudessa, ulkoilusaarissa, koulumatkaliikenteessä, Föli-kuskien vessoissa, Jäkärlän metsäalueessa, joulun pysäköinnissä, ulkomaisten opiskelijoiden olohuoneessa, uima-asuissa, koulupihoissa, joukkoliikenteessä poikkeusoloissa, Wärtsilän moottorissa ja lähiösalissa. Joitakin aloitteita päätettiin lähettää valmisteltavaksi, muun muassa Raitiotie Oy:n velvoitteet, ulkomainen aseteollisuus, Eerikinkadun toripaviljonki, joukkoliikenteen lapsivaikutukset, ekologinen kompensaatio, joulukuun parkkimaksut, luottamushenkilöiden palkkiot ja pääkirjasto.",
+      "sv": "Stadsfullmäktige beslutade godkänna ett förhandsavtal om fastighetsköp med Elomatic Oy på Kupittaan Kärjen område i Itäharju. Avtalet gäller tomten Itäharju-32-19, som har en area på 2 303 m2 och byggrätt på 14 500 k-m2. Förhandsavtalet ska undertecknas senast 30.4.2026. Fullmäktige beslutade också att hyra ut tomten 853-12-81-2 i Itäharju till Turun Taito-kampus Oy. Hyresperioden är 1.3.2026–31.12.2075 och grundhyran per år 412.500 euroa. Tomtens area är 7407 m2 och byggrätt 25000 k-m2. Dessutom godkände fullmäktige en justering av taxan för flyttning av fordon. Den nya taxan träder i kraft 1.3.2026. Flera fullmäktigeinitiativ behandlades. Svar antecknades till kännedom och initiativen ansågs behandlade till exempel gällande tillgänglighet till motionsplatser, ulkoilusaaret, skoltransporter, Föli-kuskien vessoja, Jäkärlän metsäalue, joulun pysäköinti, ulkomaisten opiskelijoiden olohuone, uima-asut suihkutiloissa, koulupihojen kehittäminen, poikkeusolojen joukkoliikenne, Wärtsilän moottori ja lähiösali. Vissa initiativ skickades till beredning, till exempel Raitiotie Oy:n velvoitteet, ulkomainen aseteollisuus, Eerikinkadun toripaviljonki, joukkoliikenteen lapsivaikutukset, ekologinen kompensaatio, joulukuun parkkimaksut, luottamushenkilöiden palkkiot ja pääkirjasto."
+    }
+  },
   "turku/kaupunginvaltuusto/2026-03-23": {
     "highlights": {
       "en": [
@@ -6998,6 +7298,120 @@
       "en": "Turku City Council met on 16 November 2026. The Council noted the notification under the administrative regulation. It decided to note that the Central Election Committee has appointed Saana Opacici as deputy member of the City Council for the Social Democratic Party group in order of succession. The Council granted Elina Hiltunen leave from the Regional Council of Southwest Finland and elected Jimi Mahonen as her replacement. The Council noted the 2026 third interim report and monitoring report, confirmed budget changes and decided on budget changes according to appendices 1 and 2. It set the 2027 income tax rate at 7.1 % and various property tax rates. The Council approved the lease agreement for temporary premises of Vähä-Heikkilä School's Uittamo unit at Susiniitynkatu 7, 20880 Turku. It also approved a new administrative regulation entering into force on 1 January 2027. Several initiatives were sent for preparation.",
       "fi": "Turun kaupunginvaltuusto kokoontui 16.11.2026. Valtuusto merkitsi hallintosäännön mukaisen ilmoituksen tiedoksi. Se päätti merkitä tiedoksi, että keskusvaalilautakunta on määrännyt Suomen Sosialidemokraattinen Puolue - Finlands Socialdemokratiska Parti r.p.:n valtuustoryhmän varavaltuutetuksi Saana Opacicin. Valtuusto myönsi Elina Hiltuselle eron Varsinais-Suomen maakuntavaltuustosta ja valitsi Jimi Mahosen hänen tilalleen. Valtuusto merkitsi vuoden 2026 kolmannen osavuosikatsauksen ja seurantaraportin tiedoksi, vahvisti talousarvion muutokset ja päätti talousarviomuutoksista liitteiden 1 ja 2 mukaisesti. Se asetti vuoden 2027 tuloveroprosentiksi 7,1 % ja eri kiinteistöveroprosentit. Valtuusto hyväksyi Vähä-Heikkilän koulun Uittamon yksikön väliaikaistilojen vuokrasopimuksen osoitteeseen Susiniitynkatu 7, 20880 Turku. Se hyväksyi myös uuden hallintosäännön, joka tulee voimaan 1.1.2027. Useita aloitteita lähetettiin valmisteltavaksi.",
       "sv": "Åbo stadsfullmäktige sammanträdde 16.11.2026. Fullmäktige antecknade meddelandet enligt förvaltningsstadgan till kännedom. Det beslutade att anteckna till kännedom att centralvalnämnden har utsett Saana Opacici till ersättare för Åbo stadsfullmäktige för Finlands Socialdemokratiska Parti r.p.:s fullmäktigegrupp i turordning. Fullmäktige beviljade Elina Hiltunen avsked från Egentliga Finlands landskapsfullmäktige och valde Jimi Mahonen till ny ledamot. Fullmäktige antecknade års 2026 tredje delårsredovisning och uppföljningsrapport till kännedom, fastställde budgetändringar och beslutade om budgetändringar enligt bilagorna 1 och 2. Det fastställde års 2027 kommunalskattesats till 7,1 % och olika fastighetsskattesatser. Fullmäktige godkände hyresavtalet för tillfälliga lokaler för Vähä-Heikkilän skolas Uittamon enhet på Susiniitynkatu 7, 20880 Åbo. Det godkände också en ny förvaltningsstadga som träder i kraft 1.1.2027. Flera initiativ skickades till beredning."
+    }
+  },
+  "turku/kaupunkiymparistolautakunta/2026-02-10": {
+    "highlights": {
+      "en": [
+        "The detailed plan proposal for Skanssin kolmio (21/2018) is proposed for the City Council; cost estimate for public areas EUR 3,0–5,0 million (VAT 0 %).",
+        "Land use agreement for Sorakatu 10 approved.",
+        "Rental prices for Vepsä, Maisaari and Pähkinäinen for 2026 approved; cottage price change at most 20 percent.",
+        "Street plans approved: Kanervatie and Törtöskatu in Itäharju and Pääskyvuorenkatu between Tuulensuunkatu and Kanervatie."
+      ],
+      "fi": [
+        "Skanssin kolmion kaavaehdotus (21/2018) esitetään kaupunginvaltuustolle; yleisten alueiden kustannusarvio 3,0–5,0 miljoonaa euroa (alv 0 %).",
+        "Maankäyttösopimus osoitteessa Sorakatu 10 hyväksytty.",
+        "Vepsän, Maisaaren ja Pähkinäisten vuokrahinnasto vuodelle 2026 hyväksytty; mökkihintojen muutos enintään 20 prosenttia.",
+        "Katusuunnitelmat hyväksytty: Kanervatie ja Törtöskatu Itäharjussa sekä Pääskyvuorenkatu välillä Tuulensuunkatu–Kanervatie."
+      ],
+      "sv": [
+        "Planförslaget för Skanssin kolmio (21/2018) läggs fram för stadsfullmäktige; kostnadsberäkning för allmänna områden 3,0–5,0 miljoner euro (moms 0 %).",
+        "Markanvändningsavtalet för adressen Sorakatu 10 godkänt.",
+        "Uthyrningspriserna för Vepsä, Maisaari och Pähkinäinen för 2026 godkända; stugeprisändring högst 20 procent.",
+        "Gatu- och gatuplaner godkända: Kanervatie och Törtöskatu i Itäharju samt Pääskyvuorenkatu mellan Tuulensuunkatu och Kanervatie."
+      ]
+    },
+    "input_sha256": "a5352e2c15a5b1872896d5500cd2dffd4195edb48069eb44f808ae09be911107",
+    "items": {
+      "10": {
+        "brief": {
+          "en": "The committee approved the street plan for the street Pääskyvuorenkatu between Tuulensuunkatu and Kanervatie. The street will be asphalted, and its surface drainage and load-bearing capacity will be improved.",
+          "fi": "Lautakunta hyväksyi katusuunnitelman kadulle Pääskyvuorenkatu välillä Tuulensuunkatu - Kanervatie. Katu muutetaan asfalttipintaiseksi, ja sen pintakuivatusta ja kantavuutta parannetaan.",
+          "sv": "Nämnden godkände gatuplanen för gatan Pääskyvuorenkatu mellan Tuulensuunkatu och Kanervatie. Gatan asfalteras och ytavvattningen och bärigheten förbättras."
+        },
+        "sha": "c0f893ea75472ffe3f43b2ce322303c4689456dd07a9c4fc181de77969719004"
+      },
+      "11": {
+        "brief": {
+          "en": "The committee noted the officials' decision minutes for information and decided not to consider them.",
+          "fi": "Lautakunta merkitsi viranhaltijoiden päätöspöytäkirjat tiedoksi ja päätti olla ottamatta niitä käsiteltäväkseen.",
+          "sv": "Nämnden antecknade tjänstemännens beslutsprotokoll till kännedom och beslöt att inte ta upp dem till behandling."
+        },
+        "sha": "cd72df563a2d4c8838c6843ebd4b5b2d8272336248e2362b0fb7f8479ae95e06"
+      },
+      "12": {
+        "brief": {
+          "en": "The committee noted the officials' decision minutes for information, and they concerned planning areas and plot division.",
+          "fi": "Lautakunta merkitsi viranhaltijoiden päätöspöytäkirjat tiedoksi, ja ne koskivat suunnittelutarvealueita sekä tonttijakoa.",
+          "sv": "Nämnden antecknade tjänstemännens beslutsprotokoll till kännedom, och de gällde planeringsområden samt tomtindelning."
+        },
+        "sha": "f88ecaca1e184dd6e5e2abdf80701a299a84608c81dabe2fdd86851631e7c426"
+      },
+      "3": {
+        "brief": {
+          "en": "The Urban Environment Committee noted the presentation of the Kaarningo plan draft for information.",
+          "fi": "Kaupunkiympäristölautakunta merkitsi Kaarningon kaavaluonnoksen esittelyn tiedoksi.",
+          "sv": "Stadsmiljönämnden antecknade presentationen av Kaarningo planutkastet till kännedom."
+        },
+        "sha": "8400b6d5f8cd64eddf10714e041b3c143fc469612475e45e91fdbe34d285b9e8"
+      },
+      "4": {
+        "brief": {
+          "en": "The Urban Environment Committee noted the overview of the 2025 city bike season for information.",
+          "fi": "Kaupunkiympäristölautakunta merkitsi katsauksen kaupunkipyöräkaudesta 2025 tiedoksi.",
+          "sv": "Stadsmiljönämnden antecknade översikten över fölläri-säsongen 2025 till kännedom."
+        },
+        "sha": "bcf040e2392ae081fd680698fd1749d366a83e27cbfd31bc6607f842c8be89f8"
+      },
+      "5": {
+        "brief": {
+          "en": "The Urban Environment Committee proposed to the City Board that the Skanssin kolmio detailed plan and detailed plan amendment proposal (21/2018) be submitted to the City Council for approval. It also proposed that the variation range for the implementation cost estimate for public areas be set at EUR 3.0–5.0 million (VAT 0%).",
+          "fi": "Kaupunkiympäristölautakunta esitti kaupunginhallitukselle, että Skanssin kolmion asemakaava- ja asemakaavanmuutosehdotus (21/2018) esitetään kaupunginvaltuuston hyväksyttäväksi. Lisäksi se esitti, että yleisten alueiden kustannusarvion vaihteluväliksi hyväksytään 3,0–5,0 miljoonaa euroa (alv 0 %).",
+          "sv": "Stadsmiljönämnden föreslog stadsstyrelsen att Skanssin kolmios detaljplan- och detaljplanändringsförslag (21/2018) läggs fram för stadsfullmäktiges godkännande. Dessutom föreslog den att variationsintervallet för kostnadsberäkningen för allmänna områden fastställs till 3,0–5,0 miljoner euro (moms 0 %)."
+        },
+        "sha": "f5a334d10d328944d6c14716f08a8625a9dd7e8fb32bbfc80a1dd79044a805de"
+      },
+      "6": {
+        "brief": {
+          "en": "The Urban Environment Committee approved the land use agreement required by the Skanssin kolmio detailed plan amendment (21/2018) concerning the property at Sorakatu 10.",
+          "fi": "Kaupunkiympäristölautakunta hyväksyi maankäyttösopimuksen, joka liittyy Skanssin kolmion asemakaavanmuutokseen (21/2018) ja koskee osoitetta Sorakatu 10.",
+          "sv": "Stadsmiljönämnden godkände markanvändningsavtalet som krävs av detaljplanändringen Skanssin kolmio (21/2018) och gäller fastigheten Sorakatu 10."
+        },
+        "sha": "e417c73c40a99fcb3f2b8e9f5e5b833fd5f198aa63171528af865d600f0026e3"
+      },
+      "7": {
+        "brief": {
+          "en": "The Urban Environment Committee gave the City Board a statement on the Pansio-Perno service network plan.",
+          "fi": "Kaupunkiympäristölautakunta antoi kaupunginhallitukselle lausunnon Pansio-Pernon palveluverkkosuunnitelmasta.",
+          "sv": "Stadsmiljönämnden gav stadsstyrelsen ett utlåtande om Pansio-Pernos servicenätverksplan."
+        },
+        "sha": "8e0e023b46dbf05286a3b37e292f641f7f1ebd5e9cd47de16608d4dd1c3ca501"
+      },
+      "8": {
+        "brief": {
+          "en": "The Urban Environment Committee approved the 2026 rental price list for the outdoor areas Vepsä, Maisaari and Pähkinäinen. Service providers may change cottage prices by up to 20 percent depending on the rental time, but changes must be negotiated in advance with the city. No other changes were proposed.",
+          "fi": "Kaupunkiympäristölautakunta hyväksyi ulkoilualueiden Vepsä, Maisaari ja Pähkinäinen vuokrahinnaston vuodelle 2026. Palveluntuottajat saavat muuttaa mökkihintoja enintään 20 prosenttia vuokrausajankohdan mukaan, mutta muutoksista on neuvoteltava etukäteen kaupungin kanssa. Muihin muutoksiin ei esitetty.",
+          "sv": "Stadsmiljönämnden godkände hyresprislista för år 2026 för friluftsområdena Vepsä, Maisaari och Pähkinäinen. Tjänsteleverantörer får ändra stugepriserna med högst 20 procent beroende på uthyrningstillfälle, men ändringarna måste förhandlas i förväg med staden. Inga andra ändringar föreslogs."
+        },
+        "sha": "a9790c14c18a27e839b15aebd2fcd5647f1f9e9aae307bce80208dadae282880"
+      },
+      "9": {
+        "brief": {
+          "en": "The committee approved the street and traffic guidance plans for the streets Kanervatie and Törtöskatu. The streets are located in Itäharju, and their surface drainage will be improved and maintenance costs reduced.",
+          "fi": "Lautakunta hyväksyi katu- ja liikenteenohjaussuunnitelmat kaduille Kanervatie ja Törtöskatu. Kadut sijaitsevat Itäharjussa, ja niiden pintakuivatusta parannetaan sekä kunnossapidon kustannuksia alennetaan.",
+          "sv": "Nämnden godkände gatu- och trafikledningsplanerna för gatorna Kanervatie och Törtöskatu. Gatorna ligger i Itäharju och ytavvattningen förbättras samt underhållskostnaderna sänks."
+        },
+        "sha": "2007132ce8cc58c5726288e8df3db5cbb04fc4e3879a666e3bc6cded292aac5c"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 5,
+    "stage": "minutes",
+    "summary": {
+      "en": "The Urban Environment Committee of Turku met on 2026-02-10. It noted for information the presentation of the draft plan for Kaarningo and the review of the city bike season 2025. The committee proposed to the City Board that the detailed plan and detailed plan amendment proposal for Skanssin kolmio (21/2018) be submitted to the City Council for approval. It also proposed that the cost estimate range for public areas be approved at EUR 3,0–5,0 million (VAT 0 %). The committee approved the land use agreement related to the detailed plan amendment for Skanssin kolmio and concerning the address Sorakatu 10. It gave a statement to the City Board on the Pansio-Perno service network plan. The committee approved the rental prices for the outdoor areas Vepsä, Maisaari and Pähkinäinen for 2026. Service providers may change cottage prices by at most 20 percent depending on the rental time, but the changes must be negotiated in advance with the city. The committee approved the street and traffic guidance plans for the streets Kanervatie and Törtöskatu in Itäharju and the street plan for the street Pääskyvuorenkatu between Tuulensuunkatu and Kanervatie. It noted the officials' decision minutes for information and decided not to consider them.",
+      "fi": "Kaupunkiympäristölautakunta kokoontui 2026-02-10. Se merkitsi tiedoksi Kaarningon kaavaluonnoksen esittelyn ja katsauksen kaupunkipyöräkaudesta 2025. Lautakunta esitti kaupunginhallitukselle, että Skanssin kolmion asemakaava- ja asemakaavanmuutosehdotus (21/2018) esitetään kaupunginvaltuuston hyväksyttäväksi. Se esitti myös, että yleisten alueiden kustannusarvion vaihteluväliksi hyväksytään 3,0–5,0 miljoonaa euroa (alv 0 %). Lautakunta hyväksyi Skanssin kolmion kaavamuutokseen liittyvän maankäyttösopimuksen osoitteessa Sorakatu 10. Se antoi kaupunginhallitukselle lausunnon Pansio-Pernon palveluverkkosuunnitelmasta. Lautakunta hyväksyi ulkoilualueiden Vepsä, Maisaari ja Pähkinäinen vuokrahinnaston vuodelle 2026. Palveluntuottajat saavat muuttaa mökkihintoja enintään 20 prosenttia vuokrausajankohdan mukaan, mutta muutoksista on neuvoteltava etukäteen kaupungin kanssa. Lautakunta hyväksyi katu- ja liikenteenohjaussuunnitelmat kaduille Kanervatie ja Törtöskatu Itäharjussa sekä katusuunnitelman kadulle Pääskyvuorenkatu välillä Tuulensuunkatu–Kanervatie. Se merkitsi viranhaltijoiden päätöspöytäkirjat tiedoksi ja päätti olla ottamatta niitä käsiteltäväkseen.",
+      "sv": "Stadsmiljönämnden i Åbo sammanträddes 2026-02-10. Den antecknade till kännedom utkastet till plan för Kaarningo och översikten över stadscykelsäsongen 2025. Nämnden föreslog för stadsstyrelsen att förslaget till detaljplan och detaljplansändring för Skanssin kolmio (21/2018) läggs fram för stadsfullmäktiges godkännande. Den föreslog också att kostnadsberäkningens variationsintervall för allmänna områden godkänns till 3,0–5,0 miljoner euro (moms 0 %). Nämnden godkände markanvändningsavtalet som kopplas till detaljplansändringen för Skanssin kolmio och gäller adressen Sorakatu 10. Den gav stadsstyrelsen ett utlåtande om Pansio-Pernos servicenätverksplan. Nämnden godkände uthyrningspriserna för friluftsområdena Vepsä, Maisaari och Pähkinäinen för 2026. Tjänsteleverantörer får ändra stugepriserna med högst 20 procent beroende på hyrtidpunkt, men ändringarna måste förhandlas i förväg med staden. Nämnden godkände gatu- och trafikstyrningsplanerna för gatorna Kanervatie och Törtöskatu i Itäharju samt gatuplanen för gatan Pääskyvuorenkatu mellan Tuulensuunkatu och Kanervatie. Den antecknade tjänstemännens beslutsprotokoll till kännedom och beslutade att inte ta upp dem till behandling."
     }
   },
   "turku/kaupunkiymparistolautakunta/2026-02-24": {
@@ -9874,6 +10288,144 @@
       "sv": "Åbo stadsmiljönämnd sammanträdde 1 december 2026. Nämnden antecknade till kännedom presentationen om genomförandeformen för Kesäkatu 2027. Den godkände enhälligt målen för detaljplanändringen Humalistonkatu 8a och uppdaterade målen i delaktighets- och utvärderingsplanen. Nämnden bordlade enhälligt utkastet till detaljplanändringen Österblad i stadsdel VI. Området omfattar adresserna Linnankatu 7a, Linnankatu 7b och Kauppiaskatu 3. Nämnden föreslog för stadsstyrelsen att detaljplanändringsförslaget Lemminkäisenkatu 2 (13/2024) läggs fram för stadsfullmäktiges godkännande. Den godkände markanvändningsavtalet för detaljplanändringen Lemminkäisenkatu 2, vars parter är Åbo och Suomen Yliopistokiinteistöt Oy, och bemyndigade markanvändningsdirektören att göra mindre ändringar i avtalet. Nämnden godkände gatu-, park- och trafikstyrningsplanerna för Mielikinkatu, Nyyrikinkatu och Tellervonkatu i Itäharju. Den antecknade till kännedom Åbo förvaltningsdomstols beslut i besväret (P 2024-1196) samt tjänstemännens beslutsprotokoll och beslöt att inte ta upp dem till behandling."
     }
   },
+  "turku/kulttuurilautakunta/2026-02-11": {
+    "highlights": {
+      "en": [
+        "The Culture Committee gave the City Board a statement on the development of the Pansio-Perno service network.",
+        "It granted 2026 grants and artist stipends according to appendix 1; the decisions will be implemented without waiting for legal force.",
+        "The grant model for the Fuuga music hall was approved, and the Manager of Cultural Services was authorized to make grant decisions.",
+        "The 2025 residents' initiatives were noted for information and considered processed to completion; the Committee did not use its right of review."
+      ],
+      "fi": [
+        "Kulttuurilautakunta antoi kaupunginhallitukselle lausunnon Pansio-Perno alueen palveluverkon kehittämisestä.",
+        "Lautakunta myönsi vuoden 2026 avustukset ja taiteilija-apurahat liitteen 1 mukaisesti; päätökset pannaan täytäntöön odottamatta lainvoimaa.",
+        "Avustusmalli musiikkitalo Fuugassa hyväksyttiin, ja kulttuuripalvelupäällikkö valtuutettiin tekemään avustuspäätökset.",
+        "Vuoden 2025 kuntalaisaloitteet merkittiin tiedoksi ja ne on käsitelty loppuun; lautakunta ei käyttänyt otto-oikeuttaan."
+      ],
+      "sv": [
+        "Kulturutskottet gav stadsstyrelsen ett utlåtande om utvecklingen av Pansio-Pernos servicenät.",
+        "Utskottet beviljade år 2026 understöd och stipendier enligt bilaga 1; besluten verkställs utan att vänta på laga kraft.",
+        "Underhållsmodellen för musikhuset Fuuga godkändes, och chefen för kulturtjänster bemyndigades att fatta underhållsbeslut.",
+        "År 2025 års medborgarinitiativ antecknades till kännedom och ansågs vara slutbehandlade; utskottet använde inte sin inställanderätt."
+      ]
+    },
+    "input_sha256": "5995c7b06a78ab1ee2dc1ab6a674bd47f8330f56fa26edd1e8d85c14acf59eeb",
+    "items": {
+      "10": {
+        "brief": {
+          "en": "The Culture Committee decided to grant the 2026 culture and art community operating grants according to appendix 1. The decision will be enforced without waiting for it to enter into force.",
+          "fi": "Kulttuurilautakunta päätti myöntää vuoden 2026 kulttuuri- ja taideyhteisöjen toiminta-avustukset liitteen 1 mukaisesti. Päätös pannaan täytäntöön odottamatta lainvoimaa.",
+          "sv": "Kulturnämnden beslutade bevilja år 2026 kultur- och konstföreningarnas verksamhetsunderstöd enligt bilaga 1. Beslutet verkställs utan att vänta på laga kraft."
+        },
+        "sha": "fb8abc10d02eca5d08f56ef7bb4c1ab7822d9d7b3b028c8bd38f127ed343689c"
+      },
+      "11": {
+        "brief": {
+          "en": "The Culture Committee decided to grant the 2026 culture project grants according to appendix 1. The decision will be enforced without waiting for it to enter into force.",
+          "fi": "Kulttuurilautakunta päätti myöntää vuoden 2026 kulttuurin projektiavustukset liitteen 1 mukaisesti. Päätös pannaan täytäntöön odottamatta lainvoimaa.",
+          "sv": "Kulturnämnden beslutade bevilja år 2026 kulturens projektunderstöd enligt bilaga 1. Beslutet verkställs utan att vänta på laga kraft."
+        },
+        "sha": "7af9e109b25ba52f106fcb705e71395864a23cba11c41d537a4d88f5621ccc46"
+      },
+      "12": {
+        "brief": {
+          "en": "The Culture Committee approved the grant model for the Fuuga music hall and authorized the cultural services manager to make grant decisions according to the model's principles. A separate application round for categories A and B will be arranged at the end of 2026, and from autumn 2026 applications will be arranged twice a year.",
+          "fi": "Kulttuurilautakunta hyväksyi avustusmallin musiikkitalo Fuugassa ja valtuutti kulttuuripalvelupäällikön tekemään avustuspäätökset. Erillinen avustushaun kategoriat A ja B järjestetään loppuvuonna 2026, ja syksystä 2026 alkaen haut järjestetään kaksi kertaa vuodessa.",
+          "sv": "Kulturnämnden godkände understödsmodellen för musikhuset Fuuga och bemyndigade kulturtjänstchefen att fatta understödsbeslut enligt modellens principer. En särskild ansökningsomgång för kategorierna A och B ordnas slutet av år 2026, och från hösten 2026 ordnas ansökningar två gånger om året."
+        },
+        "sha": "cd90b56b3101fd138b3753f3b49556a4e6db03295ef67a46a847177197afa82e"
+      },
+      "13": {
+        "brief": {
+          "en": "The Culture Committee noted the citizen initiatives made during 2025 and decided that the citizen initiatives mentioned in the appendices have been processed to completion.",
+          "fi": "Kulttuurilautakunta merkitsi vuoden 2025 aikana tehdyt kuntalaisaloitteet tiedoksi ja päätti, että liitteissä mainitut kuntalaisaloitteet on käsitelty loppuun.",
+          "sv": "Kulturnämnden antecknade medborgarinitiativen som gjorts under 2025 till kännedom och beslöt att de medborgarinitiativ som nämns i bilagorna är slutbehandlade."
+        },
+        "sha": "7cfcd92c8a55b32a8d8c9d18d959713dd67b490cdba11a0819dc89338943e30a"
+      },
+      "14": {
+        "brief": {
+          "en": "The Culture Committee decided not to use its right of review over the officials' decisions in the culture service entity.",
+          "fi": "Kulttuurilautakunta päätti olla käyttämättä otto-oikeuttaan kulttuurin palvelukokonaisuuden viranhaltijoiden päätöksiin.",
+          "sv": "Kulturnämnden beslutade att inte använda sin rätt att ta upp tjänstemännens beslut inom kulturens helhet."
+        },
+        "sha": "7b120b0607871580d7d2661d0492807ed64ab59d4f66b58386ec5118ae47e98a"
+      },
+      "15": {
+        "brief": {
+          "en": "The Culture Committee noted for information the decisions and instructions announced by the culture director, including the City Board's 2.2.2026 § 46 regarding committee minutes and officials' decision minutes.",
+          "fi": "Kulttuurilautakunta merkitsi tiedoksi kulttuurijohtajan ilmoittamat päätökset ja ohjeet, mukaan lukien kaupunginhallituksen 2.2.2026 § 46 mukaiset lautakuntien pöytäkirjat ja viranhaltijoiden päätöspöytäkirjat.",
+          "sv": "Kulturnämnden antecknade till kännedom kulturdirektörens meddelade beslut och anvisningar, inklusive stadsstyrelsens 2.2.2026 § 46 enligt nämndernas protokoll och tjänstemännens beslutsprotokoll."
+        },
+        "sha": "612ea633162d53d65d6801c124b23b58526e17bbd1feff5ca11142a8d518b3e3"
+      },
+      "3": {
+        "brief": {
+          "en": "The Culture Committee noted the presentation of WAM Turku Art Museum's activities for information.",
+          "fi": "Kulttuurilautakunta merkitsi WAM Turun kaupungin taidemuseon toiminnan esittelyn tiedoksi.",
+          "sv": "Kulturnämnden antecknade presentationen av WAMs verksamhet vid Åbo konstmuseum till kännedom."
+        },
+        "sha": "41cf698e3980555b872d5daa63f33824b34bde052078e77baf0221435eb21fa5"
+      },
+      "4": {
+        "brief": {
+          "en": "The Culture Committee noted the culture director's current matters for information.",
+          "fi": "Kulttuurilautakunta merkitsi kulttuurijohtajan ajankohtaiset asiat tiedoksi.",
+          "sv": "Kulturnämnden antecknade kulturchefens aktuella ärenden till kännedom."
+        },
+        "sha": "5c18d8205abafb0230f34851b83c96dac4cbe914b38356b413dfaa09a9ecfe4c"
+      },
+      "5": {
+        "brief": {
+          "en": "The Culture Committee noted the annual report on the activities and finances of the culture service entity for 1 January–31 December 2025 for information.",
+          "fi": "Kulttuurilautakunta merkitsi kulttuurin palvelukokonaisuuden toiminnan ja talouden vuosiraportin ajalta 1.1.–31.12.2025 tiedoksi.",
+          "sv": "Kulturnämnden antecknade kulturtjänsthelhetens verksamhets- och ekonomirapport för tiden 1.1.–31.12.2025 till kännedom."
+        },
+        "sha": "d1d203229dba7ed3c1ee5dbd1bcf129352b6cf78e7ea1a8a6cd98b57a84ea8d3"
+      },
+      "6": {
+        "brief": {
+          "en": "The Culture Committee decided to give the City Board a statement on the development of the Pansio-Perno area's service network.",
+          "fi": "Kulttuurilautakunta päätti antaa kaupunginhallitukselle lausunnon Pansio-Perno alueen palveluverkon kehittämisestä.",
+          "sv": "Kulturnämnden beslutade ge stadsstyrelsen ett utlåtande om utvecklingen av Pansio-Perno-områdets servicenät."
+        },
+        "sha": "75ec9c8b5c5116bae1ed2d538a04ed47411ecfb5e1a1b7bd377420935309631e"
+      },
+      "7": {
+        "brief": {
+          "en": "The Culture Committee authorized the culture director to appoint two members to attend the National Library Days in Oulu on 3–5 June 2026. The decision was made unanimously.",
+          "fi": "Kulttuurilautakunta valtuutti kulttuurijohtajan nimeämään kaksi jäsentä osallistumaan valtakunnallisille kirjastopäiville Oulussa 3.–5.6.2026. Päätös tehtiin yksimielisesti.",
+          "sv": "Kulturnämnden bemyndigade kulturchefen att utse två medlemmar att delta i de nationella biblioteksdagarna i Uleåborg 3.–5.6.2026. Beslutet fattades enhälligt."
+        },
+        "sha": "f128e9e29ac63bcc62a5e16554ec91d520eb26d73f91259255c226d5b5b29fc7"
+      },
+      "8": {
+        "brief": {
+          "en": "The Culture Committee decided to grant the 2026 grants for cultural leisure activities according to appendix 1. The decision will be enforced without waiting for it to enter into force.",
+          "fi": "Kulttuurilautakunta päätti myöntää vuoden 2026 kulttuurin harrastustoiminnan avustukset liitteen 1 mukaisesti. Päätös pannaan täytäntöön odottamatta lainvoimaa.",
+          "sv": "Kulturnämnden beslutade bevilja år 2026 understöd för kulturens fritidsverksamhet enligt bilaga 1. Beslutet verkställs utan att vänta på laga kraft."
+        },
+        "sha": "8c0594a4b94c818b371bade282db9551f0d477696c5f389f56a4f107fcc36783"
+      },
+      "9": {
+        "brief": {
+          "en": "The Culture Committee decided to grant the 2026 personal artist grants according to appendix 1. The decision will be enforced without waiting for it to enter into force.",
+          "fi": "Kulttuurilautakunta päätti myöntää vuoden 2026 henkilökohtaiset taiteilija-apurahat liitteen 1 mukaisesti. Päätös pannaan täytäntöön odottamatta lainvoimaa.",
+          "sv": "Kulturnämnden beslutade bevilja år 2026 personliga konstnärsstipendier enligt bilaga 1. Beslutet verkställs utan att vänta på laga kraft."
+        },
+        "sha": "2ccad91507c398f1a7f107a9cc261699b0211716089f4e0dbd71e47b55975efc"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 5,
+    "stage": "minutes",
+    "summary": {
+      "en": "Turku Culture Committee met on 11.2.2026. The Committee noted for information WAM Turku Art Museum's presentation of its operations, the Director of Culture's current matters, and the culture service entity's annual report on operations and finances for 1.1.–31.12.2025. It gave the City Board a statement on the development of the Pansio-Perno service network. It authorized the Director of Culture to appoint two members to the national library days in Oulu on 3.–5.6.2026. The decision was made unanimously. It decided to grant the 2026 culture leisure activity grants, personal artist grants, culture and art association operating grants, and culture project grants according to appendix 1. The decisions will be implemented without waiting for legal force. It approved the grant model for the Fuuga music hall and authorized the Manager of Cultural Services to make grant decisions. It noted the 2025 residents' initiatives for information and decided that they have been processed to completion. It also decided not to use its right of review regarding the culture service entity's officials' decisions and noted the decisions and instructions announced by the Director of Culture.",
+      "fi": "Turun kulttuurilautakunta kokoontui 11.2.2026. Lautakunta merkitsi tiedoksi WAM Turun kaupungin taidemuseon toiminnan esittelyn, kulttuurijohtajan ajankohtaiset asiat sekä kulttuurin palvelukokonaisuuden toiminnan ja talouden vuosiraportin ajalta 1.1.–31.12.2025. Se antoi kaupunginhallitukselle lausunnon Pansio-Perno alueen palveluverkon kehittämisestä. Lautakunta valtuutti kulttuurijohtajan nimeämään kaksi jäsentä kirjastopäiville Oulussa 3.–5.6.2026. Päätös tehtiin yksimielisesti. Se päätti myöntää vuoden 2026 kulttuurin harrastustoiminnan avustukset, henkilökohtaiset taiteilija-apurahat, kulttuuri- ja taideyhteisöjen toiminta-avustukset sekä kulttuurin projektiavustukset liitteen 1 mukaisesti. Päätökset pannaan täytäntöön odottamatta lainvoimaa. Lautakunta hyväksyi avustusmallin musiikkitalo Fuugassa ja valtuutti kulttuuripalvelupäällikön tekemään avustuspäätökset. Se merkitsi vuoden 2025 kuntalaisaloitteet tiedoksi ja päätti, että ne on käsitelty loppuun. Lisäksi lautakunta päätti olla käyttämättä otto-oikeuttaan kulttuurin palvelukokonaisuuden viranhaltijoiden päätöksiin ja merkitsi tiedoksi kulttuurijohtajan ilmoittamat päätökset ja ohjeet.",
+      "sv": "Åbo kulturutskott sammanträddes 11.2.2026. Utskottet antecknade till kännedom WAM Åbo stads konstmuseums verksamhetspresentation, kulturdirektörens aktuella ärenden samt kulturtjänsternas verksamhets- och ekonomirapport för 1.1.–31.12.2025. Det gav stadsstyrelsen ett utlåtande om utvecklingen av Pansio-Pernos servicenät. Utskottet bemyndigade kulturdirektören att utse två ledamöter till biblioteksdagarna i Uleåborg 3.–5.6.2026. Beslutet fattades enhälligt. Det beslutade att bevilja år 2026 kulturens fritidsverksamhetsunderstöd, personliga konstnärsstipendier, kultur- och konstföreningarnas driftsunderstöd samt kulturens projektunderstöd enligt bilaga 1. Besluten verkställs utan att vänta på laga kraft. Utskottet godkände underhållsmodellen för musikhuset Fuuga och bemyndigade chefen för kulturtjänster att fatta underhållsbeslut. År 2025 års medborgarinitiativ antecknades till kännedom och ansågs vara slutbehandlade. Utskottet beslutade också att inte använda sin inställanderätt gällande kulturtjänsternas tjänstemannabeslut och antecknade kulturdirektörens meddelade beslut och anvisningar till kännedom."
+    }
+  },
   "turku/kulttuurilautakunta/2026-03-25": {
     "highlights": {
       "en": [
@@ -12024,6 +12576,104 @@
       "en": "Lounais-Suomen jätehuoltolautakunta held its meeting on 26.11.2026. The Board unanimously decided to approve the 2027 waste fees according to the proposal supported by Lindbergin Säteri. The background is rising waste management costs. Biowaste container emptying fees will decrease by about 39 percent compared with the base proposal. For example, emptying a 140-litre biowaste container will cost EUR 5.70 and a 240-litre container EUR 6.95. The reception fee for mixed waste will rise by one euro per tonne excluding VAT, and emptying a 140-litre mixed waste container will become two cents more expensive. The new fees enter into force on 1.1.2027. The Board also approved the proposal to note for information the permits and supervision service area's and its own action and financial plan for 2027.",
       "fi": "Lounais-Suomen jätehuoltolautakunta kokoontui 26.11.2026. Lautakunta päätti yksimielisesti hyväksyä vuoden 2027 jätetaksat Lindbergin Säterin kannattamalla ehdotuksella. Taustalla on jätehuoltokustannusten nousu. Biojäteastioiden tyhjennysmaksut laskevat noin 39 prosenttia pohjaesitykseen verrattuna. Esimerkiksi 140 litran biojäteastian tyhjennys maksaa 5,70 euroa ja 240 litran 6,95 euroa. Sekajätteen vastaanottomaksu nousee yhdellä eurolla tonnilta ilman arvonlisäveroa, ja 140 litran sekajäteastian tyhjennys kallistuu kaksi senttiä. Uudet taksat tulevat voimaan 1.1.2027. Lautakunta hyväksyi myös ehdotuksen merkitä tiedoksi luvat ja valvonta -palvelualueen sekä oman toiminta- ja taloussuunnitelman vuodelle 2027.",
       "sv": "Lounais-Suomen jätehuoltolautakunta sammanträdde 26.11.2026. Nämnden beslutade enhälligt godkänna år 2027 avfallstaxor enligt Lindbergin Säterin understödda förslag. Bakgrunden är stigande avfallshanteringskostnader. Bioavfallskärlens tömningsavgifter sänks med cirka 39 procent jämfört med grundförslaget. Till exempel kostar tömning av ett 140 liters bioavfallskärl 5,70 euro och ett 240 liters kärl 6,95 euro. Avgiften för mottagning av blandat avfall höjs med en euro per ton exklusive moms, och tömning av ett 140 liters blandat avfallskärl blir två cent dyrare. De nya taxorna träder i kraft 1.1.2027. Nämnden godkände också förslaget att anteckna till kännedom tillstånds- och tillsyns-serviceområdets samt egen verksamhets- och ekonomiskplan för 2027."
+    }
+  },
+  "turku/rakennus-ja-lupalautakunta/2026-02-12": {
+    "highlights": {
+      "en": [
+        "Building permit granted for extensions and alterations to Turku Cathedral (Tuomiokirkonkatu 1).",
+        "Building permit granted for two apartment buildings, a sauna and a car park at Rusthollinrinne 1 (Asunto Oy Rusthollinrinne).",
+        "Landscape work permit to fell one oak rejected (Ispoisten kiertotie 43).",
+        "Air quality was good or satisfactory during the monitoring period 1 May–31 August 2025."
+      ],
+      "fi": [
+        "Rakennuslupa myönnetty Turun tuomiokirkon laajentamiseen ja muutoksiin (Tuomiokirkonkatu 1).",
+        "Rakennuslupa myönnetty kahden kerrostalon, pihasaunan ja autohallin rakentamiseen osoitteeseen Rusthollinrinne 1 (Asunto Oy Rusthollinrinne).",
+        "Maisematyölupa yhden tammenteen kaatamiseen hylätty (Ispoisten kiertotie 43).",
+        "Ilmanlaatu oli hyvä tai tyydyttävä seurantajaksolla 1.5.–31.8.2025."
+      ],
+      "sv": [
+        "Bygglov beviljat för utbyggnad och ändringar av Turun tuomiokirko (Tuomiokirkonkatu 1).",
+        "Bygglov beviljat för byggande av två bostadshus, bastu och garage på Rusthollinrinne 1 (Asunto Oy Rusthollinrinne).",
+        "Markarbetstillstånd för att fälla ett ek avslogs (Ispoisten kiertotie 43).",
+        "Luftkvaliteten var god eller tillfredsställande under perioden 1.5.–31.8.2025."
+      ]
+    },
+    "input_sha256": "9684917217dbb91744ae2757ffb3048961a7d2069c789135206dc9c396861aef",
+    "items": {
+      "10": {
+        "brief": {
+          "en": "The matter is confidential.",
+          "fi": "Asia on salainen.",
+          "sv": "Ärendet är hemligt."
+        },
+        "sha": "488470bd6638571898f5f1c8df807012e4e2377e178209d150cf97b309299c43"
+      },
+      "11": {
+        "brief": {
+          "en": "The Committee approved the application from Asunto Oy Turun Marinum to change the use of an apartment building to residential and accommodation use at Fleminginkatu 5.",
+          "fi": "Lautakunta hyväksyi Asunto Oy Turun Marinumin hakemuksen muuttaa asuinkerrostalon käyttöä asuin- ja majoituskäyttöön osoitteessa Fleminginkatu 5.",
+          "sv": "Nämnden godkände ansökan från Asunto Oy Turun Marinum om att ändra användningen av ett bostadshus till boende- och logiverksamhet på Fleminginkatu 5."
+        },
+        "sha": "43e85d3fb471fdca14f3b16bcbae8e4cf1a92d316a85aa4452207ed0d4be9c4e"
+      },
+      "3": {
+        "brief": {
+          "en": "The Committee approved the building permit application from Turun ja Kaarinan Seurakuntayhtymä for extensions and alterations to Turku Cathedral at Tuomiokirkonkatu 1. The permit decision will be announced on 18 February 2026.",
+          "fi": "Lautakunta hyväksyi Turun ja Kaarinan Seurakuntayhtymän rakennuslupahakemuksen Turun tuomiokirkon laajentamiseen ja muutoksiin osoitteessa Tuomiokirkonkatu 1. Lupapäätös kuulutetaan 18.2.2026.",
+          "sv": "Nämnden godkände bygglovsansökan från Turun ja Kaarinan Seurakuntayhtymä om utbyggnad och ändringar av Turun tuomiokirko på Tuomiokirkonkatu 1. Lovbeslutet kungörs den 18.2.2026."
+        },
+        "sha": "040e5fc284a7dfdc7ee48e5e5adf50ebbc383bf85fb1673d118e79c8a7fb6d4c"
+      },
+      "4": {
+        "brief": {
+          "en": "The Committee approved the application from Asunto Oy Rusthollinrinne to build two apartment buildings (25 and 31 apartments), a sauna and a car park at Rusthollinrinne 1. Four trees will be felled.",
+          "fi": "Lautakunta hyväksyi Asunto Oy Rusthollinrinteen hakemuksen rakentaa kaksi kerrostaloa (25 ja 31 asuntoa), pihasaunan ja autohallin osoitteeseen Rusthollinrinne 1. Neljä puuta kaadetaan.",
+          "sv": "Nämnden godkände ansökan från Asunto Oy Rusthollinrinne om att bygga två bostadshus (25 och 31 lägenheter), en bastu och ett garage på Rusthollinrinne 1. Fyra träd fälls."
+        },
+        "sha": "51bad7c4ab7babb2c32b111aabc66097a3f4c9637349371babd0a093bf0e5ae4"
+      },
+      "5": {
+        "brief": {
+          "en": "The Committee rejected the landscape work permit application to fell one oak at Ispoisten kiertotie 43.",
+          "fi": "Lautakunta hylkäsi maisematyölupahakemuksen yhden tammenteen kaatamiseksi osoitteessa Ispoisten kiertotie 43.",
+          "sv": "Nämnden avslog ansökan om markarbetstillstånd för att fälla ett ek på Ispoisten kiertotie 43."
+        },
+        "sha": "ce70928356de36c027feb1b12af1e00232691e5c6a5b04293b345dc0f8a47375"
+      },
+      "6": {
+        "brief": {
+          "en": "The Committee noted the air quality seasonal report for 1 May–31 August 2025 as information. Air quality was good or satisfactory, and no national limit values were exceeded.",
+          "fi": "Lautakunta merkitsi tiedoksi ilmanlaadun kausiraportin ajalta 1.5.–31.8.2025. Ilmanlaatu oli hyvä tai tyydyttävä, eikä kansallisia raja-arvoja ylitetty.",
+          "sv": "Nämnden antecknade luftkvalitetsrapporten för perioden 1.5.–31.8.2025 som känd. Luftkvaliteten var god eller tillfredsställande, och inga nationella gränsvärden överskreds."
+        },
+        "sha": "ee8e8c25f4d71c1b85c51109967931b84ca7520a8f1f783d7b8589b04b839522"
+      },
+      "7": {
+        "brief": {
+          "en": "The Committee noted the implementation comparisons of the permit and supervision service area for December 2025 as information.",
+          "fi": "Lautakunta merkitsi tiedoksi lupa- ja valvontapalvelualueen toiminnan toteutumisvertailut joulukuun 2025 tilanteen mukaan.",
+          "sv": "Nämnden antecknade jämförelserna av tillstånds- och tillsynsområdets verksamhetsgenomförande för december 2025 som kända."
+        },
+        "sha": "12ae488186717214d35bfd5641d5b9ff2216f369877834327b9766fdfa936bc2"
+      },
+      "8": {
+        "brief": {
+          "en": "The Committee noted officials' decisions as information, including a tobacco licence for Dublin The Irish Pub at Eerikinkatu 8 and a noise notification for Rakennustoimisto Laamo Oy at Aurakatu 2–4.",
+          "fi": "Lautakunta merkitsi tiedoksi viranhaltijoiden päätökset, joissa käsiteltiin muun muassa tupakkalupaa Dublin The Irish Pubille osoitteessa Eerikinkatu 8 ja meluilmoitusta Rakennustoimisto Laamo Oy:lle Aurakadulla 2–4.",
+          "sv": "Nämnden antecknade tjänstemännens beslut som kända, bland annat tobakstillstånd för Dublin The Irish Pub på Eerikinkatu 8 och bulleranmälan för Rakennustoimisto Laamo Oy på Aurakatu 2–4."
+        },
+        "sha": "b9df833bad7ca14739f019a7a8d9d623a3150ac1b2a18c35ab16d97c655a559f"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 5,
+    "stage": "minutes",
+    "summary": {
+      "en": "The Building and Permit Committee met on 12 February 2026. The Committee approved the building permit application from Turun ja Kaarinan Seurakuntayhtymä for extensions and alterations to Turku Cathedral at Tuomiokirkonkatu 1. It also approved the application from Asunto Oy Rusthollinrinne to build two apartment buildings, a sauna and a car park at Rusthollinrinne 1. A landscape work permit to fell one oak at Ispoisten kiertotie 43 was rejected. Asunto Oy Turun Marinum was granted permission to change the use of an apartment building to residential and accommodation use at Fleminginkatu 5. The Committee noted the air quality seasonal report for 1 May–31 August 2025, the implementation of permit and supervision activities for December 2025, and officials' decision minutes as information. One matter was handled confidentially.",
+      "fi": "Rakennus- ja lupalautakunta kokoontui 12. helmikuuta 2026. Lautakunta hyväksyi Turun ja Kaarinan Seurakuntayhtymän rakennuslupahakemuksen Turun tuomiokirkon laajentamiseen ja muutoksiin osoitteessa Tuomiokirkonkatu 1. Se hyväksyi myös Asunto Oy Rusthollinrinteen hakemuksen rakentaa kaksi kerrostaloa, pihasaunan ja autohallin osoitteeseen Rusthollinrinne 1. Maisematyölupa yhdelle tammenteelle osoitteessa Ispoisten kiertotie 43 hylättiin. Asunto Oy Turun Marinum sai luvan muuttaa asuinkerrostalon käyttöä asuin- ja majoituskäyttöön osoitteessa Fleminginkatu 5. Lautakunta merkitsi tiedoksi ilmanlaadun kausiraportin ajalta 1.5.–31.8.2025, lupa- ja valvontatoiminnan toteutumisen joulukuun 2025 tilanteessa sekä viranhaltijoiden päätöspöytäkirjat. Yksi asia käsiteltiin salassa.",
+      "sv": "Byggnads- och tillståndsnämnden sammanträdde den 12 februari 2026. Nämnden godkände bygglovsansökan från Turun ja Kaarinan Seurakuntayhtymä om utbyggnad och ändringar av Turun tuomiokirko på Tuomiokirkonkatu 1. Den godkände också ansökan från Asunto Oy Rusthollinrinne om att bygga två bostadshus, en bastu och ett garage på Rusthollinrinne 1. Markarbetstillstånd för att fälla ett ek på Ispoisten kiertotie 43 avslogs. Asunto Oy Turun Marinum fick tillstånd att ändra användningen av ett bostadshus till boende- och logiverksamhet på Fleminginkatu 5. Nämnden antecknade luftkvalitetsrapporten för perioden 1.5.–31.8.2025, uppföljningen av tillstånds- och tillsynsverksamheten för december 2025 samt tjänstemännens beslutsprotokoll som kända. Ett ärende behandlades hemligt."
     }
   },
   "turku/rakennus-ja-lupalautakunta/2026-02-26": {
@@ -14687,6 +15337,96 @@
       "sv": "Mötet hölls 11.11.2026. Vid mötet behandlades två ärenden. Ärende 4 gäller ändringar i läroplanen för den svenskspråkiga grundläggande utbildningen i Åbo stad. B1-finska kommer att erbjudas från och med årskurs 6 för elever som inleder sina studier i finska i ett senare skede samt för elever för vilka byte från A-finska är motiverat utifrån en individuell pedagogisk helhetsbedömning. Ärende 5 gäller kriterier för elevantagning till svenskspråkig grundläggande utbildning i Åbo stad. Föreslås att avståndet till skolan i fortsättningen mäts enligt samma kriterier och med samma beräkningsprogram som används vid bedömning av rätten till skolskjuts, så att kortaste skolvägen avgör. Samma beräkningsprinciper föreslås även tillämpas vid antagningen av elever till de svenskspråkiga förskolorna. Dessutom föreslås att det maximala antalet elever i undervisningsgrupperna i årskurserna 3-9 sänks från 26 till 23 elever gällande andra handsintagning."
     }
   },
+  "turku/suomenkielinen-lasten-ja-nuorten-palveluiden-lautakunta/2026-02-10": {
+    "highlights": {
+      "en": [
+        "The committee approved all proposals on the agenda.",
+        "On average, EUR 3,550 per year is allocated to basic vocational training and EUR 3,100 per year to vocational and specialist vocational training.",
+        "The committee issued a statement on the Pansio-Perno service network plan.",
+        "The committee decided not to consider officials' decision minutes."
+      ],
+      "fi": [
+        "Lautakunta hyväksyi kaikki esityslistalla olevat ehdotukset.",
+        "Oppisopimuskoulutukseen resursoidaan 3 550 euroa vuodessa perustutkintokoulutuksessa ja 3 100 euroa vuodessa ammatti- ja erikoisammattitutkintokoulutuksessa.",
+        "Lautakunta antoi lausunnon Pansio-Perno -palveluverkkosuunnitelmasta.",
+        "Lautakunta ei ottanut viranhaltijoiden päätöspöytäkirjoja käsiteltäväkseen."
+      ],
+      "sv": [
+        "Lautakunta godkände alla förslag på föredragningslistan.",
+        "I genomsnitt 3 550 euro per år resurseras till grundläggande yrkesutbildning och 3 100 euro per år till yrkes- och specialyrkesutbildning.",
+        "Lautakunta gav ett utlåtande om Pansio-Perno -palveluverkkosuunnitelma.",
+        "Lautakunta beslutade att inte ta tjänstemännens beslutsprotokoll till behandling."
+      ]
+    },
+    "input_sha256": "38cf401d5095dae7896300e9ca98bf8e6ca1b2618aa71a89a547d530920be868",
+    "items": {
+      "10": {
+        "brief": {
+          "en": "The committee approved the proposal and decided not to consider officials' decision minutes. The minutes concerned procurement of LAT training, a day-care centre manager position, and subsidies for youth workers.",
+          "fi": "Lautakunta hyväksyi ehdotuksen eikä ottanut viranhaltijoiden päätöspöytäkirjoja käsiteltäväkseen. Pöytäkirjat koskivat LAT-koulutuksen hankintaa, päiväkodin johtajan virkaa ja nuorisotoimijoiden avustusta.",
+          "sv": "Nämnden godkände förslaget och beslutade att inte ta tjänstemännens beslutsprotokoll till behandling. Protokollen gällde upphandling av LAT-utbildning, en daghemsföreståndartjänst och stöd till ungdomsaktörer."
+        },
+        "sha": "6e4173cfb86233f4ab054c3022d9002d102cab3d808b164127aa98dc5cb91ad8"
+      },
+      "3": {
+        "brief": {
+          "en": "The committee approved the proposal and noted the iltakoulu matter. The report concerns qualification requirements, structure and staffing of early childhood education.",
+          "fi": "Lautakunta hyväksyi ehdotuksen ja merkitsi iltakouluasian tiedokseen. Selvitys koskee varhaiskasvatuksen henkilöstön kelpoisuusehtoja, rakennetta ja mitoitusta.",
+          "sv": "Nämnden godkände förslaget och antecknade iltakouluasian till kännedom. Utredningen gäller behörighetsvillkor, struktur och dimensionering av personalen inom småbarnspedagogiken."
+        },
+        "sha": "fb2f6fc7f9e31bb87c29bbe78e54789cc11e71eb10c6f3632a0a45236a737504"
+      },
+      "4": {
+        "brief": {
+          "en": "The committee approved the proposal on funding of apprenticeship training for 2026. On average, EUR 3,550 per year is allocated to theoretical education in basic vocational training and EUR 3,100 per year in vocational and specialist vocational training.",
+          "fi": "Lautakunta hyväksyi ehdotuksen oppisopimuskoulutuksen rahoituksesta vuodelle 2026. Tietopuoliseen koulutukseen resursoidaan keskimäärin 3 550 euroa vuodessa perustutkintokoulutuksessa ja 3 100 euroa vuodessa ammatti- ja erikoisammattitutkintokoulutuksessa.",
+          "sv": "Nämnden godkände förslaget om finansiering av läroavtalsutbildning för 2026. I genomsnitt 3 550 euro per år resurseras till teoretisk utbildning inom grundläggande yrkesutbildning och 3 100 euro per år inom yrkes- och specialyrkesutbildning."
+        },
+        "sha": "61b00cc3b697ee25f4b94cf942ff37b3a898ff3b74801449419035c179e0f441"
+      },
+      "5": {
+        "brief": {
+          "en": "The committee approved the proposal and noted the internal control report for 2025. Internal control is not organized as a separate unit.",
+          "fi": "Lautakunta hyväksyi ehdotuksen ja merkitsi sisäisen valvonnan selonteon vuodelta 2025 tiedokseen. Sisäistä valvontaa ei ole organisoitu erillisenä yksikkönä.",
+          "sv": "Nämnden godkände förslaget och antecknade redogörelsen för intern kontroll för 2025 till kännedom. Intern kontroll är inte organiserad som en egen enhet."
+        },
+        "sha": "11e6aa1e52d19495324804be3cf31a1827d9f5e3da3fe29a9ee667aef338949a"
+      },
+      "6": {
+        "brief": {
+          "en": "The committee approved the proposal and issued a statement on the Pansio-Perno service network plan. It raised observations regarding schooling for Pansion koulu pupils during renovation, the implementation of a youth facility, library and sports hall, and a day-care centre. The decision was made unanimously.",
+          "fi": "Lautakunta hyväksyi ehdotuksen ja antoi lausunnon Pansio-Perno -palveluverkkosuunnitelmasta. Se esitti huomioita Pansion koulun oppilaiden koulunkäynnistä remontin aikana, nuorisotilan, kirjaston ja liikuntasalin toteutumisesta sekä päiväkodista. Päätös tehtiin yksimielisesti.",
+          "sv": "Nämnden godkände förslaget och gav ett utlåtande om Pansio-Perno -palveluverkkosuunnitelma. Den framhöll synpunkter om Pansion koulun oppilaiden skolgång under renoveringen, om ungdomslokal, bibliotek och idrottshall samt om daghem. Beslutet fattades enhälligt."
+        },
+        "sha": "0844d7968711f84532e0c1fa4a1128bcea6e7086dc897e36026742a03147564c"
+      },
+      "7": {
+        "brief": {
+          "en": "The committee approved the proposal. A citizens' initiative from 2025 concerned preserving the Maarian-Jäkärlä youth centre (register number 2975-2025).",
+          "fi": "Lautakunta hyväksyi ehdotuksen. Vuoden 2025 aikana tehty kuntalaisaloite koski Maarian-Jäkärlän nuorisotalon säilyttämistä (dnumero 2975-2025).",
+          "sv": "Nämnden godkände förslaget. Ett medborgarinitiativ från 2025 gällde bevarandet av Maarian-Jäkärlän nuorisotalo (diarienummer 2975-2025)."
+        },
+        "sha": "9d9264af1a1a08fa96004ca6c88a710dd2921076aa9c7bd8a7a871e6d064ecde"
+      },
+      "8": {
+        "brief": {
+          "en": "The committee approved the proposal and noted the operational and financial reports of the children and youth services entity. The reports concern the January 2026 monthly report and other current matters.",
+          "fi": "Lautakunta hyväksyi ehdotuksen ja merkitsi lasten ja nuorten palvelukokonaisuuden toiminta- ja talousselvitykset tiedokseen. Selvitykset koskevat tammikuun 2026 kuukausiraporttia ja muita ajankohtaisia asioita.",
+          "sv": "Nämnden godkände förslaget och antecknade verksamhets- och ekonomirapporterna för barn- och ungdomstjänsthelheten till kännedom. Rapporterna gäller månadsrapporten för januari 2026 och andra aktuella ärenden."
+        },
+        "sha": "990109ed8c3bc86bd03dae109de709dc2a75106d335d9fd5c9fbb9dd2af1c808"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 5,
+    "stage": "minutes",
+    "summary": {
+      "en": "The Finnish-language Committee for Children and Youth Services in Turku met on 10.2.2026. The committee approved all proposals on the agenda. It noted the iltakoulu matter, the funding of apprenticeship training for 2026, the internal control report for 2025, and the operational and financial reports. On average, EUR 3,550 per year is allocated to basic vocational training and EUR 3,100 per year to vocational and specialist vocational training. The committee issued a statement on the Pansio-Perno service network plan and raised observations regarding schooling for Pansion koulu pupils during renovation, the implementation of a youth facility, library and sports hall, and a day-care centre. It also processed the 2025 citizens' initiatives, one of which concerned preserving the Maarian-Jäkärlä youth centre, and decided not to consider officials' decision minutes.",
+      "fi": "Suomenkielinen lasten ja nuorten palveluiden lautakunta kokoontui 10.2.2026. Lautakunta hyväksyi kaikki esityslistalla olevat ehdotukset. Se merkitsi tiedokseen iltakouluasian, oppisopimuskoulutuksen rahoituksen vuodelle 2026, sisäisen valvonnan selonteon vuodelta 2025 sekä toiminta- ja talousselvitykset. Oppisopimuskoulutukseen resursoidaan keskimäärin 3 550 euroa vuodessa perustutkintokoulutuksessa ja 3 100 euroa vuodessa ammatti- ja erikoisammattitutkintokoulutuksessa. Lautakunta antoi lausunnon Pansio-Perno -palveluverkkosuunnitelmasta ja esitti huomioita Pansion koulun oppilaiden koulunkäynnistä remontin aikana, nuorisotilan, kirjaston ja liikuntasalin toteutumisesta sekä päiväkodista. Se käsitteli myös vuoden 2025 kuntalaisaloitteet, joista yksi koski Maarian-Jäkärlän nuorisotalon säilyttämistä, ja päätti olla ottamatta viranhaltijoiden päätöspöytäkirjoja käsiteltäväkseen.",
+      "sv": "Suomenkielinen lasten ja nuorten palveluiden lautakunta i Åbo sammanträdde 10.2.2026. Lautakunta godkände alla förslag på föredragningslistan. Den antecknade till kännedom iltakouluasian, finansieringen av läroavtalsutbildning för 2026, redogörelsen för intern kontroll för 2025 samt verksamhets- och ekonomirapporterna. I genomsnitt 3 550 euro per år resurseras till grundläggande yrkesutbildning och 3 100 euro per år till yrkes- och specialyrkesutbildning. Lautakunta gav ett utlåtande om Pansio-Perno -palveluverkkosuunnitelma och framhöll synpunkter om Pansion koulun oppilaiden skolgång under renoveringen samt om ungdomslokal, bibliotek och idrottshall samt daghem. Den behandlade också medborgarinitiativ från 2025, varav ett gällde Maarian-Jäkärlän nuorisotalons bevarande, och beslutade att inte ta tjänstemännens beslutsprotokoll till behandling."
+    }
+  },
   "turku/suomenkielinen-lasten-ja-nuorten-palveluiden-lautakunta/2026-02-24": {
     "highlights": {
       "en": [
@@ -16095,6 +16835,88 @@
       "sv": "Mötet behandlade nio ärenden den 1.12.2026. Nämnden antecknade kvällsskolans tilläggsuppgifter som kända. Den beslutade skicka en utredningsbegäran om skolvägarna vid Raunistulan koulu. Nämnden godkände verksamhetsplanen och serviceplanerna för 2027; den externa driftskostnaden är 343 762 000 euroa. Den gav ett utlåtande till social- och hälsovårdsministeriet om sociala mediernas risker. Antalet startplatser vid Turun kansainvälinen lukio ändrades till 28 för varje linje. Pääskyvuoren päiväkoti byter namn till Keltasirkunpolun päiväkoti från och med 1.8.2027. Sitadellinkujan päiväkoti grundas på Sitadellinkuja 2. Dessutom beslöts att utse två nya medlemmar till logistikbranschens förhandlingsutskott."
     }
   },
+  "turku/tarkastuslautakunta/2026-02-10": {
+    "highlights": {
+      "en": [
+        "The Audit Committee noted KPMG Oy Ab's reporting on the 2025 audit.",
+        "The Committee noted KPMG's special assignment notifications 1/2026 and 2/2026.",
+        "The Committee noted the implementation of the 2025 budget and its own annual report.",
+        "Under other business, the discussion was noted as held and taken into account in preparing evaluation interviews."
+      ],
+      "fi": [
+        "Tarkastuslautakunta merkitsi tiedokseen KPMG Oy Ab:n raportoinnin vuoden 2025 tilintarkastuksesta.",
+        "Lautakunta merkitsi tiedokseen KPMG:n erityistoimeksiantoilmoitukset 1/2026 ja 2/2026.",
+        "Lautakunta merkitsi tiedokseen vuoden 2025 talousarvion toteutumisen ja oman vuosiraporttinsa.",
+        "Muissa asioissa keskustelun todettiin käydyksi ja se otettiin huomioon arviointiprosessin haastattelujen valmistelussa."
+      ],
+      "sv": [
+        "Revisionsutskottet antecknade KPMG Oy Ab:s rapportering om årsrevisionen 2025 till kännedom.",
+        "Utskottet antecknade KPMG:s särskilda uppdragsmeddelanden 1/2026 och 2/2026.",
+        "Utskottet antecknade budgetgenomförandet 2025 och sin egen årsberättelse.",
+        "I övriga ärenden antecknades diskussionen som avslutad och togs hänsyn till i beredningen av utvärderingsintervjuer."
+      ]
+    },
+    "input_sha256": "9ecd7a74915c46568d623e8d5eaa959087b0fb3cb84e6c9140e0fd3feb748065",
+    "items": {
+      "3": {
+        "brief": {
+          "en": "The Audit Committee noted KPMG Oy Ab's reporting on the progress of the 2025 audit.",
+          "fi": "Tarkastuslautakunta merkitsi tiedokseen KPMG Oy Ab:n raportoinnin vuoden 2025 tilintarkastuksen etenemisestä.",
+          "sv": "Revisionsutskottet antecknade KPMG Oy Ab:s rapportering om framstegen i årsrevisionen 2025 till kännedom."
+        },
+        "sha": "5ce1d98b84520712f59ee4f26e102e1ce22568a68912150c6d859e0ed3c8c790"
+      },
+      "4": {
+        "brief": {
+          "en": "The Committee noted KPMG Oy Ab's special assignment notifications 1/2026 and 2/2026 and the statement on the auditor's independence.",
+          "fi": "Lautakunta merkitsi tiedokseen KPMG Oy Ab:n erityistoimeksiantoilmoitukset 1/2026 ja 2/2026 sekä ilmoituksen tilintarkastajan riippumattomuudesta.",
+          "sv": "Utskottet antecknade KPMG Oy Ab:s särskilda uppdragsmeddelanden 1/2026 och 2/2026 samt meddelandet om revisorns oberoende."
+        },
+        "sha": "5e3566d204a25e547807a090b709cac5f9558c236335d69324604e0bfc94411f"
+      },
+      "5": {
+        "brief": {
+          "en": "The Committee noted the audit office's presentation on the implementation of the 2025 budget.",
+          "fi": "Lautakunta merkitsi tiedokseen revisiotoimiston esittelyn vuoden 2025 talousarvion toteutumisesta.",
+          "sv": "Utskottet antecknade revisionskontorets redogörelse för budgetgenomförandet 2025 till kännedom."
+        },
+        "sha": "f10a84af7fb92d705bbe1a090ada804ba222ccdedf694e1af3492fc5d5bfb4df"
+      },
+      "6": {
+        "brief": {
+          "en": "The Committee noted its own annual report on operations and finances for 2025.",
+          "fi": "Lautakunta merkitsi tiedokseen oman vuoden 2025 toiminnan ja talouden vuosiraporttinsa.",
+          "sv": "Utskottet antecknade sin egen årsberättelse om verksamheten och ekonomin 2025 till kännedom."
+        },
+        "sha": "5d00afe5c5079b09bb27c54e03db829529d2ccd98533a932f8754d76f23c4586"
+      },
+      "8": {
+        "brief": {
+          "en": "The Committee noted the audit office's report on the work programme and the preparation of evaluations.",
+          "fi": "Lautakunta merkitsi tiedokseen revisiotoimiston selostuksen työohjelmasta ja arviointien valmistelutilanteesta.",
+          "sv": "Utskottet antecknade revisionskontorets redogörelse för arbetsprogrammet och beredningen av utvärderingar till kännedom."
+        },
+        "sha": "1b1e359c2b05c92dd408d5a5d1f0b7b531adae718795953fc3ec5fb2e7742cea"
+      },
+      "9": {
+        "brief": {
+          "en": "The Committee decided to note the discussion as held and to take the discussion into account in preparing evaluation interviews.",
+          "fi": "Lautakunta päätti merkitä keskustelun käydyksi ja otti keskustelun huomioon arviointiprosessin haastattelujen valmistelussa.",
+          "sv": "Utskottet beslutade att anteckna diskussionen som avslutad och ta hänsyn till diskussionen vid beredningen av utvärderingsintervjuer."
+        },
+        "sha": "d20b6ce5902dbd064c5c71025c81b3cae6e2f39a33908aaf143724d18106b500"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 5,
+    "stage": "minutes",
+    "summary": {
+      "en": "Turku Audit Committee met on 10 February 2026. The Committee noted KPMG Oy Ab's reporting on the progress of the 2025 audit. It also noted KPMG's special assignment notifications 1/2026 and 2/2026 and the statement on the auditor's independence. Special assignment 2/2026 concerned the audit of invoicing. The Committee noted the audit office's presentation on the implementation of the 2025 budget and the Committee's own annual report. It also noted the report on the work programme and the preparation of evaluations. Under other business, the Committee decided to note the discussion as held and to take the discussion into account in preparing evaluation interviews. All decisions were made in accordance with the proposals.",
+      "fi": "Turun tarkastuslautakunta kokoontui 10.2.2026. Lautakunta merkitsi tiedokseen KPMG Oy Ab:n raportoinnin vuoden 2025 tilintarkastuksen etenemisestä. Se merkitsi myös tiedokseen KPMG:n erityistoimeksiantoilmoitukset 1/2026 ja 2/2026 sekä selvityksen tilintarkastajan riippumattomuudesta. Erityistoimeksianto 2/2026 koski laskutuksen tarkastusta. Lautakunta merkitsi tiedokseen revisiotoimiston esittelyn vuoden 2025 talousarvion toteutumisesta ja lautakunnan oman vuosiraportin. Se merkitsi myös tiedokseen selostuksen työohjelmasta ja arviointien valmistelusta. Muissa asioissa lautakunta päätti merkitä keskustelun käydyksi ja otti keskustelun huomioon arviointiprosessin haastattelujen valmistelussa. Kaikki päätökset tehtiin esitysten mukaisesti.",
+      "sv": "Åbo revisionsutskott sammanträdde 10.2.2026. Utskottet antecknade KPMG Oy Ab:s rapportering om framstegen i årsrevisionen 2025 till kännedom. Det antecknade också KPMG:s särskilda uppdragsmeddelanden 1/2026 och 2/2026 samt utredningen om revisorns oberoende. Särskilt uppdrag 2/2026 gällde granskning av faktureringen. Utskottet antecknade revisionskontorets redogörelse för budgetgenomförandet 2025 och utskottets egen årsberättelse till kännedom. Det antecknade också redogörelsen för arbetsprogrammet och beredningen av utvärderingar. I övriga ärenden beslutade utskottet att anteckna diskussionen som avslutad och ta hänsyn till diskussionen vid beredningen av utvärderingsintervjuer. Alla beslut fattades enligt förslagen."
+    }
+  },
   "turku/tarkastuslautakunta/2026-03-03": {
     "highlights": {
       "en": [
@@ -16758,6 +17580,128 @@
       "en": "The Audit Committee met on 17.11.2026. It noted for information the City Board's decision of 19.10.2026 and the approved report prepared by the Group Administration's Financial Services unit concerning the audit report on the 2025 financial statements. The Committee also noted for information the City Board's statement on measures prompted by the 2025 evaluation report and the City Council's decision of 26.10.2026. In addition, the Committee approved the proposal to note for information the Audit Office's report on the preparation of evaluations. The meeting dates for spring 2027 were set: Tuesdays 16.2., 16.3., 6.4., 27.4., 11.5., 25.5. and 15.6.2027 at 17.00. Attendance meetings are held in principle at the address Yliopistonkatu 27 a. Finally, the Committee noted that the discussion on other topical matters had been held.",
       "fi": "Tarkastuslautakunta kokoontui 17.11.2026. Se merkitsi tiedokseen kaupunginhallituksen 19.10.2026 päätöksen ja hyväksymän konsernihallinnon talouspalvelujen vastuualueen laatiman selvityksen tilinpäätöksen 2025 tilintarkastusraporttiin. Lautakunta merkitsi myös tiedokseen kaupunginhallituksen lausunnon vuoden 2025 arviointikertomuksen aiheuttamista toimenpiteistä sekä kaupunginvaltuuston 26.10.2026 tekemän päätöksen. Lisäksi lautakunta hyväksyi ehdotuksen merkitä tiedokseen revisiotoimiston selostuksen arviointien valmistelutilanteesta. Kevät 2027 kokousajat päätettiin: tiistaisin 16.2., 16.3., 6.4., 27.4., 11.5., 25.5. ja 15.6.2027 kello 17. Läsnäolokokoukset pidetään pääsääntöisesti osoitteessa Yliopistonkatu 27 a. Lopuksi lautakunta merkitsi keskustelun muista ajankohtaisista asioista käydyksi.",
       "sv": "Revisionsnämnden sammanträdde 17.11.2026. Den antecknade till kännedom stadsstyrelsens beslut den 19.10.2026 och det godkända utlåtandet som koncernförvaltningens ekonomitjänsters ansvarsområde har upprättat om revisionsberättelsen för bokslutet 2025. Nämnden antecknade också till kännedom stadsstyrelsens utlåtande om åtgärder som årsberättelsen för 2025 föranleder samt stadsfullmäktiges beslut den 26.10.2026. Dessutom godkände nämnden förslaget att anteckna till kännedom revisorsbyråns redogörelse för beredningen av utvärderingarna. Våren 2027 fastställdes sammanträdesdagarna: tisdagar 16.2., 16.3., 6.4., 27.4., 11.5., 25.5. och 15.6.2027 kl. 17. Närvarosammanträden hålls i regel på adressen Yliopistonkatu 27 a. Slutligen antecknade nämnden att diskussionen om andra aktuella ärenden hade förts."
+    }
+  },
+  "turku/turun-kaupunkiseudun-joukkoliikennelautakunta/2026-02-11": {
+    "highlights": {
+      "en": [
+        "The committee decided to launch an articulated bus pilot project on line 3 and accept Nobina Oy's tender for pilot vehicles.",
+        "One bus will be added to line 220 weekday trips from 16 February 2026.",
+        "The committee decided to conclude an agreement on operating lines 10 and 10A with Nobina Oy for the period 1 July 2027–30 June 2035.",
+        "The committee approved the report on internal control in regional public transport for 2025."
+      ],
+      "fi": [
+        "Lautakunta päätti käynnistää nivelautojen kokeiluprojektin linjalle 3 ja hyväksyä Nobina Oy:n tarjouksen kokeiluajoneuvoista.",
+        "Linjan 220 arkipäivien autokiertoihin lisätään yksi bussi 16.2.2026 alkaen.",
+        "Lautakunta päätti solmia sopimuksen linjojen 10 ja 10A liikennöinnistä Nobina Oy:n kanssa ajalle 1.7.2027–30.6.2035.",
+        "Lautakunta hyväksyi seudullisen joukkoliikenteen sisäisen valvonnan selonteon vuodelta 2025."
+      ],
+      "sv": [
+        "Nämnden beslutade starta ett pilotprojekt med ledbussar på linje 3 och godkänna Nobina Oy:s anbud om pilotfordon.",
+        "En buss läggs till linje 220s vardagsturer från och med 16.2.2026.",
+        "Nämnden beslutade ingå avtal om trafikering av linjerna 10 och 10A med Nobina Oy för perioden 1.7.2027–30.6.2035.",
+        "Nämnden godkände redogörelsen för den interna kontrollen inom regional kollektivtrafik år 2025."
+      ]
+    },
+    "input_sha256": "37965106f65156942059aa894f797cefb815a2cf5546d9e94c64cafa1156cb7e",
+    "items": {
+      "11": {
+        "brief": {
+          "en": "The Committee decided to note the memorandum for information.",
+          "fi": "Lautakunta päätti merkitä muistion tiedoksi.",
+          "sv": "Nämnden beslutade att anteckna promemorian till kännedom."
+        },
+        "sha": "80e97171554f2538f7b3aa79b89e25cef51b7d4f0338d223a0155e87e2efd352"
+      },
+      "12": {
+        "brief": {
+          "en": "The Committee decided to note the transport director's decision minutes for information and not to consider them.",
+          "fi": "Lautakunta päätti merkitä joukkoliikennejohtajan päätöspöytäkirjat tiedoksi eikä ottaa niitä käsiteltäväkseen.",
+          "sv": "Nämnden beslutade att anteckna trafikchefs beslutsprotokoll till kännedom och att inte ta upp dem till behandling."
+        },
+        "sha": "2bb3f3d084f2faa30fa9fbe2a62e677129320ee01901b5216cba90bf7bc39704"
+      },
+      "13": {
+        "brief": {
+          "en": "The Committee decided to conclude a contract with Nobina Oy for the operation of lines 10 and 10A for the period 1.7.2027–30.6.2035 and to authorize the transport director to sign the contracts.",
+          "fi": "Lautakunta päätti solmia sopimuksen linjojen 10 ja 10A liikennöinnistä Nobina Oy:n kanssa ajalle 1.7.2027–30.6.2035 ja valtuuttaa joukkoliikennejohtajan allekirjoittamaan sopimukset.",
+          "sv": "Nämnden beslutade att ingå avtal med Nobina Oy om trafikering av linjerna 10 och 10A för tiden 1.7.2027–30.6.2035 och bemyndiga trafikchefen att underteckna avtalen."
+        },
+        "sha": "bda14ce3a7c3fc59bc173a67521b53a041e8febf0255e27e56f3ae73196aad74"
+      },
+      "14": {
+        "brief": {
+          "en": "Turun kaupunkiseudun joukkoliikennelautakunta noted a member's initiative on surveillance cameras for information and sent it for preparation to regional public transport.",
+          "fi": "Turun kaupunkiseudun joukkoliikennelautakunta merkitsi jäsenen aloitteen valvontakameroista tiedoksi ja lähetti sen valmisteltavaksi seudulliseen joukkoliikenteeseen.",
+          "sv": "Turun kaupunkiseudun joukkoliikennelautakunta antecknade medlemmets initiativ om övervakningskameror för kännedom och sände det för beredning till den regionala kollektivtrafiken."
+        },
+        "sha": "b640bf63c9e5d0d885c12cd9330dd932d85f828706740b91ef44a65541c2241a"
+      },
+      "3": {
+        "brief": {
+          "en": "The Committee decided to note the review of 2025 corporate sales and its development for information.",
+          "fi": "Lautakunta päätti merkitä katsauksen vuoden 2025 yritysmyyntiin ja sen kehittymiseen tiedoksi.",
+          "sv": "Nämnden beslutade att anteckna översikten över år 2025 års företagsförsäljning och dess utveckling till kännedom."
+        },
+        "sha": "c50283627f109e1f15369dd5d1389cc3bf76d41336f08c979a884d77a7cecbbd"
+      },
+      "4": {
+        "brief": {
+          "en": "The Committee decided to start an articulated bus pilot project and accept Nobina Oy's tender for pilot vehicles for line 3.",
+          "fi": "Lautakunta päätti käynnistää nivelautojen kokeiluprojektin ja hyväksyä Nobina Oy:n tarjouksen kokeiluajoneuvoista linjalle 3.",
+          "sv": "Nämnden beslutade att starta ett pilotprojekt med ledbussar och godta Nobina Oy:s anbud om pilotfordon för linje 3."
+        },
+        "sha": "c5603ebdca0c78e577a7e44b1b22ebabe8ea8827e48d9a3b2823fc8dabcc704e"
+      },
+      "5": {
+        "brief": {
+          "en": "The Committee decided to note the review of the 2025 city bike season for information.",
+          "fi": "Lautakunta päätti merkitä tiedoksi katsauksen kaupunkipyöräkaudesta 2025.",
+          "sv": "Nämnden beslutade att anteckna översikten över stadscykelsäsongen 2025 till kännedom."
+        },
+        "sha": "9b5c3b3e8ac2fb11ef055da11bc0880178caf8e72a34d24ea94618897c604a2d"
+      },
+      "6": {
+        "brief": {
+          "en": "The Committee decided to add one bus to line 220's weekday rotations from 16.2.2026.",
+          "fi": "Lautakunta päätti lisätä yhden bussin linjan 220 arkipäivien autokiertoihin 16.2.2026 alkaen.",
+          "sv": "Nämnden beslutade att lägga till en buss i linje 220:s vardagskörningar från och med 16.2.2026."
+        },
+        "sha": "7ad988b439872770623898713445148d2e1b82c2e58f638e982796cba108bb63"
+      },
+      "7": {
+        "brief": {
+          "en": "The Committee decided to note the 2025 citizen initiatives and responses for information and consider them concluded.",
+          "fi": "Lautakunta päätti merkitä vuoden 2025 kuntalaisaloitteet ja vastaukset tiedoksi ja todeta ne käsitellyiksi loppuun.",
+          "sv": "Nämnden beslutade att anteckna år 2025 års medborgarinitiativ och svar till kännedom och att de är slutbehandlade."
+        },
+        "sha": "8761f62879ee80dc7289323166e6838cce0103ac7f221cbfbc8ae3d86faebed7"
+      },
+      "8": {
+        "brief": {
+          "en": "The Committee decided to accept the 2025 internal control report.",
+          "fi": "Lautakunta päätti hyväksyä vuoden 2025 sisäisen valvonnan selonteon.",
+          "sv": "Nämnden beslutade att godkänna redogörelsen för intern kontroll för år 2025."
+        },
+        "sha": "b3036ebe527728bef3672089dc6bfbdd8fee94a296c7a08e43f5bc5d10bbaa84"
+      },
+      "9": {
+        "brief": {
+          "en": "The Committee decided to note the December activity monitoring report for information.",
+          "fi": "Lautakunta päätti merkitä joulukuun toiminnan seurantaraportin tiedoksi.",
+          "sv": "Nämnden beslutade att anteckna decemberrapporten om verksamhetsuppföljning till kännedom."
+        },
+        "sha": "0bb01c63974592298d47e3cf56a23bb9ddbc0f0908cd9b31af1bddda0aac9f6a"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 5,
+    "stage": "minutes",
+    "summary": {
+      "en": "Turku region public transport committee met on 11 February 2026. The committee decided to note for information the overview of 2025 corporate sales, the overview of the 2025 city bike season, the 2025 citizen initiatives and responses, the December operational monitoring report, the memorandum, and the public transport director's minutes. The committee approved the report on internal control in regional public transport for 2025. It decided to launch an articulated bus pilot project on line 3 and accept Nobina Oy's tender for pilot vehicles. One bus will be added to line 220 weekday trips from 16 February 2026. The committee decided to conclude an agreement on operating lines 10 and 10A with Nobina Oy for the period 1 July 2027–30 June 2035 and authorise the public transport director to sign the agreements. A member's initiative on surveillance cameras is noted for information and sent for preparation within regional public transport.",
+      "fi": "Turun kaupunkiseudun joukkoliikennelautakunta kokoontui 11.2.2026. Lautakunta päätti merkitä tiedoksi katsauksen vuoden 2025 yritysmyyntiin, katsauksen kaupunkipyöräkaudesta 2025, vuoden 2025 kuntalaisaloitteet ja vastaukset, joulukuun toiminnan seurantaraportin, muistion sekä joukkoliikennejohtajan päätöspöytäkirjat. Lautakunta hyväksyi seudullisen joukkoliikenteen sisäisen valvonnan selonteon vuodelta 2025. Se päätti käynnistää nivelautojen kokeiluprojektin linjalle 3 ja hyväksyä Nobina Oy:n tarjouksen kokeiluajoneuvoista. Linjan 220 arkipäivien autokiertoihin lisätään yksi bussi 16.2.2026 alkaen. Lautakunta päätti solmia sopimuksen linjojen 10 ja 10A liikennöinnistä Nobina Oy:n kanssa ajalle 1.7.2027–30.6.2035 ja valtuuttaa joukkoliikennejohtajan allekirjoittamaan sopimukset. Jäsenen aloite valvontakameroista merkitään tiedoksi ja lähetetään valmisteltavaksi seudulliseen joukkoliikenteeseen.",
+      "sv": "Turun kaupunkiseudun joukkoliikennelautakunta sammanträddes 11.2.2026. Nämnden beslutade anteckna till kännedom översikten över år 2025 företagsförsäljning, översikten över stadscykelsäsongen 2025, år 2025 medborgarinitiativ och svar, december månads verksamhetsuppföljningsrapport, promemorian samt kollektivtrafikchefens protokoll. Nämnden godkände redogörelsen för den interna kontrollen inom regional kollektivtrafik år 2025. Den beslutade starta ett pilotprojekt med ledbussar på linje 3 och godkänna Nobina Oy:s anbud om pilotfordon. En buss läggs till linje 220s vardagsturer från och med 16.2.2026. Nämnden beslutade ingå avtal om trafikering av linjerna 10 och 10A med Nobina Oy för perioden 1.7.2027–30.6.2035 och bemyndiga kollektivtrafikchefen att underteckna avtalen. Ett medlemsinitiativ om övervakningskameror antecknas till kännedom och skickas till beredning inom regional kollektivtrafik."
     }
   },
   "turku/turun-kaupunkiseudun-joukkoliikennelautakunta/2026-03-04": {

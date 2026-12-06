@@ -1,18 +1,12 @@
 {
-  "input_sha256": "895c9bd31fbf7098b8892c5e8f27076113f33ccdd51afaed5ba74e1410ec8737",
+  "input_sha256": "cede70c6497a80078834bea8612c62e3fe356ed883f98c50d22332a67b1f12ad",
   "lang": "fi",
   "meetings": [
-    "helsinki/kaupunginhallitus/2026-10-26",
-    "helsinki/kaupunkiymparistolautakunta/2026-10-27",
-    "helsinki/kaupunginhallituksen-elinkeinojaosto/2026-11-02",
-    "helsinki/kaupunginhallitus/2026-11-02",
-    "helsinki/kasvatus-ja-koulutuslautakunnan-ruotsinkielinen-jaosto/2026-11-03",
     "helsinki/kaupunkiymparistolautakunta/2026-11-03",
     "helsinki/kulttuuri-ja-vapaa-aikalautakunta/2026-11-03",
     "helsinki/sosiaali-terveys-ja-pelastuslautakunta/2026-11-03",
     "helsinki/kaupunginvaltuusto/2026-11-04",
     "helsinki/kaupunginhallitus/2026-11-05",
-    "helsinki/kaupunginhallituksen-konsernijaosto/2026-11-09",
     "helsinki/kaupunginhallitus/2026-11-09",
     "helsinki/kasvatus-ja-koulutuslautakunta/2026-11-10",
     "helsinki/kaupunkiymparistolautakunta/2026-11-10",
@@ -26,65 +20,71 @@
     "helsinki/tarkastuslautakunta/2026-11-17",
     "helsinki/kaupunginvaltuusto/2026-11-18",
     "helsinki/kaupunginhallitus/2026-11-23",
-    "helsinki/sosiaali-terveys-ja-pelastuslautakunta/2026-11-24"
+    "helsinki/kasvatus-ja-koulutuslautakunnan-suomenkielinen-jaosto/2026-11-24",
+    "helsinki/sosiaali-terveys-ja-pelastuslautakunta/2026-11-24",
+    "helsinki/kaupunkiymparistolautakunnan-rakennusten-ja-yleisten-alueiden-jaosto/2026-11-26",
+    "helsinki/kaupunginhallitus/2026-11-30",
+    "helsinki/kulttuuri-ja-vapaa-aikalautakunnan-kulttuuri-ja-kirjastojaosto/2026-12-01",
+    "helsinki/kulttuuri-ja-vapaa-aikalautakunnan-liikuntajaosto/2026-12-01",
+    "helsinki/kaupunginvaltuusto/2026-12-02"
   ],
   "model": "nvidia/nemotron-3.5-super-vl:free",
-  "period_end": "2026-11-24",
-  "period_start": "2026-10-25",
+  "period_end": "2026-12-02",
+  "period_start": "2026-11-02",
   "points": [
     {
-      "meeting_id": "helsinki/kaupunginvaltuusto/2026-11-04",
+      "meeting_id": "helsinki/kaupunginvaltuusto/2026-11-18",
       "text": {
-        "en": "The City Council set the 2027 income tax rate at 5.30 per cent and the property tax rates, and approved the rescue service level decision for Helsinki 2027–2030.",
-        "fi": "Kaupunginvaltuusto vahvisti 4.11.2026 vuoden 2027 tuloveroprosentiksi 5,30 ja kiinteistöveroprosentit sekä hyväksyi Helsingin alueen pelastustoimen palvelutasopäätöksen 2027–2030.",
-        "sv": "Stadsfullmäktige fastställde den 4 november 2026 kommunalskatteprocenten för 2027 till 5,30 och fastighetsskatteprocenterna samt godkände servicenivåbeslutet för räddningsväsendet i Helsingfors 2027–2030."
+        "en": "The City Council approved on 18.11.2026 the 2027 budget and the financial plan for 2027-2029. The motion to return the matter to preparation was rejected by 76-3.",
+        "fi": "Kaupunginvaltuusto hyväksyi 18.11.2026 vuoden 2027 talousarvion ja taloussuunnitelman 2027-2029. Palautusehdotus hylättiin äänin 76-3.",
+        "sv": "Stadsfullmäktige godkände 18.11.2026 budgeten för 2027 och finansplanen 2027-2029. Förslaget om återremiss avslogs med rösterna 76-3."
       }
     },
     {
       "meeting_id": "helsinki/kaupunginvaltuusto/2026-11-04",
       "text": {
-        "en": "The City Council approved the project plan for the first construction phase of Kaivokatu with a maximum cost of EUR 13 million and the project plan for heavy maintenance of M300 metro trains with a maximum price of EUR 11,533,000.",
-        "fi": "Kaupunginvaltuusto hyväksyi Kaivokadun ensimmäisen rakentamisvaiheen hankesuunnitelman, jonka enimmäiskustannus on 13 miljoonaa euroa, ja M300-metrojunien raskashuoltojen hankesuunnitelman, jonka enimmäishinta on 11 533 000 euroa.",
-        "sv": "Stadsfullmäktige godkände projektplanen för Kaivogatans första etapp med en högsta kostnad på 13 miljoner euro samt projektplanen för tunga underhåll av M300-metrotåg med ett högsta pris på 11 533 000 euro."
+        "en": "The City Council set on 4.11.2026 the 2027 income tax rate at 5,30 percent and confirmed property tax rates.",
+        "fi": "Kaupunginvaltuusto määräsi 4.11.2026 vuoden 2027 tuloveroprosentiksi 5,30 ja vahvisti kiinteistöveroprosentit.",
+        "sv": "Stadsfullmäktige fastställde 4.11.2026 kommunalskatten för 2027 till 5,30 procent och fastighetsskattesatserna."
       }
     },
     {
-      "meeting_id": "helsinki/kaupunkiymparistolautakunnan-rakennusten-ja-yleisten-alueiden-jaosto/2026-11-12",
+      "meeting_id": "helsinki/sosiaali-terveys-ja-pelastuslautakunta/2026-11-03",
       "text": {
-        "en": "The City Board established 36 new posts in the social, health and rescue sector on 16 November 2026, effective 1 December 2026. The posts include 25 health centre physician posts and five fire inspector posts.",
+        "en": "The Social, Health and Rescue Committee approved on 3.11.2026 the transfer of the general internal medicine and gastroenterology outpatient clinic to HUS from 1.2.2027 and presented the matter to the City Board.",
+        "fi": "Sosiaali-, terveys- ja pelastuslautakunta hyväksyi 3.11.2026 sisätautien poliklinikan siirtämisen HUS-yhtymälle 1.2.2027 alkaen ja esitti asiaa kaupunginhallitukselle.",
+        "sv": "Social-, hälso- och räddningsnämnden godkände 3.11.2026 överföringen av polikliniken för allmän internmedicin och gastroenterologi till HUS från och med 1.2.2027 och föredrog ärendet för stadsstyrelsen."
+      }
+    },
+    {
+      "meeting_id": "helsinki/kaupunginhallitus/2026-11-09",
+      "text": {
+        "en": "The City Board proposed on 9.11.2026 that the City Council approve the zoning for the Eteläsatama islands no 12996 and the Kontulankuja zoning change no 12981.",
+        "fi": "Kaupunginhallitus esitti 9.11.2026 kaupunginvaltuustolle Eteläsataman saarten asemakaavan nro 12996 ja Kontulankujan asemakaavan muutoksen nro 12981 hyväksyttäväksi.",
+        "sv": "Stadsstyrelsen föreslog 9.11.2026 för stadsfullmäktige att detaljplanen för öarna i Eteläsatama nr 12996 och detaljplanändringen för Kontulankuja nr 12981 godkänns."
+      }
+    },
+    {
+      "meeting_id": "helsinki/kaupunginhallitus/2026-11-16",
+      "text": {
+        "en": "The City Board established on 16.11.2026 36 new positions in the social, health and rescue sector from 1.12.2026. The positions include 25 health centre doctor positions and five fire inspector positions.",
         "fi": "Kaupunginhallitus perusti 16.11.2026 36 uutta virkaa sosiaali-, terveys- ja pelastustoimialalle 1.12.2026 alkaen. Virkoja ovat muun muassa 25 terveyskeskuslääkärin ja viisi palotarkastajan virkaa.",
-        "sv": "Stadsstyrelsen inrättade den 16 november 2026 36 nya tjänster inom social-, hälso- och räddningssektorn från och med 1 december 2026. Tjänsterna omfattar bland annat 25 hälsocentralens läkartjänster och fem brandinspektörtjänster."
+        "sv": "Stadsstyrelsen inrättade 16.11.2026 36 nya tjänster inom social-, hälso- och räddningssektorn från och med 1.12.2026. Tjänsterna är bland annat 25 hälsocentersläkartjänster och fem brandinspektörtjänster."
       }
     },
     {
-      "meeting_id": "helsinki/kaupunkiymparistolautakunnan-rakennusten-ja-yleisten-alueiden-jaosto/2026-11-12",
+      "meeting_id": "helsinki/sosiaali-terveys-ja-pelastuslautakunta/2026-11-24",
       "text": {
-        "en": "The City Board granted Helsinki Asumisoikeus Oy a capital loan of at most EUR 20,000,000 and a loan of EUR 10,000,000, and will not charge interest during 2027–2040.",
-        "fi": "Kaupunginhallitus myönsi Helsingin Asumisoikeus Oy:lle enintään 20 000 000 euron pääomalainan ja 10 000 000 euron lainan, eikä peri korkoa vuosina 2027–2040.",
-        "sv": "Stadsstyrelsen beviljade Helsingin Asumisoikeus Oy ett kapitallån på högst 20 000 000 euro och ett lån på 10 000 000 euro, och tar inte ut ränta under åren 2027–2040."
-      }
-    },
-    {
-      "meeting_id": "helsinki/kaupunginhallitus/2026-11-23",
-      "text": {
-        "en": "The City Board decided on 23 November 2026 to transfer the general internal medicine and gastroenterology specialized medical care at the city's internal medicine outpatient clinic to HUS joint authority by business transfer from 1 February 2027, and authorize…",
-        "fi": "Kaupunginhallitus päätti 23.11.2026 siirtää Helsingin kaupungin sisätautien poliklinikan yleissisätautien ja gastroenterologisen erikoissairaanhoidon liikkeenluovutuksella HUS-yhtymälle 1.2.2027 alkaen ja oikeutti toimialajohtajan allekirjoittamaan sopimuksen.",
-        "sv": "Stadsstyrelsen beslutade den 23 november 2026 att överföra stadens internmedicinska polikliniks allmänna internmedicinska och gastroenterologiska specialsjukvård till HUS-samkommunen genom verksamhetsöverlåtelse från och med 1 februari 2027 och bemyndigade sek…"
-      }
-    },
-    {
-      "meeting_id": "helsinki/kaupunginhallitus/2026-11-23",
-      "text": {
-        "en": "The Social, Health and Rescue Committee decided to introduce a temporary service voucher for home care from 1 February 2027; the voucher value is EUR 45 per hour. The value of the service voucher for 24-hour assisted living is increased by 15 per cent.",
-        "fi": "Sosiaali-, terveys- ja pelastuslautakunta päätti ottaa käyttöön tilapäisen kotihoidon palvelusetelin 1.2.2027 alkaen; setelin arvo on 45 euroa tunnilta. Ympärivuorokautisen palveluasumisen palvelusetelin arvoa korotetaan 15 prosentilla.",
-        "sv": "Social-, hälso- och räddningsnämnden beslutade införa en tillfällig servicecheck för hemtjänst från och med 1 februari 2027; checkens värde är 45 euro per timme. Värdet på servicechecken för dygnet runt-boende höjs med 15 procent."
+        "en": "The Social, Health and Rescue Committee took the temporary home care service voucher into use on 1.2.2027. Its value is EUR 45 per hour.",
+        "fi": "Sosiaali-, terveys- ja pelastuslautakunta otti tilapäisen kotihoidon palvelusetelin käyttöön 1.2.2027. Setelin arvo on 45 euroa tunnilta.",
+        "sv": "Social-, hälso- och räddningsnämnden tog den tillfälliga servicechecken för hemvård i bruk 1.2.2027. Checkens värde är 45 euroa i timmen."
       }
     }
   ],
   "prompt": 5,
   "summary": {
-    "en": "The City Council set the 2027 income tax rate at 5.30 per cent and the property tax rates, and approved the rescue service level decision for Helsinki 2027–2030. The City Council approved the first construction phase of Kaivokatu with a maximum cost of EUR 13 million and heavy maintenance of M300 metro trains at a maximum price of EUR 11,533,000. The City Board established 36 new posts in the social, health and rescue sector on 16 November 2026, effective 1 December 2026, and granted Helsinki Asumisoikeus Oy a capital loan of at most EUR 20,000,000 and a loan of EUR 10,000,000 without interest during 2027–2040. The Social, Health and Rescue Committee introduced a temporary service voucher for home care from 1 February 2027 at a value of EUR 45 per hour. The City Board decided to transfer general internal medicine and gastroenterology to HUS joint authority from 1 February 2027.",
-    "fi": "Kaupunginvaltuusto vahvisti 4.11.2026 vuoden 2027 tuloveroprosentiksi 5,30 ja kiinteistöveroprosentit sekä hyväksyi Helsingin alueen pelastustoimen palvelutasopäätöksen 2027–2030. Valtuusto hyväksyi Kaivokadun ensimmäisen rakentamisvaiheen enintään 13 miljoonan euron hankkeen ja M300-metrojunien raskashuoltojen enimmäishinnan 11 533 000 euroa. Kaupunginhallitus perusti 16.11.2026 36 uutta virkaa sosiaali-, terveys- ja pelastustoimialalle 1.12.2026 alkaen, ja myönsi Helsingin Asumisoikeus Oy:lle enintään 20 000 000 euron pääomalainan ja 10 000 000 euron lainan. Sosiaali-, terveys- ja pelastuslautakunta otti käyttöön tilapäisen kotihoidon palvelusetelin 1.2.2027 alkaen; arvo on 45 euroa tunnilta. Kaupunginhallitus päätti siirtää sisätautien poliklinikan yleissisätautien ja gastroenterologian erikoissairaanhoidon HUS-yhtymälle 1.2.2027 alkaen.",
-    "sv": "Stadsfullmäktige fastställde den 4 november 2026 kommunalskatteprocenten för 2027 till 5,30 och fastighetsskatteprocenterna samt godkände servicenivåbeslutet för räddningsväsendet i Helsingfors 2027–2030. Stadsfullmäktige godkände projektplanen för Kaivogatans första etapp med en högsta kostnad på 13 miljoner euro samt projektplanen för tunga underhåll av M300-metrotåg med ett högsta pris på 11 533 000 euro. Stadsstyrelsen inrättade den 16 november 2026 36 nya tjänster inom social-, hälso- och räddningssektorn från och med 1 december 2026 och beviljade Helsingin Asumisoikeus Oy ett kapitallån på högst 20 000 000 euro och ett lån på 10 000 000 euro utan ränta 2027–2040. Social-, hälso- och räddningsnämnden inför en tillfällig servicecheck för hemtjänst från 1 februari 2027 till ett värde av 45 euro per timme. Stadsstyrelsen beslutade överföra allmän internmedicin och gastroenterologi till HUS-samkommunen från 1 februari 2027."
+    "en": "The City Council approved on 18.11.2026 the 2027 budget and the financial plan for 2027-2029. The motion to return the matter to preparation was rejected by 76-3. The Council set the 2027 income tax rate at 5,30 percent and confirmed property tax rates. The Social, Health and Rescue Committee approved on 3.11.2026 the transfer of the general internal medicine and gastroenterology outpatient clinic to HUS from 1.2.2027 and presented the matter to the City Board. The City Board proposed on 9.11.2026 that the City Council approve the zoning for the Eteläsatama islands no 12996 and the Kontulankuja zoning change no 12981 as well as the Roihupellon raitiovaunuvarikko depot plan, with Helsinki’s share at most EUR 8,643,000. The City Board established on 16.11.2026 36 new positions in the social, health and rescue sector from 1.12.2026. The temporary home care service voucher is taken into use on 1.2.2027, and its value is EUR 45 per hour.",
+    "fi": "Kaupunginvaltuusto hyväksyi 18.11.2026 vuoden 2027 talousarvion ja taloussuunnitelman 2027-2029. Palautusehdotus hylättiin äänin 76-3. Valtuusto määräsi vuoden 2027 tuloveroprosentiksi 5,30 ja vahvisti kiinteistöveroprosentit. Sosiaali-, terveys- ja pelastuslautakunta hyväksyi 3.11.2026 sisätautien poliklinikan siirtämisen HUS-yhtymälle 1.2.2027 alkaen ja esitti asiaa kaupunginhallitukselle. Kaupunginhallitus esitti 9.11.2026 Eteläsataman saarten asemakaavan nro 12996 ja Kontulankujan asemakaavan muutoksen nro 12981 hyväksyttäväksi sekä Roihupellon raitiovaunuvarikon hankesuunnitelmaa, jonka Helsingin osuus on enintään 8 643 000 euroa. Kaupunginhallitus perusti 16.11.2026 36 uutta virkaa sosiaali-, terveys- ja pelastustoimialalle 1.12.2026 alkaen. Tilapäinen kotihoidon palvelusetti otetaan käyttöön 1.2.2027, ja setelin arvo on 45 euroa tunnilta.",
+    "sv": "Stadsfullmäktige godkände 18.11.2026 budgeten för 2027 och finansplanen 2027-2029. Förslaget om återremiss avslogs med rösterna 76-3. Fullmäktige fastställde kommunalskatten för 2027 till 5,30 procent och fastighetsskattesatserna. Social-, hälso- och räddningsnämnden godkände 3.11.2026 överföringen av polikliniken för allmän internmedicin och gastroenterologi till HUS från och med 1.2.2027 och föredrog ärendet för stadsstyrelsen. Stadsstyrelsen föreslog 9.11.2026 att stadsfullmäktige godkänner detaljplanen för öarna i Eteläsatama nr 12996 och detaljplanändringen för Kontulankuja nr 12981 samt spårvagnsdepån i Roihupellon raitiovaunuvarikko, vars Helsingforsandel är högst 8 643 000 euroa. Stadsstyrelsen inrättade 16.11.2026 36 nya tjänster inom social-, hälso- och räddningssektorn från och med 1.12.2026. Den tillfälliga servicechecken för hemvård tas i bruk 1.2.2027, och checkens värde är 45 euroa i timmen."
   }
 }
