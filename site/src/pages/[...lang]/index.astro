@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import CityCard from '../../components/CityCard.astro';
+import HomeLedger from '../../components/HomeLedger.astro';
 import VoteCard from '../../components/VoteCard.astro';
 import MunicipalityMap from '../../components/MunicipalityMap.astro';
 import { assetPath, localeParams, useI18n, type Key, type Locale } from '../../i18n';
@@ -66,8 +66,7 @@ const jsonld = [
     </div>
   </section>
   <div class="wrap">
-    <h2>{t('home.cities')}</h2>
-    <div class="grid">{majorCities().filter((c) => c.enabled).map((c) => <CityCard city={c} locale={locale} />)}</div>
+    <HomeLedger cities={majorCities().filter((c) => c.enabled)} locale={locale} />
 
     <section id="kunnat" class="municipalities">
       <h2>{t('home.municipalities')}</h2>

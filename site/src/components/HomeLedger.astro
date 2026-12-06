@@ -1,0 +1,46 @@
+---
+// Home page: one ledger row per large city (site/DESIGN.md, "Ledger"). The city's colour field with
+// its arms and name, its three latest meetings, and its latest vote with the score in large figures.
+import { t, localePath, assetPath, formatNumber, useI18n, type Key, type Locale } from '../i18n';
+import { bodyName, cityName, cityStats, itemUrl, meetingFiles, meetingUrl, recentVotes, voteOutcome, type City } from '../lib/data';
+import { cityImages } from '../lib/images';
+interface Props { cities: City[]; locale: Locale }
+const { cities, locale } = Astro.props;
+const { date, shared } = useI18n(locale);
+const short = new Intl.DateTimeFormat(locale === 'fi' ? 'fi-FI' : locale === 'sv' ? 'sv-FI' : 'en-GB', { day: 'numeric', month: 'numeric', timeZone: 'UTC' });
+const day = (d: string) => short.format(new Date(`${d}T12:00:00Z`));
+const clip = (s: string, n = 80) => (s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s);
+const rows = cities.map((c) => {
+  const vote = recentVotes(c.id, 1)[0];
+  return { c, s: cityStats(c.id), arms: cityImages(c.id).arms, meetings: meetingFiles(c.id).slice(0, 3), vote, outcome: vote ? voteOutcome(vote.vote) : undefined };
+});
+---
+<section class="home-ledger" aria-labelledby="hl-h">
+  <div class="ledger-head"><h2 id="hl-h">{t('home.ledger', {}, locale)}</h2></div>
+  <p class="muted ledger-lead">{t('home.ledgerLead', {}, locale)}</p>
+  {rows.map(({ c, s, arms, meetings, vote, outcome }) => (
+    <article class="hl-row" data-city={c.id}>
+      <a class="hl-city" href={localePath(`/${c.id}/`, locale)}>
+        {arms && <img src={assetPath(`/images/cities/${arms.files[0]}`)} alt="" width="40" height="46" loading="lazy" decoding="async" />}
+        <h3>{cityName(c, locale)}</h3>
+        <span class="small">{formatNumber(s.meetings, locale)} {t('city.stats.meetings', {}, locale)} · {formatNumber(s.votes, locale)} {t('city.stats.votes', {}, locale)}</span>
+      </a>
+      <ul class="hl-meetings">
+        {meetings.map(({ meeting, items }) => (
+          <li><time datetime={meeting.date}>{day(meeting.date)}</time>
+            <a href={localePath(meetingUrl(meeting), locale)}>{bodyName(meeting.body_id)}</a>
+            <span class="small muted">{t(`meeting.stage.${meeting.stage}` as Key, {}, locale)} · {formatNumber(items.length, locale)}</span></li>
+        ))}
+      </ul>
+      <div class="ledger-votes">
+        {vote ? (
+          <a class="ledger-vote" href={shared(itemUrl(vote.item))} data-shared>
+            <span class="lv-title">{clip(vote.item.title)}</span>
+            <span class="lv-score" aria-label={t('vote.summary', vote.vote.counts, locale)}><b class="jaa">{vote.vote.counts.jaa}</b>–<b class="ei">{vote.vote.counts.ei}</b></span>
+            <span class="lv-won">{t(`vote.won.${outcome}` as Key, {}, locale)} · {date(vote.meeting.date)}</span>
+          </a>
+        ) : <p class="small muted">{t('ledger.noVotes', {}, locale)}</p>}
+      </div>
+    </article>
+  ))}
+</section>
