@@ -36,7 +36,7 @@ robots_override:
   enabled: true
   approved_by: Savvas
   approved_on: "2026-11-15"
-  min_interval_s: 5
+  min_interval_s: 3  # Savvas, 2026-11-20: 3 s for the local crawl (was 5)
   municipalities:
     # Two of the six cities: Oulu on Tweb, Turku on its own portal (JSON API, kunta/adapters/turku.py)
     - oulu
