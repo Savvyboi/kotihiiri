@@ -12,6 +12,8 @@ import PartyChip from './PartyChip.astro';
 import T from './T.astro';
 import AiBrief from './AiBrief.astro';
 import { type Variant } from '../lib/briefs';
+import { votePlain } from '../lib/votePlain';
+import { localePath } from '../i18n';
 interface Props { vote: VoteEvent; city: string; locale: Locale; compact?: boolean; brief?: Variant[]; model?: string }
 // compact: one of several votes on the page, so the group table starts folded.
 const { vote, city, locale, compact = false, brief, model } = Astro.props;
@@ -54,10 +56,13 @@ const sides = (['jaa', 'ei'] as const).map((c) => ({
 const others = (['tyhja', 'poissa'] as const).map((c) => ({ choice: c, n: vote.counts[c], voters: ballots.filter((b) => b.choice === c) }))
   .filter((o) => o.n > 0 || o.voters.length);
 const anyAgainst = ballots.some((b) => against(b));
+const plain = votePlain(vote);
 ---
 <section class="card vote" id={`aanestys-${vote.ordinal}`}>
   <h3><T k="vote.title" vars={{ n: vote.ordinal }} locale={locale} /></h3>
   {vote.result_text && <p class="vote-result"><b><T k="vote.result" locale={locale} />:</b> <span lang="fi">{vote.result_text}</span></p>}
+  {plain && <p class="vote-plain"><b><T k="vote.plain.title" locale={locale} /></b> <T k={plain.key as never} vars={plain.vars} locale={locale} />
+    {plain.term && <> <a href={`${localePath('/sanasto/', locale)}#${plain.term}`}><T k="vote.plain.more" locale={locale} /></a></>}</p>}
   {brief && brief.length > 0 && model && <AiBrief variants={brief} model={model} locale={locale} compact />}
   <div class="vote-sides">
     {sides.map((sd) => (

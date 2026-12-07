@@ -1,0 +1,122 @@
+---
+// Saavutettavuusseloste: what we aim for (WCAG 2.2 AA), what is known not to meet it, how we
+// checked, and where to report a barrier. Kotihiiri is a non-commercial volunteer site and not
+// a public-sector body, so the Act on the Provision of Digital Services does not oblige it to
+// publish one; it follows the same model anyway. Update the date and the known limits with
+// every accessibility change.
+import Base from '../../layouts/Base.astro';
+import { localeParams, useI18n, type Locale } from '../../i18n';
+import { contactEmail } from '../../lib/data';
+
+export function getStaticPaths() {
+  return localeParams().map(({ lang, locale }) => ({ params: { lang }, props: { locale } }));
+}
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const { t, path } = useI18n(locale);
+const contact = contactEmail();
+const UPDATED = '2026-12-07';
+const { date } = useI18n(locale);
+
+const S = {
+  fi: {
+    lead: 'Haluamme, että kuka tahansa voi lukea kuntien päätöksiä Kotihiirestä, myös ruudunlukijalla, näppäimistöllä, suurennuksella tai värisokeana.',
+    scopeH: 'Mitä seloste koskee', scope: 'Seloste koskee sivustoa kotihiiri.eu kaikilla kolmella kielellä (suomi, ruotsi, englanti). Kotihiiri on vapaaehtoisvoimin tehty, ei-kaupallinen avoimen datan palvelu. Se ei ole viranomainen, eikä laki digitaalisten palvelujen tarjoamisesta tai esteettömyysdirektiivin kaupalliset vaatimukset velvoita sitä, mutta noudatamme samaa mallia vapaaehtoisesti.',
+    targetH: 'Tavoite ja tilanne', target: 'Tavoitteemme on WCAG 2.2 -ohjeiden AA-taso. Sivusto täyttää vaatimukset osittain: alla on luettelo tunnetuista puutteista.',
+    doneH: 'Mitä olemme tehneet',
+    done: [
+      'Teemavalitsin jokaisella sivulla: vaalea, tumma ja suuri kontrasti. Järjestelmän asetukset (tumma tila, lisää kontrastia, vähennä liikettä) otetaan huomioon.',
+      'Äänestyskorteissa tulos kerrotaan sanoin ja numeroin. Palkit ovat koristeita, ja niissä on värin lisäksi kuviot. Ryhmien äänet on lueteltu Jaa-, Ei- ja Tyhjä-otsikoiden alle.',
+      'Jokaisesta äänestyksestä on selkokielinen “Mitä tapahtui?” -lause, ja menettelyt selitetään sanastossa.',
+      'Kuntakartassa seuratut, tulossa olevat ja muut kunnat erottuvat myös kuvioiden ja reunojen perusteella. Kartan voi ohittaa linkillä, ja kuntahaun tulos luetaan ääneen.',
+      'Kuntien liitteiden linkeissä kerrotaan tiedostomuoto ja se, että linkki vie kunnan palveluun.',
+      'Painikkeet ja linkit ovat vähintään 24 × 24 pikseliä, eivätkä kiinteät palkit peitä näppäimistökohdistusta.',
+    ],
+    limitsH: 'Tunnetut puutteet',
+    limits: [
+      'Kuntien liitteet (PDF-tiedostot Dynasty-, CloudNC- ja Tweb-palveluissa) eivät useinkaan ole saavutettavia. Emme voi korjata niitä, koska ne ovat kuntien omia asiakirjoja. Pyydä tarvittaessa asiakirjaa saavutettavassa muodossa suoraan kunnalta.',
+      'Pöytäkirjojen tekstit näytetään sellaisina kuin kunta ne julkaisee. Ne ovat usein pitkiä ja virkakielisiä, ja ruotsin- ja englanninkielisillä sivuilla ne ovat suomeksi.',
+      'Kuntakartta, istumajärjestyskaavio ja äänestyspisteet ovat kuvia. Samat tiedot ovat sivulla myös luetteloina ja taulukoina.',
+      'Tekoälyllä tehdyt tiivistelmät voivat sisältää virheitä; ne on merkitty AI-merkillä.',
+      'Asiasivujen käyttöliittymä käännetään ruotsiksi ja englanniksi selaimessa. Ilman JavaScriptiä ne näkyvät suomeksi.',
+      'Emme ole vielä testanneet sivustoa järjestelmällisesti ruudunlukijoilla (NVDA, VoiceOver, TalkBack).',
+    ],
+    testH: 'Miten saavutettavuus on arvioitu', test: 'Arvioimme sivuston itse: automaattiset tarkistukset axe-corella ja Lighthousella keskeisille sivuille kaikissa teemoissa, sekä käyttö pelkällä näppäimistöllä.',
+    feedbackH: 'Anna palautetta', feedback: 'Huomasitko esteen? Kerro siitä meille, niin korjaamme sen. Vastaamme kahden viikon kuluessa.',
+    supervisionH: 'Valvonta', supervision: 'Viranomaisten ja kaupallisten digitaalisten palvelujen saavutettavuutta Suomessa valvoo Liikenne- ja viestintävirasto Traficom. Kotihiiri ei kuulu lakisääteisen valvonnan piiriin, mutta otamme kaiken palautteen vastaan.',
+    updated: 'Seloste on laadittu {date}.', glossary: 'Sanasto', mail: 'Sähköposti',
+  },
+  sv: {
+    lead: 'Vi vill att alla ska kunna läsa kommunernas beslut på Kotihiiri, också med skärmläsare, tangentbord, förstoring eller färgblindhet.',
+    scopeH: 'Vad utlåtandet gäller', scope: 'Utlåtandet gäller webbplatsen kotihiiri.eu på alla tre språk (finska, svenska, engelska). Kotihiiri är en icke-kommersiell öppen datatjänst som drivs av frivilliga. Den är ingen myndighet, och varken lagen om tillhandahållande av digitala tjänster eller tillgänglighetsdirektivets kommersiella krav gäller den, men vi följer samma modell frivilligt.',
+    targetH: 'Mål och läge', target: 'Vårt mål är nivå AA i WCAG 2.2. Webbplatsen uppfyller kraven delvis: kända brister listas nedan.',
+    doneH: 'Vad vi har gjort',
+    done: [
+      'Temaväljare på varje sida: ljust, mörkt och hög kontrast. Systeminställningarna (mörkt läge, mer kontrast, minska rörelse) respekteras.',
+      'Omröstningskorten anger resultatet i ord och siffror. Staplarna är dekorativa och har mönster utöver färg. Gruppernas röster listas under rubrikerna Ja, Nej och Blankt.',
+      'Varje omröstning har en lättläst mening “Vad hände?”, och förfarandena förklaras i ordlistan.',
+      'På kommunkartan skiljer sig kommuner som följs, kommande och övriga även genom mönster och kanter. Kartan kan hoppas över med en länk, och sökresultatet läses upp.',
+      'Länkar till kommunernas bilagor anger filformat och att länken leder till kommunens tjänst.',
+      'Knappar och länkar är minst 24 × 24 pixlar, och fasta fält döljer inte tangentbordsfokus.',
+    ],
+    limitsH: 'Kända brister',
+    limits: [
+      'Kommunernas bilagor (PDF-filer i Dynasty, CloudNC och Tweb) är ofta inte tillgängliga. Vi kan inte rätta dem eftersom de är kommunernas egna dokument. Be vid behov kommunen om dokumentet i tillgänglig form.',
+      'Protokolltexterna visas som kommunen publicerar dem. De är ofta långa och byråkratiska, och på de svenska och engelska sidorna är de på finska.',
+      'Kommunkartan, platsdiagrammet och röstprickarna är bilder. Samma uppgifter finns på sidan som listor och tabeller.',
+      'AI-sammanfattningar kan innehålla fel; de är märkta med AI.',
+      'Gränssnittet på ärendesidorna översätts till svenska och engelska i webbläsaren. Utan JavaScript visas de på finska.',
+      'Vi har ännu inte testat webbplatsen systematiskt med skärmläsare (NVDA, VoiceOver, TalkBack).',
+    ],
+    testH: 'Hur tillgängligheten har bedömts', test: 'Vi har bedömt webbplatsen själva: automatiska kontroller med axe-core och Lighthouse på de viktigaste sidorna i alla teman, och användning med enbart tangentbord.',
+    feedbackH: 'Ge respons', feedback: 'Har du stött på ett hinder? Berätta det för oss så rättar vi det. Vi svarar inom två veckor.',
+    supervisionH: 'Tillsyn', supervision: 'I Finland övervakas tillgängligheten hos myndigheters och kommersiella digitala tjänster av Transport- och kommunikationsverket Traficom. Kotihiiri omfattas inte av den lagstadgade tillsynen, men vi tar emot all respons.',
+    updated: 'Utlåtandet har upprättats {date}.', glossary: 'Ordlista', mail: 'E-post',
+  },
+  en: {
+    lead: 'We want anyone to be able to read municipal decisions on Kotihiiri, including with a screen reader, a keyboard, magnification or colour blindness.',
+    scopeH: 'What this statement covers', scope: 'This statement covers kotihiiri.eu in all three languages (Finnish, Swedish, English). Kotihiiri is a non-commercial open-data service run by volunteers. It is not a public authority, and neither the Finnish Act on the Provision of Digital Services nor the commercial requirements of the European Accessibility Act apply to it, but we follow the same model voluntarily.',
+    targetH: 'Target and status', target: 'We aim for WCAG 2.2 level AA. The site partially conforms: known gaps are listed below.',
+    doneH: 'What we have done',
+    done: [
+      'A theme control on every page: light, dark and high contrast. System settings (dark mode, more contrast, reduce motion) are honoured.',
+      'Vote cards state the result in words and numbers. The bars are decorative and carry patterns as well as colour. Group votes are listed under Jaa, Ei and Tyhjä headings.',
+      'Every vote has a plain-language “What happened?” sentence, and procedures are explained in the glossary.',
+      'On the municipality map, followed, upcoming and other municipalities also differ by pattern and edge. A link skips the map, and the search result is announced.',
+      'Links to municipal attachments state the file format and that they lead to the municipality’s service.',
+      'Buttons and links are at least 24 × 24 pixels, and sticky bars do not hide keyboard focus.',
+    ],
+    limitsH: 'Known limitations',
+    limits: [
+      'Municipal attachments (PDFs in Dynasty, CloudNC and Tweb) are often not accessible. We cannot fix them because they are the municipalities’ own documents. If needed, ask the municipality for an accessible copy.',
+      'Minutes text is shown as the municipality publishes it. It is often long and formal, and on the Swedish and English pages it is in Finnish.',
+      'The municipality map, seat chart and vote dots are pictures. The same information is on the page as lists and tables.',
+      'AI summaries may contain mistakes; they are marked AI.',
+      'The interface of item pages is translated to Swedish and English in the browser. Without JavaScript they show in Finnish.',
+      'We have not yet tested the site systematically with screen readers (NVDA, VoiceOver, TalkBack).',
+    ],
+    testH: 'How accessibility was assessed', test: 'Self-assessed: automated checks with axe-core and Lighthouse on the main pages in every theme, and keyboard-only use.',
+    feedbackH: 'Give feedback', feedback: 'Found a barrier? Tell us and we will fix it. We reply within two weeks.',
+    supervisionH: 'Enforcement', supervision: 'In Finland, the accessibility of public-sector and commercial digital services is supervised by the Finnish Transport and Communications Agency Traficom. Kotihiiri is outside statutory supervision, but we welcome all feedback.',
+    updated: 'This statement was prepared on {date}.', glossary: 'Glossary', mail: 'Email',
+  },
+}[locale];
+const subject = encodeURIComponent(t('a11y.title'));
+---
+<Base title={t('a11y.title')} description={S.lead} locale={locale}>
+  <section class="hero"><div class="wrap"><h1>{t('a11y.title')}</h1><p class="lead">{S.lead}</p></div></section>
+  <div class="wrap" style="max-width:52rem">
+    <h2>{S.scopeH}</h2><p>{S.scope}</p>
+    <h2>{S.targetH}</h2><p>{S.target}</p>
+    <h2>{S.limitsH}</h2><ul>{S.limits.map((x) => <li>{x}</li>)}</ul>
+    <h2>{S.doneH}</h2><ul>{S.done.map((x) => <li>{x}</li>)}</ul>
+    <p><a href={path('/sanasto/')}>{S.glossary}</a></p>
+    <h2>{S.testH}</h2><p>{S.test}</p>
+    <h2 id="palaute">{S.feedbackH}</h2>
+    <p>{S.feedback}</p>
+    {contact && <p>{S.mail}: <a href={`mailto:${contact}?subject=${subject}`}>{contact}</a></p>}
+    <h2>{S.supervisionH}</h2>
+    <p>{S.supervision} <a href="https://www.saavutettavuusvaatimukset.fi/" rel="external noopener">saavutettavuusvaatimukset.fi</a></p>
+    <p class="small muted">{S.updated.replace('{date}', date(UPDATED))}</p>
+  </div>
+</Base>

@@ -31,6 +31,9 @@ const lang = locale;
             for (const s of r.sub_results ?? []) s.url = withLang(s.url);
             return r;
           } });
+        // Pagefind's box has only a placeholder: give it a proper name for assistive tech.
+        const name = () => document.querySelector('.pagefind-ui__search-input')?.setAttribute('aria-label', strings.placeholder);
+        name(); requestAnimationFrame(name);
         // /haku/?q=… opens with that search (the site's SearchAction in its JSON-LD).
         const q = new URLSearchParams(location.search).get('q');
         if (q) ui.triggerSearch(q);

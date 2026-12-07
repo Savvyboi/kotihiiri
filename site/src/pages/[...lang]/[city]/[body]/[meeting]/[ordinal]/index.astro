@@ -57,6 +57,17 @@ const toc = [
 ].filter(Boolean) as { id: string; k: Key; n?: number }[];
 // Long attachment lists show the first few; the rest open on demand.
 const ATT = 8;
+// Attachments open in the municipality's own document service (Dynasty, CloudNC, Tweb …), often
+// as PDFs that are not accessible. Each link says so: the file format where the address or the
+// title shows it, and that it leaves Kotihiiri.
+const FORMATS: Record<string, string> = { pdf: 'PDF', xlsx: 'Excel', xls: 'Excel', pptx: 'PowerPoint', ppt: 'PowerPoint', docx: 'Word', doc: 'Word', odt: 'ODT', ods: 'ODS' };
+const fileFormat = (a: { url: string; title: string }) => {
+  const decode = (s: string) => { try { return decodeURIComponent(s); } catch { return s; } };
+  const ext = (s: string) => decode(s.split(/[?#]/)[0]).match(/\.([a-z0-9]{2,4})$/i)?.[1].toLowerCase();
+  let fromUrl: string | undefined;
+  try { fromUrl = ext(new URL(a.url).pathname); } catch { fromUrl = undefined; }
+  return FORMATS[fromUrl ?? ''] ?? FORMATS[ext(a.title.trim()) ?? ''];
+};
 // Search snippet: the AI brief when there is one (it says what the item is about), else the decision,
 // else the proposal; the page and its JSON-LD say which meeting it came from.
 const docLang = city.lang ?? 'fi';
@@ -184,9 +195,10 @@ const jsonld = {
 
     {item.attachments.length > 0 && <section id="liitteet">
       <h2><T k="item.attachments" locale={locale} /> <span class="muted small">({item.attachments.length})</span></h2>
-      <ol class="attachments" lang="fi">{item.attachments.slice(0, ATT).map((a) => <li><a href={a.url} rel="external noopener">{a.title}</a></li>)}</ol>
+      <p class="small muted"><T k="item.extNote" locale={locale} /></p>
+      <ol class="attachments">{item.attachments.slice(0, ATT).map((a) => { const f = fileFormat(a); return <li><a href={a.url} rel="external noopener"><span lang="fi">{a.title}</span> <span class="ext-note">({f ? <T k="item.extFile" vars={{ format: f }} locale={locale} /> : <T k="item.extService" locale={locale} />})</span></a></li>; })}</ol>
       {item.attachments.length > ATT && <details class="more plain"><summary><span class="more-open"><T k="item.moreAttachments" vars={{ n: item.attachments.length - ATT }} locale={locale} /></span><span class="more-close"><T k="prose.less" locale={locale} /></span></summary>
-        <ol class="attachments" start={ATT + 1} lang="fi">{item.attachments.slice(ATT).map((a) => <li><a href={a.url} rel="external noopener">{a.title}</a></li>)}</ol>
+        <ol class="attachments" start={ATT + 1}>{item.attachments.slice(ATT).map((a) => { const f = fileFormat(a); return <li><a href={a.url} rel="external noopener"><span lang="fi">{a.title}</span> <span class="ext-note">({f ? <T k="item.extFile" vars={{ format: f }} locale={locale} /> : <T k="item.extService" locale={locale} />})</span></a></li>; })}</ol>
       </details>}
     </section>}
 

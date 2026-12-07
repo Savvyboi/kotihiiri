@@ -65,7 +65,7 @@ const view = rows.map((mf) => {
               <>
                 <a class="ledger-vote" href={shared(itemUrl(votes[0].item))} data-shared>
                   <span class="lv-title">{clip(votes[0].item.title, 70)}</span>
-                  <span class="lv-score" aria-label={t('vote.summary', votes[0].vote.counts)}><b class="jaa">{votes[0].vote.counts.jaa}</b>–<b class="ei">{votes[0].vote.counts.ei}</b></span>
+                  <span class="lv-score" aria-hidden="true"><b class="jaa">{votes[0].vote.counts.jaa}</b>–<b class="ei">{votes[0].vote.counts.ei}</b></span><span class="visually-hidden">{t('vote.summary', votes[0].vote.counts)}.</span>
                   <span class="lv-won">{t(`vote.won.${votes[0].outcome}` as Key)}</span>
                 </a>
                 {votes.length > 1 && <p class="small muted">{t('ledger.moreVotes', { n: num(votes.length - 1) })}</p>}

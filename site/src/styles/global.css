@@ -220,19 +220,29 @@ main { padding-bottom: 3rem; }
 .vc-score .jaa { color: var(--c-jaa); }
 .vc-score .ei { color: var(--c-ei); }
 .vc-score .muted { font-size: .8rem; font-weight: 500; }
-.vc-winner { margin: 0; font-weight: 600; }
 .vote-card .vote-bar { margin: .2rem 0; height: 10px; }
 .vc-labels { margin: 0; display: grid; gap: .15rem; color: var(--c-muted); }
 .vc-labels div { display: flex; gap: .4rem; }
 .vc-labels dt { font-weight: 700; min-width: 2.2em; }
 .vc-labels dd { margin: 0; }
-.vc-groups { list-style: none; display: flex; flex-wrap: wrap; gap: .3rem; margin: .3rem 0 0; padding: 0; }
+.vc-labels .won { color: var(--c-text); }
+.vc-labels .won dd { font-weight: 650; }
+.vc-labels .won dt::after { content: " ✓" / ""; }
+.vc-groups { margin: .3rem 0 0; }
+.vc-groups-h { margin: 0 0 .2rem; }
+.vc-groups dl { margin: 0; display: grid; gap: .25rem; }
+.vc-groups dl > div { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr); align-items: start; gap: .3rem; }
+.vc-groups dt { font-size: .78rem; font-weight: 750; padding-top: .15rem; }
+.vc-groups dd { margin: 0; }
+.vc-groups ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .3rem; }
 .vc-groups li { font-size: .72rem; font-weight: 700; padding: .1rem .45rem .15rem; border-radius: var(--radius); background: var(--c-tint); display: inline-flex; align-items: center; gap: .3rem; box-shadow: inset 0 -3px var(--c-poissa); }
 .vc-groups li i { width: .6rem; height: .6rem; border-radius: 50%; display: inline-block; }
-.vc-groups .ch-jaa { box-shadow: inset 0 -3px var(--c-jaa); }
-.vc-groups .ch-ei { box-shadow: inset 0 -3px var(--c-ei); }
-.vc-groups .ch-tyhja { box-shadow: inset 0 -3px var(--c-tyhja); }
-.vc-groups .ch-split { box-shadow: inset 0 -3px repeating-linear-gradient(90deg, var(--c-jaa) 0 4px, var(--c-ei) 4px 8px); background-image: linear-gradient(90deg, var(--c-jaa) 50%, var(--c-ei) 50%); background-size: 100% 3px; background-repeat: no-repeat; background-position: bottom; box-shadow: none; }
+.vc-groups .ch-jaa li { box-shadow: inset 0 -3px var(--c-jaa); }
+.vc-groups .ch-ei li { box-shadow: inset 0 -3px var(--c-ei); }
+.vc-groups .ch-tyhja li { box-shadow: inset 0 -3px var(--c-tyhja); }
+.vc-groups .ch-split li { box-shadow: none; background-image: linear-gradient(90deg, var(--c-jaa) 50%, var(--c-ei) 50%); background-size: 100% 3px; background-repeat: no-repeat; background-position: bottom; }
+.vc-groups .ch-jaa dt { color: var(--c-jaa); }
+.vc-groups .ch-ei dt { color: var(--c-ei); }
 .vote-filters { display: flex; flex-wrap: wrap; gap: .8rem 1.4rem; align-items: end; margin: 1rem 0; }
 .vote-filters label { display: grid; gap: .2rem; font-size: .85rem; font-weight: 650; color: var(--c-muted); }
 .vote-filters select { font: inherit; font-size: .95rem; padding: .4rem .6rem; border-radius: var(--radius); border: 1px solid var(--c-border); background: var(--c-surface); color: var(--c-text); max-width: 22rem; }
@@ -311,6 +321,8 @@ details summary:hover { color: var(--c-link); }
 /* Party chip next to a name: abbreviation on the party colour (vote lists, person pages). */
 .pchip { display: inline-block; margin-left: .45em; padding: 0 .4em; border-radius: 0; font-size: .78em; font-weight: 700; letter-spacing: .02em; line-height: 1.5; vertical-align: .08em; color: #fff; background: var(--pc, var(--c-muted)); white-space: nowrap; }
 .pchip.light { color: #1d1d1f; }
+/* White text needs ≥ 4.5:1: dark chips are drawn a shade darker than the party colour. */
+.pchip:not(.light) { background: color-mix(in srgb, var(--pc, var(--c-muted)) 80%, black); }
 .facts { display: grid; grid-template-columns: max-content 1fr; gap: .35rem 1.2rem; margin: .4rem 0 1.4rem; }
 .facts dt { color: var(--c-muted); }
 .facts dd { margin: 0; }
@@ -694,12 +706,16 @@ a.city-card:hover h3 { text-decoration: underline; text-decoration-thickness: 2p
   .city-tabs a { padding: .55rem .7rem; }
 }
 
-/* Theme button in the city row of the header (Base.astro). */
-.theme-toggle { display: inline-grid; place-items: center; width: 40px; height: 40px; margin-left: .5rem; padding: 0; background: none; color: var(--c-text); border: 1px solid var(--c-border); border-radius: var(--radius); cursor: pointer; }
-.theme-toggle:hover { border-color: var(--c-text); }
-.theme-toggle[hidden] { display: none; }
+/* Theme buttons in the city row of the header (Base.astro): light, dark, high contrast. */
+.theme-switch { display: inline-flex; margin-left: .5rem; flex: none; }
+.theme-switch[hidden] { display: none; }
+.theme-switch button { min-height: 32px; min-width: 32px; padding: .2rem .55rem; font: inherit; font-size: .82rem; font-weight: 650; background: none; color: var(--c-text); border: 1px solid var(--c-border); border-radius: var(--radius); cursor: pointer; }
+.theme-switch button + button { margin-left: -1px; }
+.theme-switch button:hover { border-color: var(--c-text); position: relative; }
+.theme-switch button[aria-pressed="true"] { background: var(--c-text); color: var(--c-bg); border-color: var(--c-text); }
+.theme-switch button:focus-visible { position: relative; z-index: 1; }
 .lang-switch { margin-left: .4rem; }
-.compact .theme-toggle { margin: .4rem 0; }
+.compact .theme-switch { margin: .4rem 0; }
 
 /* Ledger: the city's recent meetings, one row per meeting (CityLedger.astro, HomeLedger.astro). */
 .ledger, .home-ledger { margin-top: 2.4rem; }
@@ -762,3 +778,61 @@ a.city-card:hover h3 { text-decoration: underline; text-decoration-thickness: 2p
 /* Votes read as colour fields: taller bars than a progress meter. */
 .vote-bar { height: 18px; }
 .card.vote .vote-bar { height: 36px; }
+
+/* Accessibility (WCAG 2.2 AA, see /saavutettavuus/). */
+/* Targets at least 24 × 24 CSS px (2.5.8): small links and buttons in bands and chips. */
+.lang-switch a, .city-switch .cities a, .breadcrumb a, .topic-chips a, .year-tabs a, .pager a, .site-footer a, .feed-link a { min-height: 24px; display: inline-flex; align-items: center; }
+.feed-link a { gap: .3em; }
+th button.sort, .sort-btn { min-height: 24px; }
+summary { min-height: 24px; }
+.muni-name a { min-height: 24px; line-height: 24px; }
+.lang-switch a { min-width: 24px; justify-content: center; }
+select, input[type="search"], input[type="text"], button { min-height: 24px; }
+input[type="checkbox"], input[type="radio"] { width: 18px; height: 18px; margin: 3px; }
+/* Focus not hidden (2.4.11): anchors and focused elements stop clear of sticky bars at the top
+   (budget book's section menu, sticky table heads) and of the back-to-top button at the bottom. */
+html { scroll-padding-bottom: 4rem; }
+html:has(.book-nav) { scroll-padding-top: 4rem; }
+html:has(.cmp-table) { scroll-padding-top: 5rem; }
+main:focus { outline: none; }
+/* Reduced motion: no transitions, no smooth scrolling. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}
+
+/* Votes never rely on colour alone (1.4.1): bars carry a pattern per choice as well as a colour,
+   and every bar sits beside its numbers and words. */
+.vote-bar .ei { background-image: repeating-linear-gradient(135deg, transparent 0 3px, rgb(255 255 255 / .55) 3px 5px); }
+.vote-bar .tyhja { background-image: radial-gradient(rgb(255 255 255 / .7) 1px, transparent 1.4px); background-size: 4px 4px; }
+.vote-legend i.ei { background-image: repeating-linear-gradient(135deg, transparent 0 3px, rgb(255 255 255 / .55) 3px 5px); }
+.vote-legend i.tyhja { background-image: radial-gradient(rgb(255 255 255 / .7) 1px, transparent 1.4px); background-size: 4px 4px; }
+.ch-mark { font-weight: 900; }
+
+/* Plain-language outcome of a vote ("What happened?"). */
+.vote-plain { margin: .2rem 0 .3rem; }
+.vote-plain b { font-weight: 700; }
+.card .vote-plain { position: relative; z-index: 1; }
+.vote-plain a { white-space: nowrap; }
+
+/* External attachments: format and destination after the link text. */
+.ext-note { color: var(--c-muted); font-size: .85em; white-space: nowrap; }
+
+/* High contrast theme: the system's "more contrast" setting, or the header button. Black on white,
+   every rule black, every link underlined; the colour fields go black. */
+@media (prefers-contrast: more) {
+  :root, [data-city] {
+    --c-bg: #ffffff; --c-surface: #ffffff; --c-surface2: #ffffff; --c-text: #000000; --c-muted: #1f1f1f;
+    --c-border: #000000; --c-rule: #000000; --c-link: #0000c8; --c-tint: #ffffff;
+    --c-primary: #000000; --c-on-primary: #ffffff; --c-accent: #ffd400; --c-zip: #ffd400; --c-field-deep: #000000;
+    --c-jaa: #005c1f; --c-ei: #a00000; --c-tyhja: #3d3d3d; --c-poissa: #bdbdbd; --c-or: #6b4c00; --c-on-vote: #ffffff;
+  }
+  :root { color-scheme: light; }
+  a { text-decoration: underline; }
+  .card, .vote-card, .empty, .badge, .ai-brief { border-color: #000; }
+  :focus-visible { outline: 4px solid #000; outline-offset: 3px; box-shadow: 0 0 0 7px #ffd400; }
+  .hero :focus-visible { outline-color: #fff; box-shadow: 0 0 0 7px #000; }
+  .muted, .small.muted { color: #1f1f1f; }
+  .hero .muted, .hero .lead { opacity: 1; }
+  .demo-banner { background: #fff; color: #000; border-bottom: 2px solid #000; }
+}
+.site-header .demo-banner .wrap { display: block; min-height: 0; }

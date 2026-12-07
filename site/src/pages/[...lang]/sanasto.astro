@@ -1,0 +1,33 @@
+---
+// Civic glossary: the words of council minutes in plain language (src/lib/glossary.ts).
+import Base from '../../layouts/Base.astro';
+import { localeParams, useI18n, type Locale } from '../../i18n';
+import { GLOSSARY } from '../../lib/glossary';
+
+export function getStaticPaths() {
+  return localeParams().map(({ lang, locale }) => ({ params: { lang }, props: { locale } }));
+}
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const { t } = useI18n(locale);
+---
+<Base title={t('glossary.title')} description={t('glossary.lead')} locale={locale}>
+  <section class="hero"><div class="wrap"><h1>{t('glossary.title')}</h1><p class="lead">{t('glossary.lead')}</p></div></section>
+  <div class="wrap" style="max-width:52rem">
+    <dl class="glossary">
+      {GLOSSARY.map((g) => (
+        <div id={g.id}>
+          <dt>{g.term[locale]}</dt>
+          <dd>{g.text[locale]}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</Base>
+<style>
+  .glossary { margin: 1.5rem 0 0; }
+  .glossary > div { padding: 1rem 0; border-bottom: 1px solid var(--c-border); scroll-margin-top: 1rem; }
+  .glossary > div:target { background: var(--c-tint); box-shadow: -12px 0 0 var(--c-tint), 12px 0 0 var(--c-tint); }
+  .glossary dt { font-family: var(--font-head); font-weight: 800; font-size: 1.15rem; margin-bottom: .3rem; }
+  .glossary dd { margin: 0; max-width: 46rem; }
+</style>

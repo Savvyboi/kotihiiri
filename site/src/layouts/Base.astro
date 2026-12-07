@@ -71,7 +71,7 @@ const ld = (Array.isArray(jsonld) ? jsonld : jsonld ? [jsonld] : []).map((o) => 
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     {/* The reader's theme pick from the header button, before the first paint (no flash). */}
-    <script is:inline>try { const v = localStorage.getItem('kotihiiri-theme'); if (v === 'light' || v === 'dark') document.documentElement.dataset.theme = v; } catch (e) {}</script>
+    <script is:inline>(() => { const r = document.documentElement; let v = null; try { v = localStorage.getItem('kotihiiri-theme'); } catch (e) {} if (v === 'light' || v === 'dark' || v === 'contrast') r.dataset.theme = v; else if (matchMedia('(prefers-contrast: more)').matches) r.dataset.theme = 'contrast'; })();</script>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {/* Favicons: /favicon.ico for old browsers and crawlers that only try the root, a 96 px PNG
@@ -129,10 +129,11 @@ const ld = (Array.isArray(jsonld) ? jsonld : jsonld ? [jsonld] : []).map((o) => 
           <li><a href={localePath('/#kunnat', locale)} aria-current={cityRec && cityRec.rank > 6 ? 'page' : undefined}><T k="nav.allMunicipalities" locale={locale} /></a></li>
           <li><a href={localePath('/kartta/', locale)} aria-current={rest === '/kartta/' ? 'page' : undefined}><T k="nav.map" locale={locale} /></a></li>
         </ul></nav>
-        <button type="button" class="theme-toggle" data-theme-toggle hidden>
-          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><rect x="2" y="2" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"/><rect x="9" y="2" width="9" height="16" fill="currentColor"/></svg>
-          <span class="visually-hidden"><T k="theme.toggle" locale={locale} /></span>
-        </button>
+        <div class="theme-switch" role="group" aria-label={t('theme.label', {}, locale)} data-i18n-aria="theme.label" data-theme-switch hidden>
+          {(['light', 'dark', 'contrast'] as const).map((th) => (
+            <button type="button" data-theme-set={th} aria-pressed="false"><T k={`theme.${th}`} locale={locale} /></button>
+          ))}
+        </div>
         <nav class="lang-switch" aria-label={t('nav.language', {}, locale)} data-i18n-aria="nav.language" data-lang-switch>
           <ul>
             {(LOCALES as Locale[]).map((l) => (
@@ -142,15 +143,16 @@ const ld = (Array.isArray(jsonld) ? jsonld : jsonld ? [jsonld] : []).map((o) => 
         </nav>
         </div>
       </div>
+      {IS_DEMO && <div class="demo-banner" role="note"><div class="wrap"><T k="site.demo" locale={locale} /></div></div>}
     </header>
-    {IS_DEMO && <div class="demo-banner" role="note"><div class="wrap"><T k="site.demo" locale={locale} /></div></div>}
-    <main id="main">
+    <main id="main" tabindex="-1">
       <slot />
     </main>
     <footer class="site-footer">
       <div class="wrap">
         <span><T k="footer.licence" locale={locale} /></span>
         <span><T k="footer.noCookies" locale={locale} /> <a href={localePath('/tietoa/', locale)}><T k="nav.about" locale={locale} /></a></span>
+        <span><a href={localePath('/sanasto/', locale)}><T k="nav.glossary" locale={locale} /></a> · <a href={localePath('/saavutettavuus/', locale)}><T k="nav.a11y" locale={locale} /></a></span>
       </div>
     </footer>
     {shared && <SharedI18n />}
@@ -176,23 +178,32 @@ const ld = (Array.isArray(jsonld) ? jsonld : jsonld ? [jsonld] : []).map((o) => 
         fit();
         document.fonts?.ready.then(fit);
       })();
-      // Theme button: switches between light and dark from whichever is showing, and remembers
-      // the pick in this browser only (localStorage, no cookie).
+      // Theme buttons: light, dark or high contrast. The pick is remembered in this browser only
+      // (localStorage, no cookie); until then the system settings decide (prefers-color-scheme,
+      // prefers-contrast). The button of the theme showing is pressed.
       (() => {
-        const btn = document.querySelector('[data-theme-toggle]');
+        const group = document.querySelector('[data-theme-switch]');
         const root = document.documentElement;
         const dark = matchMedia('(prefers-color-scheme: dark)');
-        const now = () => root.dataset.theme || (dark.matches ? 'dark' : 'light');
-        const sync = () => btn.setAttribute('aria-pressed', String(now() === 'dark'));
-        btn.hidden = false;
+        const more = matchMedia('(prefers-contrast: more)');
+        const now = () => root.dataset.theme || (more.matches ? 'contrast' : dark.matches ? 'dark' : 'light');
+        const btns = [...group.querySelectorAll('[data-theme-set]')];
+        const sync = () => btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.themeSet === now())));
+        group.hidden = false;
         sync();
         dark.addEventListener('change', sync);
-        btn.addEventListener('click', () => {
-          const next = now() === 'dark' ? 'light' : 'dark';
-          root.dataset.theme = next;
-          try { localStorage.setItem('kotihiiri-theme', next); } catch (e) {}
+        // With no pick saved, "more contrast" switched on or off in the system applies at once.
+        more.addEventListener('change', () => {
+          let saved = null;
+          try { saved = localStorage.getItem('kotihiiri-theme'); } catch (e) {}
+          if (!saved) { if (more.matches) root.dataset.theme = 'contrast'; else delete root.dataset.theme; }
           sync();
         });
+        btns.forEach((b) => b.addEventListener('click', () => {
+          root.dataset.theme = b.dataset.themeSet;
+          try { localStorage.setItem('kotihiiri-theme', b.dataset.themeSet); } catch (e) {}
+          sync();
+        }));
       })();
       // Ctrl+K (⌘K on a Mac) opens search, as on the parliament and wellbeing-services sites.
       addEventListener('keydown', (e) => {

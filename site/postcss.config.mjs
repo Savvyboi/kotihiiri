@@ -1,10 +1,14 @@
-// Light and dark themes (site/DESIGN.md). Stylesheets write their dark colours once, inside
-// `@media (prefers-color-scheme: dark)`. This plugin makes the header's theme button able to
-// override the system setting: each such block applies only when the reader has not picked
-// light (`<html data-theme="light">`), and a copy outside the media query applies whenever
-// they picked dark (`<html data-theme="dark">`). Without JavaScript nothing sets data-theme and
-// the system setting decides, as before.
-const DARK = /prefers-color-scheme:\s*dark/;
+// Light, dark and high-contrast themes (site/DESIGN.md). Stylesheets write their dark colours
+// once, inside `@media (prefers-color-scheme: dark)`, and their high-contrast colours once, inside
+// `@media (prefers-contrast: more)`. This plugin makes the header's theme buttons able to override
+// the system settings: each such block applies only when the reader has not picked another theme
+// (`<html data-theme="light|dark|contrast">`), and a copy outside the media query applies whenever
+// they picked that theme. Without JavaScript nothing sets data-theme and the system settings
+// decide, as before.
+const THEMES = [
+  { query: /prefers-color-scheme:\s*dark/, name: 'dark', others: ['light', 'contrast'] },
+  { query: /prefers-contrast:\s*more/, name: 'contrast', others: ['light', 'dark'] },
+];
 
 // `:root` and `[data-city=…]` name the <html> element itself (data-city is set there), so the
 // condition joins them as one compound selector; anything else becomes a descendant.
@@ -22,21 +26,23 @@ const themeToggle = () => ({
   postcssPlugin: 'kotihiiri-theme-toggle',
   Once(root) {
     root.walkAtRules('media', (at) => {
-      if (!DARK.test(at.params) || at.__themed) return;
+      const theme = THEMES.find((th) => th.query.test(at.params));
+      if (!theme || at.__themed) return;
       at.__themed = true;
       // Vite can run the plugins twice over one stylesheet: a block already scoped is left alone.
       let done = false;
       at.walkRules((rule) => { if (rule.selector.includes('data-theme')) done = true; });
       if (done) return;
+      const unless = theme.others.map((o) => `:not([data-theme="${o}"])`).join('');
       const forced = [];
       at.walkRules((rule) => {
         if (rule.parent?.type === 'atrule' && /keyframes/.test(rule.parent.name)) return;
         const original = rule.selector;
-        rule.selector = scope(original, ':not([data-theme="light"])');
-        forced.push(rule.clone({ selector: scope(original, '[data-theme="dark"]') }));
+        rule.selector = scope(original, unless);
+        forced.push(rule.clone({ selector: scope(original, `[data-theme="${theme.name}"]`) }));
       });
       // Other conditions in the same query (`screen and (…)`) still apply to the copy.
-      const rest = at.params.replace(/(and\s*)?\(\s*prefers-color-scheme:\s*dark\s*\)(\s*and)?/, '').trim();
+      const rest = at.params.replace(new RegExp(`(and\\s*)?\\(\\s*${theme.query.source}\\s*\\)(\\s*and)?`), '').trim();
       if (rest) {
         const copy = at.clone({ params: rest });
         copy.__themed = true;
