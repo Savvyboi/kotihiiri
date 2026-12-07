@@ -192,7 +192,13 @@ const ld = (Array.isArray(jsonld) ? jsonld : jsonld ? [jsonld] : []).map((o) => 
         group.hidden = false;
         sync();
         dark.addEventListener('change', sync);
-        more.addEventListener('change', sync);
+        // With no pick saved, "more contrast" switched on or off in the system applies at once.
+        more.addEventListener('change', () => {
+          let saved = null;
+          try { saved = localStorage.getItem('kotihiiri-theme'); } catch (e) {}
+          if (!saved) { if (more.matches) root.dataset.theme = 'contrast'; else delete root.dataset.theme; }
+          sync();
+        });
         btns.forEach((b) => b.addEventListener('click', () => {
           root.dataset.theme = b.dataset.themeSet;
           try { localStorage.setItem('kotihiiri-theme', b.dataset.themeSet); } catch (e) {}

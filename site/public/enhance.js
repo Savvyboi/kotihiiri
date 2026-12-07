@@ -151,12 +151,13 @@
   // Back to top, after two screens of scrolling. The arrow is a symbol, so the link carries a
   // spoken name; while it is faded out it is also out of the tab order.
   if (document.documentElement.scrollHeight > innerHeight * 3) {
-    const lang = document.documentElement.lang;
     const top = document.createElement('a');
+    // Item pages switch <html lang> after load (shared-i18n.js), so the name follows it.
+    const label = () => { const lang = document.documentElement.lang; return lang === 'en' ? 'Back to top of page' : lang === 'sv' ? 'Tillbaka till början av sidan' : 'Palaa sivun alkuun'; };
     top.href = '#';
     top.className = 'to-top';
     top.innerHTML = '<span aria-hidden="true">↑</span>';
-    top.setAttribute('aria-label', lang === 'en' ? 'Back to top of page' : lang === 'sv' ? 'Tillbaka till början av sidan' : 'Palaa sivun alkuun');
+    top.setAttribute('aria-label', label());
     top.addEventListener('click', (e) => {
       e.preventDefault();
       scrollTo({ top: 0 });
@@ -168,6 +169,7 @@
       top.classList.toggle('on', on);
       if (on) top.removeAttribute('tabindex'); else top.setAttribute('tabindex', '-1');
       top.toggleAttribute('aria-hidden', !on);
+      top.setAttribute('aria-label', label());
     };
     addEventListener('scroll', sync, { passive: true });
     sync();

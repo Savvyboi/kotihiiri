@@ -70,6 +70,6 @@ export function votePlain(v: VoteEvent): Plain | undefined {
     case 'ponsi': return { key: won ? 'vote.plain.ponsi.yes' : 'vote.plain.ponsi.no', vars: { choice: `@vote.${outcome}` }, term: 'toivomusponsi' };
     case 'reject': return { key: won ? 'vote.plain.reject.yes' : 'vote.plain.reject.no', vars: { choice: `@vote.${outcome}` }, term: 'hylkays' };
     case 'amend': return { key: won ? 'vote.plain.amend.base' : 'vote.plain.amend.change', vars: { choice: `@vote.${outcome}` }, term: 'vastaehdotus' };
-    default: return label ? { key: 'vote.plain.plain', vars: { choice: `@vote.${outcome}`, label: label.replace(/[\s.,;:]+$/, '') } } : undefined;
+    default: return label?.replace(/[\s\-–—•.,;:]/g, '') ? { key: 'vote.plain.plain', vars: { choice: `@vote.${outcome}`, label: label.replace(/^[\s\-–—•]+/, '').replace(/[\s.,;:]+$/, '') } } : undefined;
   }
 }
