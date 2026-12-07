@@ -1355,6 +1355,80 @@
       "sv": "Business Oulu affärsverkets sysselsättningsutskott sammanträdde 2.12.2026 och behandlade fem ärenden. Utskottet antecknade till kännedom informationen om upphandlingsprocessen samt sysselsättningsdirektörens lägesöversikt. Det antecknade också till kännedom uppdateringen av samarbetsavtalet för Oulun seudun työllisyysalue, där arrangemangsplanen ersätts av en årlig verksamhetsplan. Samarbetsavtalet skickas till kommunerna för beslut. Utskottet godkände preciseringen av kriterierna för lönebidrag och sysselsättningsstöd för personer som fyllt 55 år: de som uppnått pensionsåldern beviljas inte stöd baserat på ändamålsenlighetsbedömning. Slutligen fastställde utskottet sina sammanträdestider för våren 2027: tisdagen 12.1., onsdagen 27.1., onsdagen 3.3., onsdagen 21.4., onsdagen 19.5. och onsdagen 16.6."
     }
   },
+  "oulu/hyvinvointi-kulttuuri-ja-liikuntalautakunta/2026-01-14": {
+    "highlights": {
+      "en": [
+        "The Committee noted for information two information items and the greetings of the Oulu Youth Council ONE.",
+        "The sub-delegation was updated concerning decision-making on grants.",
+        "The spring 2026 schedule was supplemented with an event on 25 March from 12 to 15.",
+        "Successful athletes in 2025 will be rewarded; the City Board approves the recipients."
+      ],
+      "fi": [
+        "Lautakunta merkitsi tiedoksi kaksi infoasiaa ja Oulun nuorisovaltuusto ONE:n terveiset.",
+        "Jatkodelegointia päivitetty avustusten päätöksentekoa koskien.",
+        "Kevään 2026 aikatauluun lisättiin tilaisuus 25.3. klo 12–15.",
+        "Vuoden 2025 menestyneet urheilijat palkitaan; kaupunginhallitus hyväksyy palkittavat."
+      ],
+      "sv": [
+        "Nämnden antecknade till kännedom två informationsärenden och Ungdomsfullmäktige i Oulu ONE:s hälsningar.",
+        "Underdelegeringen uppdaterades gällande beslutsfattandet om bidrag.",
+        "Våren 2026:s schema kompletterades med en tillställning den 25.3. kl. 12–15.",
+        "Framgångsrika idrottare år 2025 belönas; stadsstyrelsen godkänner de belönade."
+      ]
+    },
+    "input_sha256": "3d900a00f75ea63fbe236a1e86f4fddbba29b6f178a725078af1a0f45df6e258",
+    "items": {
+      "1": {
+        "brief": {
+          "en": "The Committee noted for information changes in meeting attendance and two information items.",
+          "fi": "Lautakunta merkitsi tiedoksi kokouksen osallistujamuutokset ja kaksi infoasiaa.",
+          "sv": "Nämnden antecknade till kännedom att en medlem anlände och två personer gick samt två informationsärenden."
+        },
+        "sha": "d9f3a5ec2af75712a4fd26cad226a93abf5f04623f21b61aba4c142abe9fb90e"
+      },
+      "2": {
+        "brief": {
+          "en": "The Committee noted for information the greetings of the Oulu Youth Council ONE.",
+          "fi": "Lautakunta merkitsi tiedoksi Oulun nuorisovaltuusto ONE:n terveiset.",
+          "sv": "Nämnden antecknade till kännedom Ungdomsfullmäktige i Oulu ONE:s hälsningar."
+        },
+        "sha": "e3b6a03297ececb00e230fdca16d63c7bd8bc7b2c14a0b98dc17170d3b7c7e1a"
+      },
+      "3": {
+        "brief": {
+          "en": "The Committee approved the proposal to update its sub-delegation. The change concerns decision-making on grants.",
+          "fi": "Lautakunta hyväksyi esityksen jatkodelegointinsa päivittämisestä. Muutos koskee avustusten päätöksentekoa.",
+          "sv": "Nämnden godkände förslaget att uppdatera sin underdelegering. Ändringen gäller beslutsfattandet om bidrag."
+        },
+        "sha": "02fc8640e01dedec493c0db16bf5d77c207d771a3704c905129192efc279ab30"
+      },
+      "4": {
+        "brief": {
+          "en": "The Committee approved an addition to the spring 2026 meeting and seminar schedule. Before the meeting on 25 March, from 12 to 15, an orientation or training event will be arranged.",
+          "fi": "Lautakunta hyväksyi lisäyksen kevään 2026 kokous- ja seminaariaikatauluun. 25.3. kokousta ennen klo 12–15 järjestetään perehdytys- tai koulutustilaisuus.",
+          "sv": "Nämnden godkände ett tillägg till våren 2026:s mötes- och seminarieschema. Före mötet den 25.3. kl. 12–15 ordnas en orienterings- eller utbildningstillställning."
+        },
+        "sha": "a8ad83efe496dddb3381bf6ec6b89174ad5ecbbc79fe8cefa598083f9f8ac75e"
+      },
+      "5": {
+        "brief": {
+          "en": "The Committee approved the rewards for successful athletes in 2025 and proposed that the City Board approves the recipients. The matter will become public after the reward ceremony.",
+          "fi": "Lautakunta hyväksyi vuoden 2025 menestyneiden urheilijoiden palkitsemiset ja esitti, että kaupunginhallitus hyväksyy palkittavat. Asia tulee julkiseksi palkitsemistilaisuuden jälkeen.",
+          "sv": "Nämnden godkände belöningarna för framgångsrika idrottare år 2025 och föreslog att stadsstyrelsen godkänner de belönade. Ärendet blir offentligt efter belöningsceremonin."
+        },
+        "sha": "4224335bb5d01d2b05ac2d2fab4654b87202bca39801bb804b916047f4b6ae1b"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 5,
+    "stage": "minutes",
+    "summary": {
+      "en": "The Welfare, Culture and Sports Committee met on 14 January 2026. The Committee noted for information the organisation of integration and immigration work within well-being promotion services and a recognition award promoting an equal sports culture. It also noted for information the greetings of the Oulu Youth Council ONE. The Committee approved the proposal to update its sub-delegation, concerning decision-making on grants. It also approved an addition to the spring 2026 meeting and seminar schedule: before the meeting on 25 March, from 12 to 15, an orientation or training event for the well-being promotion area will be arranged. In addition, the Committee approved the rewards for successful athletes in 2025 and proposed that the City Board approves the recipients. The matter will become public after the reward ceremony.",
+      "fi": "Hyvinvointi-, kulttuuri- ja liikuntalautakunta kokoontui 14.1.2026. Lautakunta merkitsi tiedoksi infot kotoutumisen ja maahanmuuttotyön organisoitumisesta sekä tasa-arvoista liikuntakulttuuria edistävästä tunnustuspalkinnosta. Se merkitsi tiedoksi myös Oulun nuorisovaltuusto ONE:n terveiset. Lautakunta hyväksyi esityksen jatkodelegointinsa päivittämisestä, mikä koskee avustusten päätöksentekoa. Se hyväksyi myös lisäyksen kevään 2026 kokous- ja seminaariaikatauluun: 25.3. kokousta ennen klo 12–15 järjestetään hyvinvoinnin edistämisen vastuualueen perehdytys- tai koulutustilaisuus. Lisäksi lautakunta hyväksyi menestyneiden urheilijoiden palkitsemiset vuodelta 2025 ja esitti, että kaupunginhallitus hyväksyy palkittavat. Asia tulee julkiseksi palkitsemistilaisuuden jälkeen.",
+      "sv": "Välfärds-, kultur- och fritidsnämnden sammanträdde 14.1.2026. Nämnden antecknade till kännedom information om organiseringen av integrations- och invandringsarbetet inom välbefinnandefrämjande tjänster samt om ett erkännandepris som främjar en jämställd idrottskultur. Nämnden antecknade även till kännedom Ungdomsfullmäktige i Oulu ONE:s hälsningar. Nämnden godkände förslaget att uppdatera sin underdelegering, vilket gäller beslutsfattandet om bidrag. Den godkände också ett tillägg till våren 2026:s mötes- och seminarieschema: före mötet den 25.3. kl. 12–15 ordnas en orienterings- eller utbildningstillställning för välbefinnandefrämjande ansvarsområde. Dessutom godkände nämnden belöningarna för framgångsrika idrottare år 2025 och föreslog att stadsstyrelsen godkänner de belönade. Ärendet blir offentligt efter belöningsceremonin."
+    }
+  },
   "oulu/hyvinvointi-kulttuuri-ja-liikuntalautakunta/2026-02-18": {
     "highlights": {
       "en": [
@@ -3238,6 +3312,128 @@
       "en": "The City Board Audit Committee met on 29.9.2026. It noted two matters for information. The first was the internal audit annual report 1/2026. Internal audit reports the results of its audit work to the city manager and the audit committee quarterly, and to the city board, external audit and the auditor semi-annually. The report's observations and recommendations have been processed with the management of the audited object. The operational management decides on follow-up measures, and internal audit assesses the need and timing of a follow-up audit. The matter cannot be changed by appeal. The committee also noted its current matters for information, which were presented by the head of internal audit. In both matters, the proposal was to note for information. No votes were taken.",
       "fi": "Kaupunginhallituksen tarkastustoimikunta kokoontui 29.9.2026. Se merkitsi tiedoksi kaksi asiaa. Ensimmäinen oli sisäisen tarkastuksen vuosiraportti 1/2026. Sisäinen tarkastus raportoi työnsä tuloksista kaupunginjohtajalle ja tarkastustoimikunnalle neljännesvuosittain sekä kaupunginhallitukselle, ulkoiselle tarkastukselle ja tilintarkastajalle puolivuosittain. Raportin havainnot ja suositukset on käsitelty tarkastuskohteen johdolle. Operatiivinen johto päättää jatkotoimenpiteistä, ja sisäinen tarkastus arvioi seurantatarkastuksen tarpeen. Asiaa ei voi muuttaa valittamalla. Toimikunta merkitsi tiedoksi myös ajankohtaiset asiansa, joita esitteli tarkastusjohtaja. Kummassakin asiassa päätösehdotus oli merkitä tiedoksi. Kokouksessa ei äänestetty.",
       "sv": "Kaupunginhallituksen tarkastustoimikunta sammanträdde 29.9.2026. Den antecknade två ärenden till kännedom. Det första var interna revisionens årsrapport 1/2026. Den interna revisionen rapporterar resultaten av sitt revisionsarbete till stadsdirektören och revisionsutskottet varje kvartal samt till stadsstyrelsen, den externa revisionen och revisorn varje halvår. Rapportens iakttagelser och rekommendationer har behandlats hos granskningsobjektets ledning. Den operativa ledningen fattar beslut om uppföljningsåtgärder, och den interna revisionen bedömer behovet och tidpunkten för en uppföljningsgranskning. Ärendet kan inte ändras genom besvär. Utskottet antecknade också sina aktuella ärenden till kännedom, vilka presenterades av revisionschefen. I båda ärendena var förslaget att anteckna till kännedom. Inga omröstningar hölls."
+    }
+  },
+  "oulu/kaupunginhallitus/2026-01-19": {
+    "highlights": {
+      "en": [
+        "The City Board approved the criteria for municipal funding for employment-promoting projects for 2026.",
+        "The City Board appointed ten employer representatives to the City Personnel Committee for the term 2026–2029.",
+        "The City Board rewards athlete Elias Syrjä with a EUR 1,000 scholarship for world championship silver.",
+        "The City Board proposed to the City Council that a Building Board member's resignation be granted and a new member elected."
+      ],
+      "fi": [
+        "Kaupunginhallitus hyväksyi työllisyyttä edistävien projektien kuntarahoituksen myöntämisperusteet vuodelle 2026.",
+        "Kaupunginhallitus nimitti kymmenen työnantajan edustajaa kaupungin henkilöstötoimikuntaan toimikaudelle 2026–2029.",
+        "Kaupunginhallitus palkitsee urheilijan Elias Syrjä 1000 euron stipendillä MM-hopeasta.",
+        "Kaupunginhallitus esitti kaupunginvaltuustolle rakennuslautakunnan jäsenen eron myöntämistä ja uuden jäsenen valintaa."
+      ],
+      "sv": [
+        "Stadsstyrelsen godkände grunder för kommunalt understöd till sysselsättningsfrämjande projekt för 2026.",
+        "Stadsstyrelsen utsåg tio arbetsgivarrepresentanter till stadens personalutskott för mandatperioden 2026–2029.",
+        "Stadsstyrelsen belönar idrottaren Elias Syrjä med ett stipendium på 1000 euro för VM-silver.",
+        "Stadsstyrelsen föreslog för stadsfullmäktige att byggnadsnämndens medlems avsked beviljas och att en ny medlem väljs."
+      ]
+    },
+    "input_sha256": "0f90ddf8824a8202d89fde5592d622fcd725709fd2fb165b1a738797d6ea193a",
+    "items": {
+      "1": {
+        "brief": {
+          "en": "The City Board's Group Committee noted the working group's proposal on the City of Oulu's ownership policy guidelines at its meeting on 27.5.2025 § 42.",
+          "fi": "Kaupunginhallituksen konsernijaosto merkitsi tiedoksi työryhmän esityksen Oulun kaupungin omistajapoliittisista linjauksista kokouksessaan 27.5.2025 § 42.",
+          "sv": "Stadsstyrelsens koncernutskott antecknade arbetargruppens förslag till Uleåborgs stads ägarpolitiska riktlinjer till kännedom i sitt möte 27.5.2025 § 42."
+        },
+        "sha": "bfc922fd5edd091e03457ff9eb654b7d64aa5b51f3fdbbafab46815268890ecf"
+      },
+      "10": {
+        "brief": {
+          "en": "The City Board approved the proposal. It rewards athlete Elias Syrjä with a EUR 1,000 grant for the freestyle/big air world championship silver at the World Championships in Engadin, Switzerland, on 18–30 March 2025.",
+          "fi": "Kaupunginhallitus hyväksyi päätösehdotuksen. Se palkitsee urheilijan Elias Syrjä 1000 euron stipendillä freestyle/big airin MM-hopeasta Engadin maailmanmestaruuskisoissa 18.–30.3.2025 Sveitsi.",
+          "sv": "Stadsstyrelsen godkände förslaget. Det belönar idrottsutövaren Elias Syrjä med ett stipendium på 1000 euro för VM-silver i freestyle/big air i VM i Engadin 18.–30.3.2025 Schweiz."
+        },
+        "sha": "702e6967357b5f9a1fd50053e266a5c3332b211b563e3185ca6e11567565b22b"
+      },
+      "11": {
+        "brief": {
+          "en": "A member of the building committee has requested resignation. The City Board proposed to the City Council that the resignation be granted and a new member be elected for the remaining term of office.",
+          "fi": "Rakennuslautakunnan jäsen on pyytänyt eroa. Kaupunginhallitus esitti kaupunginvaltuustolle, että ero myönnetään ja tilalle valitaan uusi jäsen jäljellä olevaksi toimikaudeksi.",
+          "sv": "Ett medlem i byggnadsnämnden har begärt avsked. Stadsstyrelsen föreslog för stadsfullmäktige att avskedet beviljas och att en ny medlem väljs för återstående mandatperiod."
+        },
+        "sha": "5c98cd6e8ba69098599828297357456dfde957d2705d90f61e0bc940ee71c676"
+      },
+      "2": {
+        "brief": {
+          "en": "The City Board approved the criteria for granting municipal funding to employment-promoting projects for 2026. The Business Oulu municipal enterprise's board decides on funding when the enterprise's share is over EUR 120,000 and the director when it is at most EUR 120,000.",
+          "fi": "Kaupunginhallitus hyväksyi työllisyyttä edistävien projektien kuntarahoituksen myöntämisperusteet vuodelle 2026. Business Oulu -liikelaitoksen johtokunta päättää rahoituksesta, kun liikelaitoksen osuus on yli 120 000 euroa, ja johtaja, kun se on enintään 120 000 euroa. Kaupunginhallitus päättää hankkeista, joissa kaupungin osuus on yli 150 000 euroa, ja konsernijohtaja hankkeista, joissa se on enintään 150 000 euroa.",
+          "sv": "Stadsstyrelsen godkände grunder för beviljande av kommunalt understöd till sysselsättningsfrämjande projekt år 2026. Business Oulu-affärsverkets styrelse beslutar om understöd när verkets andel är över 120 000 euroa och verkets direktör när den är högst 120 000 euroa. Stadsstyrelsen beslutar om projekt där stadens andel är över 150 000 euroa och koncernchefen om projekt där den är högst 150 000 euroa."
+        },
+        "sha": "6231b143fb84c66031a28748f0189868b8ed0b502dbdaf8acce006ab863b10cb"
+      },
+      "3": {
+        "brief": {
+          "en": "The City Board approved the proposal and submits the summary of council initiatives for 1.7. – 31.12.2025 and previously unprocessed council initiatives to the City Council for information.",
+          "fi": "Kaupunginhallitus hyväksyi esityksen ja saattaa valtuustoaloitteiden yhteenvedon ajalta 1.7. – 31.12.2025 sekä aikaisemmat käsittelemättömät valtuustoaloitteet valtuustolle tiedoksi.",
+          "sv": "Stadsstyrelsen godkände förslaget och sänder sammanfattningen av fullmäktigeinitiativen för tiden 1.7. – 31.12.2025 samt tidigare obearbetade fullmäktigeinitiativ till stadsfullmäktige för kännedom."
+        },
+        "sha": "5edb35a5a5dfa70a48893c43a01aafbc66d274783c7a5ab358df2a700228ee7e"
+      },
+      "4": {
+        "brief": {
+          "en": "The City Board approved the proposal and submits the summary of resident initiatives for 1.7. – 31.12.2025 and previously unprocessed resident initiatives to the City Council for information.",
+          "fi": "Kaupunginhallitus hyväksyi esityksen ja saattaa kuntalaisaloitteiden yhteenvedon ajalta 1.7. – 31.12.2025 sekä aikaisemmat käsittelemättömät kuntalaisaloitteet valtuustolle tiedoksi.",
+          "sv": "Stadsstyrelsen godkände förslaget och sänder sammanfattningen av medborgarinitiativen för tiden 1.7. – 31.12.2025 samt tidigare obearbetade medborgarinitiativ till stadsfullmäktige för kännedom."
+        },
+        "sha": "4c35dba4a6f7e7d8db8453040a9bd7ac31dfe85256a451f42898d0c35db06d1a"
+      },
+      "5": {
+        "brief": {
+          "en": "The City Board approved the proposal and gives a response to the council initiative prepared jointly by the Group Administration and Urban and Environmental Services. The initiative proposes that the e-permit system's processes be streamlined and that the information in decision documents be updated.",
+          "fi": "Kaupunginhallitus hyväksyi esityksen ja antaa valtuustoaloitteeseen konsernihallinnon ja yhdyskunta- ja ympäristöpalveluiden yhdessä laatiman vastauksen. Aloitteessa toivotaan e-permit-järjestelmän prosessien sujuvoittamista ja päätösdokumenttien tietojen ajantasaistamista.",
+          "sv": "Stadsstyrelsen godkände förslaget och ger ett svar på fullmäktigeinitiativet som koncernförvaltningen och samhälls- och miljöservicen har utarbetat tillsammans. Initiativet föreslår att e-permit-systemets processer smidiggörs och att informationen i beslutsdokumenten uppdateras."
+        },
+        "sha": "cb86baeba2a9b10b02858cce53699efe5ebd2fdaeeddbc2b2c80ec815baf514d"
+      },
+      "6": {
+        "brief": {
+          "en": "The City Board approved the proposal. Nuorisopalveluiden Nuorten aikuisten palveluyksikkö applies for ERYICA Cooperating Organisation membership; the membership fee is EUR 579.44 in 2026 and increases by one per cent per year, and the fee is paid from cost centre 3685.",
+          "fi": "Kaupunginhallitus hyväksyi päätösehdotuksen. Nuorisopalveluiden Nuorten aikuisten palveluyksikkö hakee ERYICA Cooperating Organisation -jäsenyyttä; jäsenmaksu on 579,44 euroa vuonna 2026 ja nousee yksi prosenttia vuodessa, ja maksu maksetaan kustannuspaikalta 3685.",
+          "sv": "Stadsstyrelsen godkände förslaget. Nuorisopalveluiden Nuorten aikuisten palveluyksikkö ansöker om medlemskap i ERYICA som samarbetande organisation; medlemsavgiften är 579,44 euro år 2026 och stiger med en procent per år, och avgiften betalas från kostnadsställe 3685."
+        },
+        "sha": "16af530c0676395fd6bbe4ae6865e76f49e7e05083d747db021fd3da57de7ce4"
+      },
+      "7": {
+        "brief": {
+          "en": "The City Board approved the proposal. It proposes to the City Council that a deputy member be granted leave from the City Board and the Group Committee deputy memberships and that new deputy members be elected for the remainder of the term.",
+          "fi": "Kaupunginhallitus hyväksyi päätösehdotuksen. Se esittää kaupunginvaltuustolle, että varajäsen saa eron kaupunginhallituksen ja konsernijaoston varajäsenyksistä ja että hänen tilalleen valitaan uudet varajäsenet jäljellä olevaksi toimikaudeksi.",
+          "sv": "Stadsstyrelsen godkände förslaget. Den föreslår för stadsfullmäktige att en varamedlem beviljas avsked från stadsstyrelsens och koncernutskottets varamedlemskap och att nya varamedlemmar väljs för resten av mandatperioden."
+        },
+        "sha": "30922a46054d36a6ef80264d7abbc0e593af84783b0e30a5364963fe07b23538"
+      },
+      "8": {
+        "brief": {
+          "en": "The City Board approved the proposal. It appointed ten employer representatives and their personal deputies to the City Personnel Committee for the term 2026–2029.",
+          "fi": "Kaupunginhallitus hyväksyi päätösehdotuksen. Se nimitti kaupungin henkilöstötoimikuntaan kymmenen työnantajan edustajaa ja heille henkilökohtaiset varajäsenet toimikaudelle 2026–2029.",
+          "sv": "Stadsstyrelsen godkände förslaget. Det utsåg tio arbetsgivarrepresentanter och deras personliga suppleanter till stadens personalutskott för mandatperioden 2026–2029."
+        },
+        "sha": "bd9a4b67679f2b456dd17c816b8cff40e097b46a8a1f07d96fb810674176c827"
+      },
+      "9": {
+        "brief": {
+          "en": "The City Board appointed participants to Pohjoisen Forum: on 29 January Anneli Näppä, Olli Kohonen, Johanna Karjula, Mikko Merihaara and Susanna Kisner, and on 30 January Johanna Karjula and Marika Koivuniemi.",
+          "fi": "Kaupunginhallitus nimitti osallistujat Pohjoisen Forum: 29.1. Anneli Näppä, Olli Kohonen, Johanna Karjula, Mikko Merihaara ja Susanna Kisner sekä 30.1. Johanna Karjula ja Marika Koivuniemi.",
+          "sv": "Stadsstyrelsen utsåg deltagare till Pohjoisen Forum: den 29 januari Anneli Näppä, Olli Kohonen, Johanna Karjula, Mikko Merihaara och Susanna Kisner samt den 30 januari Johanna Karjula och Marika Koivuniemi."
+        },
+        "sha": "6f3d4266190cc2d365c01072c675abe079ab2c86f0993e8891e4d68bbd5bdf81"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 5,
+    "stage": "minutes",
+    "summary": {
+      "en": "Oulu City Board met on 19 January 2026. It approved the criteria for granting municipal funding for employment-promoting projects for 2026. The Board of Directors of Business Oulu municipal enterprise decides on funding when the enterprise's share is over EUR 120,000, and the director when it is at most EUR 120,000. The City Board decides on projects where the city's share is over EUR 150,000, and the Group Director on projects where it is at most EUR 150,000. The City Board approved the summaries of council initiatives and resident initiatives for 1 July–31 December 2025 and previously unprocessed initiatives, and submits them to the City Council for information. It also approved the response to the council initiative on streamlining and updating the city's e-permit system. The Youth Services Young Adults Service Unit applies for ERYICA Cooperating Organisation membership; the membership fee is EUR 579.44 in 2026 and increases by one percent per year, and the fee is paid from cost centre 3685. The City Board approved the selection of new deputy members to the City Board and Group Division, and proposes to the City Council that a deputy member be granted resignation and that new deputy members be elected for the remaining term. It appointed ten employer representatives and their personal deputies to the City Personnel Committee for the term 2026–2029. The City Board appointed participants to the Northern Forum in Oulu on 29–30 January 2026. It rewards athlete Elias Syrjä with a EUR 1,000 scholarship for freestyle/big air world championship silver at the Engadin World Championships on 18–30 March 2025 in Switzerland.",
+      "fi": "Oulun kaupunginhallitus kokoontui 19.1.2026. Se hyväksyi työllisyyttä edistävien projektien kuntarahoituksen myöntämisperusteet vuodelle 2026. Business Oulu -liikelaitoksen johtokunta päättää rahoituksesta, kun liikelaitoksen osuus on yli 120 000 euroa, ja johtaja, kun se on enintään 120 000 euroa. Kaupunginhallitus päättää hankkeista, joissa kaupungin osuus on yli 150 000 euroa, ja konsernijohtaja hankkeista, joissa se on enintään 150 000 euroa. Kaupunginhallitus hyväksyi valtuustoaloitteiden ja kuntalaisaloitteiden yhteenvetot ajalta 1.7.–31.12.2025 sekä aikaisemmat käsittelemättömät aloitteen ja saattaa ne valtuustolle tiedoksi. Se hyväksyi myös vastauksen valtuustoaloitteeseen kaupungin e-permit -järjestelmän sujuvoittamisesta ja ajantasaistamisesta. Nuorisopalveluiden Nuorten aikuisten palveluyksikkö hakee ERYICA Cooperating Organisation -jäsenyyttä; jäsenmaksu on 579,44 euroa vuonna 2026 ja nousee yksi prosenttia vuodessa, ja maksu maksetaan kustannuspaikalta 3685. Kaupunginhallitus hyväksyi uusien varajäsenten valinnan kaupunginhallitukseen ja konsernijaostoon ja esittää kaupunginvaltuustolle, että ero myönnetään ja tilalle valitaan uudet varajäsenet jäljellä olevaksi toimikaudeksi. Se nimitti kymmenen työnantajan edustajaa ja heille henkilökohtaiset varajäsenet kaupungin henkilöstötoimikuntaan toimikaudelle 2026–2029. Kaupunginhallitus nimitti osallistujat Pohjoisen Forumiin 29.–30.1.2026. Se palkitsee urheilijan Elias Syrjä 1000 euron stipendillä freestyle/big airin MM-hopeasta Engadin maailmanmestaruuskisoissa 18.–30.3.2025 Sveitsi. Rakennuslautakunnan jäsen on pyytänyt eroa, ja kaupunginhallitus esitti kaupunginvaltuustolle, että ero myönnetään ja tilalle valitaan uusi jäsen jäljellä olevaksi toimikaudeksi.",
+      "sv": "Uleåborgs stadsstyrelse sammanträdde 19.1.2026. Den godkände grunder för beviljande av kommunalt understöd till sysselsättningsfrämjande projekt för år 2026. Business Oulu -företagsverkets styrelse beslutar om finansiering när verkets andel är över 120 000 euro, och direktören när den är högst 120 000 euro. Stadsstyrelsen beslutar om projekt där stadens andel är över 150 000 euro, och koncernchefen om projekt där den är högst 150 000 euro. Stadsstyrelsen godkände sammanfattningarna av fullmäktigeinitiativ och medborgarinitiativ för tiden 1.7.–31.12.2025 samt tidigare obearbetade initiativ och sänder dem till fullmäktige för kännedom. Den godkände också svaret på fullmäktigeinitiativet om att effektivisera och uppdatera stadens e-permit-system. Ungdomstjänstens enhet för tjänster för unga vuxna ansöker om medlemskap i ERYICA Cooperating Organisation; medlemsavgiften är 579,44 euro år 2026 och stiger med en procent per år, och avgiften betalas från kostnadsställe 3685. Stadsstyrelsen godkände val av nya suppleanter till stadsstyrelsen och koncernutskottet och föreslår för stadsfullmäktige att en suppleant beviljas avsked och att nya suppleanter väljs för återstående mandatperiod. Den utsåg tio arbetsgivarrepresentanter och deras personliga suppleanter till stadens personalutskott för mandatperioden 2026–2029. Stadsstyrelsen utsåg deltagare i Norra Forum i Uleåborg 29.–30.1.2026. Den belönar idrottaren Elias Syrjä med ett stipendium på 1000 euro för VM-silver i freestyle/big air vid VM i Engadin 18.–30.3.2025 i Schweiz. Ett medlem i byggnadsnämnden har begärt avsked, och stadsstyrelsen föreslog för stadsfullmäktige att avsked beviljas och att en ny medlem väljs för återstående mandatperiod."
     }
   },
   "oulu/kaupunginhallitus/2026-02-09": {
@@ -13374,6 +13570,176 @@
       "en": "The Technical Enterprises Board met on 29 October 2026. The Board approved the proposal and rejected Luotea Kiinteistöhuolto Oy's rectification request concerning the property maintenance procurement. The procurement decision § 72/2026 remains unchanged. The Board noted the directors' reviews and financial monitoring of Oulun Tilapalvelut Enterprise and Oulun Vesi Enterprise. The Board approved Oulun Vesi Enterprise's price lists for 2027. Water and wastewater usage fees rise by 4.5 percent and basic fees by 5–22 percent from the beginning of 2027. The cost for an average detached house rises by about EUR 2.80 per month. The Board also decided not to take official decisions into its own consideration.",
       "fi": "Teknisten liikelaitosten johtokunta kokoontui 29.10.2026. Johtokunta hyväksyi päätösehdotuksen ja hylkäsi Luotea Kiinteistöhuolto Oy:n hankintaoikaisuvaatimuksen. Kiinteistöhuollon hankintapäätöstä § 72/2026 ei muuteta. Johtokunta merkitsi tiedoksi Oulun Tilapalvelut -liikelaitoksen ja Oulun Vesi -liikelaitoksen johtajien tilannekatsaukset sekä talouden seurannan. Johtokunta hyväksyi Oulun Vesi -liikelaitoksen hinnastot vuodelle 2027. Veden ja jäteveden käyttömaksut nousevat 4,5 prosenttia ja perusmaksut 5–22 prosenttia vuoden 2027 alusta. Keskimääräisen omakotitalon kustannus nousee noin 2,80 euroa kuukaudessa. Johtokunta päätti lisäksi, ettei se ota viranhaltijapäätöksiä omaan käsiteltäväkseen.",
       "sv": "Teknisten liikelaitosten johtokunta sammanträdde 29.10.2026. Teknisten liikelaitosten johtokunta godkände förslaget och avslog Luotea Kiinteistöhuolto Oy:s omprövningsbegäran. Upphandlingsbeslutet § 72/2026 ändrades inte. Teknisten liikelaitosten johtokunta antecknade till kännedom Oulun Tilapalvelut -liikelaitos och Oulun Vesi -liikelaitos chefernas lägesrapporter samt ekonomisk uppföljning. Teknisten liikelaitosten johtokunta godkände Oulun Vesi -liikelaitos taxor för 2027. Vatten- och avloppsavgifterna höjs med 4,5 procent och grundavgifterna med 5–22 procent från och med år 2027. Kostnaden för ett genomsnittligt småhus stiger med cirka 2,80 euro i månaden. Teknisten liikelaitosten johtokunta beslutade dessutom att inte ta tjänstemannabeslut till egen behandling."
+    }
+  },
+  "oulu/yhdyskuntalautakunta/2026-01-13": {
+    "highlights": {
+      "en": [
+        "The Committee proposes that the City Board and City Council approve the amendment to the detailed plan and plot division 564-2588 in the Haukipudas district if no change-requiring reminders or statements are submitted.",
+        "The Committee reserved and leased plot 564-57-85-1 in Toppila to PM Invest Oy. The reservation period ends on 31.8.2026.",
+        "The Committee approved a cooperation agreement with the business consortium Raksila 2.0 for the Oulu Experience Arena and Environment project.",
+        "The Committee approved street and environmental plans for Keiskanrinne Street, Vänmanninsaari and Kaijonharju Centre."
+      ],
+      "fi": [
+        "Lautakunta esittää, että kaupunginhallitus ja kaupunginvaltuusto hyväksyvät asemakaavan muutoksen ja tonttijaon 564-2588 Haukiputaan kaupunginosassa, jos muutoksia vaativia muistutuksia tai lausuntoja ei jätetä.",
+        "Lautakunta varasi ja vuokrasi tontin 564-57-85-1 Toppilassa PM Invest Oy:lle. Varausaika päättyy 31.8.2026.",
+        "Lautakunta hyväksyi yhteistoimintasopimuksen yritysryhmittymä Raksila 2.0:n kanssa Oulun elämysareena ja ympäristö -hanketta varten.",
+        "Lautakunta hyväksyi katusuunnitelmat Keiskanrinne -kadulle, Vänmanninsaarelle ja Kaijonharjun keskukselle."
+      ],
+      "sv": [
+        "Nämnden föreslår att stadsstyrelsen och stadsfullmäktige godkänner ändringen av detaljplanen och tomtindelningen 564-2588 i Haukipudas stadsdel om inga ändringskrävande påminnelser eller utlåtanden lämnas.",
+        "Nämnden reserverade och hyrde tomten 564-57-85-1 i Toppila till PM Invest Oy. Reservationstiden slutar 31.8.2026.",
+        "Nämnden godkände samarbetsavtalet med företagskonsortiet Raksila 2.0 för projektet Oulun elämysareena ja ympäristö.",
+        "Nämnden godkände gatu- och miljöplaner för Keiskanrinne -gatan, Vänmanninsaari och Kaijonharjun keskus."
+      ]
+    },
+    "input_sha256": "124785f2e7a17806c5bccd0dbae044a9b20dd155c24282adf5f58443845d19ac",
+    "items": {
+      "1": {
+        "brief": {
+          "en": "The Yhdyskuntalautakunta heard information on the Oulunsalo partial general plan and noted it for information.",
+          "fi": "Yhdyskuntalautakunta kuuli infon Oulunsalon osayleiskaavasta ja merkitsi sen tiedoksi.",
+          "sv": "Yhdyskuntalautakunta hörde information om Oulunsalans delgeneralplan och antecknade den till kännedom."
+        },
+        "sha": "809993fe55bbec7146a6107f444ee6b75089faa277515318c99f8cda78dcecdf"
+      },
+      "10": {
+        "brief": {
+          "en": "The committee confirmed the lease terms for the Keiskan school lease area. The lease period is 40 years and the annual rent is EUR 2.50 per k-m2 at the 2025 level. A public benefit association or community is charged 50 percent of the rent.",
+          "fi": "Yhdyskuntalautakunta vahvisti Keiskan koulun vuokra-alueen maanvuokraehdot. Vuokra-aika on 40 vuotta ja vuosivuokra 2,50 €/k-m2 vuoden 2025 tasossa. Yleishyödylliselle yhteisölle peritään 50 prosenttia vuokrasta.",
+          "sv": "Yhdyskuntalautakunta fastställde hyresvillkoren för Keiskan skolans arrendeområde. Hyresperioden är 40 år och års hyran är 2,50 €/k-m2 på 2025 års nivå. För allmännyttiga samfund tas 50 procent av hyran ut."
+        },
+        "sha": "6914a3b52c95d32a88e1f41817456c5f7f12a78021d376e88567eeed693f0cc1"
+      },
+      "11": {
+        "brief": {
+          "en": "The Urban Environment Committee approved the proposal to extend YIT Housing Oy's construction obligation period for plot 564-55-14-2 in Hietasaari (Vaaskiventie 4) until 31 December 2027. The protected log building must be moved from Hollihaka to the plot and repaired by the new deadline.",
+          "fi": "Yhdyskuntalautakunta hyväksyi ehdotuksen jatkaa YIT Housing Oy:n rakentamisvelvollisuusaikaa Hietasaaren tontilla 564-55-14-2 (Vaaskiventie 4) 31.12.2027 asti. Suojeltu hirsirakennus on siirrettävä Hollihasta tontille ja korjattava uuteen määräaikaan mennessä.",
+          "sv": "Stadsbyggnadsnämnden godkände förslaget att förlänga YIT Housing Oy:s byggnadsskyldighetstid för tomt 564-55-14-2 i Hietasaari (Vaaskiventie 4) till 31.12.2027. Det skyddade timmerhuset ska flyttas från Hollihaka till tomten och renoveras före den nya tidsfristen."
+        },
+        "sha": "62b0bc1583cfe4bdfd68a8c59b0d597f9ae553a70659f0ff210ef8d709c3e46b"
+      },
+      "12": {
+        "brief": {
+          "en": "The committee granted permission to transfer half of the leasehold right for plot 564-79-14-3 in Ritaharju (Kahakuja 2) to the spouse without an additional fee. The transfer is free of charge.",
+          "fi": "Lautakunta myönsi luvan siirtää puolet Ritaharjun tontin 564-79-14-3 (Kahakuja 2) vuokraoikeudesta puolisolle ilman lisämaksua. Siirto on vastikkeeton.",
+          "sv": "Nämnden beviljade lov att överlåta hälften av arrenderätten för tomt 564-79-14-3 i Ritaharju (Kahakuja 2) till maken utan tilläggsavgift. Överlåtelsen är vederlagsfri."
+        },
+        "sha": "8ea98205681fde0c0f72f74443084fbbac8d865ca65bb717404e7a7fc6afef68"
+      },
+      "13": {
+        "brief": {
+          "en": "The Urban Environment Committee selected the companies mentioned in the presentation for the framework agreement for general and construction planning of municipal technology for 1 January 2026-31 December 2028 and rejected task-specific bids as contrary to the tender. Urban and Environmental Services is authorised to sign contracts with the companies.",
+          "fi": "Lautakunta valitsi esittelyssä mainitut yritykset kunnallistekniikan yleis- ja rakennussuunnittelun puitejärjestelyyn ajalle 1.1.2026-31.12.2028 ja hylkäsi tehtäväkohtaiset tarjoukset tarjouspyynnön vastaisina. Yhdyskunta- ja ympäristöpalvelut saa tehdä sopimukset yritysten kanssa.",
+          "sv": "Stadsbyggnadsnämnden valde de företag som nämns i föredragningen för ramavtalet om planering av kommunalteknik för tiden 1.1.2026-31.12.2028 och avvisade uppgiftsspecifika anbud som stridde mot anbudsförfrågan. Stadsmiljö- och miljötjänster får ingå avtal med företagen."
+        },
+        "sha": "b92a7b0b4b6e61ff48c2b4988d190614b69ae659b32a8e7069901c26a02254ee"
+      },
+      "14": {
+        "brief": {
+          "en": "The committee approved the street and environmental plan for Keiskanrinne and responded to four reminders. The plan was on public display from 7 to 21 November 2025, and the estimated construction cost is EUR 100,000.",
+          "fi": "Lautakunta hyväksyi Keiskanrinne -kadun katu- ja ympäristösuunnitelman ja antoi vastaukset neljään muistutukseen. Suunnitelma oli nähtävillä 7.11.-21.11.2025, ja rakentamisen kustannusarvio on 100 000 euroa.",
+          "sv": "Nämnden godkände gatu- och miljöplanen för Keiskanrinne och gav svar på fyra påminnelser. Planen var framlagd 7.11.-21.11.2025, och byggnadskostnadsberäkningen är 100 000 euro."
+        },
+        "sha": "50a259738400bf36217cd4a8f6ca8f03b0bddbb523701007c6281fde117cc5c4"
+      },
+      "15": {
+        "brief": {
+          "en": "The committee approved street and environmental plan alternative 2 for Vänmanninsaari and decided to start street maintenance as landowner. The plans were on public display from 1 to 15 March 2024, and due to the ELY Centre's decision, the project will be implemented according to alternative 2.",
+          "fi": "Lautakunta hyväksyi Vänmanninsaaren katu- ja ympäristösuunnitelmavaihtoehdon kaksi ja päätti aloittaa kadunpidon maanomistajana. Suunnitelmat olivat nähtävillä 1.-15.3.2024, ja ELY-keskuksen päätöksen vuoksi hanke toteutetaan vaihtoehdon kaksi mukaisesti.",
+          "sv": "Nämnden godkände gatu- och miljöplanalternativ två för Vänmanninsaari och beslutade inleda gatunderhåll som markägare. Planerna var framlagda 1.-15.3.2024, och på grund av NTM-centralens beslut genomförs projektet enligt alternativ två."
+        },
+        "sha": "100c0754a1d524311732b83db0149ac21e5998fc895ba0dcb8a2e98446f894f1"
+      },
+      "16": {
+        "brief": {
+          "en": "The committee approved the street and environmental plans for Kaijonharju centre with the changes described in the presentation and responded to three reminders. The plans were on public display from 7 to 21 November 2025 until 15:30.",
+          "fi": "Lautakunta hyväksyi Kaijonharjun keskuksen katu- ja ympäristösuunnitelmat esittelyssä kuvatuin muutoksin ja antoi vastaukset kolmeen muistutukseen. Suunnitelmat olivat nähtävillä 7.11.-21.11.2025 klo 15.30 asti.",
+          "sv": "Nämnden godkände gatu- och miljöplanerna för Kaijonharjuns centrum med de ändringar som beskrivs i föredragningen och svarade på tre påminnelser. Planerna var framlagda 7.11.-21.11.2025 till kl. 15.30."
+        },
+        "sha": "6a2817dd0be1481117c5af05ecc85916fffa00cb26afc7dd7598215a560ad2cb"
+      },
+      "17": {
+        "brief": {
+          "en": "The Urban Environment Committee proposes to the City Board that the four vacant plots in the Ritaportti area be made available for application in early 2026. Urban and Environmental Services will organise the plot application, and the applicants selected for plot reservation will be chosen based on an overall assessment of the applications.",
+          "fi": "Lautakunta esittää kaupunginhallitukselle, että Ritaportin alueen neljä vapaata tonttia laitetaan haettavaksi alkuvuonna 2026. Yhdyskunta- ja ympäristöpalvelut järjestää tonttihaun, ja varaajat valitaan hakemusten kokonaisarvioinnin perusteella.",
+          "sv": "Stadsbyggnadsnämnden föreslår för stadsstyrelsen att de fyra lediga tomterna i Ritaportti läggs ut till ansökan i början av 2026. Stadsmiljö- och miljötjänster arrangerar tomtansökan, och de som tilldelas tomtreservering väljs utifrån en helhetsbedömning av ansökningarna."
+        },
+        "sha": "e0a25e582956b57316abcecf660d17af9c3fe19aed2d4c8a5a331ad10c2b8f35"
+      },
+      "2": {
+        "brief": {
+          "en": "The Yhdyskuntalautakunta noted the greetings from Oulun nuorisovaltuusto ONE and information about its new chair group for 2026.",
+          "fi": "Yhdyskuntalautakunta merkitsi tiedoksi Oulun nuorisovaltuusto ONE:n terveiset ja tiedon sen uudesta puheenjohtajistosta kaudelle 2026.",
+          "sv": "Yhdyskuntalautakunta antecknade Oulun nuorisovaltuusto ONE:n hälsningar och information om dess nya ordförandeskap för år 2026 till kännedom."
+        },
+        "sha": "8541435c8e59ea8a61cb733a06a110b9a4c67ba9fedcf34c0fa1edab0a698d7f"
+      },
+      "3": {
+        "brief": {
+          "en": "The Yhdyskuntalautakunta decided not to take the decisions of the regional public transport committee and the regional waste management committee into its own consideration.",
+          "fi": "Yhdyskuntalautakunta päätti olla ottamatta seudullisen joukkoliikennejaoston ja seudullisen jätehuoltojaoston päätöksiä omaan käsiteltäväkseen.",
+          "sv": "Yhdyskuntalautakunta beslutade att inte ta upp regionella kollektivtrafiknämndens och regionella avfallsnämndens beslut till egen behandling."
+        },
+        "sha": "da9d228bf4de88d038aa0d29b86bd153b64fd42f3f4a1c3e6ea2ead27b6a9e84"
+      },
+      "4": {
+        "brief": {
+          "en": "The Yhdyskuntalautakunta approved the responses to statements and opinions, put the detailed plan change and parcel division 564-2588 in Haukiputaan kaupunginosa on public display, and proposes to the City Board and City Council that they be approved if no reminders or statements requiring changes are submitted.",
+          "fi": "Yhdyskuntalautakunta hyväksyi vastineet lausuntoihin ja mielipiteisiin, asetti asemakaavan muutoksen ja tonttijaon 564-2588 Haukiputaan kaupunginosassa julkisesti nähtäville ja esittää kaupunginhallitukselle ja kaupunginvaltuustolle, että ne hyväksytään, jos ei jätetä muutoksia vaativia muistutuksia tai lausuntoja.",
+          "sv": "Yhdyskuntalautakunta godkände svaren på utlåtanden och yttranden, lade fram ändringen av detaljplanen och fastighetsindelningen 564-2588 i Haukiputaan kaupunginosa för allmän granskning och föreslår för stadsstyrelsen och stadsfullmäktige att de godkänns, om inga påminnelser eller utlåtanden som kräver ändringar lämnas in."
+        },
+        "sha": "2dd2dc675d46480c2a684ded2d010206fcfb334241948987243ce1712cbef2be"
+      },
+      "5": {
+        "brief": {
+          "en": "The Yhdyskuntalautakunta approved the responses to statements and reminders and proposes to the City Board and City Council that the detailed plan change and parcel division 564-2612 in Maikkulan kaupunginosa be approved.",
+          "fi": "Yhdyskuntalautakunta hyväksyi vastineet lausuntoihin ja muistutuksiin ja esittää kaupunginhallitukselle ja kaupunginvaltuustolle, että Maikkulan kaupunginosan asemakaavan muutos ja tonttijako 564-2612 hyväksytään.",
+          "sv": "Yhdyskuntalautakunta godkände svaren på utlåtanden och påminnelser och föreslår för stadsstyrelsen och stadsfullmäktige att ändringen av detaljplanen och fastighetsindelningen 564-2612 i Maikkulan kaupunginosa godkänns."
+        },
+        "sha": "cc2719be285928408f96ddf06026dcbee65d8c46e75ebe71436135836d8da4ce"
+      },
+      "6": {
+        "brief": {
+          "en": "The Urban Environment Committee accepted the proposal. It proposes to the City Board that the land use agreement signed on 10.1.2022 between the City of Oulu and YIT Housing Oy be changed in Hollihaa, Puistokatu 5.",
+          "fi": "Yhdyskuntalautakunta hyväksyi päätösehdotuksen. Se esittää kaupunginhallitukselle Oulun kaupungin ja YIT Housing Oy:n välisen 10.1.2022 allekirjoitetun maankäyttösopimuksen muuttamista Hollihaassa, Puistokatu 5.",
+          "sv": "Stadsbyggnadsnämnden godkände förslaget. Den föreslår för stadsstyrelsen att ändra markanvändningsavtalet som undertecknades 10.1.2022 mellan Uleåborgs stad och YIT Housing Oy i Hollihaa, Puistokatu 5."
+        },
+        "sha": "c87bd64132520954944b296ba8114f3394935f7d1d66bf4ec1f468de5fc41b49"
+      },
+      "7": {
+        "brief": {
+          "en": "The Urban Environment Committee approved the cooperation agreement with the consortium Raksila 2.0 for the Oulun elämysareena ja ympäristö project. The consortium consists of SRV Rakennus Oy and Trevian Asset Management Oy. The urban environment and environmental services were authorized to make minor technical changes to the agreement.",
+          "fi": "Yhdyskuntalautakunta hyväksyi yhteistoimintasopimuksen yritysryhmittymä Raksila 2.0:n kanssa Oulun elämysareena ja ympäristö -hanketta varten. Ryhmää muodostavat SRV Rakennus Oy ja Trevian Asset Management Oy. Yhdyskunta- ja ympäristöpalvelut sai oikeuden tehdä sopimukseen vähäisiä teknisiä muutoksia.",
+          "sv": "Stadsbyggnadsnämnden godkände samarbetsavtalet med företagskonsortiet Raksila 2.0 för projektet Oulun elämysareena ja ympäristö. Konsortiet består av SRV Rakennus Oy och Trevian Asset Management Oy. Stadsbyggnads- och miljöservicen bemyndigades att göra mindre tekniska ändringar i avtalet."
+        },
+        "sha": "f1cd11d8f50621583db2f2cd1b1c7057b74c3a26daef643e3fdbe7457fe9d984"
+      },
+      "8": {
+        "brief": {
+          "en": "The committee approved the proposal and extended Hoivatilat Oyj's lease obligation by 12 months for plot 1 in block 37 in Hintta. A presentation of development projects and partners will be given to the committee by 31 December 2026, and the lease agreement will be signed by 2 May 2027.",
+          "fi": "Yhdyskuntalautakunta hyväksyi esityksen ja jatkoi Hoivatilat Oyj:n vuokrausvelvoitteen määräaikaa 12 kuukaudella Hintan korttelin 37 tontilla 1. Kehityshankkeista ja kumppaneista annetaan esittely lautakunnalle 31.12.2026 mennessä ja vuokrasopimus allekirjoitetaan 2.5.2027 mennessä.",
+          "sv": "Yhdyskuntalautakunta godkände förslaget och förlängde Hoivatilat Oyj:s hyresplikt med 12 månader för tomt 1 i kvarter 37 i Hintta. Redovisning av utvecklingsprojekt och samarbetspartners lämnas till nämnden senast 31.12.2026 och hyresavtalet undertecknas senast 2.5.2027."
+        },
+        "sha": "fa93e5d0911b8887d2635d35dbd7301ebe0c50472d382fa8b1a1aafa03dc6194"
+      },
+      "9": {
+        "brief": {
+          "en": "The committee decided to reserve and lease plot 564-57-85-1 in Toppila to PM Invest Oy for itself or a company to be established. The reservation is valid until 31 August 2026.",
+          "fi": "Yhdyskuntalautakunta päätti varata ja vuokrata tontin 564-57-85-1 Toppilassa PM Invest Oy:lle omaan tai perustettavan yhtiön lukuun. Varausaika päättyy 31.8.2026.",
+          "sv": "Yhdyskuntalautakunta beslutade reservera och hyra ut tomt 564-57-85-1 i Toppila till PM Invest Oy för egen räkning eller för ett bolag som ska bildas. Reservationstiden gäller till 31.8.2026."
+        },
+        "sha": "12694abc037adc255c90a2e37decd34285abe7d8af0bb34bfad140ad17f8ac0a"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 5,
+    "stage": "minutes",
+    "summary": {
+      "en": "The Community Infrastructure Committee of Oulu met 13.1.2026. It noted the information on the Oulunsalo general plan and the greetings from Oulu Youth Council ONE and information about its new chair for the term 2026. The Committee decided not to take the decisions of the regional transport committee and the regional waste committee up for its own consideration. The Committee approved the responses and put the amendment to the detailed plan and plot division 564-2588 in the Haukipudas district on public display. It proposes to the City Board and City Council that they be approved if no change-requiring reminders or statements are submitted. Similarly, it proposes that the amendment to the detailed plan and plot division 564-2612 in the Maikkula district be approved. The Committee approved the amendment to the land use agreement in Hollihaa, Puistokatu 5, and proposes it to the City Board. It approved a cooperation agreement with the business consortium Raksila 2.0 for the Oulu Experience Arena and Environment project. The consortium consists of SRV Rakennus Oy and Trevian Asset Management Oy. In addition, the Committee reserved and leased plot 564-57-85-1 in Toppila to PM Invest Oy, confirmed the ground lease terms for Keiskan School at Keiskantie 25 and extended YIT Housing Oy's construction obligation time in Hietasaari, Vaaskiventie 4, until 31.12.2027. It granted permission to transfer half of the leasehold right for plot 564-79-14-3 in Ritaharju to a spouse without extra charge. The Committee selected companies for the framework agreement for municipal engineering general and construction planning 2026–2028 and rejected the task-specific tenders as contrary to the tender request.",
+      "fi": "Yhdyskuntalautakunta kokoontui 13.1.2026. Se merkitsi tiedoksi Oulunsalon osayleiskaavan infon ja Oulun nuorisovaltuusto ONE:n terveiset sekä tiedon uuden puheenjohtajiston valinnasta kaudelle 2026. Lautakunta päätti olla ottamatta seudullisen joukkoliikennejaoston ja seudullisen jätehuoltojaoston päätöksiä omaan käsiteltäväkseen. Lautakunta hyväksyi vastineet ja asetti nähtäville asemakaavan muutoksen ja tonttijaon 564-2588 Haukiputaan kaupunginosassa. Se esittää kaupunginhallitukselle ja kaupunginvaltuustolle, että ne hyväksytään, jos muutoksia vaativia muistutuksia tai lausuntoja ei jätetä. Samoin se esittää, että Maikkulan kaupunginosan asemakaavan muutos ja tonttijako 564-2612 hyväksytään. Lautakunta hyväksyi maankäyttösopimuksen muutoksen Hollihaassa, Puistokatu 5, ja esittää sitä kaupunginhallitukselle. Se hyväksyi yhteistoimintasopimuksen yritysryhmittymä Raksila 2.0:n kanssa Oulun elämysareena ja ympäristö -hanketta varten. Ryhmää muodostavat SRV Rakennus Oy ja Trevian Asset Management Oy. Lisäksi lautakunta varasi ja vuokrasi tontin 564-57-85-1 Toppilassa PM Invest Oy:lle, vahvisti Keiskan koulun maanvuokraehdot osoitteessa Keiskantie 25 ja jatkoi YIT Housing Oy:n rakentamisvelvollisuusaikaa Hietasaaressa, Vaaskiventie 4, 31.12.2027 asti. Se myönsi luvan siirtää puolet vuokraoikeudesta Ritaharjun tontilla 564-79-14-3 puolisolle ilman lisämaksua. Lautakunta valitsi yritykset kunnallistekniikan puitejärjestelyyn 2026–2028 ja hylkäsi tehtäväkohtaiset tarjoukset. Se hyväksyi katusuunnitelmat Keiskanrinne -kadulle, Vänmanninsaarelle ja Kaijonharjun keskukselle. Ritaportin alueen neljä vapaata tonttia esitetään haettavaksi alkuvuonna 2026.",
+      "sv": "Samhällsbyggnadsnämnden i Oulu sammanträdde 13.1.2026. Den antecknade till kännedom informationen om Oulunsalon osayleiskaava och Oulun nuorisovaltuusto ONE:s hälsningar samt information om det nya ordförandeskapet för mandatperioden 2026. Nämnden beslutade att inte ta upp beslut från seudullinen joukkoliikennejaosto och seudullinen jätehuoltojaosto till egen behandling. Nämnden godkände svaren och lade fram ändringen av detaljplanen och tomtindelningen 564-2588 i Haukipudas stadsdel för allmän granskning. Den föreslår för stadsstyrelsen och stadsfullmäktige att de godkänns om inga ändringskrävande påminnelser eller utlåtanden lämnas. På samma sätt föreslår den att ändringen av detaljplanen och tomtindelningen 564-2612 i Maikkula stadsdel godkänns. Nämnden godkände ändringen av markanvändningsavtalet i Hollihaa, Puistokatu 5, och föreslår det för stadsstyrelsen. Den godkände samarbetsavtalet med företagskonsortiet Raksila 2.0 för projektet Oulun elämysareena ja ympäristö. Konsortiet bildas av SRV Rakennus Oy och Trevian Asset Management Oy. Dessutom reserverade och hyrde nämnden tomten 564-57-85-1 i Toppila till PM Invest Oy. Reservationstiden slutar 31.8.2026. Den fastställde markhyresvillkoren för Keiskan koulu på Keiskantie 25 och förlängde YIT Housing Oy:s byggnadsskyldighetstid i Hietasaari, Vaaskiventie 4, till 31.12.2027. Den beviljade lov att överlåta hälften av hyresrätten för tomten 564-79-14-3 i Ritaharju till en make utan extra avgift. Nämnden valde företag för ramavtalet för kommunalteknisk allmän- och byggnadsplanering 2026–2028 och avvisade uppgiftsspecifika anbud som stridande mot anbudsförfrågan. Den godkände gatu- och miljöplaner för Keiskanrinne -gatan, Vänmanninsaari och Kaijonharjun keskus."
     }
   },
   "oulu/yhdyskuntalautakunta/2026-02-10": {
