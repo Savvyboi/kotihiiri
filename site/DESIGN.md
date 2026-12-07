@@ -46,3 +46,12 @@ works without it.
 widget: rules above and below, the label, and a plus that becomes a minus. Section heads that
 introduce a list carry its count on the right over a 2 px ink rule (`.section-head`). Whole city
 cards are links. Filter bars (`form[data-row-filter]`) sit between two 1 px rules.
+
+**Accessibility (added 2026-12-07).** Target WCAG 2.2 AA; the statement is `/saavutettavuus/`.
+Three themes, light, dark and high contrast: the header buttons pick one (localStorage), else the
+system decides (`prefers-color-scheme`, `prefers-contrast: more`). High-contrast colours are written
+once in `@media (prefers-contrast: more)` and `postcss.config.mjs` scopes them like the dark ones.
+Vote bars are decorative (`aria-hidden`) and carry a pattern per choice (ei hatched, tyhjä dotted);
+the numbers and words always sit beside them. Every vote has a plain-language "Mitä tapahtui?"
+sentence (`src/lib/votePlain.ts`) linking to the glossary `/sanasto/` (`src/lib/glossary.ts`).
+Targets are at least 24 × 24 px; `prefers-reduced-motion` turns transitions off.

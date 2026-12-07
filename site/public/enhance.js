@@ -148,16 +148,27 @@
     form.addEventListener('submit', (e) => e.preventDefault());
   }
 
-  // Back to top, after two screens of scrolling.
+  // Back to top, after two screens of scrolling. The arrow is a symbol, so the link carries a
+  // spoken name; while it is faded out it is also out of the tab order.
   if (document.documentElement.scrollHeight > innerHeight * 3) {
+    const lang = document.documentElement.lang;
     const top = document.createElement('a');
     top.href = '#';
     top.className = 'to-top';
-    top.textContent = '↑';
-    top.setAttribute('aria-label', document.documentElement.lang === 'en' ? 'Back to top' : document.documentElement.lang === 'sv' ? 'Till början' : 'Takaisin ylös');
-    top.addEventListener('click', (e) => { e.preventDefault(); scrollTo({ top: 0 }); document.querySelector('#main, main, h1')?.focus?.(); });
-    document.body.append(top);
-    const sync = () => top.classList.toggle('on', scrollY > innerHeight * 2);
+    top.innerHTML = '<span aria-hidden="true">↑</span>';
+    top.setAttribute('aria-label', lang === 'en' ? 'Back to top of page' : lang === 'sv' ? 'Tillbaka till början av sidan' : 'Palaa sivun alkuun');
+    top.addEventListener('click', (e) => {
+      e.preventDefault();
+      scrollTo({ top: 0 });
+      document.getElementById('main')?.focus({ preventScroll: true });
+    });
+    (document.querySelector('.site-footer') || document.body).append(top);
+    const sync = () => {
+      const on = scrollY > innerHeight * 2;
+      top.classList.toggle('on', on);
+      if (on) top.removeAttribute('tabindex'); else top.setAttribute('tabindex', '-1');
+      top.toggleAttribute('aria-hidden', !on);
+    };
     addEventListener('scroll', sync, { passive: true });
     sync();
   }

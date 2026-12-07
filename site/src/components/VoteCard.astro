@@ -7,18 +7,26 @@ import { groupMajorities } from '../lib/people';
 import { PARTY_ABBR, PARTY_COLOURS, partyKey } from '../lib/parties';
 import VoteBar from './VoteBar.astro';
 import { voteVariants } from '../lib/briefs';
+import { votePlain } from '../lib/votePlain';
 interface Props { row: VoteRow; showCity?: string; locale: Locale }
 const { row, showCity, locale } = Astro.props;
 const { t: tr, date, shared } = useI18n(locale);
 const outcome = voteOutcome(row.vote);
-const winner = outcome === 'jaa' ? row.vote.jaa_label : outcome === 'ei' ? row.vote.ei_label : '';
 const clip = (s: string, n = 110) => (s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s);
 const groups = groupMajorities(row);
 const c = showCity ? cityRec(showCity) : undefined;
 const ai = voteVariants(row.item, row.vote.ordinal, locale)[0];
 const aiLine = ai?.text;
 const aiLang = ai?.lang ?? 'fi';
-const choiceLabel = (ch: string) => (ch === 'split' ? tr('vote.split') : t(`vote.${ch}` as never, {}, locale));
+const plain = votePlain(row.vote);
+const plainText = plain && t(plain.key as never, Object.fromEntries(Object.entries(plain.vars).map(([k, v]) => [k, v.startsWith('@') ? t(v.slice(1) as never, {}, locale) : v])), locale);
+// Groups listed under the side their majority took, so the choice is written out, not only coloured.
+const SIDES = [
+  { ch: 'jaa', k: 'vote.jaa', mark: '✓' }, { ch: 'ei', k: 'vote.ei', mark: '✗' },
+  { ch: 'tyhja', k: 'vote.tyhja', mark: '○' }, { ch: 'split', k: 'vote.splitGroup', mark: '±' },
+  { ch: 'poissa', k: 'vote.absentGroup', mark: '–' },
+] as const;
+const bySide = SIDES.map((sd) => ({ ...sd, list: groups.filter((g) => g.choice === sd.ch) })).filter((sd) => sd.list.length);
 ---
 <article class="card linked vote-card" data-body={bodySlug(row.meeting.body_id)} data-outcome={outcome} data-city={showCity}>
   <p class="vc-meta small">
@@ -28,26 +36,38 @@ const choiceLabel = (ch: string) => (ch === 'split' ? tr('vote.split') : t(`vote
   <h3><a class="stretch" href={shared(itemUrl(row.item))} data-shared>{row.item.title}</a></h3>
   <div class="vc-result">
     <span class:list={['vc-won', outcome]}>{tr(`vote.won.${outcome}`)}</span>
-    <span class="vc-score" aria-label={tr('vote.summary', row.vote.counts)}>
+    <span class="vc-score" aria-hidden="true">
       <b class="jaa">{row.vote.counts.jaa}</b>–<b class="ei">{row.vote.counts.ei}</b>
       {row.vote.counts.tyhja > 0 && <span class="muted"> · {row.vote.counts.tyhja} {tr('vote.tyhja').toLowerCase()}</span>}
     </span>
+    <span class="visually-hidden">: {tr('vote.summary', row.vote.counts)}.</span>
   </div>
+  {plainText && <p class="vote-plain small"><b>{tr('vote.plain.title')}</b> {plainText}</p>}
   {aiLine && <p class="vc-brief small"><span class="ai-tag">AI</span> <span lang={aiLang}>{aiLine}</span></p>}
-  {winner && <p class="vc-winner small">{clip(winner)}</p>}
   <VoteBar counts={row.vote.counts} legend={false} locale={locale} />
   {(row.vote.jaa_label || row.vote.ei_label) && <dl class="vc-labels small">
-    <div><dt>{tr('vote.jaa')}</dt><dd>{clip(row.vote.jaa_label, 70) || '–'}</dd></div>
-    <div><dt>{tr('vote.ei')}</dt><dd>{clip(row.vote.ei_label, 70) || '–'}</dd></div>
+    <div class:list={{ won: outcome === 'jaa' }}><dt>{tr('vote.jaa')}</dt><dd>{clip(row.vote.jaa_label, 70) || '–'}</dd></div>
+    <div class:list={{ won: outcome === 'ei' }}><dt>{tr('vote.ei')}</dt><dd>{clip(row.vote.ei_label, 70) || '–'}</dd></div>
   </dl>}
-  {groups.length > 0 && (
-    <ul class="vc-groups" aria-label={tr('vote.groups')}>
-      {groups.map((g) => (
-        <li class={`ch-${g.choice}`} title={`${g.group}: ${choiceLabel(g.choice)}`}>
-          <i style={`background:${PARTY_COLOURS[g.party]}`} />{g.party === 'other' ? g.group.split(/\s/)[0].slice(0, 8) : PARTY_ABBR[g.party]}
-          <span class="visually-hidden"> ({tr(partyKey(g.party))}): {choiceLabel(g.choice)}</span>
-        </li>
-      ))}
-    </ul>
+  {bySide.length > 0 && (
+    <div class="vc-groups">
+      <p class="vc-groups-h small muted">{tr('vote.groupsVoted')}</p>
+      <dl>
+        {bySide.map((sd) => (
+          <div class={`ch-${sd.ch}`}>
+            <dt><span class="ch-mark" aria-hidden="true">{sd.mark}</span> {tr(sd.k)}</dt>
+            <dd><ul>
+            {sd.list.map((g) => (
+              <li title={`${g.group}: ${tr(sd.k)}`}>
+                <i style={`background:${PARTY_COLOURS[g.party]}`} aria-hidden="true" />{g.party === 'other'
+                  ? g.group.split(/\s/)[0].slice(0, 8)
+                  : <><span aria-hidden="true">{PARTY_ABBR[g.party]}</span><span class="visually-hidden">{tr(partyKey(g.party))}</span></>}
+              </li>
+            ))}
+            </ul></dd>
+          </div>
+        ))}
+      </dl>
+    </div>
   )}
 </article>

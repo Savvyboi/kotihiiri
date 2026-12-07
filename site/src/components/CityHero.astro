@@ -1,5 +1,6 @@
 ---
-// City page header: the city's public-domain photo behind its name and coat of arms.
+// City page header: the city's public-domain photo behind its name and coat of arms. The arms sit
+// beside the name, so they are decorative (alt=""): screen readers would otherwise say the name twice.
 import { t, assetPath, type Locale } from '../i18n';
 import { cityName, type City } from '../lib/data';
 import { cityImages, shortAuthor } from '../lib/images';
@@ -24,7 +25,7 @@ const name = cityName(city, locale);
   <div class="wrap">
     <slot name="crumbs" />
     <div class="city-title">
-      {img.arms && <img class="arms" src={assetPath(`/images/cities/${img.arms.files[0]}`)} alt={t('city.arms', { city: name }, locale)} width="72" height="84" />}
+      {img.arms && <img class="arms" src={assetPath(`/images/cities/${img.arms.files[0]}`)} alt="" width="72" height="84" />}
       <h1>{name}</h1>
     </div>
     <slot />

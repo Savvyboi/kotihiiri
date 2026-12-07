@@ -36,7 +36,7 @@ const rows = cities.map((c) => {
         {vote ? (
           <a class="ledger-vote" href={shared(itemUrl(vote.item))} data-shared>
             <span class="lv-title">{clip(vote.item.title)}</span>
-            <span class="lv-score" aria-label={t('vote.summary', vote.vote.counts, locale)}><b class="jaa">{vote.vote.counts.jaa}</b>–<b class="ei">{vote.vote.counts.ei}</b></span>
+            <span class="lv-score" aria-hidden="true"><b class="jaa">{vote.vote.counts.jaa}</b>–<b class="ei">{vote.vote.counts.ei}</b></span><span class="visually-hidden">{t('vote.summary', vote.vote.counts, locale)}.</span>
             <span class="lv-won">{t(`vote.won.${outcome}` as Key, {}, locale)} · {date(vote.meeting.date)}</span>
           </a>
         ) : <p class="small muted">{t('ledger.noVotes', {}, locale)}</p>}

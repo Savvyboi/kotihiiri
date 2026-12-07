@@ -71,11 +71,12 @@ const jsonld = [
     <section id="kunnat" class="municipalities">
       <h2>{t('home.municipalities')}</h2>
       <div class="muni-layout">
-        <MunicipalityMap locale={locale} compact />
+        <MunicipalityMap locale={locale} compact skipTo="kuntahaku" skipLabel={t('map.skipHome')} />
         <div class="muni-col">
       <p class="muted">{t('home.municipalitiesLead')}</p>
       <label class="filter"><span class="visually-hidden">{t('home.filter')}</span>
-        <input type="search" placeholder={t('home.filter')} data-muni-filter autocomplete="off" /></label>
+        <input type="search" id="kuntahaku" placeholder={t('home.filter')} data-muni-filter autocomplete="off" aria-describedby="kuntahaku-status" /></label>
+      <p class="small muted muni-status" id="kuntahaku-status" role="status" aria-live="polite" data-muni-status data-tpl={t('home.shown', { n: '{n}' })} data-none={t('home.noMatch')}></p>
       <ul class="muni-list" data-muni-list>
         {others.map((c) => {
           const s = cityStats(c.id);
@@ -87,16 +88,16 @@ const jsonld = [
                 ? <img class="muni-arms" src={assetPath(`/images/cities/${arms.files[0]}`)} alt="" width="28" height="32" loading="lazy" decoding="async" />
                 : <span class="muni-arms none" aria-hidden="true">{name.slice(0, 1)}</span>}
               <span class="muni-name"><a href={path(`/${c.id}/`)}>{name}</a>
-                {c.population ? <span class="small muted">{`${num(c.population)} ${t('common.inhabitants')}`}</span> : null}</span>
+                {c.population ? <span class="small muted"><span class="visually-hidden">, </span>{`${num(c.population)} ${t('common.inhabitants')}`}</span> : null}</span>
+              <span class="visually-hidden">, </span>
               <span class="muni-stats small muted">
                 <span>{`${num(s.meetings)} ${t('city.stats.meetings')}`}</span>
-                {s.votes > 0 && <span>{`${num(s.votes)} ${t('home.stats.votes')}`}</span>}
+                {s.votes > 0 && <><span class="visually-hidden">, </span><span>{`${num(s.votes)} ${t('home.stats.votes')}`}</span></>}
               </span>
             </li>
           );
         })}
       </ul>
-      <p class="muted" data-muni-empty hidden>{t('home.noMatch')}</p>
         </div>
       </div>
     </section>
@@ -139,7 +140,8 @@ const jsonld = [
 <script>
   const input = document.querySelector<HTMLInputElement>('[data-muni-filter]');
   const rows = [...document.querySelectorAll<HTMLLIElement>('[data-muni-list] li')];
-  const empty = document.querySelector<HTMLElement>('[data-muni-empty]');
+  // One live region for the result: the count while typing, or that nothing matched.
+  const status = document.querySelector<HTMLElement>('[data-muni-status]');
   const fold = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   input?.addEventListener('input', () => {
     const q = fold(input.value.trim());
@@ -149,7 +151,7 @@ const jsonld = [
       li.hidden = !hit;
       shown += hit ? 1 : 0;
     }
-    if (empty) empty.hidden = shown > 0;
+    if (status) status.textContent = !q ? '' : shown ? (status.dataset.tpl ?? '').replace('{n}', String(shown)) : (status.dataset.none ?? '');
   });
 </script>
 <style>
@@ -159,6 +161,7 @@ const jsonld = [
   .muni-col { min-width: 0; }
   .muni-col .muni-list { max-height: 44rem; overflow-y: auto; padding-right: .5rem; scrollbar-width: thin; }
   .how { max-width: 46rem; }
+  .muni-status { margin: .4rem 0 0; min-height: 1.4em; }
   @media (max-width: 860px) {
     .muni-layout { grid-template-columns: 1fr; }
     .muni-col .muni-list { max-height: none; overflow: visible; }

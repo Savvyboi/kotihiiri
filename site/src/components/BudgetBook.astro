@@ -267,7 +267,7 @@ const sections = [
       <div class="table-scroll">
         <table class="party-table budget-table">
           <thead><tr>
-            <th></th>
+            <td></td>
             {COLUMNS.map((c) => <th class="num">{t(`budget.col.${c}`, { year: colYear[c] })}</th>)}
             {pop && <th class="num">{t('budget.perResident')}</th>}
           </tr></thead>

@@ -7,8 +7,13 @@ import { useI18n, type Locale } from '../i18n';
 import { cities, cityName, cityStats, disabledKey } from '../lib/data';
 import { MUNICIPALITY_MAP as MAP, shapeName, type MapShape } from '../lib/map';
 
-interface Props { locale: Locale; /** Map above its legend and inset, for a narrow column (home page). */ compact?: boolean }
-const { locale, compact = false } = Astro.props;
+interface Props {
+  locale: Locale;
+  /** Map above its legend and inset, for a narrow column (home page). */ compact?: boolean;
+  /** Id the skip link before the map jumps to (default: just after the map). */ skipTo?: string;
+  skipLabel?: string;
+}
+const { locale, compact = false, skipTo, skipLabel } = Astro.props;
 const { t, num, path } = useI18n(locale);
 
 const byId = new Map(cities().map((c) => [c.id, c]));
@@ -42,10 +47,16 @@ const labelX = (s: MapShape) => {
 };
 ---
 <div class="map-block">
+{/* The main map holds a link per followed or upcoming municipality: keyboard users can jump past it. */}
+{MAP && <a class="map-skip" href={`#${skipTo ?? 'kartta-ohi'}`}>{skipLabel ?? t('map.skip')}</a>}
 {MAP ? (
   <div class:list={['muni-map', { compact }]}>
     <figure class="map-main">
       <svg viewBox={box(MAP.viewbox)} role="group" aria-label={t('map.title')} data-map>
+        {/* Upcoming municipalities are hatched as well as tinted, so the three states differ without colour. */}
+        <defs>
+          <pattern id="mm-hatch" patternUnits="userSpaceOnUse" width="70" height="70" patternTransform="rotate(45)"><rect width="70" height="70" class="hatch-bg" /><rect width="26" height="70" class="hatch-line" /></pattern>
+        </defs>
         {MAP.municipalities.map((s) => {
           const st = statusOf(s);
           const shape = <path d={s.d} class={`m-${st}`} data-name={name(s)} data-detail={detail(s)}><title>{name(s)}: {detail(s)}</title></path>;
@@ -58,9 +69,13 @@ const labelX = (s: MapShape) => {
       <ul class="map-legend">
         {counts.map(({ k, n }) => <li><span class={`swatch m-${k}`} aria-hidden="true"></span>{t(`map.legend.${k}`)} <span class="muted">{num(n)}</span></li>)}
       </ul>
+      <p class="visually-hidden">{t('map.patterns')}</p>
       {MAP.inset && (
         <figure class="map-inset">
           <svg viewBox={box(MAP.inset.viewbox)} role="group" aria-label={t('map.inset')} data-map>
+            <defs>
+              <pattern id="mm-hatch-i" patternUnits="userSpaceOnUse" width="14" height="14" patternTransform="rotate(45)"><rect width="14" height="14" class="hatch-bg" /><rect width="5" height="14" class="hatch-line" /></pattern>
+            </defs>
             {MAP.inset.municipalities.map((s) => {
               const st = statusOf(s);
               const shape = <path d={s.d} class={`m-${st}`} data-name={name(s)} data-detail={detail(s)}><title>{name(s)}: {detail(s)}</title></path>;
@@ -78,6 +93,7 @@ const labelX = (s: MapShape) => {
     </div>
   </div>
 ) : <p class="empty">{t('map.missing')}</p>}
+{MAP && !skipTo && <span id="kartta-ohi" tabindex="-1"></span>}
 {MAP && (
   <p class="small muted map-source">
     {t('map.source', { year: MAP.year })} <a href="https://stat.fi/org/avoindata/paikkatietoaineistot/tilastoalueet.html">Tilastokeskus</a>, {MAP.licence}.
@@ -117,6 +133,7 @@ const labelX = (s: MapShape) => {
     --m-pending-hover: color-mix(in srgb, var(--c-primary) 55%, var(--c-bg));
     --m-other: color-mix(in srgb, var(--c-muted) 18%, var(--c-bg));
     --m-other-hover: color-mix(in srgb, var(--c-muted) 35%, var(--c-bg));
+    --m-hatch: color-mix(in srgb, var(--c-primary) 75%, var(--c-bg));
   }
   @media (prefers-color-scheme: dark) {
     .muni-map {
@@ -125,8 +142,12 @@ const labelX = (s: MapShape) => {
       --m-pending-hover: color-mix(in srgb, var(--c-link) 50%, var(--c-bg));
       --m-other: color-mix(in srgb, var(--c-muted) 22%, var(--c-bg));
       --m-other-hover: color-mix(in srgb, var(--c-muted) 40%, var(--c-bg));
+      --m-hatch: color-mix(in srgb, var(--c-link) 70%, var(--c-bg));
     }
   }
+  .map-skip { position: absolute; left: -999px; }
+  .map-skip:focus { position: static; display: inline-block; margin: .4rem 0; padding: .4rem .7rem; background: var(--c-surface); border: 2px solid var(--c-text); }
+  #kartta-ohi:focus { outline: none; }
   .muni-map { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 300px); gap: 1.5rem; align-items: start; margin: 1.5rem 0 1rem; }
   .muni-map figure { margin: 0; }
   .map-main svg { display: block; width: 100%; height: auto; max-height: 82vh; }
@@ -137,10 +158,13 @@ const labelX = (s: MapShape) => {
   path { stroke: var(--c-bg); stroke-width: .6px; vector-effect: non-scaling-stroke; stroke-linejoin: round; transition: fill .12s; }
   .map-inset path { stroke-width: 1px; }
   .m-followed { fill: var(--m-on); }
-  .m-pending { fill: var(--m-pending); }
+  .m-pending { fill: url(#mm-hatch); stroke: var(--c-text); stroke-dasharray: 3 2; }
+  .map-inset .m-pending { fill: url(#mm-hatch-i); }
+  .hatch-bg { fill: var(--m-pending); }
+  .hatch-line { fill: var(--m-hatch); }
+  a:hover path.m-pending, a:focus-visible path.m-pending, path.m-pending.hover { fill: var(--m-pending-hover); }
   .m-other { fill: var(--m-other); }
   a:hover path.m-followed, a:focus-visible path.m-followed, path.m-followed.hover { fill: var(--c-accent); }
-  a:hover path.m-pending, a:focus-visible path.m-pending, path.m-pending.hover { fill: var(--m-pending-hover); }
   path.m-other.hover { fill: var(--m-other-hover); }
   svg a:focus-visible { outline: none; }
   svg a:focus-visible path { stroke: var(--c-text); stroke-width: 2px; }
@@ -152,7 +176,8 @@ const labelX = (s: MapShape) => {
   .map-legend li { display: flex; align-items: center; gap: .5rem; }
   .swatch { width: 1.1rem; height: 1.1rem; border-radius: 0; flex: none; border: 1px solid var(--c-border); }
   .swatch.m-followed { background: var(--m-on); }
-  .swatch.m-pending { background: var(--m-pending); }
+  .swatch.m-pending { background: repeating-linear-gradient(45deg, var(--m-pending) 0 3px, var(--m-hatch) 3px 5px); border: 1px dashed var(--c-text); }
+  .swatch.m-followed { border-color: var(--c-text); }
   .swatch.m-other { background: var(--m-other); }
   .map-label { margin: 0; padding: .6rem .8rem; background: var(--c-surface); border: 1px solid var(--c-border); border-radius: var(--radius); display: grid; }
   .map-label[hidden] { display: none; }

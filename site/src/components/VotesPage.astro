@@ -48,6 +48,7 @@ const shownTemplate = t('votes.shown', { n: '{n}' });
         </label>
         <p class="small muted" aria-live="polite" data-count>{t('votes.shown', { n: num(rows.length) })}</p>
       </form>
+      <h2 class="visually-hidden">{t('votes.title')} {year}</h2>
       <div class="grid vote-grid" data-cards>{rows.map((row) => <VoteCard row={row} locale={locale} />)}</div>
       <p class="empty" hidden data-nomatch>{t('votes.noMatch')}</p>
     </>}
