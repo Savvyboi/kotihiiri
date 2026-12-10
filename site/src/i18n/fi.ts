@@ -660,6 +660,7 @@ export const fi = {
   'theme.light': "Vaalea",
   'theme.dark': "Tumma",
   'theme.contrast': "Kontrasti",
+  'theme.koti': "Koti",
   'nav.glossary': "Sanasto",
   'nav.a11y': "Saavutettavuusseloste",
   'nav.toTop': "Palaa sivun alkuun",

@@ -1,0 +1,34 @@
+/* The koti theme (sv hem): the shapes that use each municipality's colours and drawings. The
+   colours themselves come from /koti/<id>.css (src/lib/koti.ts), loaded when the reader picks the
+   theme; until it arrives (or if it fails) these rules fall back to the ordinary colours. Light or
+   dark still follows the system setting. See site/KOTI.md. */
+
+/* The page header keeps its field and zip; a drawing of the place (skyline, shore, fells) runs
+   along its foot, under the text, in a darker shade of the field with details in the accent. */
+:root[data-theme="koti"] .hero { padding-bottom: calc(3rem + 56px); }
+:root[data-theme="koti"] .city-hero { padding-bottom: calc(2.6rem + 56px); }
+:root[data-theme="koti"] .hero::before {
+  content: ""; position: absolute; left: 0; bottom: 0; width: var(--zip-at); height: 56px; pointer-events: none;
+  background: var(--koti-skyline, none) var(--koti-skyline-repeat, repeat-x) left bottom / auto 56px,
+    var(--koti-ground, none) repeat-x left bottom / auto 56px;
+}
+
+/* The header rests on a rule of the field's colour. */
+:root[data-theme="koti"] .site-header { border-bottom: 4px solid var(--c-primary); }
+
+/* Rules under section and ledger titles take the place's pattern: waves, brick, spruce tops,
+   runway lines, the aurora, battlements, furrows, the shore, river bends or fells. */
+:root[data-theme="koti"] .ledger-head,
+:root[data-theme="koti"] .section-head {
+  border-bottom: 0; padding-bottom: calc(.5rem + 8px);
+  background: var(--koti-rule, linear-gradient(var(--c-rule), var(--c-rule))) repeat-x left bottom / var(--koti-rule-w, 100%) 8px;
+}
+
+@media (max-width: 700px) {
+  :root[data-theme="koti"] .hero { padding-bottom: calc(3rem + 40px); }
+  :root[data-theme="koti"] .hero::before { height: 40px; background-size: auto 40px, auto 40px; }
+  :root[data-theme="koti"] .city-hero.has-photo { padding-bottom: calc(2.6rem + 40px); }
+}
+@media print {
+  :root[data-theme="koti"] .hero::before { display: none; }
+}

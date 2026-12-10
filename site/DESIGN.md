@@ -55,3 +55,9 @@ Vote bars are decorative (`aria-hidden`) and carry a pattern per choice (ei hatc
 the numbers and words always sit beside them. Every vote has a plain-language "Mitä tapahtui?"
 sentence (`src/lib/votePlain.ts`) linking to the glossary `/sanasto/` (`src/lib/glossary.ts`).
 Targets are at least 24 × 24 px; `prefers-reduced-motion` turns transitions off.
+
+**Koti theme (added 2026-12-10).** A fourth theme button, Koti / Hem / Local: the colours, a drawing
+along the foot of the page header and the pattern of section rules follow the municipality being
+read, from its architecture, cityscape and nature. The six cities are drawn by hand; the other
+municipalities get a palette from their coat of arms' colour and one of six landscapes. Light or
+dark follows the system. Details, palettes and sources: [KOTI.md](KOTI.md).

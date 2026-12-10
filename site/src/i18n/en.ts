@@ -662,6 +662,7 @@ export const en: Dict = {
   'theme.light': "Light",
   'theme.dark': "Dark",
   'theme.contrast': "Contrast",
+  'theme.koti': "Local",
   'nav.glossary': "Glossary",
   'nav.a11y': "Accessibility statement",
   'nav.toTop': "Back to top of page",

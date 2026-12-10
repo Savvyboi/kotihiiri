@@ -3,6 +3,7 @@ import '@fontsource-variable/schibsted-grotesk';
 import '@fontsource-variable/source-sans-3';
 import '../styles/global.css';
 import '../styles/themes.css';
+import '../styles/koti.css';
 // The Latin faces every page uses: preloaded so the browser fetches them with the stylesheet
 // instead of after it (same hashed files the @font-face rules point to).
 import headLatin from '@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2?url';
@@ -13,6 +14,7 @@ import Logo from '../components/Logo.astro';
 import T from '../components/T.astro';
 import SharedI18n from '../components/SharedI18n.astro';
 import { cityImages } from '../lib/images';
+import { KOTI_IDS } from '../lib/koti';
 import { absUrl, canonicalOrigin, ldJson, metaText, OG_LOCALE } from '../lib/seo';
 
 interface Props {
@@ -63,15 +65,19 @@ const robots = noindex || is404 || !isCanonicalBuild ? 'noindex, follow' : undef
 const photo = city ? cityImages(city).photo?.files.find((f) => f.endsWith('-photo-1920.jpg')) : undefined;
 const image = absUrl(Astro.props.image ?? (photo ? `/images/cities/${photo}` : '/og.png'));
 const ogTitle = title ?? `${t('site.name', {}, locale)} · ${t('home.title', {}, locale)}`;
+// The koti theme's colours for this page (src/lib/koti.ts): the municipality's own, else Suomi's.
+const kotiHref = assetPath(`/koti/${city && KOTI_IDS.includes(city) ? city : 'suomi'}.css`);
 const ld = (Array.isArray(jsonld) ? jsonld : jsonld ? [jsonld] : []).map((o) => ({ '@context': 'https://schema.org', ...o }));
 ---
 <!doctype html>
-<html lang={locale} data-city={city}>
+<html lang={locale} data-city={city} data-koti-href={kotiHref}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    {/* The reader's theme pick from the header button, before the first paint (no flash). */}
-    <script is:inline>(() => { const r = document.documentElement; let v = null; try { v = localStorage.getItem('kotihiiri-theme'); } catch (e) {} if (v === 'light' || v === 'dark' || v === 'contrast') r.dataset.theme = v; else if (matchMedia('(prefers-contrast: more)').matches) r.dataset.theme = 'contrast'; })();</script>
+    {/* The reader's theme pick from the header button, before the first paint (no flash). The koti
+         theme also needs this municipality's colours: a render-blocking stylesheet, so the page
+         does not paint first in the ordinary colours. */}
+    <script is:inline>(() => { const r = document.documentElement; let v = null; try { v = localStorage.getItem('kotihiiri-theme'); } catch (e) {} if (v === 'light' || v === 'dark' || v === 'contrast' || v === 'koti') r.dataset.theme = v; else if (matchMedia('(prefers-contrast: more)').matches) r.dataset.theme = 'contrast'; if (v === 'koti') { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = r.dataset.kotiHref; l.setAttribute('blocking', 'render'); l.dataset.koti = ''; document.head.appendChild(l); } })();</script>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {/* Favicons: /favicon.ico for old browsers and crawlers that only try the root, a 96 px PNG
@@ -130,7 +136,7 @@ const ld = (Array.isArray(jsonld) ? jsonld : jsonld ? [jsonld] : []).map((o) => 
           <li><a href={localePath('/kartta/', locale)} aria-current={rest === '/kartta/' ? 'page' : undefined}><T k="nav.map" locale={locale} /></a></li>
         </ul></nav>
         <div class="theme-switch" role="group" aria-label={t('theme.label', {}, locale)} data-i18n-aria="theme.label" data-theme-switch hidden>
-          {(['light', 'dark', 'contrast'] as const).map((th) => (
+          {(['light', 'dark', 'contrast', 'koti'] as const).map((th) => (
             <button type="button" data-theme-set={th} aria-pressed="false"><T k={`theme.${th}`} locale={locale} /></button>
           ))}
         </div>
@@ -178,7 +184,8 @@ const ld = (Array.isArray(jsonld) ? jsonld : jsonld ? [jsonld] : []).map((o) => 
         fit();
         document.fonts?.ready.then(fit);
       })();
-      // Theme buttons: light, dark or high contrast. The pick is remembered in this browser only
+      // Theme buttons: light, dark, high contrast or koti (the municipality's own colours, light or
+      // dark by the system setting; src/lib/koti.ts). The pick is remembered in this browser only
       // (localStorage, no cookie); until then the system settings decide (prefers-color-scheme,
       // prefers-contrast). The button of the theme showing is pressed.
       (() => {
@@ -200,6 +207,11 @@ const ld = (Array.isArray(jsonld) ? jsonld : jsonld ? [jsonld] : []).map((o) => 
           sync();
         });
         btns.forEach((b) => b.addEventListener('click', () => {
+          if (b.dataset.themeSet === 'koti' && !document.querySelector('link[data-koti]')) {
+            const l = document.createElement('link');
+            l.rel = 'stylesheet'; l.href = root.dataset.kotiHref; l.dataset.koti = '';
+            document.head.appendChild(l);
+          }
           root.dataset.theme = b.dataset.themeSet;
           try { localStorage.setItem('kotihiiri-theme', b.dataset.themeSet); } catch (e) {}
           sync();

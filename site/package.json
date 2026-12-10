@@ -10,7 +10,8 @@
     "build": "astro build && node scripts/sitemaps.mjs && pagefind --site dist",
     "build:demo": "KUNTA_DATA_DIR=demo-data astro build && node scripts/sitemaps.mjs && pagefind --site dist",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "check:koti": "node scripts/check-koti-contrast.mjs"
   },
   "dependencies": {
     "@fontsource-variable/schibsted-grotesk": "5.3.0",
