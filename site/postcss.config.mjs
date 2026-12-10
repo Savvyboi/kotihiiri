@@ -4,10 +4,11 @@
 // the system settings: each such block applies only when the reader has not picked another theme
 // (`<html data-theme="light|dark|contrast">`), and a copy outside the media query applies whenever
 // they picked that theme. Without JavaScript nothing sets data-theme and the system settings
-// decide, as before.
+// decide, as before. The koti theme (src/lib/koti.ts) follows the system's light or dark setting,
+// so dark blocks still apply under it; high-contrast ones do not.
 const THEMES = [
   { query: /prefers-color-scheme:\s*dark/, name: 'dark', others: ['light', 'contrast'] },
-  { query: /prefers-contrast:\s*more/, name: 'contrast', others: ['light', 'dark'] },
+  { query: /prefers-contrast:\s*more/, name: 'contrast', others: ['light', 'dark', 'koti'] },
 ];
 
 // `:root` and `[data-city=…]` name the <html> element itself (data-city is set there), so the
