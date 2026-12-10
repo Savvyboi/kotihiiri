@@ -5,7 +5,7 @@ Added 2026-12-10 at Savvas's request: a fourth theme beside light, dark and high
 the municipality being read, taken from that place's architecture, cityscape and nature. Light or
 dark still follows the system setting; both are checked against WCAG 2.2 AA.
 
-Code: `src/lib/koti.ts` (palettes, drawings, generator), `src/pages/koti/[id].css.ts` (one small
+Code: `src/lib/koti.ts` (palettes, drawings, generator), `src/lib/koti-landmarks.ts` (43 municipalities' own scenes), `src/lib/koti-draw.ts` (drawing helpers), `src/pages/koti/[id].css.ts` (one small
 stylesheet per municipality, `/koti/<id>.css`, fetched only by readers who pick the theme),
 `src/styles/koti.css` (the shapes), `Base.astro` (the button and loading), and
 `scripts/check-koti-contrast.mjs` (`npm run check:koti`; fails the run if any pair is below AA).
@@ -38,6 +38,62 @@ National pages ("Suomi"): lake blue `#1d4a80`, birch-white accent, the lake land
 
 Each city also has its own paper and panel tints (Helsinki granite white, Tampere warm brick paper,
 Oulu ice, Turku limestone) and a dark version with the same field.
+
+## Municipalities with a drawing of their own
+
+Savvas asked (2026-12-10) for landscapes of their own wherever a place is recognizable. These 43
+municipalities have a header scene drawn for them (`src/lib/koti-landmarks.ts`); their colours,
+paper and rule still come from the coat of arms and the landscape below. The other 47 keep their
+landscape's drawing.
+
+| Municipality | Scene |
+|---|---|
+| Forssa | Puuvillatehtaan tiilirakennukset ja Loimijoki |
+| Hamina | Ympyräkaupungin raatihuone ja bastioni |
+| Hollola | Hollolan keskiaikainen kivikirkko harjulla |
+| Hyvinkää | Hyvinkään kirkon pyramidi ja höyryveturi |
+| Hämeenlinna | Hämeen linna ja Aulangon näkötorni |
+| Imatra | Imatrankoski, Valtionhotelli ja Vuoksenniskan kirkko |
+| Joensuu | Saarisen raatihuone, kirkko ja Pielisjoki |
+| Jyväskylä | Harju ja Vesilinna, Jyväsjärven Kuokkalan silta |
+| Jämsä | Himoksen rinteet ja Päijänne |
+| Järvenpää | Ainola Tuusulanjärven rannalla |
+| Kajaani | Kajaanin linnan rauniot, kirkko ja koski |
+| Kalajoki | Kalajoen hiekkasärkät ja meri |
+| Kemi | Jäänmurtaja Sampo ja Kemin kirkko |
+| Kokkola | Neristanin puutalot ja Kokkolan kirkko |
+| Kotka | Satamanosturit, kirkko ja meri |
+| Kouvola | Verlan puuhiomo ja Kymijoki |
+| Kuopio | Puijon torni ja Kallaveden saaret |
+| Kuusamo | Rukatunturi hiihtohisseineen |
+| Lahti | Salpausselän hyppyrimäet, radiomastot ja Sibeliustalo |
+| Lappeenranta | Linnoitus, ortodoksinen kirkko ja Saimaan höyrylaiva |
+| Liminka | Liminganlahden lintutorni, pellot ja muuttolinnut |
+| Lohja | Pyhän Laurin kivikirkko ja Lohjanjärvi |
+| Loviisa | Loviisan kirkon kaksoistornit ja Svartholman merilinnoitus |
+| Maarianhamina | Parkki Pommern Länsisatamassa |
+| Mikkeli | Naisvuoren näkötorni ja tuomiokirkko |
+| Mustasaari | Raippaluodon silta Merenkurkun saaristossa |
+| Muurame | Aallon Muuramen kirkko kampanileineen |
+| Naantali | Luostarikirkko, vanha puukaupunki ja Muumitalo |
+| Paimio | Paimion parantola metsän keskellä |
+| Parainen | Kalkkilouhoksen penkereet, kivikirkko ja saaristo |
+| Pietarsaari | Strengbergin tupakkatehdas ja Skatan puutalot |
+| Pori | Yyterin dyynit ja Mäntyluodon satama |
+| Porvoo | Punaiset ranta-aitat, tuomiokirkko ja vanha silta |
+| Raahe | Vanha Raahe, kirkko ja terästehdas |
+| Raasepori | Raaseporin linnanrauniot ja Tammisaaren saaristo |
+| Rauma | Vanhan Rauman puutalot ja Pyhän Ristin kirkko |
+| Rovaniemi | Jätkänkynttilä-silta, Ounasvaara ja Kemijoki |
+| Savonlinna | Olavinlinna Saimaan saarella |
+| Seinäjoki | Lakeuden Risti ja Aalto-keskus |
+| Sotkamo | Vuokatinvaara ja järvet |
+| Tornio | Tornion puukirkko ja Tornionjoki |
+| Vaasa | Kolminaisuudenkirkko, kaupunki ja Merenkurkun luodot |
+| Valkeakoski | Paperitehdas ja Apiankoski |
+
+Not drawn yet, for want of one landmark that reads as a silhouette: most of the Helsinki and Turku
+commuter towns and the smaller inland towns. Adding one is one entry in `LANDMARKS`.
 
 ## Every other municipality: the generator
 
