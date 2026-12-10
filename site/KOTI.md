@@ -80,7 +80,7 @@ landscape's drawing.
 | Parainen | Kalkkilouhoksen penkereet, kivikirkko ja saaristo |
 | Pietarsaari | Strengbergin tupakkatehdas ja Skatan puutalot |
 | Pori | Yyterin dyynit ja Mäntyluodon satama |
-| Porvoo | Punaiset ranta-aitat, tuomiokirkko ja vanha silta |
+| Porvoo | Tuomiokirkko Kirkkomäellä, punaiset ranta-aitat ja vanha silta |
 | Raahe | Vanha Raahe, kirkko ja terästehdas |
 | Raasepori | Raaseporin linnanrauniot ja Tammisaaren saaristo |
 | Rauma | Vanhan Rauman puutalot ja Pyhän Ristin kirkko |

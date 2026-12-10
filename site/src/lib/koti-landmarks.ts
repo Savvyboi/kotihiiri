@@ -32,10 +32,13 @@ const mast = (x: number, base: number, h: number) => R(x - 1, base - h, 2.5, h) 
 const windowsRow = (x: number, y: number, n: number, gap: number, w = 2.5, h = 3) => Array.from({ length: n }, (_, i) => R(x + i * gap, y, w, h)).join('');
 
 export const LANDMARKS: Record<string, Landmark> = {
-  porvoo: scene('Punaiset ranta-aitat, tuomiokirkko ja vanha silta', 50, 'joki', [
-    ...[60, 88, 116, 144, 172, 200, 228, 256].map((x, i) => house(x, 50, 26, 11 + (i % 3) * 2)),
-    hill(300, 50, 140, 10), church(345, 41, 50, 30), 'M450 50v-6h90v6h-6a39 6 0 0 0 -78 0z', forest(540, 600, 50, 12, 24, 8, 11),
-  ], [...[60, 88, 116, 144, 172, 200, 228, 256].map((x) => R(x + 11, 44, 4, 6))]),
+  porvoo: scene('Tuomiokirkko Kirkkomäellä, punaiset ranta-aitat ja vanha silta', 50, 'joki', [
+    ...[10, 36, 62, 88, 114, 140, 166, 192].map((x, i) => house(x, 50, 24, 10 + (i % 3) * 2)),
+    // the cathedral on its hill: grey stone, a very steep high roof, its separate bell tower
+    hill(228, 50, 210, 12), R(264, 28, 100, 13), 'M258 28l56 -28l56 28z', R(388, 14, 13, 26), tri(385, 14, 19, 13),
+    'M450 50v-6h90v6h-6a39 6 0 0 0 -78 0z', forest(548, 600, 50, 12, 24, 8, 11),
+  ], [...[10, 36, 62, 88, 114, 140, 166, 192].map((x) => R(x + 10, 44, 4, 6)),
+    'M296 41v-8a4 4 0 0 1 8 0v8z', 'M324 41v-8a4 4 0 0 1 8 0v8z', R(306, 14, 3, 6), R(312, 10, 4, 10), R(319, 14, 3, 6), R(393, 20, 3, 5)]),
   savonlinna: scene('Olavinlinna Saimaan saarella', 48, 'jarvi', [
     forest(0, 140, 48, 12, 28, 8, 12), hill(150, 48, 230, 4), R(185, 28, 150, 20), rtower(190, 48, 9, 32), rtower(262, 48, 12, 40), rtower(330, 48, 9, 30),
     ...[200, 212, 224, 278, 290, 302, 314].map((x) => R(x, 24, 6, 4)), forest(400, 600, 48, 12, 26, 8, 13),
