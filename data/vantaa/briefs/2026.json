@@ -17098,5 +17098,71 @@
       "fi": "Vantaan tarkastuslautakunta kokoontui 16.9.2026. Se päätti merkitä tiedoksi tietohallinnon esittelyn. Tietohallintoa arvioidaan osana lautakunnan vuoden 2026 arviointisuunnitelmaa. Tavoitteena on arvioida tietohallinnon toimintaa, tavoitteiden saavuttamista ja tuloksellisuutta. Lautakunta päätti myös merkitä tiedoksi tarkastuslautakunnan ja ulkoisen tarkastuksen osavuosikatsauksen 2/2026. Katsaus kattaa ajanjakson 1.1.–31.8.2026. Käyttösuunnitelman määräraha oli 676 744, 84 euroa, josta oli käytetty 31.8.2026 mennessä 347 694,74 euroa eli 51,4 prosenttia. Toteutumistiedot perustuivat Vantaan talousraportoinnin Power BI -tietoihin. Tilintarkastukseen ohjataan loppuvuonna hieman lisäresurssia ratikkainvestoinnin lakisääteiseen tilintarkastukseen.",
       "sv": "Vanda revisionsnämnd sammanträdde 16.9.2026. Den beslutade anteckna dataförvaltningens redogörelse till kännedom. Dataförvaltningen utvärderas som en del av nämndens utvärderingsplan för 2026. Målet är att utvärdera dataförvaltningens verksamhet, måluppfyllelse och effektivitet. Nämnden beslutade också anteckna revisionsnämndens och den externa revisionens delårsrapport 2/2026 till kännedom. Rapporten täcker perioden 1.1.–31.8.2026. Användningsplanens anslag var 676 744,84 euroa, varav 347 694,74 euroa hade använts den 31.8.2026, alltså 51,4 procent. Uppgifterna baserades på Vandas Power BI-rapportering. Till revisionen tillförs ytterligare resurser i slutet av året för den lagstadgade revisionen av spårvägsinvesteringen."
     }
+  },
+  "vantaa/tarkastuslautakunta/2026-10-07": {
+    "highlights": {
+      "en": [
+        "The committee noted a presentation on special support groups and home schooling for information.",
+        "Two evaluation memoranda were noted for information.",
+        "The spring 2027 meeting times were confirmed.",
+        "Two October seminars were noted for information."
+      ],
+      "fi": [
+        "Lautakunta merkitsi tiedoksi esittelyn perusopetuksen erityisen tuen ryhmistä ja kotiopetuksesta.",
+        "Kaksi arviointimuistiota merkittiin tiedoksi.",
+        "Kevätkauden 2027 kokousajat vahvistettiin.",
+        "Kaksi lokakuun seminaaria merkittiin tiedoksi."
+      ],
+      "sv": [
+        "Nämnden antecknade en redogörelse om särskilda stödgrupper och hemundervisning till kännedom.",
+        "Två utvärderingsmemorandum antecknades till kännedom.",
+        "Vårsäsongens 2027 sammanträdestider fastställdes.",
+        "Två seminarier i oktober antecknades till kännedom."
+      ]
+    },
+    "input_sha256": "35f6c8aa40c58cca0bbbe59d3cf93c04b8f9cd01bcbefeb28cd29a3ca25352f2",
+    "items": {
+      "3": {
+        "brief": {
+          "en": "The committee decided to note a presentation on regional and city-wide special support groups in basic education and home schooling for information.",
+          "fi": "Lautakunta päätti merkitä tiedoksi esittelyn perusopetuksen alueellisista ja kaupunkitasoisista erityisen tuen ryhmistä sekä kotiopetuksesta.",
+          "sv": "Nämnden beslutade att anteckna en redogörelse om grundutbildningens regionala och stadsomfattande särskilda stödgrupper samt hemundervisning till kännedom."
+        },
+        "sha": "4eaaa72f48306a7dad49e42285521b36742b3ced2d5d57a30cfc274b3763e218"
+      },
+      "4": {
+        "brief": {
+          "en": "The committee decided to note two evaluation memoranda for information: on the learning support reform and IT administration.",
+          "fi": "Lautakunta päätti merkitä tiedoksi kaksi arviointimuistiota: oppimisen tuen uudistuksen ja tietohallinnon.",
+          "sv": "Nämnden beslutade att anteckna två utvärderingsmemorandum till kännedom: om reformen av stödet för lärande och om IT-förvaltningen."
+        },
+        "sha": "d0476f35b0240f1a2ced98c218f32c9b971b5cca28e3e6a7ba8cd9369e7d1720"
+      },
+      "5": {
+        "brief": {
+          "en": "The committee approved the spring 2027 meeting times from 13 January and the review and public availability of minutes.",
+          "fi": "Lautakunta hyväksyi kevätkauden 2027 kokousajat alkaen 13. tammikuuta sekä pöytäkirjojen tarkastamisen ja nähtävilläpidon.",
+          "sv": "Nämnden godkände vårsäsongens 2027 sammanträdestider från 13. januari samt granskning och tillgängliggörande av protokoll."
+        },
+        "sha": "0060e9a6258e0dd4d17cd22bfb78c07092aab70b19d07586351d7b971f1a450a"
+      },
+      "6": {
+        "brief": {
+          "en": "The committee noted two joint seminars in October 2026 for information.",
+          "fi": "Lautakunta merkitsi tiedoksi kaksi yhteisseminaaria lokakuussa 2026.",
+          "sv": "Nämnden antecknade två gemensamma seminarier i oktober 2026 till kännedom."
+        },
+        "sha": "0dfca22dbdcd88539bb4d2279b8c4c8289e3a576340f05b6e96601e83851dd0e"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 5,
+    "stage": "minutes",
+    "summary": {
+      "en": "Vantaa Audit Committee met on 7.10.2026. The committee approved four proposals. It decided to note for information a presentation on regional and city-wide special support groups in basic education and home schooling. The evaluation is part of the committee's 2026 evaluation plan, and it will also map the implementation and supervision of home schooling. The committee noted two evaluation memoranda for information: one concerns the reform of learning support in basic education and the other IT administration. The presentations were heard on 2 and 16 September 2026. The spring 2027 meeting times were confirmed starting 13 January. The minutes are reviewed at the next meeting and kept available on the website. Finally, the committee noted two joint seminars in October 2026 for information.",
+      "fi": "Vantaan tarkastuslautakunta kokoontui 7.10.2026. Lautakunta hyväksyi neljä esitystä. Se päätti merkitä tiedoksi esittelyn perusopetuksen alueellisista ja kaupunkitasoisista erityisen tuen ryhmistä sekä kotiopetuksesta. Arviointi on osa lautakunnan vuoden 2026 arviointisuunnitelmaa, ja siinä kartoitetaan myös kotiopetuksen toteutusta ja valvontaa. Lautakunta merkitsi tiedoksi kaksi arviointimuistiota: toinen koskee oppimisen tuen uudistusta perusopetuksessa ja toinen tietohallintoa. Esitykset kuultiin 2. ja 16. syyskuuta 2026. Kevätkauden 2027 kokousajat vahvistettiin alkaen 13. tammikuuta. Pöytäkirjat tarkastetaan seuraavassa kokouksessa ja pidetään nähtävänä verkkosivuilla. Lopuksi lautakunta merkitsi tiedoksi kaksi yhteisseminaaria lokakuussa 2026.",
+      "sv": "Vanda revisionsnämnd sammanträdde 7.10.2026. Nämnden godkände fyra förslag. Den beslutade att anteckna till kännedom en redogörelse för grundutbildningens regionala och stadsomfattande särskilda stödgrupper samt hemundervisning. Utvärderingen ingår i nämndens utvärderingsplan för 2026, och där kartläggs även genomförandet och tillsynen av hemundervisning. Nämnden antecknade två utvärderingsmemorandum till kännedom: det ena gäller reformen av stödet för lärande i grundutbildningen och det andra IT-förvaltningen. Redogörelserna hördes 2. och 16. september 2026. Vårsäsongens 2027 sammanträdestider fastställdes med början 13. januari. Protokollen granskas vid nästa sammanträde och hålls tillgängliga på webbplatsen. Slutligen antecknade nämnden två gemensamma seminarier i oktober 2026 till kännedom."
+    }
   }
 }
