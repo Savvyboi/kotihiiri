@@ -1,90 +1,90 @@
 {
-  "input_sha256": "4aa044f902975431a2587efb7ad51e5e21e974328fb4e37f44936c9866c18a4c",
+  "input_sha256": "325616cada5cf111b407eb8d9d72a60ae185bf492440326334b80ab5676dc622",
   "lang": "fi",
   "meetings": [
-    "helsinki/kaupunkiymparistolautakunta/2026-11-03",
-    "helsinki/kulttuuri-ja-vapaa-aikalautakunta/2026-11-03",
-    "helsinki/sosiaali-terveys-ja-pelastuslautakunta/2026-11-03",
-    "helsinki/kaupunginvaltuusto/2026-11-04",
-    "helsinki/kaupunginhallitus/2026-11-05",
     "helsinki/kaupunginhallitus/2026-11-09",
     "helsinki/kasvatus-ja-koulutuslautakunta/2026-11-10",
     "helsinki/kaupunkiymparistolautakunta/2026-11-10",
-    "helsinki/kaupunkiymparistolautakunnan-rakennusten-ja-yleisten-alueiden-jaosto/2026-11-12",
-    "helsinki/sosiaali-terveys-ja-pelastuslautakunnan-pelastusjaosto/2026-11-12",
-    "helsinki/kaupunginhallituksen-konsernijaosto/2026-11-16",
     "helsinki/kaupunginhallitus/2026-11-16",
     "helsinki/kaupunkiymparistolautakunta/2026-11-17",
     "helsinki/kulttuuri-ja-vapaa-aikalautakunta/2026-11-17",
     "helsinki/tarkastuslautakunta/2026-11-17",
     "helsinki/kaupunginvaltuusto/2026-11-18",
     "helsinki/kaupunginhallitus/2026-11-23",
-    "helsinki/kasvatus-ja-koulutuslautakunnan-suomenkielinen-jaosto/2026-11-24",
     "helsinki/kaupunkiymparistolautakunta/2026-11-24",
     "helsinki/sosiaali-terveys-ja-pelastuslautakunta/2026-11-24",
     "helsinki/kaupunkiymparistolautakunnan-rakennusten-ja-yleisten-alueiden-jaosto/2026-11-26",
     "helsinki/kaupunginhallitus/2026-11-30",
+    "helsinki/kaupunkiymparistolautakunta/2026-12-01",
     "helsinki/kulttuuri-ja-vapaa-aikalautakunnan-kulttuuri-ja-kirjastojaosto/2026-12-01",
     "helsinki/kulttuuri-ja-vapaa-aikalautakunnan-liikuntajaosto/2026-12-01",
-    "helsinki/kaupunginvaltuusto/2026-12-02"
+    "helsinki/kulttuuri-ja-vapaa-aikalautakunnan-nuorisojaosto/2026-12-01",
+    "helsinki/kaupunginvaltuusto/2026-12-02",
+    "helsinki/kasvatus-ja-koulutuslautakunta/2026-12-03",
+    "helsinki/kaupunginhallituksen-konsernijaosto/2026-12-07",
+    "helsinki/kaupunginhallitus/2026-12-07",
+    "helsinki/kasvatus-ja-koulutuslautakunnan-ruotsinkielinen-jaosto/2026-12-08",
+    "helsinki/kaupunkiymparistolautakunta/2026-12-08",
+    "helsinki/kulttuuri-ja-vapaa-aikalautakunta/2026-12-08",
+    "helsinki/sosiaali-terveys-ja-pelastuslautakunta/2026-12-08"
   ],
   "model": "nvidia/nemotron-3.5-super-vl:free",
-  "period_end": "2026-12-02",
-  "period_start": "2026-11-02",
+  "period_end": "2026-12-08",
+  "period_start": "2026-11-08",
   "points": [
     {
-      "meeting_id": "helsinki/kaupunginvaltuusto/2026-11-04",
+      "meeting_id": "helsinki/kaupunginvaltuusto/2026-11-18",
       "text": {
-        "en": "The City Council approved the 2027 budget and the financial plan for 2027–2029. The municipal tax rate is 5.30 percent. Property tax rates are, for example, 1.30 for land, 0.93 for buildings and 0.41 for permanent residential buildings.",
-        "fi": "Kaupunginvaltuusto hyväksyi vuoden 2027 talousarvion ja taloussuunnitelman 2027–2029. Tuloveroprosentti on 5,30. Kiinteistöveroprosentit ovat esimerkiksi 1,30 maapohjalla, 0,93 rakennuksilla ja 0,41 vakituisilla asuinrakennuksilla.",
-        "sv": "Stadsfullmäktige godkände budgeten för 2027 och finansplanen för 2027–2029. Skattesatsen är 5,30 %. Fastighetsskattesatserna är till exempel 1,30 för tomtmark, 0,93 för byggnader och 0,41 för permanenta bostadshus."
-      }
-    },
-    {
-      "meeting_id": "helsinki/kaupunginhallitus/2026-11-09",
-      "text": {
-        "en": "The City Board proposed that the City Council approve the general plan Eteläsataman saarten asemakaava no 12996 and the general plan change Kontulankujan asemakaavan muutos no 12981.",
-        "fi": "Kaupunginhallitus esitti kaupunginvaltuustolle Eteläsataman saarten asemakaavan nro 12996 ja Kontulankujan asemakaavan muutoksen nro 12981 hyväksymistä.",
-        "sv": "Stadsstyrelsen föreslog att stadsfullmäktige godkänner Eteläsataman saarten asemakaava nro 12996 och Kontulankujan asemakaavan muutos nro 12981."
-      }
-    },
-    {
-      "meeting_id": "helsinki/kaupunginhallitus/2026-11-09",
-      "text": {
-        "en": "The City Board proposed the sale of plots 11209/1, 11209/2 and 11209/3 in Hakaniemenranta at a minimum price of EUR 24,421,500.",
-        "fi": "Kaupunginhallitus esitti Hakaniemenrannan tonttien 11209/1, 11209/2 ja 11209/3 myyntiä vähintään 24 421 500 euron hintaan. Se esitti, että Urban Partners Oy valitaan hintakilpailun voittajaksi ja NSF VI Fin NewCo 7 Oy toteuttajaksi.",
-        "sv": "Stadsstyrelsen föreslog försäljning av tomterna 11209/1, 11209/2 och 11209/3 i Hakaniemenranta till minst 24 421 500 euroa. Styrelsen föreslog att Urban Partners Oy väljs till vinnare i priskonkurrensen och NSF VI Fin NewCo 7 Oy till genomförare."
-      }
-    },
-    {
-      "meeting_id": "helsinki/kaupunkiymparistolautakunta/2026-11-10",
-      "text": {
-        "en": "The Urban Environment Committee approved a plan to sell 14 built objects around Helsinki.",
-        "fi": "Kaupunkiympäristölautakunta hyväksyi suunnitelman myydä 14 rakennettua kohdetta eri puolilla Helsinkiä.",
-        "sv": "Stadsmiljönämnden godkände en plan att sälja 14 byggda objekt runt om i Helsingfors."
-      }
-    },
-    {
-      "meeting_id": "helsinki/sosiaali-terveys-ja-pelastuslautakunta/2026-11-24",
-      "text": {
-        "en": "The Social, Health and Rescue Committee approved a temporary home care service voucher from 1.2.2027. The voucher value is EUR 45 per hour.",
-        "fi": "Sosiaali-, terveys- ja pelastuslautakunta hyväksyi tilapäisen kotihoidon palvelusetelin 1.2.2027 alkaen. Setelin arvo on 45 euroa tunnilta.",
-        "sv": "Social-, hälso- och räddningsnämnden godkände ett tillfälligt palvelusetti för hemtjänst från och med 1.2.2027. Setens värde är 45 euroa per timme."
+        "en": "The City Council approved the 2027 budget and the financial plan for 2027–2029. The proposal to return the matter was rejected by 76–3 votes. The changes to the administrative regulations enter into force on 1.1.2027 and 1.6.2027.",
+        "fi": "Kaupunginvaltuusto hyväksyi vuoden 2027 talousarvion ja taloussuunnitelman 2027–2029. Palautusehdotus hylättiin äänin 76–3. Hallintosäännön muutokset tulevat voimaan 1.1.2027 ja 1.6.2027. Valtuusto hyväksyi asemakaavat nrot 12996, 12997 ja 12981.",
+        "sv": "Stadsfullmäktige godkände budgeten för 2027 och finansplanen för 2027–2029. Återförsäkningsförslaget avslogs med rösterna 76–3. Ändringarna i förvaltningsstadgan träder i kraft 1.1.2027 och 1.6.2027."
       }
     },
     {
       "meeting_id": "helsinki/kaupunginhallitus/2026-11-16",
       "text": {
-        "en": "The City Board established 36 new posts in social, health and rescue services from 1.12.2026. It granted Helsinki Asumisoikeus Oy a capital loan of up to EUR 20,000,000 and a loan of EUR 10,000,000.",
-        "fi": "Kaupunginhallitus perusti 36 uutta virkaa sosiaali-, terveys- ja pelastustoimialalle 1.12.2026 alkaen. Se myönsi Helsingin Asumisoikeus Oy:lle enintään 20 000 000 euron pääomalainan ja 10 000 000 euron lainan.",
-        "sv": "Stadsstyrelsen inrättade 36 nya tjänster inom social-, hälso- och räddningssektorn från och med 1.12.2026. Styrelsen beviljade Helsingin Asumisoikeus Oy ett kapitallån på högst 20 000 000 euroa och ett lån på 10 000 000 euroa."
+        "en": "The City Board established 36 new positions in the social, health and rescue sector from 1.12.2026. The positions include 25 health centre doctor posts and five fire inspector posts.",
+        "fi": "Kaupunginhallitus perusti 36 uutta virkaa sosiaali-, terveys- ja pelastustoimialalle 1.12.2026 alkaen. Virkoja ovat muun muassa 25 terveyskeskuslääkärin ja viisi palotarkastajan virkaa.",
+        "sv": "Stadsstyrelsen inrättade 36 nya tjänster inom social-, hälso- och räddningssektorn från och med 1.12.2026. Tjänsterna omfattar bland annat 25 hälsocentersläkartjänster och fem brandinspektionstjänster."
+      }
+    },
+    {
+      "meeting_id": "helsinki/kaupunkiymparistolautakunta/2026-11-10",
+      "text": {
+        "en": "The Urban Environment Committee approved the plan for the sale and development of buildings, under which 14 built properties will be sold around Helsinki.",
+        "fi": "Kaupunkiympäristölautakunta hyväksyi rakennusten myynti- ja kehittämissuunnitelman, jossa 14 rakennettua kohdetta myydään eri puolilla Helsinkiä.",
+        "sv": "Stadsmiljönämnden godkände planen för försäljning och utveckling av byggnader, där 14 byggda objekt säljs runt om i Helsingfors."
+      }
+    },
+    {
+      "meeting_id": "helsinki/kasvatus-ja-koulutuslautakunta/2026-11-10",
+      "text": {
+        "en": "The Education Committee decided that the activities of daycare Kivikko at Johtokiventie 3 Latokartano will end on 1.8.2027. The Committee proposed to the City Council a EUR 6.9 million overrun appropriation for budget item 2 10 03 Compensation and grants.",
+        "fi": "Kasvatus- ja koulutuslautakunta päätti, että päiväkoti Kivikon toiminta osoitteessa Johtokiventie 3 Latokartano päättyy 1.8.2027.",
+        "sv": "Fostrings- och utbildningsnämnden beslutade att verksamheten på daghemmet Kivikko på Johtokiventie 3 i Latokartano upphör 1.8.2027."
+      }
+    },
+    {
+      "meeting_id": "helsinki/kulttuuri-ja-vapaa-aikalautakunta/2026-12-08",
+      "text": {
+        "en": "The Culture and Leisure Committee approved the 2027 operating budget and operating plan for the culture and leisure sector. The operating margin is −273.5 million euros, expenses 311.5 million euros and revenue 38.0 million euros.",
+        "fi": "Kulttuuri- ja vapaa-aikalautakunta hyväksyi kulttuurin ja vapaa-ajan toimialan vuoden 2027 tulosbudjetin ja toimintasuunnitelman. Toimintakate on −273,5 miljoonaa euroa, menot 311,5 miljoonaa euroa ja tulot 38,0 miljoonaa euroa.",
+        "sv": "Kultur- och fritidsnämnden godkände kultur- och fritidssektionens resultatbudget och verksamhetsplan för 2027. Driftbalansen är −273,5 miljoner euro, kostnaderna 311,5 miljoner euro och intäkterna 38,0 miljoner euro."
+      }
+    },
+    {
+      "meeting_id": "helsinki/sosiaali-terveys-ja-pelastuslautakunta/2026-12-08",
+      "text": {
+        "en": "The Social, Health and Rescue Committee approved the 2027 operating plan and proposed a one-off appropriation of EUR 26 million for care queues. The Committee granted organisations subsidies of EUR 1,680,000 for 2027.",
+        "fi": "Sosiaali-, terveys- ja pelastuslautakunta hyväksyi vuoden 2027 toimintasuunnitelman ja esitti 26 miljoonan euron kertaluonteista määrärahaa hoitojonoille. Lautakunta myönsi järjestöille avustuksia 1 680 000 euroa vuodelle 2027.",
+        "sv": "Social-, hälso- och räddningsnämnden godkände verksamhetsplanen för 2027 och föreslog ett engångsbelopp på 26 miljoner euro för vårdköer. Nämnden beviljade organisationer bidrag på 1 680 000 euro för 2027."
       }
     }
   ],
   "prompt": 5,
   "summary": {
-    "en": "The City Council approved the 2027 budget and the financial plan for 2027–2029. The municipal tax rate is 5.30 percent. Property tax rates are, for example, 1.30 for land, 0.93 for buildings and 0.41 for permanent residential buildings. The City Board proposed that the City Council approve the general plan Eteläsataman saarten asemakaava no 12996 and the general plan change Kontulankujan asemakaavan muutos no 12981. The Board also proposed the sale of plots 11209/1, 11209/2 and 11209/3 in Hakaniemenranta at a minimum price of EUR 24,421,500; the Board proposed that Urban Partners Oy be selected as the winner of the price competition and NSF VI Fin NewCo 7 Oy as the implementer. The Urban Environment Committee approved a plan to sell 14 built objects around Helsinki. The Social, Health and Rescue Committee approved a temporary home care service voucher from 1.2.2027; the voucher value is EUR 45 per hour. The City Board established 36 new posts in social, health and rescue services from 1.12.2026 and granted Helsinki Asumisoikeus Oy a capital loan of up to EUR 20,000,000 and a loan of EUR 10,000,000.",
-    "fi": "Helsingin kaupunginvaltuusto hyväksyi vuoden 2027 talousarvion ja taloussuunnitelman 2027–2029. Tuloveroprosentti on 5,30. Kiinteistöveroprosentit ovat esimerkiksi 1,30 maapohjalla, 0,93 rakennuksilla ja 0,41 vakituisilla asuinrakennuksilla. Kaupunginhallitus esitti kaupunginvaltuustolle Eteläsataman saarten asemakaavan nro 12996 ja Kontulankujan asemakaavan muutoksen nro 12981 hyväksymistä. Se esitti myös Hakaniemenrannan tonttien 11209/1, 11209/2 ja 11209/3 myyntiä vähintään 24 421 500 euron hintaan; kaupunginhallitus esitti, että Urban Partners Oy valitaan hintakilpailun voittajaksi ja NSF VI Fin NewCo 7 Oy toteuttajaksi. Kaupunkiympäristölautakunta hyväksyi suunnitelman myydä 14 rakennettua kohdetta eri puolilla Helsinkiä. Sosiaali-, terveys- ja pelastuslautakunta hyväksyi tilapäisen kotihoidon palvelusetelin 1.2.2027 alkaen; setelin arvo on 45 euroa tunnilta. Kaupunginhallitus perusti 36 uutta virkaa sosiaali-, terveys- ja pelastustoimialalle 1.12.2026 alkaen ja myönsi Helsingin Asumisoikeus Oy:lle enintään 20 000 000 euron pääomalainan ja 10 000 000 euron lainan.",
-    "sv": "Helsingfors stadsfullmäktige godkände budgeten för 2027 och finansplanen för 2027–2029. Skattesatsen är 5,30 %. Fastighetsskattesatserna är till exempel 1,30 för tomtmark, 0,93 för byggnader och 0,41 för permanenta bostadshus. Stadsstyrelsen föreslog att stadsfullmäktige godkänner Eteläsataman saarten asemakaava nro 12996 och Kontulankujan asemakaavan muutos nro 12981. Styrelsen föreslog också försäljning av tomterna 11209/1, 11209/2 och 11209/3 i Hakaniemenranta till minst 24 421 500 euroa; styrelsen föreslog att Urban Partners Oy väljs till vinnare i priskonkurrensen och NSF VI Fin NewCo 7 Oy till genomförare. Stadsmiljönämnden godkände en plan att sälja 14 byggda objekt runt om i Helsingfors. Social-, hälso- och räddningsnämnden godkände ett tillfälligt palvelusetti för hemtjänst från och med 1.2.2027; setens värde är 45 euroa per timme. Stadsstyrelsen inrättade 36 nya tjänster inom social-, hälso- och räddningssektorn från och med 1.12.2026 och beviljade Helsingin Asumisoikeus Oy ett kapitallån på högst 20 000 000 euroa och ett lån på 10 000 000 euroa."
+    "en": "The City Council of Helsinki approved on 18.11.2026 the 2027 budget and the financial plan for 2027–2029. The proposal to return the matter was rejected by 76–3 votes. The Council also approved three zoning plans: Eteläsataman saarten zoning plan No. 12996, Mellunmäen keskuksen zoning plan change No. 12997 and Kontulankujan zoning plan change No. 12981. The City Board established 36 new positions in the social, health and rescue sector from 1.12.2026. Daycare Kivikko at Johtokiventie 3 Latokartano will end on 1.8.2027. The Culture and Leisure Committee approved the 2027 operating budget: operating margin −273.5 million euros, expenses 311.5 million euros and revenue 38.0 million euros. The family ticket costs 10 euros during the campaign period at the swimming halls Itäkeskus, Pirkkola, Jakomäki and Yrjönkatu. The value of the service voucher for 24-hour housing for older people will rise by 15 per cent from 1.2.2027.",
+    "fi": "Helsingin kaupunginvaltuusto hyväksyi 18.11.2026 vuoden 2027 talousarvion ja taloussuunnitelman 2027–2029. Palautusehdotus hylättiin äänin 76–3. Valtuusto hyväksyi myös kolme asemakaavaa: Eteläsataman saarten asemakaava nro 12996, Mellunmäen keskuksen asemakaavan muutos nro 12997 ja Kontulankujan asemakaavan muutos nro 12981. Kaupunginhallitus perusti 36 uutta virkaa sosiaali-, terveys- ja pelastustoimialalle 1.12.2026 alkaen. Päiväkoti Kivikon toiminta osoitteessa Johtokiventie 3 Latokartano päättyy 1.8.2027. Kulttuuri- ja vapaa-aikalautakunta hyväksyi vuoden 2027 tulosbudjetin: toimintakate −273,5 miljoonaa euroa, menot 311,5 miljoonaa euroa ja tulot 38,0 miljoonaa euroa. Perhelippu maksaa kampanjanaikana 10 euroa uimahalleissa Itäkeskus, Pirkkola, Jakomäki ja Yrjönkatu. Ikääntyneiden ympärivuorokautisen palveluasumisen palvelusetelin arvo nousee 15 prosentilla 1.2.2027 alkaen.",
+    "sv": "Stadsfullmäktige i Helsingfors godkände 18.11.2026 budgeten för 2027 och finansplanen för 2027–2029. Återförsäkningsförslaget avslogs med rösterna 76–3. Fullmäktige godkände också tre detaljplaner: Eteläsataman saarten detaljplan nr 12996, Mellunmäen keskuksen detaljplanändring nr 12997 och Kontulankujan detaljplanändring nr 12981. Stadsstyrelsen inrättade 36 nya tjänster inom social-, hälso- och räddningssektorn från och med 1.12.2026. Daghemmet Kivikkos verksamhet på Johtokiventie 3 i Latokartano upphör 1.8.2027. Kultur- och fritidsnämnden godkände resultatbudgeten för 2027: driftbalans −273,5 miljoner euro, kostnader 311,5 miljoner euro och intäkter 38,0 miljoner euro. Familjebiljetten kostar 10 euro under kampanjperioden i simhallarna Itäkeskus, Pirkkola, Jakomäki och Yrjönkatu. Värdet på servicechecken för dygnsvård för äldre höjs med 15 procent från och med 1.2.2027."
   }
 }

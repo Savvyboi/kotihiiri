@@ -1,12 +1,7 @@
 {
-  "input_sha256": "1fb4033b0d4aa8c38226c65c0009e3fdf11967284c5ca884ece39a27be4d523a",
+  "input_sha256": "8a66d555bdffa41b9a6dade70e6cf40b38939804bed2366d78dd510324473fdc",
   "lang": "fi",
   "meetings": [
-    "tampere/yhdyskuntalautakunta/2026-11-03",
-    "tampere/kaupunginhallitus/2026-11-09",
-    "tampere/kaupunginhallituksen-konsernijaosto/2026-11-10",
-    "tampere/tarkastuslautakunta/2026-11-10",
-    "tampere/yhdyskuntalautakunnan-ymparisto-ja-rakennusjaosto/2026-11-10",
     "tampere/sara-hildenin-taidemuseon-johtokunta/2026-11-11",
     "tampere/kaupunginvaltuusto/2026-11-16",
     "tampere/yhdyskuntalautakunta/2026-11-17",
@@ -15,65 +10,74 @@
     "tampere/kaupunginhallitus/2026-11-30",
     "tampere/kasvatus-ja-opetuslautakunta/2026-12-01",
     "tampere/yhdyskuntalautakunta/2026-12-01",
-    "tampere/elinvoima-ja-osaamislautakunnan-tyollisyysjaosto/2026-12-02"
+    "tampere/elinvoima-ja-osaamislautakunnan-tyollisyysjaosto/2026-12-02",
+    "tampere/kulttuuri-ja-vapaa-aikalautakunta/2026-12-03",
+    "tampere/kaupunginvaltuusto/2026-12-07",
+    "tampere/kaupunginvaltuuston-kyselytunti/2026-12-07",
+    "tampere/alueellinen-jatehuoltolautakunta/2026-12-08",
+    "tampere/kaupunginhallituksen-konsernijaosto/2026-12-08",
+    "tampere/yhdyskuntalautakunnan-ymparisto-ja-rakennusjaosto/2026-12-08",
+    "tampere/tampereen-kaupunkiseudun-joukkoliikennelautakunta/2026-12-09",
+    "tampere/asunto-ja-kiinteistolautakunta/2026-12-10",
+    "tampere/yhdyskuntalautakunnan-alueellisen-ymparistoterveydenhuollon-jaosto/2026-12-10"
   ],
   "model": "nvidia/nemotron-3.5-super-vl:free",
-  "period_end": "2026-12-02",
-  "period_start": "2026-11-02",
+  "period_end": "2026-12-10",
+  "period_start": "2026-11-10",
   "points": [
     {
       "meeting_id": "tampere/kaupunginvaltuusto/2026-11-16",
       "text": {
-        "en": "The City Council approved the 2027 budget and the financial plan for 2027–2030. The municipal income tax rate is 7.60 percent. The building code enters into force on 1 January 2027.",
-        "fi": "Kaupunginvaltuusto hyväksyi vuoden 2027 talousarvion ja taloussuunnitelman 2027–2030. Tuloveroprosentti on 7,60. Rakennusjärjestys tulee voimaan 1.1.2027.",
-        "sv": "Kaupunginvaltuusto godkände budgeten för 2027 och finansplanen för 2027–2030. Kommunal skattesats är 7,60 procent. Byggnadsordningen träder i kraft 1.1.2027."
+        "en": "The City Council approved the 2027 budget and the financial plan for 2027–2030. The municipal tax rate is 7.60 percent. The new building code enters into force on 1.1.2027.",
+        "fi": "Kaupunginvaltuusto hyväksyi vuoden 2027 talousarvion ja taloussuunnitelman 2027–2030. Tuloveroprosentti on 7,60. Uusi rakennusjärjestys tulee voimaan 1.1.2027.",
+        "sv": "Stadsfullmäktige godkände budgeten för 2027 och finansplanen för 2027–2030. Kommunalskattesatsen är 7,60 procent. Den nya byggnadsordningen träder i kraft 1.1.2027."
       }
     },
     {
-      "meeting_id": "tampere/yhdyskuntalautakunta/2026-11-03",
+      "meeting_id": "tampere/kaupunginvaltuusto/2026-12-07",
       "text": {
-        "en": "The Urban Environment Committee put detailed plans 8662 in Tull, 8971 in Niemenranta and 9026 in Amuri on Pirkankatu and Sepänkatu on public display. Charged street parking costs from 1 January 2027: zone 1 EUR 3.70 per hour and zone 2 EUR 2.40 per hour.",
-        "fi": "Yhdyskuntalautakunta asetti nähtäville asemakaavat 8662 Tullissa, 8971 Niemenrannassa ja 9026 Amurissa Pirkankadulla ja Sepänkadulla. Kadunvarsipysäköinti maksaa 1.1.2027 alkaen vyöhykkeellä 1 3,70 euroa tunnilta ja vyöhykkeellä 2 2,40 euroa tunnilta.",
-        "sv": "Yhdyskuntalautakunta lade fram detaljplanerna 8662 i Tull, 8971 i Niemenranta och 9026 i Amuri på Pirkankatu och Sepänkatu. Gatuparkering kostar från 1.1.2027: zon 1 3,70 euro i timmen och zon 2 2,40 euro i timmen."
+        "en": "The City Council approved the sale of plot 837-132-881-51 to the Pirkanmaa Wellbeing Region for EUR 3,000,000.",
+        "fi": "Valtuusto hyväksyi tontin 837-132-881-51 myynnin Pirkanmaan hyvinvointialueelle hintaan 3 000 000 euroa.",
+        "sv": "Fullmäktige godkände försäljningen av tomten 837-132-881-51 till Välfärdsområdet i Birkaland för 3 000 000 euro."
       }
     },
     {
-      "meeting_id": "tampere/kaupunginhallitus/2026-11-23",
+      "meeting_id": "tampere/yhdyskuntalautakunta/2026-11-17",
       "text": {
-        "en": "The City Board approved the sale of plot 837-132-881-51 to Pirkanmaan hyvinvointialue for EUR 3,000,000 and proposes the matter to the City Council. The shoreline detailed plan 8807 was approved as presented and is submitted to the City Council.",
-        "fi": "Kaupunginhallitus hyväksyi esityksen tontin 837-132-881-51 myymisestä Pirkanmaan hyvinvointialueelle 3 000 000 eurolla ja esittää asiaa valtuustolle. Ranta-asemakaava 8807 hyväksyttiin esityksen mukaisesti ja esitetään valtuustolle.",
-        "sv": "Kaupunginhallitus godkände försäljningen av tomten 837-132-881-51 till Pirkanmaan hyvinvointialue för 3 000 000 euro och föreslår ärendet för stadsfullmäktige. Stranddetaljplanen 8807 godkändes enligt förslaget och föredras för stadsfullmäktige."
+        "en": "The Urban Environment Committee put several detailed plans on public display and approved the street plan for the intersection of Mariankatu, Pyynikintie and Hallituskatu by 7–5 votes.",
+        "fi": "Yhdyskuntalautakunta asetti useita asemakaavoja nähtäville ja hyväksyi Mariankadun, Pyynikintien ja Hallituskadun liittymäalueen katusuunnitelman äänin 7–5.",
+        "sv": "Miljö- och byggnadsnämnden lade flera detaljplaner till granskning och godkände gatuplanen för korsningen av Mariankatu, Pyynikintie och Hallituskatu med rösterna 7–5."
       }
     },
     {
       "meeting_id": "tampere/kasvatus-ja-opetuslautakunta/2026-12-01",
       "text": {
-        "en": "The Education and Culture Committee established three supervision coordinator positions from 1 January 2027 and ten special class teacher positions and one special education teacher position from 1 August 2027.",
-        "fi": "Kasvatus- ja opetuslautakunta perusti kolme valvontakoordinaattorin virkaa 1.1.2027 alkaen sekä kymmenen erityisluokanopettajan ja yhden erityisopettajan viran 1.8.2027 alkaen.",
-        "sv": "Kasvatus- ja opetuslautakunta inrättade tre samordningstjänster från 1.1.2027 samt tio specialklasslärartjänster och en speciallärartjänst från 1.8.2027. Två biträdande rektorstjänster och en specialskolrektorstjänst avskaffas från 24.12.2026."
+        "en": "The Education and Training Committee established new positions and abolished teaching positions from 1.1.2027. Changes to the basic education curriculum enter into force on 2.12.2026, and the Bahá'í curriculum is removed.",
+        "fi": "Kasvatus- ja opetuslautakunta perusti uusia virkoja ja lakkautti opetusvirkoja 1.1.2027 alkaen. Perusopetuksen opetussuunnitelman muutokset tulevat voimaan 2.12.2026, ja Bahá'í-uskonnon oppimäärä poistetaan.",
+        "sv": "Utbildningsnämnden inrättade nya tjänster och avskaffade undervisningstjänster från och med 1.1.2027. Ändringarna i grundskolans läroplan träder i kraft 2.12.2026, och läroplanen för bahá'í-tron tas bort."
       }
     },
     {
-      "meeting_id": "tampere/yhdyskuntalautakunnan-ymparisto-ja-rakennusjaosto/2026-11-10",
+      "meeting_id": "tampere/alueellinen-jatehuoltolautakunta/2026-12-08",
       "text": {
-        "en": "The Environment and Building Subcommittee of the Urban Environment Committee granted a building permit for Lemminkäisenkatu 14. The project includes a temporary general education school building and an economic building.",
-        "fi": "Yhdyskuntalautakunnan ympäristö- ja rakennusjaosto hyväksyi rakentamisluvan Lemminkäisenkatu 14:lle. Hankkeessa rakennetaan väliaikainen yleissivistävä oppilaitosrakennus ja talousrakennus.",
-        "sv": "Yhdyskuntalautakundens miljö- och byggnadsutskott godkände bygglov för Lemminkäisenkatu 14. I projektet byggs en tillfällig allmänbildande skolbyggnad och en ekonomibyggnad."
+        "en": "The Regional Waste Management Board approved new waste charges that enter into force on 1.1.2027. The previous waste charge is repealed.",
+        "fi": "Alueellinen jätehuoltolautakunta hyväksyi uudet jätetaksat, jotka tulevat voimaan 1.1.2027. Aiempi jätetaksa kumotaan.",
+        "sv": "Regionala avfallsnämnden godkände nya avfallstaxor som träder i kraft 1.1.2027. Den tidigare avfallstaxan upphävs."
       }
     },
     {
-      "meeting_id": "tampere/yhdyskuntalautakunta/2026-12-01",
+      "meeting_id": "tampere/tampereen-kaupunkiseudun-joukkoliikennelautakunta/2026-12-09",
       "text": {
-        "en": "The Urban Environment Committee approved three street plans in Tasanne: Tasanteenväylä, Tasanteenkatu and Aitolahdentie. Detailed plans 8809, 9123, 9113 and 8508 were put on public display.",
-        "fi": "Yhdyskuntalautakunta hyväksyi kolme katusuunnitelmaa Tasannessa: Tasanteenväylä, Tasanteenkatu ja Aitolahdentie. Asemakaavat 8809, 9123, 9113 ja 8508 asetettiin nähtäville.",
-        "sv": "Yhdyskuntalautakunta godkände tre gatuprojekt i Tasanne: Tasanteenväylä, Tasanteenkatu och Aitolahdentie. Detaljplanerna 8809, 9123, 9113 och 8508 lades fram för allmän granskning."
+        "en": "The Tampere Region Transport Committee approved phase 1 of the Nyssen 2028 network plan and decided that Pali transport continues until 30.6.2029.",
+        "fi": "Tampereen kaupunkiseudun joukkoliikennelautakunta hyväksyi Nyssen linjastosuunnitelman 2028 vaiheen 1 ja päätti Pali-palveluliikenteen jatkumisesta 30.6.2029 asti.",
+        "sv": "Tampere stadsregions kollektivtrafiknämnd godkände Nyssen linjeplan för 2028 etapp 1 och beslutade att Pali-trafiken fortsätter till 30.6.2029."
       }
     }
   ],
   "prompt": 5,
   "summary": {
-    "en": "The City Council approved the 2027 budget and the financial plan for 2027–2030. The municipal income tax rate is 7.60 percent. The new building code enters into force on 1 January 2027. The Urban Environment Committee put detailed plans on public display in Tull, Niemenranta, Amuri, Korkinmäki, Tammela, Vehmais, Veisu, Härmälä, Hervanta, Pohtola and Taraste. The Vähäsillanranta shoreline detailed plan is submitted to the City Council. Charged street parking costs from 1 January 2027: zone 1 EUR 3.70 per hour and zone 2 EUR 2.40 per hour. The speed limit on Tampereen valtatie is reduced from 50 kilometers per hour to 40 kilometers per hour between Hatanpään valtatie and Lempääläntie. The City Board proposes selling a plot to Pirkanmaan hyvinvointialue for EUR 3,000,000. The Education and Culture Committee established and abolished positions: ten special class teacher positions and one special education teacher position start on 1 August 2027; two assistant principal positions and one special school principal position are abolished on 24 December 2026.",
-    "fi": "Kaupunginvaltuusto hyväksyi vuoden 2027 talousarvion ja taloussuunnitelman 2027–2030. Tuloveroprosentti on 7,60. Uusi rakennusjärjestys tulee voimaan 1.1.2027. Yhdyskuntalautakunta asetti nähtäville asemakaavoja Tullissa, Niemenrannassa, Amurissa, Korkinmäellä, Tammelassa, Vehmaissa, Veisussa, Härmälässä, Hervannassa, Pohtolassa ja Tarasteella. Vähäsillan ranta-asemakaava esitetään valtuustolle. Maksullisen kadunvarsipysäköinnin hinnat nousevat 1.1.2027: vyöhyke 1 maksaa 3,70 euroa tunnilta ja vyöhyke 2 2,40 euroa tunnilta. Tampereen valtatiellä nopeusrajoitus laskee 50 kilometristä tunnissa 40 kilometriin tunnissa välillä Hatanpään valtatie–Lempääläntie. Kaupunginhallitus esittää tontin myymistä Pirkanmaan hyvinvointialueelle 3 000 000 eurolla. Kasvatus- ja opetuslautakunta perusti ja lakkautti virkoja: kymmenen erityisluokanopettajan ja yksi erityisopettajan virka alkaa 1.8.2027, kaksi apulaisrehtorin virkaa ja yksi erityiskoulun rehtorin virka lakkautetaan 24.12.2026.",
-    "sv": "Kaupunginvaltuusto godkände budgeten för 2027 och finansplanen för 2027–2030. Kommunal skattesats är 7,60 procent. Den nya byggnadsordningen träder i kraft 1.1.2027. Yhdyskuntalautakunta lade fram detaljplaner för allmän granskning i Tull, Niemenranta, Amuri, Korkinmäki, Tammela, Vehmais, Veisu, Härmälä, Hervanta, Pohtola och Taraste. Vähäsillans stranddetaljplan föredras för stadsfullmäktige. Avgiftsbelagd gatuparkering kostar från 1.1.2027: zon 1 3,70 euro i timmen och zon 2 2,40 euro i timmen. Hastighetsgränsen på Tampereen valtatie sänks från 50 kilometer i timmen till 40 kilometer i timmen mellan Hatanpään valtatie och Lempääläntie. Kaupunginhallitus föreslår att en tomt säljs till Pirkanmaan hyvinvointialue för 3 000 000 euro. Kasvatus- ja opetuslautakunta inrättade och avskaffade tjänster: tio specialklasslärartjänster och en speciallärartjänst börjar 1.8.2027, två biträdande rektorstjänster och en specialskolrektorstjänst avskaffas 24.12.2026."
+    "en": "Tampere City Council approved the 2027 budget and the financial plan for 2027–2030. The municipal tax rate is 7.60 percent. The new building code enters into force on 1.1.2027. The City Council approved the sale of plot 837-132-881-51 to the Pirkanmaa Wellbeing Region for EUR 3,000,000 and the Vähäsilta shore master plan no. 8807. The Urban Environment Committee put several detailed plans on public display and approved the street plan for the intersection of Mariankatu, Pyynikintie and Hallituskatu. The Education and Training Committee established new positions and abolished teaching positions from 1.1.2027. The Regional Waste Management Board approved new waste charges from 1.1.2027. The Tampere Region Transport Committee approved phase 1 of the Nyssen 2028 network plan and Pali transport until 30.6.2029. The Culture and Leisure Committee granted grants, including EUR 2,371,000 for well-being activities.",
+    "fi": "Tampereen kaupunginvaltuusto hyväksyi vuoden 2027 talousarvion ja taloussuunnitelman 2027–2030. Tuloveroprosentti on 7,60. Uusi rakennusjärjestys tulee voimaan 1.1.2027. Valtuusto hyväksyi tontin 837-132-881-51 myynnin Pirkanmaan hyvinvointialueelle 3 000 000 eurolla sekä Vähäsillan ranta-asemakaavan nro 8807. Yhdyskuntalautakunta asetti useita asemakaavoja nähtäville ja hyväksyi Mariankadun, Pyynikintien ja Hallituskadun liittymäalueen katusuunnitelman. Kasvatus- ja opetuslautakunta perusti uusia virkoja ja lakkautti joitakin opetusvirkoja 1.1.2027 alkaen. Jätehuoltolautakunta hyväksyi uudet jätetaksat voimaan 1.1.2027. Joukkoliikennelautakunta hyväksyi Nyssen linjastosuunnitelman 2028 ja Pali-palvelun jatkumisen 30.6.2029 asti. Kulttuuri- ja vapaa-aikalautakunta myönsi avustuksia, muun muassa 2 371 000 euroa hyvinvointia edistävään toimintaan.",
+    "sv": "Tammerfors stadsfullmäktige godkände budgeten för 2027 och finansplanen för 2027–2030. Kommunalskattesatsen är 7,60 procent. Den nya byggnadsordningen träder i kraft 1.1.2027. Fullmäktige godkände försäljningen av tomten 837-132-881-51 till Välfärdsområdet i Birkaland för 3 000 000 euro samt strandgeneralplanen nr 8807 för Vähäsilta. Miljö- och byggnadsnämnden lade flera detaljplaner till granskning och godkände gatuplanen för korsningen av Mariankatu, Pyynikintie och Hallituskatu. Utbildningsnämnden inrättade nya tjänster och avskaffade några undervisningstjänster från och med 1.1.2027. Regionala avfallsnämnden godkände nya avfallstaxor som träder i kraft 1.1.2027. Stadsregionens kollektivtrafiknämnd godkände Nyssen linjeplan för 2028 och att Pali-trafiken fortsätter till 30.6.2029. Kultur- och fritidsnämnden beviljade bidrag, bland annat 2 371 000 euro till verksamhet som främjar välbefinnande."
   }
 }
