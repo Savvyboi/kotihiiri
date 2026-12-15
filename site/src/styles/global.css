@@ -683,6 +683,22 @@ input.table-filter { display: block; width: min(100%, 24rem); font: inherit; pad
 .digest-points h3 { margin: 0; font-size: 1.08rem; line-height: 1.25; }
 .digest-points p { margin: 0; line-height: 1.5; max-width: 40rem; }
 .digest-points .dp-src { margin-top: auto; padding-top: .15rem; align-self: flex-start; }
+/* A headlined point is a <details>: open and not foldable on wide screens, a tap-to-open row on
+   phones (closed there by CityDigest's inline script). */
+.digest-points details.dp { border: 0; margin: 0; padding: 0; display: contents; }
+.digest-points details.dp > summary { list-style: none; display: block; padding: 0; margin: 0; border: 0; pointer-events: none; cursor: default; font-weight: inherit; }
+.digest-points details.dp > summary::-webkit-details-marker { display: none; }
+.digest-points details.dp > summary::after { content: none; }
+.dp-body { display: flex; flex-direction: column; gap: .3rem; flex: 1; }
+@media (max-width: 40rem) {
+  .digest-points li { padding: 0; }
+  .digest-points details.dp { display: block; }
+  .digest-points details.dp > summary { pointer-events: auto; cursor: pointer; display: flex; align-items: baseline; gap: .6rem; padding: .7rem 0; min-height: 24px; }
+  .digest-points details.dp > summary::after { content: "+"; margin-left: auto; font-family: var(--font-head); font-weight: 700; font-size: 1.15rem; line-height: 1; color: var(--c-link); }
+  .digest-points details.dp[open] > summary::after { content: "−"; }
+  .digest-points details.dp[open] > summary { border: 0; margin: 0; }
+  .digest-points details.dp[open] { padding: 0 0 .8rem; }
+}
 
 /* City meetings tab: a section head with its count, a filter bar, one table per year. */
 .section-head { display: flex; align-items: baseline; gap: .7rem; border-bottom: 2px solid var(--c-rule); margin: 2.2rem 0 .8rem; padding-bottom: .3rem; }

@@ -17,6 +17,7 @@ const live = new Set(d ? meetingFiles(city).map((f) => f.meeting.id) : []);
 const href = (id: string) => { const [c, b] = id.split('/'); return path(`/${c}/${b}/${meetingSegment(id)}/`); };
 const body = (id: string) => bodyName(id.split('/').slice(0, 2).join('/'));
 const day = (id: string) => date(meetingSegment(id).slice(0, 10));
+const FOLD = "(function(){var s=document.currentScript.parentElement;if(matchMedia('(max-width: 40rem)').matches)s.querySelectorAll('details.dp').forEach(function(d){d.open=false})})()";
 ---
 {d && dl && paras.length > 0 && (
   <section class="ai-brief city-digest" aria-labelledby="digest-h">
@@ -27,15 +28,25 @@ const day = (id: string) => date(meetingSegment(id).slice(0, 10));
       <ul class="digest-points" lang={dl.lang}>
         {dl.points.map((p) => (
           <li>
-            {p.title && <h3>{p.title}</h3>}
-            <p>{p.text}</p>
-            {p.meeting_id && (live.has(p.meeting_id)
-              ? <a class="dp-src small" href={href(p.meeting_id)}>{body(p.meeting_id)} · {day(p.meeting_id)}<span aria-hidden="true"> →</span></a>
-              : <span class="dp-src small muted">{body(p.meeting_id)} · {day(p.meeting_id)}</span>)}
+            {p.title ? (
+              <details class="dp" open>
+                <summary><h3>{p.title}</h3></summary>
+                <div class="dp-body"><p>{p.text}</p>
+                  {p.meeting_id && (live.has(p.meeting_id)
+                  ? <a class="dp-src small" href={href(p.meeting_id)}>{body(p.meeting_id)} · {day(p.meeting_id)}<span aria-hidden="true"> →</span></a>
+                  : <span class="dp-src small muted">{body(p.meeting_id)} · {day(p.meeting_id)}</span>)}</div>
+              </details>
+            ) : <><p>{p.text}</p>
+                {p.meeting_id && (live.has(p.meeting_id)
+                  ? <a class="dp-src small" href={href(p.meeting_id)}>{body(p.meeting_id)} · {day(p.meeting_id)}<span aria-hidden="true"> →</span></a>
+                  : <span class="dp-src small muted">{body(p.meeting_id)} · {day(p.meeting_id)}</span>)}</>}
           </li>
         ))}
       </ul>
     )}
+    {/* Phones: headlines only, each opens on a tap. Runs before first paint; without it (or on a
+        wide screen) every point stays open, and wide screens cannot fold them (global.css). */}
+    {dl.points.some((p) => p.title) && <script is:inline set:html={FOLD} />}
     <p class="ai-note small muted">{t('digest.disclaimer', { model: modelName(d.model), n: d.meetings.length })}</p>
   </section>
 )}
