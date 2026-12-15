@@ -243,7 +243,11 @@ def _digest_answer(n_meetings=2):
             "en": "The council decided on the administrative rules and the budget.",
         },
         "points": [
-            {"text": {"fi": "Hallintosääntö muuttuu.", "en": "Rules change."}, "meeting": 2},
+            {
+                "title": {"fi": "Hallintosääntö muuttuu.", "en": "New rules"},
+                "text": {"fi": "Hallintosääntö muuttuu.", "en": "Rules change."},
+                "meeting": 2,
+            },
             {"text": {"fi": "Ilman lähdettä."}},
             {"text": {"fi": "Väärä numero."}, "meeting": 99},
             {"text": {"fi": ""}},
@@ -252,7 +256,7 @@ def _digest_answer(n_meetings=2):
     }
 
 
-def test_city_digest_from_meeting_briefs(tmp_path):
+def test_city_digest_from_meeting_briefs(tmp_path, monkeypatch):
     _meeting(tmp_path, [_item(3, "Talousarvio 2027")], date="2026-11-04")
     _meeting(tmp_path, [_item(3, "Hallintosäännön muuttaminen")], date="2026-11-18")
     _meeting(tmp_path, [_item(3, "Vanha asia")], date="2026-09-01")  # outside the 30-day window
@@ -266,12 +270,14 @@ def test_city_digest_from_meeting_briefs(tmp_path):
     assert d["period_start"] == "2026-10-19" and d["period_end"] == "2026-11-18"
     assert d["summary"]["sv"].startswith("Fullmäktige")
     assert d["points"][0] == {
+        "title": {"fi": "Hallintosääntö muuttuu", "en": "New rules"},  # headline, no full stop
         "text": {"fi": "Hallintosääntö muuttuu.", "en": "Rules change."},
         "meeting_id": "helsinki/kaupunginvaltuusto/2026-11-18",
     }
     # a point without the source language is dropped
     assert d["points"][1:] == [{"text": {"fi": "Ilman lähdettä."}}, {"text": {"fi": "Väärä numero."}}]
     assert "Valtuusto hyväksyi hallintosäännön muutoksen." in prompt  # Finnish summaries read
+    assert '"title"' in prompt and "enintään 60 sanaa" in prompt  # headlined points, short intro
     assert d["meetings"] == [
         "helsinki/kaupunginvaltuusto/2026-11-04",
         "helsinki/kaupunginvaltuusto/2026-11-18",
@@ -284,6 +290,12 @@ def test_city_digest_from_meeting_briefs(tmp_path):
     _meeting(tmp_path, [_item(3, "Uusi asia")], date="2026-11-25")
     api = FakeAPI([ANSWER, _digest_answer()])
     assert b.run(["helsinki"], _client(api), data_dir=tmp_path).digests == 1
+
+    # A new digest prompt redoes the digest without new minutes; the meeting briefs stay.
+    monkeypatch.setattr(b, "DIGEST_VERSION", b.DIGEST_VERSION + 1)
+    api = FakeAPI([_digest_answer()])
+    report = b.run(["helsinki"], _client(api), data_dir=tmp_path)
+    assert report.digests == 1 and report.written == 0 and report.requests == 1
 
 
 def test_digest_needs_two_meetings_and_keeps_budget_for_it(tmp_path):

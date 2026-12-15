@@ -93,7 +93,7 @@ export function modelName(model: string): string {
 }
 
 /** data/{city}/briefs/digest.json: recent decisions across the city's bodies (PLAN.md §20). */
-export interface DigestPoint { text: Texts<string>; meeting_id?: string }
+export interface DigestPoint { title?: Texts<string>; text: Texts<string>; meeting_id?: string }
 export interface CityDigest {
   model: string; lang: string; period_start: string; period_end: string;
   summary: Texts<string>; points: DigestPoint[]; meetings: string[]; input_sha256: string;
@@ -109,7 +109,48 @@ export function digestIn(d: CityDigest, locale: string) {
   const summary = byLang(d.summary, d.lang);
   const lang = pickLang(Object.keys(summary).filter((l) => summary[l]), locale, d.lang) ?? d.lang;
   const points = d.points
-    .map((p) => { const t = byLang(p.text, d.lang); return { text: t[lang] ?? t[d.lang], meeting_id: p.meeting_id }; })
+    .map((p) => {
+      const t = byLang(p.text, d.lang);
+      const h = p.title ? byLang(p.title, d.lang) : {};
+      // A title and a text from different languages would not read as one point.
+      const l = t[lang] ? lang : d.lang;
+      return { title: h[l], text: t[l], meeting_id: p.meeting_id };
+    })
     .filter((p) => p.text);
   return { lang, summary: summary[lang] ?? '', points };
+}
+
+// Words in a paragraph before it is split for reading, and about how long each part runs.
+const LONG_PARA = 70;
+const PARA_WORDS = 45;
+// Abbreviations a sentence does not end at ("esim. Helsingin", "ns. Kruunuvuori", "approx. 40").
+const ABBREV = /(?:^|\s)(?:esim|ns|mm|ym|jne|nro|n|ks|milj|mrd|t|v|s|bl\.a|t\.ex|ca|approx|e\.g|i\.e|no|nr)\.$/i;
+
+/** An AI text as paragraphs short enough to read. The model's own breaks are kept; a paragraph
+ * over LONG_PARA words (briefs written before PROMPT_VERSION 6 are one block) is cut between
+ * sentences into parts of about PARA_WORDS words, at most three sentences each. */
+export function readableParas(text: string): string[] {
+  const out: string[] = [];
+  for (const para of text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)) {
+    if (para.split(/\s+/).length <= LONG_PARA) { out.push(para); continue; }
+    const sentences: string[] = [];
+    for (const piece of para.split(/(?<=[.!?])\s+(?=["“”(]?[A-ZÅÄÖ0-9])/)) {
+      const prev = sentences[sentences.length - 1];
+      if (prev !== undefined && ABBREV.test(prev)) sentences[sentences.length - 1] = `${prev} ${piece}`;
+      else sentences.push(piece);
+    }
+    let cur: string[] = [];
+    let n = 0;
+    for (const s of sentences) {
+      cur.push(s);
+      n += s.split(/\s+/).length;
+      if (n >= PARA_WORDS || cur.length >= 3) { out.push(cur.join(' ')); cur = []; n = 0; }
+    }
+    if (cur.length) {
+      // A one-sentence tail reads better joined to the paragraph before it.
+      if (cur.length === 1 && n < 15 && out.length) out[out.length - 1] += ` ${cur[0]}`;
+      else out.push(cur.join(' '));
+    }
+  }
+  return out;
 }

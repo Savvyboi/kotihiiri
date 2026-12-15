@@ -671,8 +671,18 @@ input.table-filter { display: block; width: min(100%, 24rem); font: inherit; pad
 .list > li { content-visibility: auto; contain-intrinsic-size: auto 3rem; overflow-clip-margin: 4px; }
 .vote-card { content-visibility: auto; contain-intrinsic-size: auto 16rem; overflow-clip-margin: 12px; }
 .agenda-tools[hidden] { display: none; }
-.city-digest { margin-top: 1.5rem; }
+.city-digest { margin-top: 1.5rem; padding: 1.1rem 1.3rem 1rem; }
+.city-digest .ai-head { margin-bottom: .6rem; }
+.city-digest .ai-head h2 { margin: 0; font-size: 1.25rem; }
 .city-digest .ai-head .muted { margin-left: auto; }
+.digest-intro { max-width: 44rem; }
+.digest-intro .ai-text { margin: 0 0 .6rem; }
+/* One block per decision, two columns where they fit; 1 px rules between, no boxes (DESIGN.md §5). */
+.digest-points { list-style: none; margin: .9rem 0 .6rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); column-gap: 2rem; }
+.digest-points li { border-top: 1px solid var(--c-border); padding: .75rem 0 .85rem; display: flex; flex-direction: column; gap: .3rem; }
+.digest-points h3 { margin: 0; font-size: 1.08rem; line-height: 1.25; }
+.digest-points p { margin: 0; line-height: 1.5; max-width: 40rem; }
+.digest-points .dp-src { margin-top: auto; padding-top: .15rem; align-self: flex-start; }
 
 /* City meetings tab: a section head with its count, a filter bar, one table per year. */
 .section-head { display: flex; align-items: baseline; gap: .7rem; border-bottom: 2px solid var(--c-rule); margin: 2.2rem 0 .8rem; padding-bottom: .3rem; }

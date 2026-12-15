@@ -1,29 +1,38 @@
 ---
 // The city page's AI brief of recent decisions (PLAN.md §20): what the city's bodies decided in the
 // last weeks, each point linking to the meeting it came from. Renders nothing without a digest.
+// A short intro, then one block per decision: a headline (digests from DIGEST_VERSION 2 on), one
+// or two sentences, and the body and date it came from on a line of their own.
 import { useI18n, type Locale } from '../i18n';
 import { bodyName, meetingFiles, meetingSegment } from '../lib/data';
-import { cityDigest, digestIn, modelName } from '../lib/briefs';
+import { cityDigest, digestIn, modelName, readableParas } from '../lib/briefs';
 interface Props { city: string; locale: Locale }
 const { city, locale } = Astro.props;
 const { t, path, date } = useI18n(locale);
 const d = cityDigest(city);
 const dl = d ? digestIn(d, locale) : undefined;
-const paras = dl ? dl.summary.split(/\n\n+/).filter(Boolean) : [];
+const paras = dl ? readableParas(dl.summary) : [];
 // Link only meetings the site still has (a meeting removed at the source loses its page).
 const live = new Set(d ? meetingFiles(city).map((f) => f.meeting.id) : []);
 const href = (id: string) => { const [c, b] = id.split('/'); return path(`/${c}/${b}/${meetingSegment(id)}/`); };
-const source = (id: string) => `${bodyName(id.split('/').slice(0, 2).join('/'))} ${date(meetingSegment(id).slice(0, 10))}`;
+const body = (id: string) => bodyName(id.split('/').slice(0, 2).join('/'));
+const day = (id: string) => date(meetingSegment(id).slice(0, 10));
 ---
 {d && dl && paras.length > 0 && (
   <section class="ai-brief city-digest" aria-labelledby="digest-h">
-    <p class="ai-head"><span class="ai-tag">{t('brief.tag')}</span> <b id="digest-h">{t('digest.title')}</b>
-      <span class="small muted">{date(d.period_start)}–{date(d.period_end)}</span></p>
-    {paras.map((para) => <p class="ai-text" lang={dl.lang}>{para}</p>)}
+    <div class="ai-head"><span class="ai-tag">{t('brief.tag')}</span> <h2 id="digest-h">{t('digest.title')}</h2>
+      <span class="small muted">{date(d.period_start)}–{date(d.period_end)}</span></div>
+    <div class="digest-intro" lang={dl.lang}>{paras.map((para) => <p class="ai-text">{para}</p>)}</div>
     {dl.points.length > 0 && (
-      <ul class="ai-points" lang={dl.lang}>
+      <ul class="digest-points" lang={dl.lang}>
         {dl.points.map((p) => (
-          <li>{p.text}{p.meeting_id && live.has(p.meeting_id) && <>{' — '}<a class="small" href={href(p.meeting_id)}>{source(p.meeting_id)} →</a></>}</li>
+          <li>
+            {p.title && <h3>{p.title}</h3>}
+            <p>{p.text}</p>
+            {p.meeting_id && (live.has(p.meeting_id)
+              ? <a class="dp-src small" href={href(p.meeting_id)}>{body(p.meeting_id)} · {day(p.meeting_id)}<span aria-hidden="true"> →</span></a>
+              : <span class="dp-src small muted">{body(p.meeting_id)} · {day(p.meeting_id)}</span>)}
+          </li>
         ))}
       </ul>
     )}
