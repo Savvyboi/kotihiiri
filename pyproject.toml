@@ -21,6 +21,8 @@ dependencies = [
   "orjson>=3.10",
   "ijson>=3.3",
   "pyarrow>=16",
+  "cryptography>=42",  # kunta.tlschain
+  "certifi",
 ]
 
 [project.optional-dependencies]

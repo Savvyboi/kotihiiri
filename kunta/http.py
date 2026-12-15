@@ -185,12 +185,12 @@ class PoliteClient:
         self._refused: set[str] = set()
         self.rate = rate_limiter or RateLimiter(sleep=sleep)
         self._sleep = sleep
-        self._client = httpx.Client(
-            headers={"User-Agent": user_agent},
-            transport=transport,
-            follow_redirects=True,
-            timeout=httpx.Timeout(30.0),
-        )
+        self._transport = transport
+        self._client = self._make_client()
+        # Intermediates fetched for hosts that send an incomplete chain (kunta.tlschain), and the
+        # hosts already tried, so each host costs at most one attempt per run.
+        self._extra_intermediates: list = []
+        self._chain_tried: set[str] = set()
         self._robots: dict[str, RobotsRules] = {}
         # Per host: how robots.txt answered (`ok`, `no_robots`, `forbidden`, `unreachable`), for the
         # robots audit (M10).
@@ -199,6 +199,54 @@ class PoliteClient:
         if validators_path and validators_path.exists():
             self.validators = jsonio.read(validators_path)
         self.stats = Stats()
+
+    def _make_client(self, verify: object = True) -> httpx.Client:
+        return httpx.Client(
+            headers={"User-Agent": self.user_agent},
+            transport=self._transport,
+            verify=verify,
+            follow_redirects=True,
+            timeout=httpx.Timeout(30.0),
+        )
+
+    def _send(self, method: str, url: str, **kwargs: object) -> httpx.Response:
+        """One request. If the host's TLS chain lacks its intermediate certificate, fetch it once
+        through the certificate's AIA link (kunta.tlschain), trust it and send the request again."""
+        try:
+            return self._client.request(method, url, **kwargs)
+        except httpx.ConnectError as exc:
+            from . import tlschain
+
+            parts = urlsplit(url)
+            host = parts.hostname or ""
+            if parts.scheme != "https" or host in self._chain_tried or not tlschain.is_missing_issuer(exc):
+                raise
+            self._chain_tried.add(host)
+            try:
+                leaf = tlschain.server_certificate(host, parts.port or 443)
+                found = tlschain.complete_chain(leaf, self._fetch_issuer, tlschain.load_roots())
+            except Exception as chain_exc:  # noqa: BLE001 - keep the original TLS error
+                log.warning("%s: could not complete its certificate chain: %s", host, chain_exc)
+                raise exc from None
+            if not found:
+                log.warning("%s: certificate chain is incomplete and its AIA links did not complete it", host)
+                raise
+            log.warning(
+                "%s sends an incomplete certificate chain; completed it with %s",
+                host,
+                ", ".join(c.subject.rfc4514_string() for c in found),
+            )
+            self._extra_intermediates.extend(found)
+            self._client.close()
+            self._client = self._make_client(tlschain.verify_context(self._extra_intermediates))
+            return self._client.request(method, url, **kwargs)
+
+    def _fetch_issuer(self, url: str) -> bytes:
+        """An issuer certificate from a CA's AIA URL (a CA's public file, not a municipal page)."""
+        resp = self._client.get(url)
+        self.stats.requests += 1
+        resp.raise_for_status()
+        return resp.content
 
     # -- robots ---------------------------------------------------------------
 
@@ -209,7 +257,7 @@ class PoliteClient:
             try:
                 with self.rate.lock(host):
                     self.rate.wait(host)
-                    resp = self._client.get(robots_url)
+                    resp = self._send("GET", robots_url)
                 self.stats.requests += 1
                 if resp.status_code in (401, 403):
                     rp.disallow_all = True
@@ -314,7 +362,7 @@ class PoliteClient:
             with self.rate.lock(host):
                 self.rate.wait(host)
                 try:
-                    resp = self._client.request(method, url, headers=headers, json=body)
+                    resp = self._send(method, url, headers=headers, json=body)
                 except httpx.HTTPError as exc:
                     resp = None
                     last_error = f"{type(exc).__name__}: {exc}"
