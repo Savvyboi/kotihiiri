@@ -6,13 +6,13 @@
 // all are rendered and public/shared-i18n.js shows the one for ?lang=; the rest stay hidden and out
 // of the search index.
 import { type Locale } from '../i18n';
-import { modelName, pickLang, type Variant } from '../lib/briefs';
+import { modelName, pickLang, readableParas, type Variant } from '../lib/briefs';
 import T from './T.astro';
 interface Props { variants: Variant[]; model: string; locale: Locale; compact?: boolean }
 const { variants, model, locale, compact = false } = Astro.props;
 const shown = pickLang(variants.map((v) => v.lang), locale, variants[0]?.lang ?? 'fi');
 const multi = variants.length > 1;
-const vs = variants.map((v) => ({ ...v, paras: v.text.split(/\n\n+/), hidden: v.lang !== shown }));
+const vs = variants.map((v) => ({ ...v, paras: readableParas(v.text), hidden: v.lang !== shown }));
 ---
 {vs.length > 0 && (compact ? (
   <p class="ai-brief compact" data-pagefind-ignore data-ai-group={multi ? '' : undefined}>

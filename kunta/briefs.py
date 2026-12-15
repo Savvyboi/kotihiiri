@@ -58,7 +58,9 @@ MODELS_URL = "https://openrouter.ai/api/v1/models"
 DEFAULT_MODELS = ("nvidia/nemotron-3.5-super-vl:free",)
 # 3: fi/sv/en in one answer, stricter rules on names and who decided (2026-11-27)
 # 4: formalities left out, no "what it means" claims of the model's own, official place names (same day)
-PROMPT_VERSION = 5
+# 6: readability: lead with the main decision, short paragraphs and sentences, no "kokoontui"
+#    openers or noted-for-information filler; digest points get a headline (Savvas, 2026-12-15)
+PROMPT_VERSION = 6
 # The prompt is not part of input_sha256 from v5 on: briefs written with an earlier prompt are kept
 # and only new or changed meetings get the new one (Savvas, 2026-11-30).
 INPUT_VERSION = 4
@@ -200,7 +202,9 @@ sano sitä. Ei lauseita kuten "Asukkaille tämä tarkoittaa…".
 - Jätä kokouksen muodollisuudet pois: avaus, laillisuus ja päätösvaltaisuus, pöytäkirjantarkastajat, \
 työjärjestys.
 - Kun luettelet asioita, tarkista että lukumäärä täsmää luetteloon.
-- Selkokieli: lyhyet lauseet, ei virkakieltä, ei lyhenteitä selittämättä.
+- Selkokieli: lyhyet lauseet, ei virkakieltä, ei lyhenteitä selittämättä. Yksi asia virkettä \
+kohden, enintään noin 20 sanaa virkkeessä. Kirjoita aktiivissa ("Valtuusto hyväksyi…"), älä \
+passiivissa, kun tekijä tiedetään.
 - Älä mainitse henkilöiden nimiä, paitsi ehdotuksen tekijä äänestyksen kuvauksessa ja \
 henkilövalinnassa valittu henkilö.
 - Äänestyksen kuvaus on yksi tavallinen virke: mistä äänestettiin, mitä Jaa ja Ei tarkoittivat ja \
@@ -226,8 +230,8 @@ pitkä kuin suomenkielinen, enintään 200 sanaa.
 Vastaa pelkkänä JSON-objektina ilman muuta tekstiä."""
 
 SCHEMA = """{
-  "summary": {"fi": "70–200 sanaa, 1–3 kappaletta: mitä päätettiin, miksi ja mitä se tarkoittaa \
-kuntalaiselle", "sv": "...", "en": "..."},
+  "summary": {"fi": "70–200 sanaa, 2–4 lyhyttä kappaletta, kappaleiden välissä tyhjä rivi (\\n\\n): \
+ensin tärkein päätös, sitten muut aiheittain", "sv": "...", "en": "..."},
   "highlights": {"fi": ["enintään 4 lyhyttä nostoa tärkeimmistä päätöksistä"], "sv": ["..."], "en": ["..."]},
   "items": [
     {"ordinal": 3,
@@ -236,6 +240,16 @@ kuntalaiselle", "sv": "...", "en": "..."},
                 "brief": {"fi": "1 virke: mistä äänestettiin ja tulos", "sv": "...", "en": "..."}}]}
   ]
 }"""
+
+# How a meeting summary reads (PROMPT_VERSION 6): the first version was one dense paragraph that
+# opened with "X kokoontui" and listed every item, noted-for-information ones included.
+SUMMARY_STYLE = (
+    'Tiivistelmän rakenne: aloita tärkeimmästä päätöksestä, älä lauseella "X kokoontui". Jaa teksti '
+    "2–4 lyhyeen kappaleeseen aiheittain (esimerkiksi kaavoitus, talous, palvelut), 2–3 virkettä "
+    "kappaleessa, ja erota kappaleet tyhjällä rivillä (\\n\\n). Jätä pois asiat, jotka vain "
+    "merkittiin tiedoksi tai joita ei otettu käsiteltäväksi, ellei kokouksessa ollut muuta. "
+    "Nostot ovat lyhyitä (enintään 12 sanaa), eivätkä ne toista tiivistelmän virkkeitä sanasta sanaan."
+)
 
 _STAGE = {"minutes": "pöytäkirja", "decisions": "päätöstiedote", "agenda": "esityslista"}
 
@@ -257,7 +271,7 @@ def messages(
     stage = _STAGE.get(meeting.get("stage", ""), "pöytäkirja")
     ask = (
         "Kirjoita kokoukselle tiivistelmä (vähintään 70 ja enintään 200 sanaa) ja nostot sekä "
-        "jokaiselle alla olevalle asialle oma tiivistelmä."
+        f"jokaiselle alla olevalle asialle oma tiivistelmä. {SUMMARY_STYLE}"
         if with_summary
         else "Kirjoita jokaiselle alla olevalle asialle oma tiivistelmä. "
         "Jätä summary pois ja highlights pois."
@@ -288,7 +302,7 @@ def summary_messages(
     user = (
         f"{city_name} – {body_name}, kokous {meeting['date']}. Alla on kokouksen asiat tiivistelminä. "
         "Kirjoita kokoukselle tiivistelmä (vähintään 70 ja enintään 200 sanaa) ja enintään 4 nostoa, "
-        "kolmella kielellä. Säilytä nimet ja se, kuka päätti ja kuka vain esitti.\n\n"
+        f"kolmella kielellä. Säilytä nimet ja se, kuka päätti ja kuka vain esitti. {SUMMARY_STYLE}\n\n"
         'Vastausmuoto:\n{"summary": {"fi": "...", "sv": "...", "en": "..."}, '
         '"highlights": {"fi": ["..."], "sv": ["..."], "en": ["..."]}}\n\n' + listing
     )
@@ -714,8 +728,12 @@ def prune(city: str, data_dir: Path = DATA_DIR) -> int:
 DIGEST_DAYS = 30
 DIGEST_MEETINGS = 25
 DIGEST_POINTS = 6
-DIGEST_SUMMARY_CHARS = 1_800
+DIGEST_SUMMARY_CHARS = 700  # 2–3 sentences of themes; the points carry the details
 DIGEST_POINT_CHARS = 260
+DIGEST_TITLE_CHARS = 70
+# Part of the digest's input hash, so a new digest prompt rewrites the six digests at once (one
+# request each) instead of waiting for new minutes. 2: intro + headlined points (2026-12-15).
+DIGEST_VERSION = 2
 _KIND_ORDER = {"council": 0, "board": 1, "committee": 2, "section": 3, "enterprise_board": 4}
 
 
@@ -769,7 +787,7 @@ def _source(value: Any, lang: str) -> Any:
 
 
 def digest_sha(rows: list[dict[str, Any]]) -> str:
-    h = hashlib.sha256(f"digest-v{INPUT_VERSION}".encode())
+    h = hashlib.sha256(f"digest-v{INPUT_VERSION}.{DIGEST_VERSION}".encode())
     for r in rows:
         h.update(f"\x00{r['meeting_id']}\x00{r['summary']}\x00{'|'.join(r['highlights'])}".encode())
     return h.hexdigest()
@@ -782,14 +800,22 @@ def digest_messages(city_name: str, rows: list[dict[str, Any]], start: str, end:
     )
     user = (
         f"{city_name}: kunnan toimielinten kokoukset {start}–{end} tiivistelminä. "
-        "Kirjoita kuntalaiselle katsaus siitä, mitä kunnassa on viime viikkoina päätetty ja mikä muuttuu: "
-        "summary vähintään 70 ja enintään 200 sanaa ja enintään 6 nostoa tärkeimmistä päätöksistä ja "
-        "muutoksista (rahasummat, palvelut, rakentaminen, organisaatio). Merkitse jokaiseen nostoon sen "
-        "kokouksen numero, josta se on. Jätä rutiiniasiat pois. Säilytä tiivistelmien nimet ja se, mikä "
-        "toimielin päätti ja mikä vain esitti asiaa toiselle toimielimelle. Kirjoita kaikki tekstit "
-        f"kolmella kielellä (fi, sv, en).{_source_note(lang)}\n\n"
+        "Kirjoita kuntalaiselle katsaus siitä, mitä kunnassa on viime viikkoina päätetty ja mikä muuttuu.\n"
+        "- summary: johdanto, 2–3 lyhyttä virkettä ja enintään 60 sanaa. Kerro, mistä aiheista viime "
+        "viikkoina päätettiin (esimerkiksi talousarvio, kaavoitus, koulut). Älä luettele yksittäisiä "
+        "päätöksiä, lukuja tai kaavanumeroita: ne tulevat nostoihin.\n"
+        "- points: enintään 6 nostoa tärkeimmistä päätöksistä ja muutoksista (rahasummat, palvelut, "
+        "rakentaminen, organisaatio), tärkein ensin. Yksi päätös nostoa kohden. Jokaisella nostolla on "
+        'otsikko (title): 2–6 sanaa, joista näkee heti mistä on kyse, esimerkiksi "Talousarvio 2027 '
+        'hyväksyttiin" tai "36 uutta virkaa sote-toimialalle", ilman pistettä lopussa. Teksti (text) on '
+        "1–2 lyhyttä virkettä, enintään 35 sanaa: kuka päätti, mitä ja tärkein luku tai päivämäärä. Älä "
+        "toista otsikkoa tekstissä sellaisenaan. Merkitse nostoon sen kokouksen numero, josta se on.\n"
+        "Jätä rutiiniasiat pois. Säilytä tiivistelmien nimet ja se, mikä toimielin päätti ja mikä vain "
+        "esitti asiaa toiselle toimielimelle. Kirjoita kaikki tekstit kolmella kielellä (fi, sv, en)."
+        f"{_source_note(lang)}\n\n"
         'Vastausmuoto:\n{"summary": {"fi": "...", "sv": "...", "en": "..."}, '
-        '"points": [{"text": {"fi": "...", "sv": "...", "en": "..."}, "meeting": 3}]}\n\n' + listing
+        '"points": [{"title": {"fi": "...", "sv": "...", "en": "..."}, '
+        '"text": {"fi": "...", "sv": "...", "en": "..."}, "meeting": 3}]}\n\n' + listing
     )
     return [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}]
 
@@ -806,6 +832,9 @@ def brief_digest(client: OpenRouter, city_name: str, rows, start: str, end: str,
         if lang not in text:
             continue
         point: dict[str, Any] = {"text": text}
+        title = {k: v.rstrip(".") for k, v in texts(p.get("title"), DIGEST_TITLE_CHARS, lang).items()}
+        if lang in title:
+            point["title"] = title
         if n and 1 <= n <= len(rows):
             point["meeting_id"] = rows[n - 1]["meeting_id"]
         points.append(point)
