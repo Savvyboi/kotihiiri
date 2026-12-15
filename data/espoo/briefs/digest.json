@@ -1,10 +1,7 @@
 {
-  "input_sha256": "0c52e26719f4072a7b38fda2f78854e1a125c97e5f914ebde5c1d4b0d65c408f",
+  "input_sha256": "950fd080f246cefa9f472f50c486c8862a0a2d82c1771d77557385c388e090ca",
   "lang": "fi",
   "meetings": [
-    "espoo/tarkastuslautakunta/2026-11-04",
-    "espoo/kaupunginhallituksen-tyollisyys-ja-kotoutumisjaosto/2026-11-09",
-    "espoo/kaupunginhallitus/2026-11-09",
     "espoo/kasvun-ja-oppimisen-lautakunta/2026-11-11",
     "espoo/kaupunkisuunnittelulautakunta/2026-11-11",
     "espoo/kaupunginhallituksen-konserni-ja-tilajaosto/2026-11-16",
@@ -18,65 +15,18 @@
     "espoo/liikunta-ja-hyvinvointilautakunta/2026-11-26",
     "espoo/namnden-svenska-rum/2026-11-26",
     "espoo/kaupunginhallituksen-konserni-ja-tilajaosto/2026-11-30",
-    "espoo/valtuusto/2026-12-03"
+    "espoo/valtuusto/2026-12-03",
+    "espoo/kaupunginhallituksen-elinkeino-ja-kilpailukykyjaosto/2026-12-07",
+    "espoo/kaupunginhallitus/2026-12-07",
+    "espoo/kaupunkisuunnittelulautakunta/2026-12-09",
+    "espoo/ymparisto-ja-rakennuslautakunta/2026-12-10"
   ],
   "model": "nvidia/nemotron-3.5-super-vl:free",
-  "period_end": "2026-12-03",
-  "period_start": "2026-11-03",
-  "points": [
-    {
-      "meeting_id": "espoo/kaupunginhallitus/2026-11-09",
-      "text": {
-        "en": "The City Board approved the proposal to appoint Mervi Heinaro as director of vitality from 1 January 2027 without public recruitment. The monthly salary is EUR 11,735.93.",
-        "fi": "Kaupunginhallitus hyväksyi esityksen Mervi Heinaron nimittämisestä elinvoiman toimialajohtajaksi 1.1.2027 alkaen ilman julkista hakumenettelyä. Kuukausipalkka on 11 735,93 euroa.",
-        "sv": "Stadsstyrelsen godkände förslaget att utse Mervi Heinaro till direktör för livskraften från och med 1 januari 2027 utan offentlig ansökan. Månadslönen är 11 735,93 euro."
-      }
-    },
-    {
-      "meeting_id": "espoo/kaupunginhallitus/2026-11-09",
-      "text": {
-        "en": "The City Board proposed to the City Council the project plan for Keras new lower secondary school, daycare centre and youth facilities. The target price is 43 million euros.",
-        "fi": "Kaupunginhallitus esitti valtuustolle Keran uuden yläkoulun, päiväkodin ja nuorisotilojen hankesuunnitelmaa. Tavoitehinta on 43 miljoonaa euroa.",
-        "sv": "Stadsstyrelsen föreslog för stadsfullmäktige Keras nya högstadieskola, daghem och ungdomsutrymmen. Målpriset är 43 miljoner euro."
-      }
-    },
-    {
-      "meeting_id": "espoo/kasvun-ja-oppimisen-lautakunta/2026-11-11",
-      "text": {
-        "en": "The Education and Growth Committee decided that sports upper secondary activities will start at Kirkkojärven koulu on 1 August 2027. The language programme for Finnish-language basic education will enter into force on 1 August 2027.",
-        "fi": "Kasvun ja oppimisen lautakunta päätti, että Urhea-urheiluyläkoulutoiminta alkaa Kirkkojärven koulussa 1.8.2027. Suomenkielisen perusopetuksen kieliohjelma tulee voimaan 1.8.2027. Lahnuksen koulu lakkautetaan 31.7.2027.",
-        "sv": "Nämnden för tillväxt och lärande beslutade att idrottsöverklassverksamhet börjar vid Kirkkojärven koulu den 1 augusti 2027. Språkprogrammet för finskspråkig grundutbildning träder i kraft den 1 augusti 2027. Lahnuksen koulu läggs ned den 31 juli 2027."
-      }
-    },
-    {
-      "meeting_id": "espoo/kaupunginhallitus/2026-11-23",
-      "text": {
-        "en": "The City Board proposed to the City Council the 2027 budget and the updated Carbon Neutral Espoo roadmap. The target is a 90 per cent emission reduction by 2040. The fixed service point of Kalajärven Espoo-info will be closed on 31 December 2026.",
-        "fi": "Kaupunginhallitus esitti valtuustolle vuoden 2027 talousarviota ja päivitettyä Hiilineutraali Espoo -tiekarttaa. Tiekartan tavoite on 90 prosentin päästövähennys vuoteen 2040 mennessä. Kalajärven Espoo-infon kiinteä asiointipiste lakkautetaan 31.12.2026.",
-        "sv": "Stadsstyrelsen föreslog för stadsfullmäktige budgeten för 2027 och den uppdaterade koldioxidneutrala Esbo-planen. Målet är 90 procents utsläppsminskning till 2040. Kalajärven Espoo-infos fasta servicepunkt läggs ned den 31 december 2026."
-      }
-    },
-    {
-      "meeting_id": "espoo/kaupunkisuunnittelulautakunta/2026-11-25",
-      "text": {
-        "en": "The Urban Planning Committee revised planning and permit fees from 1 January 2027 after a vote. The fee for class 1 detailed plans remains EUR 3,000 and the fee for deviation permit decisions EUR 1,500.",
-        "fi": "Kaupunkisuunnittelulautakunta tarkisti kaavoitus- ja lupamaksut 1.1.2027 alkaen äänestyksen jälkeen. Asemakaavojen 1 luokan maksu pysyy 3 000 eurossa ja poikkeamislupapäätöksen maksu 1 500 eurossa.",
-        "sv": "Stadsplaneringsnämnden justerade planerings- och tillståndsavgifterna från och med 1 januari 2027 efter en omröstning. Avgiften för detaljplaner av klass 1 förblir 3 000 euro och avgiften för avvikelsetillståndsbeslut 1 500 euro."
-      }
-    },
-    {
-      "meeting_id": "espoo/valtuusto/2026-12-03",
-      "text": {
-        "en": "The City Council approved the 2027 budget and the 2028–2029 financial plan. The city manager was authorised to take out a loan of up to EUR 15 million instead of fund returns.",
-        "fi": "Valtuusto hyväksyi vuoden 2027 talousarvion ja taloussuunnitelman 2028–2029. Kaupunginjohtaja sai oikeuden ottaa jopa 15 miljoonan euron lainan rahastojen sijaan.",
-        "sv": "Stadsfullmäktige godkände budgeten för 2027 och finansplanen för 2028–2029. Stadsdirektören fick rätt att ta upp till 15 miljoner euro i lån i stället för fondavkastning."
-      }
-    }
-  ],
+  "period_end": "2026-12-10",
+  "period_start": "2026-11-10",
+  "points": [],
   "prompt": 5,
   "summary": {
-    "en": "Espoo City Board proposed the 2027 budget and the 2028–2029 financial plan to the City Council. The City Council approved them on 3 December 2026. The city manager may take out a loan of up to 15 million euros. Mervi Heinaro was appointed director of vitality from 1 January 2027 without public recruitment. The salary is EUR 11,735.93 per month. Sports upper secondary activities will start at Kirkkojärven koulu on 1 August 2027. The language programme for Finnish-language basic education will enter into force on 1 August 2027. Lahnuksen koulu will be closed on 31 July 2027. The fixed service point of Kalajärven Espoo-info will be closed on 31 December 2026. Planning and permit fees will be revised from 1 January 2027. The target price for Keras new school, daycare centre and youth facilities is 43 million euros.",
-    "fi": "Espoon kaupunginhallitus esitti valtuustolle vuoden 2027 talousarviota ja taloussuunnitelmaa 2028–2029. Valtuusto hyväksyi ne 3.12.2026. Kaupunginjohtaja saa ottaa jopa 15 miljoonan euron lainan. Mervi Heinaro nimitettiin elinvoiman toimialajohtajaksi 1.1.2027 alkaen ilman julkista hakua. Palkka on 11 735,93 euroa kuukaudessa. Kirkkojärven koulussa alkaa urheiluyläkoulutoiminta 1.8.2027. Suomenkielisen perusopetuksen kieliohjelma tulee voimaan 1.8.2027. Lahnuksen koulu lakkautetaan 31.7.2027. Kalajärven Espoo-infon kiinteä asiointipiste lakkautetaan 31.12.2026. Kaavoitus- ja lupamaksut tarkistetaan 1.1.2027. Keran uuden koulun, päiväkodin ja nuorisotilojen hankesuunnitelman tavoitehinta on 43 miljoonaa euroa.",
-    "sv": "Esbo stadsstyrelse föreslog för stadsfullmäktige budgeten för 2027 och finansplanen för 2028–2029. Stadsfullmäktige godkände dem den 3 december 2026. Stadsdirektören får ta upp till 15 miljoner euro i lån. Mervi Heinaro utsågs till direktör för livskraften från och med 1 januari 2027 utan offentlig ansökan. Lönen är 11 735,93 euro i månaden. Vid Kirkkojärven koulu börjar idrottsöverklassverksamhet den 1 augusti 2027. Språkprogrammet för finskspråkig grundutbildning träder i kraft den 1 augusti 2027. Lahnuksen koulu läggs ned den 31 juli 2027. Kalajärven Espoo-infos fasta servicepunkt läggs ned den 31 december 2026. Planerings- och tillståndsavgifterna justeras från och med 1 januari 2027. Målet för Keras nya skola, daghem och ungdomsutrymmen är 43 miljoner euro."
+    "fi": "Espoon kaupungin toimielimet tekivät marraskuun ja joulukuun aikana useita päätöksiä. Valtuusto hyväksyi vuoden 2027 talousarvion ja taloussuunnitelman vuosille 2028–2029 (kokous 14). Kaupunginhallitus päätti lakkauttaa Kalajärven Espoo-infon kiinteän asiointipisteen 31.12.2026; asiakkaita palvellaan Liikkuvalla palvelulla (kokous 8). Elinkeino- ja kilpailukykyjaosto käynnisti kaupunkiuudistusohjelmat Matinkylässä ja Espoon keskuksessa pilottialueina vuosille 2026–2029 (kokous 15). Ympäristö- ja rakennuslautakunta esitti kaupunginhallitukselle kuuden uuden luonnonsuojelualueen perustamista Espoon maille; suojeluala on noin 85,3 hehtaaria (kokous 18). Valtuusto nimitti Mervi Heinaron elinvoiman toimialajohtajaksi 1.1.2027 alkaen; palkka on 11 735,93 euroa kuukaudessa (kokous 4). Kaupunginhallitus hyväksyi Espoon yleiskaava 2060 -ehdotuksen nähtäville asetettavaksi alueella 800100; asukastilaisuudet pidetään 14., 19. ja 27.1.2027 (kokous 16)."
   }
 }

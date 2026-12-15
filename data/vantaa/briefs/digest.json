@@ -1,5 +1,5 @@
 {
-  "input_sha256": "72c07fcc49b47582cc7f71a0c82ff821279b2b0d2a7e4c599522008cc469015d",
+  "input_sha256": "3908d237a9e4c496104780e8d94480857f8bcba1ac19b1883865488c10d85b4f",
   "lang": "fi",
   "meetings": [
     "vantaa/kaupunginhallitus/2026-11-02",
@@ -10,65 +10,66 @@
     "vantaa/kaupunkitilalautakunta/2026-11-11",
     "vantaa/kaupunginhallitus/2026-11-16",
     "vantaa/kaupunginvaltuusto/2026-11-16",
-    "vantaa/svensksprakiga-sektionen-inom-namnden-for-fostran-och-larande/2026-11-24"
+    "vantaa/svensksprakiga-sektionen-inom-namnden-for-fostran-och-larande/2026-11-24",
+    "vantaa/kaupunginhallitus/2026-12-01"
   ],
   "model": "nvidia/nemotron-3.5-super-vl:free",
-  "period_end": "2026-11-24",
-  "period_start": "2026-10-25",
+  "period_end": "2026-12-01",
+  "period_start": "2026-11-01",
   "points": [
     {
       "meeting_id": "vantaa/kaupunginvaltuusto/2026-11-16",
       "text": {
-        "en": "The City Council approved the income tax rate of 6.4 percent and the property tax rates for 2027.",
-        "fi": "Valtuusto hyväksyi tuloveroprosentiksi 6,4 ja kiinteistöveroprosentit vuodelle 2027.",
-        "sv": "Stadsfullmäktige godkände kommunalskattesatsen 6,4 procent och fastighetsskattesatserna för 2027."
+        "en": "The City Council approved the income tax rate of 6.4 per cent for 2027. The City Board had proposed it in meeting 1.",
+        "fi": "Kaupunginvaltuusto hyväksyi tuloveroprosentiksi 6,4 vuodelle 2027. Kaupunginhallitus oli esittänyt sen kokouksessa 1.",
+        "sv": "Stadsfullmäktige godkände kommunalskattesatsen 6,4 procent för 2027. Stadsstyrelsen hade föreslagit den i möte 1."
+      }
+    },
+    {
+      "meeting_id": "vantaa/kaupunginhallitus/2026-12-01",
+      "text": {
+        "en": "The City Board approved the 2027 budget and the financial plan 2027–2030; they proceed to the City Council. The Board also proposed budget amendments for 2026 to the Council, including a EUR 20,000,000 increase in Vantaa tram costs.",
+        "fi": "Kaupunginhallitus hyväksyi talousarvion 2027 ja taloussuunnitelman 2027–2030; ne etenevät kaupunginvaltuustoon. Se esitti valtuustolle myös vuoden 2026 määrärahamuutoksia, mukaan lukien Vantaan ratikan menojen korotuksen 20 000 000 eurolla.",
+        "sv": "Stadsstyrelsen godkände budgeten för 2027 och finansplanen 2027–2030; de går vidare till stadsfullmäktige. Styrelsen föreslog också fullmäktige budgetändringar för 2026, inklusive en höjning av Vantaa spårvägens kostnader med 20 000 000 euro."
       }
     },
     {
       "meeting_id": "vantaa/kasvatuksen-ja-oppimisen-lautakunta/2026-11-10",
       "text": {
-        "en": "The Education and Learning Committee decided that families moving from a private service-voucher daycare to municipal early childhood education will receive free July from January 2027.",
-        "fi": "Kasvatuksen ja oppimisen lautakunta päätti, että yksityisestä palvelusetelipäiväkodista kunnalliseen varhaiskasvatukseen siirtyvät perheet saavat maksuttoman heinäkuun tammikuussa 2027 alkaen.",
-        "sv": "Nämnden för fostran och lärande beslöt att familjer som flyttar från en privat dagvård med servicevoucher till kommunal småbarnspedagogik får kostnadsfri juli från och med januari 2027."
+        "en": "The Education and Learning Committee decided that school registration is abolished from 1.1.2027. Families moving from a private service voucher daycare to municipal early childhood education get free July from January 2027.",
+        "fi": "Kasvatuksen ja oppimisen lautakunta päätti, että kouluun ilmoittautumisesta luovutaan 1.1.2027 alkaen. Yksityisestä palvelusetelipäiväkodista kunnalliseen varhaiskasvatukseen siirtyvät perheet saavat maksuttoman heinäkuun tammikuussa 2027 alkaen.",
+        "sv": "Fostrings- och utbildningsnämnden beslutade att skolregistreringen avskaffas från 1.1.2027. Familjer som byter från ett privat daghem med servicevoucher till kommunal småbarnspedagogik får avgiftsfri juli från januari 2027."
       }
     },
     {
-      "meeting_id": "vantaa/kasvatuksen-ja-oppimisen-lautakunta/2026-11-10",
+      "meeting_id": "vantaa/kaupunginhallitus/2026-11-02",
       "text": {
-        "en": "School registration is abolished from 1 January 2027.",
-        "fi": "Kouluun ilmoittautumisesta luovutaan 1.1.2027 alkaen.",
-        "sv": "Skolregistreringen avskaffas från och med 1.1.2027."
-      }
-    },
-    {
-      "meeting_id": "vantaa/kaupunkiymparistolautakunta/2026-11-10",
-      "text": {
-        "en": "The Urban Environment Committee approved zoning plan 251500 (25 Myllymäki / Vehkalan länsipuoli 2) and put plan proposals 002616 and 002659 on public display for 30 days.",
-        "fi": "Kaupunkiympäristölautakunta hyväksyi asemakaavan 251500 (25 Myllymäki / Vehkalan länsipuoli 2) ja asetti kaavaehdotukset 002616 ja 002659 nähtäville 30 päiväksi.",
-        "sv": "Stadsmiljönämnden godkände detaljplanen 251500 (25 Myllymäki / Vehkalan länsipuoli 2) och lade planförslagen 002616 och 002659 till allmän granskning i 30 dagar."
+        "en": "Myyrmäen ydinkeskustan suunnitelma and Myyrmäen innovaatiokaava (MYBA) were put on public display for 30 days.",
+        "fi": "Myyrmäen ydinkeskustan suunnitelma ja Myyrmäen innovaatiokaava (MYBA) asetettiin nähtäville 30 päiväksi.",
+        "sv": "Myyrmäen ydinkeskustan suunnitelma och Myyrmäen innovaatiokaava (MYBA) lades fram för granskning i 30 dagar."
       }
     },
     {
       "meeting_id": "vantaa/kaupunginvaltuusto/2026-11-16",
       "text": {
-        "en": "The City Council approved zoning change 002565 and parcel division change in area 52 Veromies / Technobulevardi 7, 9 and 11, and zoning change 002583 and parcel division in area 14 Varisto / Variston Sortti.",
-        "fi": "Valtuusto hyväksyi asemakaavamuutoksen 002565 ja tonttijaon muutoksen alueella 52 Veromies / Teknobulevardi 7, 9 ja 11 sekä asemakaavamuutoksen 002583 ja tonttijako alueella 14 Varisto / Variston Sortti.",
-        "sv": "Stadsfullmäktige godkände planändringen 002565 och ändringen av fastighetsindelningen i område 52 Veromies / Teknobulevardi 7, 9 och 11 samt planändringen 002583 och fastighetsindelning i område 14 Varisto / Variston Sortti."
+        "en": "The City Council approved zoning changes 002565 and 002583 in the areas Veromies and Varisto. The changes enable construction of workplace blocks, a street and a bridge in the area Veromies and the establishment of an HSY Sortti station in the area Varisto.",
+        "fi": "Valtuusto hyväksyi asemakaavamuutokset 002565 ja 002583 alueilla Veromies ja Varisto. Muutokset mahdollistavat työpaikkakortteleiden, kadun ja sillan rakentamisen alueella Veromies sekä HSY:n Sortti-aseman perustamisen alueella Varisto.",
+        "sv": "Fullmäktige godkände detaljplanändringarna 002565 och 002583 i områdena Veromies och Varisto. Ändringarna möjliggör byggande av arbetsplatskvarter, gata och bro i området Veromies samt etablering av HSY:s Sortti-station i området Varisto."
       }
     },
     {
-      "meeting_id": "vantaa/kaupunginhallitus/2026-11-16",
+      "meeting_id": "vantaa/kaupunginhallitus/2026-12-01",
       "text": {
-        "en": "The City Board approved the City of Vantaa's bilingualism plan 2026–2029 and returned the service and investment plan 2026–2035 to preparation.",
-        "fi": "Kaupunginhallitus hyväksyi Vantaan kaupungin kaksikielisyyssuunnitelman 2026–2029 ja palautti palvelu- ja investointisuunnitelman 2026–2035 valmisteluun.",
-        "sv": "Stadsstyrelsen godkände Vanda stads tvåspråkighetsplan 2026–2029 och återremitterade service- och investeringsplanen 2026–2035 till beredning."
+        "en": "The City Board approved the Vantaa Welfare Plan 2026–2030 and the environmental health care fee schedule; both proceed to the City Council. The new schedule enters into force on 1.1.2027.",
+        "fi": "Kaupunginhallitus hyväksyi Vantaan hyvinvointisuunnitelman 2026–2030 ja ympäristöterveydenhuollon maksutaksan; molemmat etenevät kaupunginvaltuustoon. Uusi taksa tulee voimaan 1.1.2027.",
+        "sv": "Stadsstyrelsen godkände Vantaas välfärdsplan 2026–2030 och avgiftstaxan för miljöhälsovården; båda går vidare till stadsfullmäktige. Den nya taxan träder i kraft 1.1.2027."
       }
     }
   ],
   "prompt": 5,
   "summary": {
-    "en": "The City Council approved the income tax rate of 6.4 percent for 2027. Property tax rates were also confirmed for 2027. The Education and Learning Committee decided that families moving from a private service-voucher daycare to municipal early childhood education will receive free July for the first time in transfers starting in January 2027. School registration is abolished from 1 January 2027. The Urban Environment Committee approved zoning plan 251500 in Myllymäki and put two plan proposals on public display for 30 days. The City Council approved zoning changes in Veromies at Technobulevardi and in Varisto at Variston Sortti, enabling new construction and HSY's Sortti station. The City Board approved the bilingualism plan 2026–2029 and returned the service and investment plan 2026–2035 to preparation.",
-    "fi": "Kaupunginvaltuusto hyväksyi tuloveroprosentiksi 6,4 ja kiinteistöveroprosentit vahvistettiin myös vuodelle 2027. Kasvatuksen ja oppimisen lautakunta päätti, että yksityisestä palvelusetelipäiväkodista kunnalliseen varhaiskasvatukseen siirtyvät perheet saavat maksuttoman heinäkuun ensimmäistä kertaa tammikuussa 2027 alkavissa siirroissa. Kouluun ilmoittautumisesta luovutaan 1.1.2027 alkaen. Kaupunkiympäristölautakunta hyväksyi asemakaavan 251500 Myllymäessä ja asetti kaksi kaavaehdotusta nähtäville. Valtuusto hyväksyi kaavamuutokset Veromiehen Teknobulevardilla ja Variston Sortissa, mikä mahdollistaa uutta rakentamista ja HSY:n Sortti-aseman. Kaupunginhallitus hyväksyi kaksikielisyyssuunnitelman 2026–2029 ja palautti palvelu- ja investointisuunnitelman 2026–2035 valmisteluun.",
-    "sv": "Stadsfullmäktige godkände kommunalskattesatsen 6,4 procent för 2027. Fastighetsskattesatserna fastställdes också för 2027. Nämnden för fostran och lärande beslöt att familjer som flyttar från en privat dagvård med servicevoucher till kommunal småbarnspedagogik får kostnadsfri juli för första gången i överföringar som börjar i januari 2027. Skolregistreringen avskaffas från och med 1.1.2027. Stadsmiljönämnden godkände detaljplanen 251500 i Myllymäki och lade två planförslag till allmän granskning i 30 dagar. Stadsfullmäktige godkände planändringar i Veromies vid Teknobulevardi och i Varisto vid Variston Sortti, vilket möjliggör nybyggnation och HSY:s Sortti-station. Stadsstyrelsen godkände tvåspråkighetsplanen 2026–2029 och återremitterade service- och investeringsplanen 2026–2035 till beredning."
+    "en": "The City Council set Vantaa's income tax rate at 6.4 per cent for 2027. The City Board proposed it in meeting 1. The City Board approved in meeting 10 the 2027 budget and the financial plan 2027–2030; they proceed to the City Council. The Board also proposed budget amendments for 2026, including a EUR 20,000,000 increase in Vantaa tram costs. The Education and Learning Committee decided in meeting 4 that school registration is abolished from 1.1.2027. Families moving from a private service voucher daycare to municipal early childhood education get free July from January 2027. Myyrmäen ydinkeskustan suunnitelma and Myyrmäen innovaatiokaava (MYBA) were put on public display for 30 days in meeting 1. The City Council approved in meeting 8 zoning changes 002565 and 002583 in the areas Veromies and Varisto. The City Board approved in meeting 10 the Vantaa Welfare Plan 2026–2030 and the environmental health care fee schedule; the new schedule enters into force on 1.1.2027.",
+    "fi": "Kaupunginvaltuusto vahvisti Vantaan tuloveroprosentiksi 6,4 vuodelle 2027. Kaupunginhallitus esitti sen kokouksessa 1. Kaupunginhallitus hyväksyi kokouksessa 10 talousarvion vuodelle 2027 ja taloussuunnitelman 2027–2030; ne etenevät valtuustoon. Hallitus esitti myös vuoden 2026 talousarvioon määrärahamuutoksia, joihin sisältyy Vantaan ratikan menojen korotus 20 000 000 eurolla. Kasvatuksen ja oppimisen lautakunta päätti kokouksessa 4, että kouluun ilmoittautumisesta luovutaan 1.1.2027 alkaen. Yksityisestä palvelusetelipäiväkodista kunnalliseen varhaiskasvatukseen siirtyvät perheet saavat maksuttoman heinäkuun tammikuussa 2027 alkaen. Myyrmäen ydinkeskustan suunnitelma ja Myyrmäen innovaatiokaava (MYBA) asetettiin nähtäville 30 päiväksi kokouksessa 1. Valtuusto hyväksyi kokouksessa 8 asemakaavamuutokset 002565 ja 002583 alueilla Veromies ja Varisto. Kaupunginhallitus hyväksyi kokouksessa 10 Vantaan hyvinvointisuunnitelman 2026–2030 ja ympäristöterveydenhuollon maksutaksan; uusi taksa tulee voimaan 1.1.2027.",
+    "sv": "Stadsfullmäktige fastställde Vantaas kommunalskattesats till 6,4 procent för 2027. Stadsstyrelsen föreslog den i möte 1. Stadsstyrelsen godkände i möte 10 budgeten för 2027 och finansplanen 2027–2030; de går vidare till fullmäktige. Styrelsen föreslog också budgetändringar för 2026, inklusive en höjning av Vantaa spårvägens kostnader med 20 000 000 euro. Fostrings- och utbildningsnämnden beslutade i möte 4 att skolregistreringen avskaffas från 1.1.2027. Familjer som byter från ett privat daghem med servicevoucher till kommunal småbarnspedagogik får avgiftsfri juli från januari 2027. Myyrmäen ydinkeskustan suunnitelma och Myyrmäen innovaatiokaava (MYBA) lades fram för granskning i 30 dagar i möte 1. Fullmäktige godkände i möte 8 detaljplanändringarna 002565 och 002583 i områdena Veromies och Varisto. Stadsstyrelsen godkände i möte 10 Vantaan hyvinvointisuunnitelma 2026–2030 och avgiftstaxan för miljöhälsovården; den nya taxan träder i kraft 1.1.2027."
   }
 }

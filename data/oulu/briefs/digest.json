@@ -1,10 +1,7 @@
 {
-  "input_sha256": "5cfdd8485e3818d656e75add37f1a2d70823130aa6e7234ae2c481665be15e63",
+  "input_sha256": "0d8d7a496c4447675bfb77f899f2420581ceb18f17637298019cf5d53c47d81b",
   "lang": "fi",
   "meetings": [
-    "oulu/kaupunginhallitus/2026-11-03",
-    "oulu/rakennuslautakunta/2026-11-04",
-    "oulu/yhdyskuntalautakunta/2026-11-04",
     "oulu/kaupunginvaltuusto/2026-11-09",
     "oulu/kaupunginhallitus/2026-11-10",
     "oulu/kaupunginhallitus/2026-11-16",
@@ -21,65 +18,66 @@
     "oulu/tarkastuslautakunta/2026-12-01",
     "oulu/yhdyskuntalautakunta/2026-12-01",
     "oulu/business-oulu-liikelaitoksen-tyollisyysjaosto/2026-12-02",
-    "oulu/rakennuslautakunta/2026-12-02"
+    "oulu/rakennuslautakunta/2026-12-02",
+    "oulu/kaupunginvaltuusto/2026-12-07"
   ],
   "model": "nvidia/nemotron-3.5-super-vl:free",
-  "period_end": "2026-12-02",
-  "period_start": "2026-11-02",
+  "period_end": "2026-12-07",
+  "period_start": "2026-11-07",
   "points": [
     {
       "meeting_id": "oulu/kaupunginvaltuusto/2026-11-09",
       "text": {
-        "en": "The City Council confirmed the 2027 income tax rate at 8.10 percent and approved budget changes: tax revenue is reduced by EUR 7.3 million and Oulun Vesi's investment appropriation is reduced by EUR 6,790,000 to EUR 18,000,000.",
-        "fi": "Kaupunginvaltuusto vahvisti vuoden 2027 tuloveroprosentiksi 8,10 ja hyväksyi talousarviomuutoksia: verotuloja vähennetään 7,3 milj. euroa ja Oulun Veden investointimäärärahaa pienennetään 6 790 000 eurolla (18 000 000 euroa).",
-        "sv": "Stadsfullmäktige fastställde år 2027 kommunalskattesats till 8,10 procent och godkände budgetändringar: skatteintäkterna minskas med 7,3 miljoner euro och Oulun Vesi investeringsanslag minskas med 6 790 000 euro (18 000 000 euro)."
+        "en": "The City Council set the 2027 municipal tax rate at 8.10 percent and confirmed property tax rates. It approved budget changes: tax revenue is reduced by EUR 7.3 million.",
+        "fi": "Valtuusto vahvisti vuoden 2027 tuloveroprosentiksi 8,10 ja kiinteistöveroprosentit. Hyväksyi talousarviomuutokset: verotuloja vähennetään 7,3 milj. euroa.",
+        "sv": "Stadsfullmäktige fastställde kommunalskatten för 2027 till 8,10 procent och fastighetsskattesatserna. Godkände budgetändringar: skatteintäkterna minskas med 7,3 milj. euroa."
       }
     },
     {
-      "meeting_id": "oulu/kaupunginhallitus/2026-11-30",
+      "meeting_id": "oulu/kaupunginvaltuusto/2026-12-07",
       "text": {
-        "en": "The City Board confirmed the target cost estimate for the Hintta wastewater treatment plant expansion at EUR 62,000,000 and proposed a new building code effective 1 January 2027.",
-        "fi": "Kaupunginhallitus vahvisti Hintan vedenpuhdistamon laajennuksen tavoitekustannusarvioksi 62 000 000 euroa ja esitti uutta rakennusjärjestystä voimaan 1.1.2027.",
-        "sv": "Stadsstyrelsen fastställde Hintans avloppsreningsverks utbyggnad till en målberäknad kostnad på 62 000 000 euro och föreslog en ny byggnadsordning som träder i kraft 1.1.2027."
+        "en": "The City Council approved the 2027 budget and the 2028–2029 financial plan. The city manager is authorised to borrow EUR 157.7 million in 2027. The Council approved the new building order, which enters into force on 1.1.2027.",
+        "fi": "Valtuusto hyväksyi talousarvion 2027 ja taloussuunnitelman 2028–2029. Kaupunginjohtaja valtuutetaan ottamaan 157,7 miljoonaa euroa lainaa vuonna 2027. Valtuusto hyväksyi uuden rakennusjärjestyksen, joka tulee voimaan 1.1.2027.",
+        "sv": "Stadsfullmäktige godkände budgeten för 2027 och finansplanen 2028–2029. Stadsdirektören får låna 157,7 miljoner euro under 2027. Stadsfullmäktige godkände den nya byggnadsordningen, som träder i kraft 1.1.2027."
       }
     },
     {
-      "meeting_id": "oulu/yhdyskuntalautakunta/2026-12-01",
+      "meeting_id": "oulu/kaupunginhallituksen-konsernijaosto/2026-11-17",
       "text": {
-        "en": "The Zoning Committee approved the Pyyryväinen green transition industrial area plan 564-2589 by a vote of 10–3.",
-        "fi": "Yhdyskuntalautakunta hyväksyi Pyyryväisen vihreän siirtymän teollisuusalueen kaavan 564-2589 äänin 10–3.",
-        "sv": "Stadsbyggnadsnämnden godkände planen för Pyyryväiens gröna omställnings industriområde 564-2589 med rösterna 10–3."
+        "en": "Konsernijaosto approved the repair programme for 2027–2029. The repair appropriation is EUR 15.5 million for 2027.",
+        "fi": "Konsernijaosto hyväksyi korjausrakentamisohjelman vuosille 2027–2029. Korjausmääräraha on esitetty 15,5 miljoonaa euroa vuoden 2027 talousarviossa.",
+        "sv": "Konsernijaosto godkände repareringsprogrammet för 2027–2029. Reparationsanslaget är 15,5 miljoner euro för 2027."
       }
     },
     {
       "meeting_id": "oulu/yhdyskuntalautakunta/2026-11-24",
       "text": {
-        "en": "The Zoning Committee decided to sell the Ritaportti commercial plot in Heruka to Biltema Real Estate Finland Oy for EUR 1,528,093.",
-        "fi": "Yhdyskuntalautakunta päätti myydä Herukan Ritaportin liiketontin Biltema Real Estate Finland Oy:lle hintaan 1 528 093 euroa.",
-        "sv": "Stadsbyggnadsnämnden beslutade sälja Ritaportis kommersiella tomt i Heruka till Biltema Real Estate Finland Oy för 1 528 093 euro."
+        "en": "Yhdyskuntalautakunta decided to sell the Ritaportin plot to Biltema Real Estate Finland Oy for EUR 1,528,093.",
+        "fi": "Yhdyskuntalautakunta päätti myydä Ritaportin liiketontin Biltema Real Estate Finland Oy:lle hintaan 1 528 093 euroa.",
+        "sv": "Yhdyskuntalautakunta beslutade sälja Ritaportin tomt till Biltema Real Estate Finland Oy för 1 528 093 euro."
       }
     },
     {
-      "meeting_id": "oulu/hyvinvointi-kulttuuri-ja-liikuntalautakunta/2026-11-18",
+      "meeting_id": "oulu/seudullinen-jatehuoltojaosto/2026-11-19",
       "text": {
-        "en": "The Welfare, Culture and Sports Board proposed reducing the operating margin by EUR 2.40 million for 2026 and decided to rent temporary premises for the Oulu Symphony from Finlandsfastigheter 2 Oy on Saaristonkatu (vote 9–3).",
-        "fi": "Hyvinvointi-, kulttuuri- ja liikuntalautakunta esitti toimintakatteen laskemista 2,40 miljoonalla eurolla vuodelle 2026 ja päätti vuokrata Oulun Sinfonialle väistötilat Saaristonkadulta Finlandsfastigheter 2 Oy:ltä (äänestys 9–3).",
-        "sv": "Välfärds-, kultur- och fritidsnämnden föreslog att driftkostnadsramen minskas med 2,40 miljoner euro för år 2026 och beslutade hyra tillfälliga lokaler för Uleåborgs symfoniorkester på Saaristonkatu från Finlandsfastigheter 2 Oy (röstning 9–3)."
+        "en": "Jätehuoltojaosto approved a fee of EUR 2/kg for PFAS extinguishers, minimum fee EUR 10 per extinguisher. The fee enters into force on 1.12.2026.",
+        "fi": "Seudullinen jätehuoltojaosto hyväksyi PFAS-sammuttimien vastaanottomaksun 2 €/kg, minimimaksu 10 €/sammutin. Maksu tulee voimaan 1.12.2026.",
+        "sv": "Jätehuoltojaosto godkände en avgift på 2 euro/kg för PFAS-släckare, minimiavgift 10 euro/släckare. Avgiften träder i kraft 1.12.2026."
       }
     },
     {
-      "meeting_id": "oulu/kaupunginhallitus/2026-11-03",
+      "meeting_id": "oulu/kaupunginhallitus/2026-11-30",
       "text": {
-        "en": "The City Board decided to apply for European Urban Initiative funding for the WELLINT project for 2027–2029 (estimated cost EUR 1,186,002, city share at most EUR 237,200).",
-        "fi": "Kaupunginhallitus päätti hakea European Urban Initiative -rahoitusta WELLINT-projektille vuosille 2027–2029 (kustannusarvio 1 186 002 euroa, kaupungin osuus enintään 237 200 euroa).",
-        "sv": "Stadsstyrelsen beslutade ansöka om finansiering från European Urban Initiative för WELLINT-projektet åren 2027–2029 (uppskattad kostnad 1 186 002 euro, stadens andel högst 237 200 euro)."
+        "en": "The City Board confirmed the estimated cost of expanding Hintan wastewater treatment plant at EUR 62,000,000.",
+        "fi": "Kaupunginhallitus vahvisti Hintan vedenpuhdistamon laajennuksen tavoitekustannusarvioksi 62 000 000 euroa.",
+        "sv": "Stadsstyrelsen fastställde Hintan vattenreningsverks utbyggnad till en uppskattad kostnad på 62 000 000 euro."
       }
     }
   ],
   "prompt": 5,
   "summary": {
-    "en": "The City Council confirmed the 2027 income tax rate at 8.10 percent and approved budget changes, reducing tax revenue by EUR 7.3 million and Oulun Vesi's investment appropriation by EUR 6,790,000. The City Board confirmed the target cost estimate for the Hintta wastewater treatment plant expansion at EUR 62,000,000 and proposed a new building code effective 1 January 2027. The Zoning Committee approved the Pyyryväinen green transition industrial area plan 564-2589 by a vote of 10–3 and decided to sell the Ritaportti commercial plot in Heruka to Biltema Real Estate Finland Oy for EUR 1,528,093. The Welfare, Culture and Sports Board proposed reducing the operating margin by EUR 2.40 million and decided to rent temporary premises for the Oulu Symphony on Saaristonkatu. The City Board decided to apply for funding for the WELLINT project, with an estimated cost of EUR 1,186,002.",
-    "fi": "Oulun kaupunginvaltuusto vahvisti vuoden 2027 tuloveroprosentiksi 8,10 ja hyväksyi talousarviomuutoksia, joissa verotuloja vähennetään 7,3 milj. euroa ja Oulun Veden investointimäärärahaa pienennetään 6 790 000 eurolla. Kaupunginhallitus vahvisti Hintan vedenpuhdistamon laajennuksen tavoitekustannusarvioksi 62 000 000 euroa ja esitti uutta rakennusjärjestystä voimaan 1.1.2027. Yhdyskuntalautakunta hyväksyi Pyyryväisen vihreän siirtymän teollisuusalueen kaavan 564-2589 äänin 10–3 ja päätti myydä Herukan Ritaportin liiketontin Biltema Real Estate Finland Oy:lle 1 528 093 eurolla. Hyvinvointi-, kulttuuri- ja liikuntalautakunta esitti toimintakatteen laskemista 2,40 miljoonalla eurolla ja päätti vuokrata Oulun Sinfonialle väistötilat Saaristonkadulta. Kaupunginhallitus päätti hakea rahoitusta WELLINT-projektille, jonka kustannusarvio on 1 186 002 euroa.",
-    "sv": "Uleåborgs stadsfullmäktige fastställde år 2027 kommunalskattesats till 8,10 procent och godkände budgetändringar, där skatteintäkterna minskas med 7,3 miljoner euro och Oulun Vesi investeringsanslag minskas med 6 790 000 euro. Stadsstyrelsen fastställde Hintans avloppsreningsverks utbyggnad till en målberäknad kostnad på 62 000 000 euro och föreslog en ny byggnadsordning som träder i kraft 1.1.2027. Stadsbyggnadsnämnden godkände planen för Pyyryväiens gröna omställnings industriområde 564-2589 med rösterna 10–3 och beslutade sälja Ritaportis kommersiella tomt i Heruka till Biltema Real Estate Finland Oy för 1 528 093 euro. Välfärds-, kultur- och fritidsnämnden föreslog att driftkostnadsramen minskas med 2,40 miljoner euro och beslutade hyra tillfälliga lokaler för Uleåborgs symfoniorkester på Saaristonkatu. Stadsstyrelsen beslutade söka finansiering för WELLINT-projektet, vars uppskattade kostnad är 1 186 002 euro."
+    "en": "The Oulu City Council set the 2027 municipal tax rate at 8.10 percent and confirmed property tax rates. The Council approved budget changes reducing tax revenue by EUR 7.3 million. Oulun Vesi municipal enterprise’s investment appropriation was reduced by EUR 6,790,000 and Rakennusomaisuuden taseyksikkö by EUR 17 million. On 7.12.2026 the Council approved the 2027 budget and the 2028–2029 financial plan. The city manager is authorised to borrow EUR 157.7 million in 2027. The new building order enters into force on 1.1.2027. Konsernijaosto approved a repair programme with a repair appropriation of EUR 15.5 million for 2027. Yhdyskuntalautakunta sold the Ritaportin plot to Biltema Real Estate Finland Oy for EUR 1,528,093. Jätehuoltojaosto introduced a fee of EUR 2/kg, minimum fee EUR 10 per extinguisher, from 1.12.2026. The estimated cost of expanding Hintan wastewater treatment plant is EUR 62,000,000.",
+    "fi": "Oulun kaupunginvaltuusto vahvisti vuoden 2027 tuloveroprosentiksi 8,10 ja kiinteistöveroprosentit. Valtuusto hyväksyi talousarviomuutokset, joilla verotuloja vähennetään 7,3 milj. euroa. Oulun Vesi -liikelaitoksen investointimäärärahaa vähennettiin 6 790 000 eurolla ja Rakennusomaisuuden taseyksikön 17 miljoonalla eurolla. Kaupunginvaltuusto hyväksyi 7.12.2026 talousarvion 2027 ja taloussuunnitelman 2028–2029. Kaupunginjohtaja valtuutetaan ottamaan 157,7 miljoonaa euroa lainaa vuonna 2027. Uusi rakennusjärjestys tulee voimaan 1.1.2027. Konsernijaosto hyväksyi korjausrakentamisohjelman, jonka korjausmääräraha on esitetty 15,5 miljoonaa euroa vuoden 2027 talousarviossa. Yhdyskuntalautakunta myi Ritaportin liiketontin Biltema Real Estate Finland Oy:lle 1 528 093 eurolla. Jätehuoltojaosto otti käyttöön PFAS-sammuttimien maksun 2 €/kg, minimimaksu 10 €/sammutin, 1.12.2026 alkaen. Hintan vedenpuhdistamon laajennuksen tavoitekustannusarvio on 62 000 000 euroa.",
+    "sv": "Oulu stadsfullmäktige fastställde kommunalskatten för 2027 till 8,10 procent och fastighetsskattesatserna. Fullmäktige godkände budgetändringar som minskar skatteintäkterna med 7,3 milj. euroa. Oulun Vesi -liikelaitos investeringsanslag minskades med 6 790 000 euro och Rakennusomaisuuden taseyksikön med 17 miljoner euro. Stadsfullmäktige godkände 7.12.2026 budgeten för 2027 och finansplanen 2028–2029. Stadsdirektören får låna 157,7 miljoner euro under 2027. Den nya byggnadsordningen träder i kraft 1.1.2027. Konsernijaosto godkände ett repareringsprogram där reparationsanslaget är 15,5 miljoner euro för 2027. Yhdyskuntalautakunta sålde Ritaportin tomt till Biltema Real Estate Finland Oy för 1 528 093 euro. Jätehuoltojaosto införde en avgift på 2 euro/kg, minimiavgift 10 euro/släckare, från 1.12.2026. Hintan vattenreningsverks utbyggnad har en uppskattad kostnad på 62 000 000 euro."
   }
 }
