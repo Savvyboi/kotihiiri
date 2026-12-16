@@ -228,6 +228,12 @@ def build_source(slug: str, entry: dict, muni: dict, bounds: tuple, pbf: Path, c
         layers[name] = geo.path_data(geo.generalize_lines(line_src.get(name, []), clip, tol, min_len), origin)
     boundary = c.boundary.simplify(15) if c.boundary is not None else None
     ferry_lines = geo.generalize_lines(c.ferry, muni_frame, 25, 300)
+    # Open water inside the detail box, for ambient boats when no ferry route crosses the view.
+    open_water = [
+        g.intersection(detail) for g in [*sea, *c.areas.get("water", [])] if g.intersects(detail)
+    ]
+    open_water = sorted((g for g in open_water if g.area >= 150_000), key=lambda g: -g.area)[:4]
+    water_spots = [[round(p.x), round(p.y)] for p in (g.representative_point() for g in open_water)]
 
     qids = sorted({cand["tags"]["wikidata"] for cand in c.candidates if cand["tags"].get("wikidata", "").startswith("Q")})
     sources = cfg["sources"]
@@ -265,6 +271,7 @@ def build_source(slug: str, entry: dict, muni: dict, bounds: tuple, pbf: Path, c
         "boundary": geo.path_data([boundary], origin) if boundary is not None else "",
         "layers": layers,
         "ferry_lines": [[[round(x), round(y)] for x, y, *_ in ln.coords] for ln in ferry_lines],
+        "water_spots": water_spots,
         "candidates": sorted(c.candidates, key=key),
         "dining": sorted(c.dining, key=key),
         "places": sorted(c.places, key=key),
@@ -282,7 +289,10 @@ def main(argv: list[str]) -> None:
     slugs = argv or list(cfg["municipalities"])
     hosts = {urlsplit(u).netloc for u in cfg["sources"].values()}
     CACHE.mkdir(parents=True, exist_ok=True)
-    with PoliteClient(load_project().user_agent + " overworld-maps", allowed_hosts=hosts) as client:
+    project = load_project()
+    with PoliteClient(
+        project.user_agent + " overworld-maps", allowed_hosts=hosts, robots_exceptions=project.robots_exceptions
+    ) as client:
         pbf = CACHE / "finland-latest.osm.pbf"
         if not pbf.exists():
             size = client.download(cfg["sources"]["osm_pbf"], pbf)

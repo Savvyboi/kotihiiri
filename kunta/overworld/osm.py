@@ -76,7 +76,7 @@ def is_candidate(tags) -> bool:
         return True
     if tourism in ("museum", "gallery", "zoo", "theme_park", "aquarium"):
         return True
-    if tourism == "attraction" and tags.get("wikidata"):
+    if tourism in ("attraction", "artwork") and tags.get("wikidata"):
         return True
     if historic in ("castle", "fort", "manor", "church", "monument", "city_gate", "ruins", "ship", "building"):
         return bool(tags.get("name"))
