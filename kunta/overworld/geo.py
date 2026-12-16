@@ -74,7 +74,10 @@ def sea_from_coastline(coast: list[LineString], frame: Polygon) -> list[Polygon]
     edge, is polygonized into faces; each face is land or sea by probes a metre to the left (land)
     and right (sea) of the coastline's segments, by majority. A frame with no coastline has no sea.
     """
-    clipped = [ln for c in coast for ln in lines(c.intersection(frame))]
+    # Clip to a slightly larger box so each coastline crosses the frame's edge instead of ending on
+    # it: an end that misses the edge by floating-point noise would leave land and sea as one face.
+    outer = frame.buffer(25, join_style="mitre")
+    clipped = [ln for c in coast for ln in lines(c.intersection(outer))]
     if not clipped:
         return []
     # directed: linemerge may otherwise reverse a line, and the direction says which side is land.
@@ -84,11 +87,11 @@ def sea_from_coastline(coast: list[LineString], frame: Polygon) -> list[Polygon]
     if not faces:
         return []
     tree = shapely.STRtree(faces)
-    votes = [0] * len(faces)
+    # Votes are weighted by segment length, so a long mainland shore outweighs many small islands.
+    votes = [0.0] * len(faces)
     for ln in merged:
         coords = list(ln.coords)
-        step = max(1, len(coords) // 12)
-        for i in range(0, len(coords) - 1, step):
+        for i in range(len(coords) - 1):
             (ax, ay), (bx, by) = coords[i][:2], coords[i + 1][:2]
             dx, dy = bx - ax, by - ay
             d = math.hypot(dx, dy)
@@ -99,7 +102,7 @@ def sea_from_coastline(coast: list[LineString], frame: Polygon) -> list[Polygon]
             for sign, vote in ((1, -1), (-1, 1)):  # left of the line is land (-1), right is sea (+1)
                 p = Point(mx + sign * nx * 0.75, my + sign * ny * 0.75)
                 for idx in tree.query(p, predicate="within"):
-                    votes[int(idx)] += vote
+                    votes[int(idx)] += vote * d
     return [f for f, v in zip(faces, votes, strict=True) if v > 0]
 
 

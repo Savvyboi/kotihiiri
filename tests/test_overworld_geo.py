@@ -88,3 +88,16 @@ def test_collect_reads_landmarks_layers_and_dining(tmp_path):
     assert [d["kind"] for d in c.dining] == ["cafe"]
     assert len(c.roads["major"]) == 1
     assert len(c.buildings) == 1
+
+
+def test_mainland_shore_outweighs_many_islands():
+    frame = box(0, 0, 1000, 1000)
+    # Mainland shore heading east along y=500 (land north), crossing the whole frame.
+    coast = [LineString([(-50, 500), (1050, 500)])]
+    # Thirty small counter-clockwise islands in the sea to the south.
+    for i in range(30):
+        x, y = 20 + (i % 10) * 95, 50 + (i // 10) * 120
+        coast.append(LineString([(x, y), (x + 30, y), (x + 30, y + 30), (x, y + 30), (x, y)]))
+    sea = geo.sea_from_coastline(coast, frame)
+    area = sum(p.area for p in sea)
+    assert area == pytest.approx(1000 * 500 - 30 * 900, rel=1e-3)

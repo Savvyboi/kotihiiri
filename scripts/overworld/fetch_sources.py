@@ -228,7 +228,10 @@ def build_source(
     code = entry["code"]
     w, s, e, n = bounds
     ext = CACHE / f"{slug}.osm.pbf"
-    pad = 0.02
+    # The map frame is a box in EPSG:3067 plus 1 km, which reaches past a lon/lat box at its corners
+    # (grid convergence). Pad generously: a coastline way cut off by the extract leaves a gap that
+    # merges land and sea into one face.
+    pad = 0.1
     run(
         [
             "osmium",
