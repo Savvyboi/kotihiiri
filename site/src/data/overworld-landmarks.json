@@ -1,6 +1,6 @@
 [
   { "city": "helsinki", "name": "^Helsingin tuomiokirkko$|^Tuomiokirkko$", "sprite": "landmark_helsinki_cathedral" },
-  { "city": "helsinki", "name": "Oodi", "sprite": "landmark_oodi" },
+  { "city": "helsinki", "name": "keskustakirjasto Oodi|^Oodi$", "sprite": "landmark_oodi" },
   { "city": "helsinki", "name": "Uspenskin katedraali", "sprite": "church_onion" },
   { "city": "helsinki", "name": "rautatieasema", "sprite": "station" },
   { "city": "helsinki", "name": "Suomenlinna", "sprite": "castle" },
@@ -8,7 +8,7 @@
   { "city": "espoo", "name": "Aalto-yliopiston päärakennus|Otaniemen päärakennus|Dipoli", "sprite": "landmark_otaniemi" },
   { "city": "espoo", "name": "Keskustorni|Tapiolan torni", "sprite": "landmark_tapiola_tower" },
   { "city": "tampere", "name": "Näsinneula", "sprite": "landmark_nasinneula" },
-  { "city": "tampere", "name": "Vapriikki|Finlayson|Tampella|Verkaranta", "sprite": "landmark_tampere_mills" },
+  { "city": "tampere", "name": "Vapriikki|^Finlayson$|^Tampella$|Finlaysonin tehdas|Verkaranta", "sprite": "landmark_tampere_mills" },
   { "city": "tampere", "name": "Tampereen tuomiokirkko", "sprite": "church_stone" },
   { "city": "vantaa", "name": "kaupungintalo", "sprite": "townhall_modern" },
   { "city": "vantaa", "name": "Heureka", "sprite": "landmark_heureka" },

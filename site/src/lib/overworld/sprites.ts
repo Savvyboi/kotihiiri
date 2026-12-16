@@ -142,7 +142,6 @@ function cathedral(): string {
   return shadow(s + 8, s + 8) +
     box(x, -7, 0, s, 14, 20, PAL.white, { noTop: true }) + box(-7, y, 0, 14, s, 20, PAL.white, { noTop: true }) +
     columns(-6, 6, s / 2, 0, 16, 5) + pediment(-7, 7, s / 2 + 0.3, 16, 6) +
-    columns(s / 2, s / 2, 0, 0, 0, 1, PAL.white) +
     hip(x, -7, 20, s, 14, 4, light(PAL.copper, 0.1), s - 6) + hip(-7, y, 20, 14, s, 4, light(PAL.copper, 0.1), 0) +
     turrets + cylinder(0, 0, 8, 22, 32, PAL.white) + windowsL(-6, -6, 22, 12, 6, 10, 1, 4, PAL.window, { tall: 0.6 }) +
     dome(0, 0, 9.2, 32, PAL.copper) + bird(0, 0, 54);

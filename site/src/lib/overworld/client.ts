@@ -52,6 +52,8 @@ export function initOverworld(section: HTMLElement): void {
     svg.setAttribute('aria-hidden', 'true'); // the list below the map is the accessible version
     section.querySelectorAll<HTMLButtonElement>('[data-ow-show]').forEach((b) => { b.hidden = false; });
 
+    const routes = new Map<SVGGElement, { pts: number[][]; len: number; t: number }>();
+
     // ---- view box, zoom and level of detail -------------------------------------------------
     let vb: Box = { ...core };
     const size = () => { const r = stage.getBoundingClientRect(); return { W: r.width || 1, H: r.height || 1 }; };
@@ -280,7 +282,6 @@ export function initOverworld(section: HTMLElement): void {
     reduce.addEventListener('change', () => { userPaused = reduce.matches; pauseBtn.setAttribute('aria-pressed', String(userPaused)); syncPause(); });
 
     // Boats on ferry routes: moved at ~8 frames a second for a hand-animated feel.
-    const routes = new Map<SVGGElement, { pts: number[][]; len: number; t: number }>();
     for (const b of boats) {
       const pts = (b.dataset.path ?? '').split(' ').filter(Boolean).map((p) => p.split(',').map(Number));
       if (pts.length < 2) continue;

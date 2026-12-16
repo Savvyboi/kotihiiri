@@ -37,6 +37,13 @@
   --rail: #9AA3AB; --label: #DCE3E8; --halo: #2A333C; --outside: rgba(28, 34, 40, .72); --tree: #4D6B57;
   --glow-base: .9;
 }
+.ow-svg.ow-winter.ow-night {
+  --land: #2E3742; --block: #46515E; --block-side: #262E37; --block-line: #56616E;
+  --water: #3A5566; --shore: #4F6F82; --shore-soft: #34505F;
+  --forest: #3C5048; --park: #46574D; --farm: #3E4650; --farm-line: #48515B; --beach: #4A5058;
+  --airport: #3F4751; --plaza: #444E59; --road: #6C7784; --road-case: #262E37; --major: #8A94A0; --major-case: #2A3139;
+  --tree: #5F7A6C;
+}
 @media (prefers-color-scheme: dark) {
   .ow-svg:not(.ow-day) {
     --land: #2A333C; --block: #3A444F; --block-side: #232B33; --block-line: #46515D;
@@ -73,8 +80,8 @@
 .ow-minor { fill: none; stroke: var(--road); stroke-width: 15; stroke-linecap: round; stroke-linejoin: round; }
 .ow-major-case { fill: none; stroke: var(--major-case); stroke-width: 30; stroke-linecap: round; stroke-linejoin: round; }
 .ow-major { fill: none; stroke: var(--major); stroke-width: 23; stroke-linecap: round; stroke-linejoin: round; }
-.ow-rail-case { fill: none; stroke: var(--rail); stroke-width: 7; }
-.ow-rail { fill: none; stroke: var(--land); stroke-width: 4; stroke-dasharray: 14 14; }
+.ow-rail-case { fill: none; stroke: var(--rail); stroke-width: 5; opacity: .55; }
+.ow-rail { fill: none; stroke: var(--land); stroke-width: 2.5; stroke-dasharray: 14 14; opacity: .8; }
 .ow-tram { fill: none; stroke: var(--rail); stroke-width: 2.5; opacity: .5; }
 .ow-ferry { fill: none; stroke: var(--shore); stroke-width: 5; stroke-dasharray: 22 18; }
 .ow-outside { fill: var(--outside); }

@@ -84,8 +84,8 @@ const extractDate = m?.generatedAt ? m.generatedAt.slice(0, 10) : '';
                     {e.civic.hits.length > 0 && (
                       <ul class="ow-hits">
                         {e.civic.hits.map((h) => h.item
-                          ? <li><a href={shared(itemUrl(h.item))}>{h.title}</a> <span class="muted">· {bodyName(h.meeting.body_id)}, {date(h.meeting.date)}</span></li>
-                          : <li><a href={path(meetingUrl(h.meeting))}>{bodyName(h.meeting.body_id)}</a> <span class="muted">· {date(h.meeting.date)}</span></li>)}
+                          ? <li><a href={shared(itemUrl(h.item))}>{h.title}</a>{" "}<span class="muted">· {bodyName(h.meeting.body_id)}, {date(h.meeting.date)}</span></li>
+                          : <li><a href={path(meetingUrl(h.meeting))}>{bodyName(h.meeting.body_id)}</a>{" "}<span class="muted">· {date(h.meeting.date)}</span></li>)}
                       </ul>
                     )}
                     {e.q && e.civic.match !== 'body' && <p class="small"><a href={path(`/haku/?q=${encodeURIComponent(e.q)}`)}>{t('ow.civic.search', { q: e.q })} →</a></p>}
@@ -111,16 +111,20 @@ const extractDate = m?.generatedAt ? m.generatedAt.slice(0, 10) : '';
   .ow-section { margin-top: 2.5rem; }
   .ow-lead { margin: .25rem 0 .75rem; max-width: 60ch; }
   .ow-bar { display: flex; flex-wrap: wrap; gap: .5rem 1rem; justify-content: space-between; align-items: center;
-    border-top: 1px solid var(--c-rule, #d8d2c8); border-bottom: 1px solid var(--c-rule, #d8d2c8); padding: .5rem 0; margin-bottom: .5rem; }
+    border-top: 1px solid var(--c-border); border-bottom: 1px solid var(--c-border); padding: .5rem 0; margin-bottom: .5rem; }
   .ow-chips, .ow-tools { display: flex; flex-wrap: wrap; gap: .375rem; }
   .ow-bar button, .ow-zoom button, .ow-show { font: inherit; font-size: .875rem; min-height: 2rem; padding: .25rem .7rem; cursor: pointer;
-    background: var(--c-paper, #fff); color: inherit; border: 1px solid var(--c-rule-strong, #8a8278); border-radius: 999px; display: inline-flex; align-items: center; gap: .35rem; }
-  .ow-bar button[aria-pressed="true"] { background: var(--c-ink, #1c0b09); color: var(--c-paper, #fff); border-color: var(--c-ink, #1c0b09); }
-  .ow-bar button:focus-visible, .ow-zoom button:focus-visible, .ow-show:focus-visible, .ow-stage:focus-visible { outline: 3px solid var(--c-focus, #2a6fdb); outline-offset: 2px; }
+    background: var(--c-bg); color: inherit; border: 1px solid var(--c-muted); border-radius: 999px; display: inline-flex; align-items: center; gap: .35rem; }
+  .ow-bar button[aria-pressed="true"] { background: var(--c-text); color: var(--c-bg); border-color: var(--c-text); }
+  .ow-bar button:focus-visible, .ow-zoom button:focus-visible, .ow-show:focus-visible, .ow-stage:focus-visible { outline: 3px solid var(--c-link); outline-offset: 2px; }
+  @media (max-width: 40rem) {
+    .ow-chips, .ow-tools { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: .15rem; scrollbar-width: thin; }
+    .ow-bar button { white-space: nowrap; flex: none; }
+  }
   .ow-chip-dot { width: .6rem; height: .6rem; border-radius: 50%; border: 1px solid currentColor; }
   .ow-dot-civic { background: #D9A441; } .ow-dot-library { background: #C9A273; } .ow-dot-pool { background: #4A6FA5; }
   .ow-dot-heritage { background: #5B9A8B; } .ow-dot-dining { background: #C86D51; }
-  .ow-stage { position: relative; aspect-ratio: 16 / 10; background: #F5F1E6; overflow: hidden; border: 1px solid var(--c-rule, #d8d2c8);
+  .ow-stage { position: relative; aspect-ratio: 16 / 10; background: #F5F1E6; overflow: hidden; border: 1px solid var(--c-border);
     touch-action: pan-y; cursor: grab; }
   .ow-stage.dragging { cursor: grabbing; }
   .ow-stage.ow-live { touch-action: none; }
@@ -130,13 +134,13 @@ const extractDate = m?.generatedAt ? m.generatedAt.slice(0, 10) : '';
   .ow-zoom button { width: 2.25rem; height: 2.25rem; justify-content: center; padding: 0; font-size: 1.15rem; font-weight: 700; box-shadow: 0 1px 0 rgba(0,0,0,.15); }
   .ow-hint { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); margin: 0; background: rgba(28, 33, 40, .82); color: #fff;
     padding: .5rem .9rem; border-radius: 999px; font-size: .9rem; pointer-events: none; z-index: 3; }
-  .ow-pop { position: absolute; z-index: 4; width: min(22rem, calc(100% - 1rem)); max-height: calc(100% - 1rem); overflow: auto; background: var(--c-paper, #fff);
-    color: var(--c-ink, #1c0b09); border: 1px solid var(--c-ink, #1c0b09); box-shadow: 4px 4px 0 rgba(36, 48, 60, .25); padding: .85rem 1rem .9rem; }
+  .ow-pop { position: absolute; z-index: 4; width: min(22rem, calc(100% - 1rem)); max-height: calc(100% - 1rem); overflow: auto; background: var(--c-bg);
+    color: var(--c-text); border: 1px solid var(--c-text); box-shadow: 4px 4px 0 rgba(36, 48, 60, .25); padding: .85rem 1rem .9rem; }
   .ow-pop-close { position: absolute; right: .25rem; top: .25rem; width: 2rem; height: 2rem; border: 0; background: none; font-size: 1.4rem; cursor: pointer; color: inherit; }
   .ow-pop .ow-name { margin: .1rem 2rem .5rem 0; font-size: 1.15rem; }
   .ow-pop .ow-show { display: none; }
   @media (max-width: 40rem) { .ow-pop { left: .5rem !important; right: .5rem; top: auto !important; bottom: .5rem; width: auto; max-height: 60%; } }
-  .ow-cat { margin: 0; text-transform: none; font-weight: 700; letter-spacing: .02em; color: var(--c-muted, #5d5650); }
+  .ow-cat { margin: 0; text-transform: none; font-weight: 700; letter-spacing: .02em; color: var(--c-muted); }
   .ow-civic-h { font-weight: 800; margin: .6rem 0 .15rem; font-size: .9rem; }
   .ow-civic p { margin: .15rem 0; }
   .ow-hits { margin: .3rem 0; padding-left: 1.1rem; font-size: .9rem; }
@@ -145,7 +149,7 @@ const extractDate = m?.generatedAt ? m.generatedAt.slice(0, 10) : '';
   .ow-dir-wrap { margin-top: 1rem; }
   .ow-dir-group h3 { font-size: 1rem; margin: 1rem 0 .35rem; }
   .ow-dir { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: .75rem; }
-  .ow-dir > li { border-top: 1px solid var(--c-rule, #d8d2c8); padding-top: .5rem; }
+  .ow-dir > li { border-top: 1px solid var(--c-border); padding-top: .5rem; }
   .ow-dir .ow-name { margin: .1rem 0 .25rem; font-size: 1rem; }
   .ow-show { margin-top: .35rem; }
   .ow-snow { position: absolute; inset: 0; pointer-events: none; display: none; z-index: 1;

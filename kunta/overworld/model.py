@@ -88,6 +88,7 @@ GENERIC_WORDS = {
     "och",
     "ja",
 }
+CHURCH_WORDS = ("kirkko", "kyrka", "katedraali", "kappeli", "kapell", "church", "temppeli")
 POOL_WORDS = ["uimahalli", "maauimala", "uimala", "simhall"]
 LIBRARY_WORDS = ["kirjasto", "bibliotek"]
 
@@ -139,10 +140,17 @@ def category(tags: dict) -> str | None:
         or (lei == "sports_centre" and "swimming" in (tags.get("sport") or ""))
     ):
         return "pool"
-    if hist in ("castle", "fort", "city_gate", "ruins") and tags.get("name"):
+    name = _norm(tags.get("name", ""))
+    if hist in ("castle", "fort") and tags.get("name"):
         return "castle"
     if a == "place_of_worship" or hist == "church" or b in ("cathedral", "church"):
-        return "church"
+        # Congregations meeting in ordinary buildings (rauhanyhdistys, helluntaiseurakunta) are not
+        # church landmarks.
+        return "church" if any(w in name for w in CHURCH_WORDS) else None
+    if lei == "park" or (tags.get("place") == "square" and "tori" not in name):
+        return None
+    if tags.get("place") == "square" or "kauppatori" in name:
+        return "market"
     if tour in ("museum", "gallery"):
         return "museum"
     if a == "marketplace":
@@ -152,7 +160,7 @@ def category(tags: dict) -> str | None:
     if tags.get("railway") == "station" or b == "train_station":
         return "station"
     if (
-        tour in ("attraction", "zoo", "theme_park", "aquarium")
+        tour in ("attraction", "artwork", "zoo", "theme_park", "aquarium")
         or hist
         or tags.get("man_made")
         or lei == "stadium"
@@ -173,8 +181,6 @@ def pool_sprite(tags: dict, lipas_type: int | None) -> str:
 
 def church_sprite(tags: dict) -> str:
     name = _norm(tags.get("name", ""))
-    if tags.get("building") == "cathedral" or "tuomiokirkko" in name or "domkyrka" in name:
-        return "cathedral"
     if tags.get("denomination") == "orthodox" or "ortodoks" in name or "uspenski" in name:
         return "church_onion"
     if (tags.get("building:architecture") or "") in ("modern", "functionalism", "modernism"):
@@ -421,7 +427,10 @@ def _match(points: list[dict], xy: list[int], max_d: float) -> dict | None:
     return best if best and dist(best["xy"], xy) <= max_d else None
 
 
-def landmarks(src: dict, to_xy) -> list[dict]:
+BESPOKE_BONUS = 45  # a landmark with its own drawing (site/src/data/overworld-landmarks.json) is a hero
+
+
+def landmarks(src: dict, to_xy, bespoke: list[str] | None = None) -> list[dict]:
     """Landmark candidates -> categorized, merged with LIPAS and Kirkanta, de-duplicated, scored."""
     wd = (src.get("wikidata") or {}).get("items") or {}
     city_names = list(src["names"].values())
@@ -459,6 +468,10 @@ def landmarks(src: dict, to_xy) -> list[dict]:
         # Wikidata sitelinks when the query service answered; otherwise whether OSM links the place
         # to Wikidata and Wikipedia at all (query.wikidata.org's robots.txt refuses bots).
         fame = 9 * math.log1p(sitelinks) if sitelinks else 10 * bool(q) + 8 * bool(tags.get("wikipedia"))
+        fame += 14 * (tags.get("tourism") == "attraction") + 6 * bool(tags.get("heritage"))
+        year = re.match(r"\d{4}", tags.get("start_date") or "")
+        if year:
+            fame += 10 if int(year.group()) < 1800 else 6 if int(year.group()) < 1900 else 0
         score = base + fame + 2.5 * math.log1p(c["area"] / 100)
         lname = _norm(names["fi"])
         if cat == "town_hall" and any(wd_ in lname for wd_ in TOWN_HALL_WORDS):
@@ -471,8 +484,10 @@ def landmarks(src: dict, to_xy) -> list[dict]:
                 score += 45
         if cat == "pool" and (lipas_hit or sprite == "pool_indoor"):
             score += 8
-        if cat in ("museum", "culture", "landmark") and not q:
-            score -= 8
+        if any(re.search(rx, names["fi"], re.IGNORECASE) for rx in bespoke or ()):
+            score += BESPOKE_BONUS
+        if cat in ("museum", "culture", "landmark", "church", "castle") and not q:
+            score -= 30  # without a Wikidata link a heritage place is rarely a hero landmark
         out.append(
             {
                 "id": "osm:" + c["id"],
@@ -553,7 +568,7 @@ def dedupe(pois: list[dict]) -> list[dict]:
     return kept
 
 
-DECLUTTER_M = 270  # tier-1 icons closer than this compete; the lower-ranked one waits for zoom (tier 2)
+DECLUTTER_M = 210  # tier-1 icons closer than this compete; the lower-ranked one waits for zoom (tier 2)
 
 
 def assign_tiers(pois: list[dict], detail: list[int], zones: list[dict]) -> None:
@@ -725,23 +740,84 @@ def labels(places: list[dict], core: list[int], detail: list[int]) -> list[dict]
     return out
 
 
-def build(src: dict, to_xy, to_lonlat, generated_at: str, entry: dict | None = None) -> dict:
+def _in_box(xy, box) -> bool:
+    return box[0] <= xy[0] <= box[2] and box[1] <= xy[1] <= box[3]
+
+
+def parse_path(d: str) -> list[list[tuple[float, float]]]:
+    """Rings of an SVG path written by kunta.overworld.geo.path_data ("M x y l dx dy … z")."""
+    rings = []
+    for part in re.findall(r"M[^M]*", d):
+        nums = [float(n) for n in re.findall(r"-?\d+(?:\.\d+)?", part)]
+        if len(nums) < 6:
+            continue
+        x, y = nums[0], nums[1]
+        ring = [(x, y)]
+        for i in range(2, len(nums) - 1, 2):
+            x += nums[i]
+            y += nums[i + 1]
+            ring.append((x, y))
+        rings.append(ring)
+    return rings
+
+
+def boundary_test(d: str, origin: list[int]):
+    """A function telling whether an EPSG:3067 point lies inside the municipality (even-odd over the
+    boundary's rings). Without a boundary every point is inside."""
+    rings = parse_path(d)
+    if not rings:
+        return lambda xy: True
+    ox, oy = origin
+
+    def inside(xy) -> bool:
+        px, py = xy[0] - ox, oy - xy[1]
+        hit = False
+        for ring in rings:
+            for (ax, ay), (bx, by) in zip(ring, ring[1:] + ring[:1], strict=True):
+                if (ay > py) != (by > py) and px < (bx - ax) * (py - ay) / (by - ay) + ax:
+                    hit = not hit
+        return hit
+
+    return inside
+
+
+def unique_zone_names(zones: list[dict]) -> list[dict]:
+    """Two zones in one neighbourhood: the smaller is named after its main street, and ids stay unique."""
+    seen: set[str] = set()
+    out = []
+    for z in zones:
+        if z["name"]["fi"] in seen and z["street"]:
+            z["name"] = {"fi": z["street"], "sv": z["street"], "en": z["street"]}
+        if z["name"]["fi"] in seen:
+            continue
+        seen.add(z["name"]["fi"])
+        while z["id"] in {o["id"] for o in out}:
+            z["id"] += "-2"
+        out.append(z)
+    return out
+
+
+def build(
+    src: dict,
+    to_xy,
+    to_lonlat,
+    generated_at: str,
+    entry: dict | None = None,
+    bespoke: list[str] | None = None,
+) -> dict:
     entry = entry or {}
     min_samples = 6
-    pois = landmarks(src, to_xy)
-    zones = dining_zones(src.get("dining", []), src.get("places", []), min_samples)[:6]
     detail = src["detail"]
-    zones = [
-        z
-        for z in zones
-        if detail[0] <= z["labelXY"][0] <= detail[2] and detail[1] <= z["labelXY"][1] <= detail[3]
-    ]
+    inside_muni = boundary_test(src.get("boundary", ""), src["origin"])
+    pois = [p for p in landmarks(src, to_xy, bespoke) if inside_muni(p["xy"])]
+    dining = [d for d in src.get("dining", []) if inside_muni(d["xy"]) and _in_box(d["xy"], detail)]
+    zones = unique_zone_names(dining_zones(dining, src.get("places", []), min_samples))[:6]
     assign_tiers(pois, detail, zones)
     pois = [p for p in pois if p["tier"]]
     tier1 = [p for p in pois if p["tier"] == 1]
     center = [round(v) for v in to_xy(*entry["core_center"])] if entry.get("core_center") else None
     cam = camera(tier1, zones, detail, center)
-    nudge(tier1, min_sep=240, max_offset=120)
+    nudge(tier1, min_sep=210, max_offset=120)
     for p in pois:
         p.setdefault("displayXY", p["xy"])
         p["coords"] = list(to_lonlat(*p["xy"]))
@@ -773,10 +849,13 @@ def build(src: dict, to_xy, to_lonlat, generated_at: str, entry: dict | None = N
         "ambient": ambient(src, core),
         "pois": pois,
         "zones": zones,
-        "attribution": sorted(
-            {"osm"}
-            | {s for p in pois for s in p["sources"]}
-            | ({"wikidata"} if any(p["wikidata"] for p in pois) else set())
+        # OpenStreetMap first; Wikidata only when its data (labels, sitelinks) was used.
+        "attribution": ["osm"]
+        + sorted({s for p in pois for s in p["sources"]} - {"osm"})
+        + (
+            ["wikidata"]
+            if (src.get("wikidata") or {}).get("status") == "ok" and any(p["wikidata"] for p in pois)
+            else []
         ),
     }
 

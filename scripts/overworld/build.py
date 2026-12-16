@@ -9,6 +9,7 @@ unchanged input writes nothing (PLAN.md §2.2 rule 10).
 
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -27,6 +28,10 @@ OUT = ROOT / "site" / "src" / "data" / "overworld"
 def main(argv: list[str]) -> None:
     cfg = yaml.safe_load((ROOT / "config" / "overworld.yaml").read_text(encoding="utf-8"))
     slugs = argv or sorted(p.stem for p in SRC.glob("*.json"))
+    # Landmarks that have their own drawing rank as heroes (the site picks the drawing itself).
+    overrides = json.loads(
+        (ROOT / "site" / "src" / "data" / "overworld-landmarks.json").read_text(encoding="utf-8")
+    )
     for slug in slugs:
         path = SRC / f"{slug}.json"
         if not path.exists():
@@ -34,7 +39,10 @@ def main(argv: list[str]) -> None:
             continue
         src = jsonio.read(path)
         entry = cfg["municipalities"].get(slug, {})
-        data = model.build(src, geo.lonlat_to_xy, geo.xy_to_lonlat, src.get("extract_date", ""), entry)
+        bespoke = [o["name"] for o in overrides if o["city"] == slug and o.get("name")]
+        data = model.build(
+            src, geo.lonlat_to_xy, geo.xy_to_lonlat, src.get("extract_date", ""), entry, bespoke
+        )
         out = OUT / f"{slug}.json"
         out.parent.mkdir(parents=True, exist_ok=True)
         changed = jsonio.write(out, data)

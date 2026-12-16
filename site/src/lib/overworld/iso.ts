@@ -20,7 +20,8 @@ const pt = (x: number, y: number, z: number) => { const [a, b] = P(x, y, z); ret
 // ------------------------------------------------------------------------------------------- colour
 
 function hex(c: string): [number, number, number] {
-  const h = c.replace('#', '');
+  let h = c.replace('#', '');
+  if (h.length === 3) h = h.split('').map((ch) => ch + ch).join('');
   return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)) as [number, number, number];
 }
 function toHex(rgb: number[]): string {
