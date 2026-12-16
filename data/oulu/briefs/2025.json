@@ -905,6 +905,72 @@
       "sv": "Business Oulu -affärsverkets styrelse sammanträdde 17.12.2025. Styrelsen antecknade till kännedom information om utvecklingsprojekternas verkningsfullhet och direktörens lägesöversikt, där tjänstesedel för ungas sysselsättning blir ett nytt ansvar från 1.1.2026. Den godkände avtalet om gemensam turismmarknadsföring och DMO-tjänster med Oulun Matkailu Oy för avtalsperioden 1.1.2026–31.12.2028 och bemyndigade tillförordnade direktören att underteckna det. Styrelsen godkände 37 856,22 euro för medlemsavgifter år 2026 samt anslag till näringstjänster 1 437 631 euro, projektverksamhet 241 424 euro och sysselsättningstjänsternas projektverksamhet 135 607 euro, sammanlagt 1 814 662 euro. Den godkände budgeten för 2026 och planerna för 2027–2028. Bindande mål är rörelseöverskott 0 euro och investeringar 150 000 euro. Styrelsen godkände grunder för stöd till sysselsättning för företag och allmännyttiga samfund samt kriterier för kommunens stödda sysselsättning. Den godkände också finansiering för OIA-projekt och den uppdaterade fortsattdelegationen. Dessutom godkände den svaret på fullmäktigeinitiativet och prissättningen för turistinformationen. Ett ärende var hemligt."
     }
   },
+  "oulu/business-oulu-liikelaitoksen-tyollisyysjaosto/2025-03-26": {
+    "highlights": {
+      "en": [
+        "Employment committee approved transfer of official tasks to contract municipalities.",
+        "Vaala and Tyrnävä coaches became employment specialists.",
+        "Decision clarified the 4.6.2024 decision.",
+        "Transfer concerns the Oulu sub-region employment area."
+      ],
+      "fi": [
+        "Työllisyysjaosto hyväksyi viranomaistehtävien siirron sopimuskunnille.",
+        "Vaalan ja Tyrnävän omavalmentaja tuli työllisyysasiantuntijaksi.",
+        "Päätös tarkensi 4.6.2024 tehtyä päätöstä.",
+        "Siirto koskee Oulun seudun työllisyysaluetta."
+      ],
+      "sv": [
+        "Sysselsättningsutskottet godkände överföring av myndighetsuppgifter till avtalskommuner.",
+        "Vaala och Tyrnävä fick nya tjänstitlar som sysselsättningsspecialister.",
+        "Beslutet preciserade beslutet från 4.6.2024.",
+        "Överföringen gäller Oulun seudun työllisyysalue."
+      ]
+    },
+    "input_sha256": "b305aa00d7dbb998c76b22454321d20feb8e44ec6c4d6078c15ce44779c5c11e",
+    "items": {
+      "1": {
+        "brief": {
+          "en": "Business Oulu municipal enterprise's Employment Committee noted the information on purchased services and OKM-funded training available to customers.",
+          "fi": "Business Oulu -liikelaitoksen työllisyysjaosto merkitsi tiedoksi infon asiakkaille tarjolla olevista ostopalveluista ja OKM-rahoitteisista koulutuksista.",
+          "sv": "Business Oulu affärsverks sysselsättningsutskott antecknade informationen om köptjänster och OKM-finansierade utbildningar för kunder till kännedom."
+        },
+        "sha": "5b8961903514b9d5490de23c3033ef91f5e9b6c7c3cbf7b8e4bc3066286a2032"
+      },
+      "2": {
+        "brief": {
+          "en": "Business Oulu municipal enterprise's Employment Committee noted the employment director's status review.",
+          "fi": "Business Oulu -liikelaitoksen työllisyysjaosto merkitsi tiedoksi työllisyysjohtajan tilannekatsauksen.",
+          "sv": "Business Oulu affärsverks sysselsättningsutskott antecknade sysselsättningsdirektörens lägesöversikt till kännedom."
+        },
+        "sha": "02cc9b71396aee68d1dbee170ebbbf50a3bec80c8e7984ff9f7c7db9427cfd66"
+      },
+      "3": {
+        "brief": {
+          "en": "Business Oulu municipal enterprise's Employment Committee noted the Oulun seudun työllisyysalue economy and purchase monitoring for information.",
+          "fi": "Business Oulu -liikelaitoksen työllisyysjaosto merkitsi Oulun seudun työllisyysalueen talouden ja ostojen seurannan tiedoksi.",
+          "sv": "Business Oulu affärsverks sysselsättningsutskott antecknade Oulun seudun työllisyysalueens ekonomi- och inköpsuppföljning till kännedom."
+        },
+        "sha": "2b13d80107932201fab16cbb6cc8bb3730fcd9e4a6d9113baddf88ee6090bf11"
+      },
+      "4": {
+        "brief": {
+          "en": "Business Oulu municipal enterprise's Employment Committee approved the proposal and specified its decision of 4 June 2024. The job title of omavalmentaja in Vaala and Tyrnävä municipalities was changed to työllisyysasiantuntija.",
+          "fi": "Business Oulu -liikelaitoksen työllisyysjaosto hyväksyi päätösehdotuksen ja tarkensi 4.6.2024 tekemäänsä päätöstä. Vaalan ja Tyrnävän kunnan omavalmentajan virkanimike muutettiin työllisyysasiantuntijaksi.",
+          "sv": "Business Oulu affärsverks sysselsättningsutskott godkände förslaget och preciserade sitt beslut från 4.6.2024. Vaala och Tyrnävä omavalmentajans tjänstetitel ändrades till työllisyysasiantuntija."
+        },
+        "sha": "a1ba677d429c81b52fef3b78cf770afc0a96769bbf427bda972a2e4f7490d250"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 6,
+    "stage": "minutes",
+    "summary": {
+      "en": "Business Oulu municipal enterprise's employment committee considered the matter of transfer of authority for official tasks from the responsible municipality of the Oulu sub-region employment area to contract municipalities. The item title was transfer of authority for official tasks from the responsible municipality of the Oulu sub-region employment area to contract municipalities, clarification of job title for Vaala municipality and Tyrnävä municipality. The committee approved the proposal at its meeting on 26.3.2025.\n\nThe decision clarified the decision made on 4.6.2024. The responsible municipality of the Oulu sub-region employment area transfers tasks to contract municipalities. Vaala municipality's and Tyrnävä municipality's own coach changed job title to employment specialist, and the change applies to both municipalities.",
+      "fi": "Business Oulu -liikelaitoksen työllisyysjaosto käsitteli asian viranomaistehtävien toimivallan siirrosta Oulun seudun työllisyysalueen vastuukunnalta sopimuskunnille. Asian otsikko oli viranomaistehtävien toimivallan siirto Oulun seudun työllisyysalueen vastuukunnalta sopimuskunnille, virkanimikkeen tarkentaminen Vaalan kunnan ja Tyrnävän kunnan osalta. Jaosto hyväksyi päätösehdotuksen kokouksessaan 26.3.2025.\n\nPäätöksellä tarkennettiin 4.6.2024 tehtyä päätöstä. Oulun seudun työllisyysalueen vastuukunta siirtää tehtäviä sopimuskunnille. Vaalan kunnan ja Tyrnävän kunnan omavalmentajan virkanimike muutettiin työllisyysasiantuntijaksi, ja muutos koskee molempia kuntia.",
+      "sv": "Business Oulu affärsverks sysselsättningsutskott behandlade ärendet om överföring av myndighetsuppgifter från Oulun seudun työllisyysalueens ansvariga kommun till avtalskommunerna. Ärendets rubrik var överföring av myndighetsuppgifter från Oulun seudun työllisyysalueens ansvariga kommun till avtalskommunerna, precisering av tjänstetiteln för Vaala kommun och Tyrnävä kommun. Utskottet godkände förslaget i sitt möte 26.3.2025.\n\nBeslutet preciserade beslutet från 4.6.2024. Oulun seudun työllisyysalueens ansvariga kommun överför uppgifter till avtalskommunerna. Vaala kommuns och Tyrnävä kommuns egen handledare bytte tjänstetitel till sysselsättningsspecialist, och ändringen gäller båda kommunerna."
+    }
+  },
   "oulu/business-oulu-liikelaitoksen-tyollisyysjaosto/2025-05-21": {
     "highlights": {
       "en": [
@@ -1978,6 +2044,128 @@
       "en": "The Welfare, Culture and Sports Committee met on 17 December 2025. The committee noted several information items and greetings from Oulun nuorisovaltuusto ONE. It approved changes to the 2026 operating plan; the operating result is -65 742 000 euros and the target is net binding. It issued a statement on the final report of the Madetojan musiikkikeskus project survey and required improvements in indoor air quality, accessibility and acoustics. It approved the principles for discretionary grants and combined grant forms into three. It also awarded investment grants to Haukiputaan Pallo, Oulun Jousimiehet and Oulun Kärpät for sports facilities. The committee decided not to take the right-of-intervention matters into its own consideration.",
       "fi": "Hyvinvointi-, kulttuuri- ja liikuntalautakunta kokoontui 17.12.2025. Lautakunta merkitsi tiedoksi useita infoasioita ja Oulun nuorisovaltuusto ONE:n terveiset. Se hyväksyi vuoden 2026 käyttösuunnitelman muutokset; käyttökate on -65 742 000 euroa ja tavoite nettositova. Lautakunta antoi lausunnon Madetojan musiikkikeskuksen hankeselvityksen loppuraportista ja edellytti sisäilman laadun, esteettömyyden ja akustiikan parantamista. Se hyväksyi yhteisötoiminnan avustusten periaatteet ja yhdisti avustusmuodot kolmeksi. Lisäksi myönnettiin investointiavustuksia Haukiputaan Pallolle, Oulun Jousimiehille ja Oulun Kärpille urheilutilojen rakentamiseen. Lautakunta päätti olla ottamatta otto-oikeusasioita omaan käsiteltäväkseen.",
       "sv": "Hyvinvointi-, kulttuuri- ja liikuntalautakunta sammanträdde 17.12.2025. Lautakunta antecknade flera infoärenden och Oulun nuorisovaltuusto ONE:n hälsningar som kända. Den godkände ändringar i verksamhetsplanen för 2026; verksamhetsresultatet är -65 742 000 euroa och målet är nettobindande. Lautakunta gav ett utlåtande om Madetojan musiikkikeskus slutrapport och krävde förbättringar av luftkvaliteten inomhus och tillgängligheten samt hög akustisk kvalitet i musikcentret. Den godkände principerna för gemenskapsverksamhetens frivilliga understöd och slog samman understödsformerna till tre. Dessutom beviljades investeringsunderstöd till Haukiputaan Pallo, Oulun Jousimiehet och Oulun Kärpät för idrottsanläggningar. Lautakunta beslutade att inte ta ärendena om rätt att ingripa till egen behandling."
+    }
+  },
+  "oulu/kaupunginhallituksen-konsernijaosto/2025-03-24": {
+    "highlights": {
+      "en": [
+        "Demolition of Tuiran swimming building authorized.",
+        "AGM representatives appointed for four companies.",
+        "Santeri Lindholm appointed representative for Lakeuden Keskuspuhdistamo Oy.",
+        "Board members proposed for Lakeuden Keskuspuhdistamo Oy."
+      ],
+      "fi": [
+        "Tuiran uimalarakennuksen purkaminen valtuutettiin.",
+        "Yhtiökokousedustajat nimitettiin neljään yhtiöön.",
+        "Santeri Lindholm valittiin edustajaksi Lakeuden Keskuspuhdistamoon.",
+        "Hallituksen jäseniä esitettiin Lakeuden Keskuspuhdistamoon."
+      ],
+      "sv": [
+        "Rivningen av Tuiran uimalarakennus beslutades.",
+        "Representanter utsågs till fyra bolagsstämmor.",
+        "Santeri Lindholm utsågs till ombud för Lakeuden Keskuspuhdistamo Oy.",
+        "Styrelseledamöter föreslogs för Lakeuden Keskuspuhdistamo Oy."
+      ]
+    },
+    "input_sha256": "0a1dac9bfe5773a4a21f457278a7ce7f47a6ac7be0507ae93abe83f174106f74",
+    "items": {
+      "1": {
+        "brief": {
+          "en": "The matter is confidential under Act 621/1999, section 24.1, item 20.",
+          "fi": "Asia on salassapidettävä lain 621/1999 24.1 §:n 20 kohdan perusteella.",
+          "sv": "Ärendet är hemligt enligt lag 621/1999 24.1 § 20 punkten."
+        },
+        "sha": "a01718db320906fdeb8eec8ada3fcfd16d87804eeb7ccac4b469d79b81f31361"
+      },
+      "10": {
+        "brief": {
+          "en": "The City Board Group Committee appointed the Group Managing Director or his designee as the meeting representative for Partnera Oyj's annual general meeting. It gave instructions to support the board's and nomination committee's proposals, adoption of financial statements, and discharge of liability.",
+          "fi": "Konsernijaosto nimitti konsernijohtajan tai hänen määräämänsä Partnera Oyj:n yhtiökokousedustajaksi. Se antoi toimintaohjeet hallituksen ja nimitysvaliokunnan esitysten kannattamisesta sekä tilinpäätöksen vahvistamisesta ja vastuuvapaudesta.",
+          "sv": "Koncernutskottet utsåg koncernchefen eller hans ombud till Partnera Oyj:s årsstämrepresentant. Det gav instruktioner om att stödja styrelsens och nomineringsutskottets förslag samt fastställande av räkenskapshandlingar och ansvarsfrihet."
+        },
+        "sha": "ff33ac400500d9844833b2e016e4764a801b3d1697878147b5077b380510a41b"
+      },
+      "11": {
+        "brief": {
+          "en": "The Group Committee approved the proposal and appointed Santeri Lindholm or his designee as general meeting representative, proposing Kaisa Päätalo as ordinary board member and Juha Hiltulan as personal deputy.",
+          "fi": "Konsernijaosto hyväksyi ehdotuksen ja nimesi lakimies Santeri Lindholmin tai hänen määräämänsä yhtiökokousedustajaksi sekä esitti Kaisa Päätaloa hallituksen varsinaiseksi jäseneksi ja Juha Hiltulaa henkilökohtaiseksi varajäseneksi.",
+          "sv": "Koncernutskottet godkände förslaget och utsåg juristen Santeri Lindholm eller hans ombud till bolagsstämmoombud samt föreslog Kaisa Päätalo till ordinarie styrelseledamot och Juha Hiltulan till personlig suppleant."
+        },
+        "sha": "221bc7f3140f5c7fd144aa27fa7336ebcf4d2924c26b47d352911c4bfca320e5"
+      },
+      "2": {
+        "brief": {
+          "en": "The Group Division noted the ownership steering discussion with Koulutuskuntayhtymä OSAO.",
+          "fi": "Konsernijaosto merkitsi tiedoksi Koulutuskuntayhtymä OSAO:n kanssa käydyn omistajaohjauskeskustelun.",
+          "sv": "Konsernijaosto antecknade ägarstyrningsdiskussionen med Koulutuskuntayhtymä OSAO till kännedom."
+        },
+        "sha": "08c386362518246174662b95e22701396e3c8084b8d0d6da223c4caeda14ab18"
+      },
+      "3": {
+        "brief": {
+          "en": "The Group Division noted the subsidiaries' audit findings for the financial year 2024.",
+          "fi": "Konsernijaosto merkitsi tiedoksi tytäryhtiöiden tilikauden 2024 tilintarkastushavainnot.",
+          "sv": "Konsernijaosto antecknade dotterbolagens revisionsiakttagelser för räkenskapsåret 2024 till kännedom."
+        },
+        "sha": "e7e95bee86ac4b6941b877357f41c939b2799d2eb88cee19572c9883f863c2a8"
+      },
+      "4": {
+        "brief": {
+          "en": "The Group Division noted the City of Oulu's subsidiary community report 2025 and sent it to the City Board and the City Council.",
+          "fi": "Konsernijaosto merkitsi tiedoksi Oulun kaupungin tytäryhteisöraportin 2025 ja lähetti sen tiedoksi kaupunginhallitukselle ja kaupunginvaltuustolle.",
+          "sv": "Konsernijaosto antecknade Oulun stads dottersamhällsrapport 2025 till kännedom och sände den till stadsstyrelsen och stadsfullmäktige."
+        },
+        "sha": "f33b09cc41d105531ce614a098468e0db9dc76d7efb1b81e61d06c45f6a03e86"
+      },
+      "5": {
+        "brief": {
+          "en": "The Group Division authorized Oulun Tilapalvelut -liikelaitos to tender and carry out the demolition of the Tuiran swimming building. Demolition will take place when the plan has been approved and the decision to build a new swimming building has been made.",
+          "fi": "Konsernijaosto valtuutti Oulun Tilapalvelut -liikelaitoksen kilpailuttamaan ja toteuttamaan Tuiran uimalarakennuksen purkamisen. Purkaminen tapahtuu, kun kaava on hyväksytty ja uuden uimalarakennuksen rakentamispäätös on tehty.",
+          "sv": "Konsernijaosto bemyndigade Oulun Tilapalvelut -liikelaitos att upphandla och genomföra rivningen av Tuiran uimalarakennus. Rivningen sker när planen är godkänd och beslut om att bygga en ny uimalarakennus har fattats."
+        },
+        "sha": "1128bc091f7a749b4b968fb382574734195aefd137d70be6abb43c0fe88752f2"
+      },
+      "6": {
+        "brief": {
+          "en": "The City Board Group Committee noted the annual general meeting of Kiinteistö Oy Oulun Sävelparkki held on 20.2.2025.",
+          "fi": "Konsernijaosto merkitsi tiedoksi Kiinteistö Oy Oulun Sävelparkin varsinaisen yhtiökokouksen, joka pidettiin 20.2.2025.",
+          "sv": "Koncernutskottet antecknade till kännedom Kiinteistö Oy Oulun Sävelparks årsstämma som hölls 20.2.2025."
+        },
+        "sha": "4b8faf481583b7026667cb0a103a0c1149628f9828d32e8dcc58ce51a7619094"
+      },
+      "7": {
+        "brief": {
+          "en": "The City Board Group Committee appointed the Group Managing Director or his designee as the meeting representative for Oulun Energia Oy's annual general meeting. It gave instructions on appointing board members and fees.",
+          "fi": "Konsernijaosto nimitti konsernijohtajan tai hänen määräämänsä Oulun Energia Oy:n yhtiökokousedustajaksi. Se antoi toimintaohjeet hallituksen jäsenten nimittämisestä ja palkkioista.",
+          "sv": "Koncernutskottet utsåg koncernchefen eller hans ombud till Oulun Energia Oy:s årsstämrepresentant. Det gav instruktioner om styrelseledamöternas utnämning och arvoden."
+        },
+        "sha": "71fa583da2c61f0a14079b58313f03fc4d5c271c6010fb3575a019c0176b590a"
+      },
+      "8": {
+        "brief": {
+          "en": "The City Board Group Committee appointed the Strategy Director or his designee as the meeting representative for Nallikari Seaside Oy's annual general meeting. It gave instructions on board composition and fees.",
+          "fi": "Konsernijaosto nimitti strategiajohtajan tai hänen määräämänsä Nallikari Seaside Oy:n yhtiökokousedustajaksi. Se antoi toimintaohjeet hallituksen kokoonpanosta ja palkkioista.",
+          "sv": "Koncernutskottet utsåg strategichefen eller hans ombud till Nallikari Seaside Oy:s årsstämrepresentant. Det gav instruktioner om styrelsens sammansättning och arvoden."
+        },
+        "sha": "c42fb755d7e9b1bb7873362cd7ed3425e8f5117dab445ee3394c2e6689ee4e8e"
+      },
+      "9": {
+        "brief": {
+          "en": "The City Board Group Committee appointed the lawyer or his designee as the meeting representative for Oulun Satama Oy's annual general meeting. It gave instructions on appointing board members and fees.",
+          "fi": "Konsernijaosto nimitti lakimiehen tai hänen määräämänsä Oulun Satama Oy:n yhtiökokousedustajaksi. Se antoi toimintaohjeet hallituksen jäsenten nimittämisestä ja palkkioista.",
+          "sv": "Koncernutskottet utsåg advokaten eller hans ombud till Oulun Satama Oy:s årsstämrepresentant. Det gav instruktioner om styrelseledamöternas utnämning och arvoden."
+        },
+        "sha": "17b10114c4fda59b1c95ace7f7a690b5090cb83eb42b494d0c1bd3e1ed93a139"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 6,
+    "stage": "minutes",
+    "summary": {
+      "en": "The Group Division decided that Oulun Tilapalvelut -liikelaitos will tender and carry out the demolition of the Tuiran swimming building. Demolition will take place when the plan has been approved and a decision on the construction of a new swimming building has been made.\n\nThe Group Division appointed annual general meeting representatives for Oulun Energia Oy, Nallikari Seaside Oy, Oulun Satama Oy and Partnera Oyj. The representatives are the Group Managing Director, the Strategy Director, the lawyer and the Group Managing Director or their appointee. The Division gave operating instructions on the appointment of boards, composition and remuneration.\n\nThe Group Division approved the proposal and appointed lawyer Santeri Lindholm or their appointee as annual general meeting representative for Lakeuden Keskuspuhdistamo Oy. It also proposed board members and a personal deputy member.",
+      "fi": "Konsernijaosto päätti, että Oulun Tilapalvelut -liikelaitos kilpailuttaa ja toteuttaa Tuiran uimalarakennuksen purkamisen. Purkaminen tapahtuu, kun kaava on hyväksytty ja uuden uimalarakennuksen rakentamisesta on päätetty.\n\nKonsernijaosto nimitti yhtiökokousedustajiksi Oulun Energia Oy:n, Nallikari Seaside Oy:n, Oulun Satama Oy:n ja Partnera Oyj:n edustajiksi. Edustajia ovat konsernijohtaja, strategiajohtaja, lakimies ja konsernijohtaja tai heidän määräämänsä henkilö. Jaosto antoi toimintaohjeita hallitusten nimittämisestä, kokoonpanosta ja palkkioista.\n\nKonsernijaosto hyväksyi ehdotuksen ja nimesi lakimies Santeri Lindholmin tai hänen määräämänsä henkilön Lakeuden Keskuspuhdistamo Oy:n yhtiökokousedustajaksi. Se esitti myös hallituksen jäseniä ja henkilökohtaisen varajäsenen.",
+      "sv": "Koncernjaosto beslutade att Oulun Tilapalvelut -liikelaitos ska upphandla och genomföra rivningen av Tuiran uimalarakennus. Rivningen sker när planen är godkänd och ett beslut om byggande av en ny simhall har fattats.\n\nKoncernjaosto utsåg representanter för bolagsstämmorna i Oulun Energia Oy, Nallikari Seaside Oy, Oulun Satama Oy och Partnera Oyj. Representanterna är koncernchefen, strategichefen, juristen och koncernchefen eller den han eller hon utser. Koncernjaosto gav verksamhetsinstruktioner om tillsättning av styrelser, sammansättning och arvoden.\n\nKoncernjaosto godkände förslaget och utsåg juristen Santeri Lindholm eller den han eller hon utser till bolagsstämmoombud för Lakeuden Keskuspuhdistamo Oy. Den föreslog också styrelseledamöter och en personlig suppleant."
     }
   },
   "oulu/kaupunginhallituksen-konsernijaosto/2025-04-08": {
@@ -12097,6 +12285,160 @@
       "en": "Technical Municipal Enterprises Board met on 2025-12-16. Oulun Tilapalvelut -liikelaitos's director's review and financial monitoring were noted for information. Oulun Vesi -liikelaitos's director's review and financial monitoring were noted for information. The Board approved Oulun Tilapalvelut -liikelaitos's usage plan for 2026, financial plan for 2027-2028 and internal control and risk management plan. Teknisten liikelaitosten johtokunta approved Oulun Vesi -liikelaitos's usage plan for 2026, financial plan for 2027–2028 and internal control and risk management plan. Oulun Vesi -liikelaitos's binding financial targets for 2026 are operating surplus EUR 9,538, distribution to owner EUR 3,307 and investments EUR 24,790. The proposal was that Teknisten liikelaitosten johtokunta notes Vaasa Administrative Court's decision on Viinivaara-hanke under the Water Act. The decision is not yet legally valid. Teknisten liikelaitosten johtokunta decided to move the meeting on 15.1.2026 to 22.1.2026.",
       "fi": "Teknisten liikelaitosten johtokunta kokoontui 2025-12-16. Oulun Tilapalvelut -liikelaitoksen johtajan tilannekatsaus ja talouden seuranta merkittiin tiedoksi. Samoin Oulun Vesi -liikelaitoksen johtajan tilannekatsaus ja talouden seuranta merkittiin tiedoksi. Johtokunta hyväksyi Oulun Tilapalvelut -liikelaitoksen käyttösuunnitelman 2026, taloussuunnitelman 2027-2028 sekä sisäisen valvonnan ja riskienhallinnan suunnitelman. Teknisten liikelaitosten johtokunta hyväksyi Oulun Vesi -liikelaitoksen käyttösuunnitelman 2026, taloussuunnitelman 2027–2028 sekä sisäisen valvonnan ja riskienhallinnan suunnitelman. Oulun Vesi -liikelaitoksen sitovat taloudelliset tavoitteet vuodelle 2026 ovat liikeylijäämä 9 538 euroa, tuloutus omistajalle 3 307 euroa ja investoinnit 24 790 euroa. Esitys oli, että Teknisten liikelaitosten johtokunta merkitsee Vaasan hallinto-oikeuden Viinivaara-hankkeen vesilain mukaisen lupapäätöksen. Päätös ei ole vielä lainvoimainen. Teknisten liikelaitosten johtokunta päätti siirtää 15.1.2026 pidettävän kokouksen pidettäväksi 22.1.2026.",
       "sv": "Teknisten liikelaitosten johtokunta sammanträdde 2025-12-16. Oulun Tilapalvelut -liikelaitoksen ledningens lägesrapport och ekonomiska uppföljning antecknades för kännedom. Oulun Vesi -liikelaitoksen ledningens lägesrapport och ekonomiska uppföljning antecknades för kännedom. Styrelsen godkände Oulun Tilapalvelut -liikelaitosens användningsplan för 2026, finansplanen för 2027-2028 samt planen för intern kontroll och riskhantering. Teknisten liikelaitosten johtokunta godkände Oulun Vesi -liikelaitosens användningsplan för 2026, finansplanen för 2027–2028 samt planen för intern kontroll och riskhantering. Oulun Vesi -liikelaitosens bindande ekonomiska mål för 2026 är rörelseöverskott 9 538 euroa, utdelning till ägaren 3 307 euroa och investeringar 24 790 euroa. Föreslaget var att Teknisten liikelaitosten johtokunta antecknar Vasa förvaltningsdomstols beslut om Viinivaara-hanke enligt vattenlagen. Beslutet är inte ännu lagakraftvunnet. Teknisten liikelaitosten johtokunta beslöt att flytta mötet den 15.1.2026 till den 22.1.2026."
+    }
+  },
+  "oulu/yhdyskuntalautakunta/2025-03-25": {
+    "highlights": {
+      "en": [
+        "32 residential plots allocated to professional builders in 2025.",
+        "Lease at Iltaruskontie 5 in Toppila renewed until 2055.",
+        "Kynkäänsuo wind and solar master plan put on display.",
+        "Proposal to suspend Pikkarala planning rejected 7–4."
+      ],
+      "fi": [
+        "32 asuntotonttia luovutetaan ammattirakentajille vuonna 2025.",
+        "Toppilassa Iltaruskontiellä 5 maanvuokra uusitaan vuoteen 2055.",
+        "Kynkäänsuon tuuli- ja aurinkovoimakaava nähtäville.",
+        "Pikkaralan kaavan keskeyttämisesitys hylättiin äänin 7–4."
+      ],
+      "sv": [
+        "32 bostadstomter överlåts till professionella byggare år 2025.",
+        "Toppila, Iltaruskontie 5, arrende förlängs till 2055.",
+        "Kynkäänsuos vind- och solkraftsområdes generalplan läggs fram.",
+        "Pikkarala planavbrottsförslag avslogs med rösterna 7–4."
+      ]
+    },
+    "input_sha256": "b26cb34d76227941c302c1fdde65daf0c814cae657d0354e45d3b012ac0790c6",
+    "items": {
+      "1": {
+        "brief": {
+          "en": "The Yhdyskuntalautakunta heard the information and noted it for information, and the information providers attended the meeting via remote connection from 17.17 to 18.20.",
+          "fi": "Yhdyskuntalautakunta kuuli infon ja merkitsi sen tiedoksi, ja infon antajat osallistuivat kokoukseen etäyhteydellä kello 17.17–18.20.",
+          "sv": "Yhdyskuntalautakunta hörde informationen och antecknade den för kännedom, och informationsgivarna deltog i mötet via distansförbindelse klockan 17.17–18.20."
+        },
+        "sha": "99611e62e39fcf5245ce80e0f32f9424a1fe2285e1310a11932888f51d49e56b"
+      },
+      "10": {
+        "brief": {
+          "en": "The Yhdyskuntalautakunta gave a statement on the project report on organizing early childhood education in the Tuira major area.",
+          "fi": "Yhdyskuntalautakunta antoi lausunnon hankeselvityksestä Tuiran suuralueen varhaiskasvatuksen järjestämiseksi.",
+          "sv": "Yhdyskuntalautakunta gav ett utlåtande om utredningen om att ordna småbarnspedagogiken på Tuira storområde."
+        },
+        "sha": "020c8b52a5be10e089414b64a70d2094371d2eadf924f7b0312aa954b5e83ca7"
+      },
+      "11": {
+        "brief": {
+          "en": "The committee accepted the proposal. The committee will put the Kynkäänsuo wind and solar power area's partial master plan preparation material and updated participation and assessment plan (OAS) on display for comments and approves the responses to statements and opinions.",
+          "fi": "Yhdyskuntalautakunta hyväksyi päätösehdotuksen. Lautakunta asettaa Kynkäänsuon tuuli- ja aurinkovoima-alueen osayleiskaavan valmisteluaineiston ja päivitetyn osallistumis- ja arviointisuunnitelman nähtäville ja hyväksyy vastineet lausuntoihin ja mielipiteisiin.",
+          "sv": "Yndesnämnden godkände förslaget. Nämnden lägger fram Kynkäänsuon vind- och solkraftsområdets delgeneralplans beredningsmaterial och den uppdaterade deltagande- och utvärderingsplanen (OAS) för granskning och godkänner svaren på utlåtanden och yttranden."
+        },
+        "sha": "5968229fa4474deef085e9a91d686f9f5f02b2b8590f459acf6d9032729d1cdd"
+      },
+      "12": {
+        "brief": {
+          "en": "Yhdyskuntalautakunta accepted the presenter's proposal and put the draft of asemakaava ja tonttijako 564-2617 on public display in Pikkarala. The committee rejected Esa Aalto's proposal to suspend the preparation of the plan by a vote of 7-4.",
+          "fi": "Yhdyskuntalautakunta hyväksyi esittelijän päätösehdotuksen ja asetti asemakaavan ja tonttijako 564-2617 luonnoksen nähtäville Pikkaralan kaupunginosassa. Lautakunta hylkäsi Esa Aallon ehdotuksen kaavan laadinnan keskeyttämisestä äänin 7-4.",
+          "sv": "Yhdyskuntalautakunta godkände föredragandens beslutsförslag och lade fram asemakaava ja tonttijako 564-2617 till granskning i Pikkarala. Lautakningen avslog Esa Aallos förslag att avbryta planberedningen med rösterna 7-4."
+        },
+        "sha": "2274e84d15cbed803a3df01046357c84e3343ae93579a011df9bedd28f1f6158"
+      },
+      "13": {
+        "brief": {
+          "en": "The Yhdyskuntalautakunta approved the proposal. It put the draft town plan dated 13.3.2025 on display for comments and approved the responses to statements and opinions in plan 564-2565 in Heikkilänkangas-Madekoski.",
+          "fi": "Yhdyskuntalautakunta hyväksyi päätösehdotuksen. Se asetti 13.3.2025 päivätyn asemakaavan luonnoksen nähtäville mielipiteitä varten ja hyväksyi vastineet lausuntoihin ja mielipiteisiin kaavassa 564-2565 Heikkilänkangas-Madekoskella.",
+          "sv": "Yhdyskuntalautakunta godkände förslaget. Den lade fram utkastet till detaljplanen från 13.3.2025 för granskning och godkände svaren på utlåtanden och yttranden i plan 564-2565 i Heikkilänkangas-Madekoski."
+        },
+        "sha": "9d9842d43364ffed4773899459fcc7d65c009880672d63fb24a6111d4636395f"
+      },
+      "14": {
+        "brief": {
+          "en": "The Yhdyskuntalautakunta approved the proposal. It presented principles for land use agreements in the planning projects Heikkilänkangas-Madekoski and Pikkarala, plans 564-2565 and 564-2617.",
+          "fi": "Yhdyskuntalautakunta hyväksyi esityksen. Se esitti periaatteita maankäyttösopimuksille Heikkilänkangas-Madekosken ja Pikkaralan kaavahankkeissa 564-2565 ja 564-2617.",
+          "sv": "Yhdyskuntalautakunta godkände förslaget. Den lade fram principer för markanvändningsavtal i planprojekten Heikkilänkangas-Madekoski och Pikkarala, planerna 564-2565 och 564-2617."
+        },
+        "sha": "b38559eac978acd7f8d3d9d49ba61acee91c6b73e66c793fa98223045a68efd0"
+      },
+      "15": {
+        "brief": {
+          "en": "The Yhdyskuntalautakunta tabled the matter. The matter concerns a town plan and plot division 564-2548 in the districts Knuutila and Maikkula.",
+          "fi": "Yhdyskuntalautakunta jätti asian pöydälle. Asia koskee asemakaavaa ja tonttijakoa 564-2548 Knuutilan ja Maikkulan kaupunginosissa.",
+          "sv": "Yhdyskuntalautakunta bordlade ärendet. Ärendet gäller detaljplan och tomtindelning 564-2548 i stadsdelarna Knuutila och Maikkula."
+        },
+        "sha": "83acecac276e69ef483781bb6bca7db83c4c339b13181ac4046a77c0635b241b"
+      },
+      "2": {
+        "brief": {
+          "en": "The Yhdyskuntalautakunta noted for information that a representative of Oulun nuorisovaltuusto ONE conveyed ONE's greetings at the meeting.",
+          "fi": "Yhdyskuntalautakunta merkitsi tiedoksi, että Oulun nuorisovaltuusto ONE:n edustaja kertoi kokouksessa ONE:n terveiset.",
+          "sv": "Yhdyskuntalautakunta antecknade för kännedom att Oulun nuorisovaltuusto ONE:s representant berättade ONE:s hälsningar vid mötet."
+        },
+        "sha": "51c43d493d89d070083bd1df42f9535aa03a26eab551048715efe6d5a5b19f58"
+      },
+      "3": {
+        "brief": {
+          "en": "The Yhdyskuntalautakunta accepted the proposal and did not take the decisions of the seudullinen joukkoliikennejaosto, the seudullinen jätehuoltojaosto, or officials into its own consideration.",
+          "fi": "Yhdyskuntalautakunta hyväksyi päätösehdotuksen eikä ottanut seudullisen joukkoliikennejaoston, seudullisen jätehuoltojaoston eikä viranhaltijoiden päätöksiä omaan käsiteltäväkseen.",
+          "sv": "Yhdyskuntalautakunta godkände förslaget och tog inte besluten från seudullinen joukkoliikennejaosto, seudullinen jätehuoltojaosto eller tjänstemännen till egen behandling."
+        },
+        "sha": "4408525ce03dc7adb5296480831669f136e49f97109825e09e26c100cb427adf"
+      },
+      "4": {
+        "brief": {
+          "en": "The Yhdyskuntalautakunta approved the lease basis for the P-plot at Iltaruskontie 5. Kiinteistö Oy Savutoppila plot 564-57-87-1 will be leased for 1.1.2026–31.12.2055, and the rent is 1462.50 euros per year at the 2025 level.",
+          "fi": "Yhdyskuntalautakunta hyväksyi Iltaruskontie 5 sijaitsevan P-tontin maanvuokrausperusteen. Kiinteistö Oy Savutoppilan tontin 564-57-87-1 maanvuokrasopimus uusitaan ajalle 1.1.2026–31.12.2055, ja vuokra on 1462,5 euroa vuodessa vuoden 2025 tasossa.",
+          "sv": "Yhdyskuntalautakunta godkände grunden för arrendeavtalet för P-tomten på Iltaruskontie 5. Kiinteistö Oy Savutoppila tomt 564-57-87-1 arrendes för tiden 1.1.2026–31.12.2055, och hyran är 1462,5 euro om året på 2025 års nivå."
+        },
+        "sha": "e1f470137ae57a9019551e9804439ac844621ceffe50b1cc5b4ec1e92c1ab114"
+      },
+      "5": {
+        "brief": {
+          "en": "The Yhdyskuntalautakunta confirmed the lease terms for the plots of Proomupuiston päiväkoti and Salonpään päiväkoti. Proomupuiston päiväkoti plot is about 7826 square meters at Santaholmantie 86, Haukipudas, and the annual rent is 4890 euros. Salonpään päiväkoti lease area is about 2276 square meters at Keskipiirintie 27, Oulunsalo, and the annual rent is 873.50 euros. The lease period for both is 40 years.",
+          "fi": "Yhdyskuntalautakunta vahvisti maanvuokraehtoja Proomupuiston ja Salonpään päiväkotien tonteille. Proomupuiston päiväkodin tontti on noin 7826 neliömetriä osoitteessa Santaholmantie 86, Haukipudas, ja vuosivuokra on 4890 euroa. Salonpään päiväkodin vuokra-alue on noin 2276 neliömetriä osoitteessa Keskipiirintie 27, Oulunsalo, ja vuosivuokra on 873,50 euroa. Molempien vuokra-aika on 40 vuotta.",
+          "sv": "Yhdyskuntalautakunta fastställde arrendevillkoren för Proomupuiston och Salonpään daghemmets tomter. Proomupuiston daghems tomt är cirka 7826 kvadratmeter på adressen Santaholmantie 86 i Haukipudas, och års hyran är 4890 euro. Salonpään daghems arrendeområde är cirka 2276 kvadratmeter på adressen Keskipiirintie 27 i Oulunsalo, och års hyran är 873,50 euro. Bådas arrendetid är 40 år."
+        },
+        "sha": "e2a4f4f92ee36831db360398e2a5bf496be5b47085cb80d4aeb315f8b2a6697e"
+      },
+      "6": {
+        "brief": {
+          "en": "The Yhdyskuntalautakunta approved the plan for transferring residential plots to professional construction in 2025. A total of 32 plots are proposed for transfer, 18 in spring and 14 in autumn.",
+          "fi": "Yhdyskuntalautakunta hyväksyi suunnitelman asuntotonttien luovuttamisesta ammattimaiseen rakentamiseen vuonna 2025. Yhteensä 32 tonttia esitetään luovutettavaksi, 18 keväällä ja 14 syksyllä.",
+          "sv": "Yhdyskuntalautakunta godkände planen för att överlåta bostadstomter till professionellt byggande år 2025. Sammanlagt 32 tomter föreslås överlåtas, 18 på våren och 14 på hösten."
+        },
+        "sha": "a82d3e615d488972bff2fceab543b46514a73b68dff5ca0ece2c04b86381c60b"
+      },
+      "7": {
+        "brief": {
+          "en": "The Yhdyskuntalautakunta approved the use plan for the rural business development funds for 2025. The appropriation is 137,333 euros, and the last application date is 17.10.2025.",
+          "fi": "Yhdyskuntalautakunta hyväksyi maaseutuelinkeinojen kehittämisrahan käyttösuunnitelman vuodelle 2025. Määräraha on 137 333 euroa, ja viimeinen hakupäivä on 17.10.2025.",
+          "sv": "Yhdyskuntalautakunta godkände användningsplanen för utvecklingsmedlen för landsbygdsnäringarna år 2025. Anslaget är 137 333 euro, och sista ansökningsdag är 17.10.2025."
+        },
+        "sha": "85bb7c6ee73f0fec09e21b231efb60c96e4a25d2fa35faf05531669cc4aaec73"
+      },
+      "8": {
+        "brief": {
+          "en": "The Yhdyskuntalautakunta proposed to the City Board that the City of Oulu accept Pudasjärvi's resignation from the cooperation agreement and the new agreement between Oulu, Ii, and Utajärvi.",
+          "fi": "Yhdyskuntalautakunta esitti kaupunginhallitukselle, että Oulun kaupunki hyväksyy Pudasjärven kaupungin irtisanoutumisen yhteistoimintasopimuksesta ja uuden sopimuksen Oulun, Iin ja Utajärven välillä.",
+          "sv": "Yhdyskuntalautakunta föreslog stadsstyrelsen att Uleåborgs stad godkänner Pudasjärvi stads utträde ur samarbetsavtalet och det nya avtalet mellan Uleåborg, Ii och Utajärvi."
+        },
+        "sha": "862add9fe0482d481528f1a2311eaf1095522deb3c791fe28de4af000b7de785"
+      },
+      "9": {
+        "brief": {
+          "en": "The Yhdyskuntalautakunta gave a statement on the project report on organizing early childhood education in the Kaijonharju major area.",
+          "fi": "Yhdyskuntalautakunta antoi lausunnon hankeselvityksestä Kaijonharjun suuralueen varhaiskasvatuksen järjestämiseksi.",
+          "sv": "Yhdyskuntalautakunta gav ett utlåtande om utredningen om att ordna småbarnspedagogiken på Kaijonharju storområde."
+        },
+        "sha": "cf1a0df268c0f8a3d60be00889a57e10228baa1670707eb1a1a37f52a685ace2"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 6,
+    "stage": "minutes",
+    "summary": {
+      "en": "Yhdyskuntalautakunta approved the plan for allocating residential plots to professional builders in 2025. A total of 32 plots will be allocated, 18 in spring and 14 in autumn. The committee also approved the renewal of the lease at Iltaruskontie 5 in Toppila.\n\nLease terms were confirmed for Proomupuisto and Salonpää daycare centers. Proomupuisto's plot is about 7826 square meters at Santaholmantie 86 in Haukipudas, and the annual rent is EUR 4,890. Salonpää's plot is about 2276 square meters at Keskipiirintie 27 in Oulunsalo, and the annual rent is EUR 873.50. Both lease periods are 40 years.\n\nThe committee approved putting the Kynkäänsuo wind and solar master plan and the updated participation and assessment plan on public display. It also approved responses to statements and opinions. The vote concerned Esa Aalto's proposal to suspend planning in Pikkarala, and No won by 7–4 votes, with Yes meaning support and No meaning rejection.\n\nThe development plan for rural industries for 2025 was approved. The appropriation is EUR 137,333, and the last application date is 17.10.2025. The committee proposed to the City Board a new rural administration cooperation agreement between Oulu, Ii and Utajärvi.",
+      "fi": "Yhdyskuntalautakunta hyväksyi ammattirakentajien tontinluovutussuunnitelman vuodelle 2025. Yhteensä 32 asuntotonttia luovutetaan ammattimaiseen rakentamiseen, 18 keväällä ja 14 syksyllä. Lautakunta hyväksyi myös maanvuokrasopimuksen uusimisen Toppilassa Iltaruskontiellä 5.\n\nMaanvuokraehtoja vahvistettiin Proomupuiston ja Salonpään päiväkodeille. Proomupuiston tontti on noin 7826 neliömetriä osoitteessa Santaholmantie 86, Haukipudas, ja vuosivuokra on 4890 euroa. Salonpään tontti on noin 2276 neliömetriä osoitteessa Keskipiirintie 27, Oulunsalo, ja vuosivuokra on 873,50 euroa. Molempien vuokra-aika on 40 vuotta.\n\nLautakunta hyväksyi Kynkäänsuon tuuli- ja aurinkovoima-alueen osayleiskaavan valmisteluaineiston ja päivitetyn osallistumis- ja arviointisuunnitelman nähtäville asetettavaksi. Se hyväksyi myös vastineet lausuntoihin ja mielipiteisiin. Äänestettiin Esa Aallon ehdotuksesta Pikkaralan kaavan laadinnan keskeyttämisestä, ja Ei voitti äänin 7–4, kun Jaa tarkoitti kannatusta ja Ei hylkäämistä.\n\nMaaseutuelinkeinojen kehittämisrahan käyttösuunnitelma vuodelle 2025 hyväksyttiin. Määräraha on 137 333 euroa, ja viimeinen hakupäivä on 17.10.2025. Lautakunta esitti kaupunginhallitukselle uutta maaseutuhallinnon yhteistoimintasopimusta Oulun, Iin ja Utajärven välillä.",
+      "sv": "Yhdyskuntalautakunta godkände planen för överlåtelse av bostadstomter till professionellt byggande år 2025. Sammanlagt 32 tomter överlåts, 18 på våren och 14 på hösten. Lautakunta godkände också arrendeavtalets förnyelse i Toppila på Iltaruskontie 5.\n\nArrendevillkoren fastställdes för Proomupuistons och Salonpään daghem. Proomupuistons tomt är cirka 7826 kvadratmeter på Santaholmantie 86 i Haukipudas, och årsarrendet är 4890 euro. Salonpään tomt är cirka 2276 kvadratmeter på Keskipiirintie 27 i Oulunsalo, och årsarrendet är 873,50 euro. Båda arrendetiderna är 40 år.\n\nLautakunta godkände att Kynkäänsuos vind- och solkraftsområdes generalplan och det uppdaterade deltagande- och utvärderingsprogrammet läggs fram för allmän granskning. Den godkände också svaren på utlåtanden och yttranden. Röstningen gällde Esa Aallons förslag att avbryta planläggningen i Pikkarala, och Nej vann med rösterna 7–4, där Ja betydde stöd och Nej avslag.\n\nStödplanen för landsbygdsnäringarnas utvecklingsmedel för 2025 godkändes. Anslaget är 137 333 euro, och sista ansökningsdag är 17.10.2025. Lautakunta föreslog för stadsstyrelsen ett nytt samarbetsavtal för landsbygdsförvaltningen mellan Uleåborg, Ii och Utajärvi."
     }
   },
   "oulu/yhdyskuntalautakunta/2025-04-15": {

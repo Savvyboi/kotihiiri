@@ -787,6 +787,88 @@
       "sv": "Utbildningsnämndens finskspråkiga sektion sammanträdde 22.5.2025. Sektionen godkände utvärderingsrapporten om behärskning av grundläggande färdigheter i matematik och läsning i Åbo stads grundläggande utbildning. Den godkände också Åbo stads finskspråkiga läroplan för grundläggande utbildning, förskoleutbildningsplanen, verksamhetsplanen för morgon- och eftermiddagsverksamhet inom grundläggande utbildning och läroplanen för finskspråkig gymnasieutbildning. De träder i kraft eller tas i bruk 1.8.2025. Gymnasiets läroplan stärker elevernas rätt till stöd för lärande och särskilt stöd. Sektionen antecknade yrkesutskottens protokoll och aktuella ärenden till kännedom. Bilbranschens yrkesutskotts protokoll är daterat 26.2.2025. Källan anger inget beslut om de två omprövningsbegäran gällande beslut om småbarnspedagogikplats."
     }
   },
+  "turku/kasvatus-ja-opetuslautakunta/2025-03-25": {
+    "highlights": {
+      "en": [
+        "School transport principles renewed from 1.4.2025.",
+        "Statement on daycare occupancy rates to regional agency.",
+        "Katedralskolan i Åbo applies for special sports task.",
+        "Vocational education experiment application approved."
+      ],
+      "fi": [
+        "Koulukuljetusperusteet uudistettiin 1.4.2025 alkaen.",
+        "Lausunto päiväkotien täyttöasteista aluehallintovirastolle.",
+        "Katedralskolan i Åbo hakee urheilun erityistehtävää.",
+        "Ammatillisen koulutuksen kokeiluhakemus hyväksyttiin."
+      ],
+      "sv": [
+        "Skoltransportgrunderna förnyades från 1.4.2025.",
+        "Utlåtande om daghemmens beläggningsprocent till regionförvaltningsverket.",
+        "Katedralskolan i Åbo ansöker om särskilt idrottsuppdrag.",
+        "Ansökan om yrkesutbildningsförsök godkändes."
+      ]
+    },
+    "input_sha256": "1d1e8e5cab92ddff8edee2ac3ecd4c95ff4d2f65abd6db21c34acf17875763a0",
+    "items": {
+      "10": {
+        "brief": {
+          "en": "The committee decided not to consider the minutes of the sub-committees and officials.",
+          "fi": "Lautakunta päätti olla ottamatta jaostojen ja viranhaltijoiden pöytäkirjoja käsiteltäväkseen.",
+          "sv": "Nämnden beslutade att inte ta upp nämndernas och tjänstemännens protokoll till behandling."
+        },
+        "sha": "63cfb93f635d740c2c680f5547f279db37278f52a8c57e44ff1de61c653deb12"
+      },
+      "11": {
+        "brief": {
+          "en": "The committee approved the application to the Ministry of Education and Culture for experimental governance of vocational education.",
+          "fi": "Lautakunta hyväksyi hakemuksen ammatillisen koulutuksen toiminnanohjauksen kokeiluun opetus- ja kulttuuriministeriölle.",
+          "sv": "Nämnden godkände ansökan om experimentell styrning av yrkesutbildning till undervisnings- och kulturministeriet."
+        },
+        "sha": "b6061d4764207a1dfd1ab679feabaa4f20e9a62b398dfe12d4659cae13a856c6"
+      },
+      "4": {
+        "brief": {
+          "en": "The committee moved the meeting of 3.6.2025 to Tuesday 27.5.2025 at 17.00.",
+          "fi": "Lautakunta siirsi kokouksen 3.6.2025 tiistaihin 27.5.2025 kello 17.",
+          "sv": "Nämnden flyttade mötet 3.6.2025 till tisdag 27.5.2025 kl. 17."
+        },
+        "sha": "e92e689c37dee2e0eb1460f846e2f644c387781e50fdf2d4cbfa63132799f894"
+      },
+      "5": {
+        "brief": {
+          "en": "The committee gave a statement to the Regional State Administrative Agency for Southwest Finland on daycare occupancy rates (LSAVI/2400/2025).",
+          "fi": "Lautakunta antoi lausunnon Lounais-Suomen aluehallintovirastolle päiväkotien täyttöasteista (LSAVI/2400/2025).",
+          "sv": "Nämnden gav ett utlåtande till Regionförvaltningsverket i Sydvästra Finland om daghemmens beläggningsprocent (LSAVI/2400/2025)."
+        },
+        "sha": "1efc1b923615efbf666c7078621266b64b657f2e583681bc39f2559b34ef1ce0"
+      },
+      "6": {
+        "brief": {
+          "en": "New school transport principles were approved from 1.4.2025. A journey of at least five kilometres entitles a pupil to free transport.",
+          "fi": "Uudet koulukuljetusperusteet hyväksyttiin voimaan 1.4.2025. Vähintään viiden kilometrin matka oikeuttaa maksuttomaan kuljetukseen.",
+          "sv": "De nya skoltransportgrunderna godkändes från och med 1.4.2025. Minst fem kilometers resa ger rätt till kostnadsfri skoltransport."
+        },
+        "sha": "cf2d9b29aff9d3db67b438da198c4db62d366e3b4c3cfa5144ae925ed796c1ff"
+      },
+      "7": {
+        "brief": {
+          "en": "The committee approved Katedralskolan i Åbo's application for a special educational task in sports. The matter proceeds to the City Board.",
+          "fi": "Lautakunta hyväksyi Katedralskolan i Åbo:n hakemuksen urheilun erityisestä koulutustehtävästä. Asia etenee kaupunginhallitukseen.",
+          "sv": "Nämnden godkände Katedralskolan i Åbos ansökan om särskilt utbildningsuppdrag inom idrott. Ärendet går vidare till stadsstyrelsen."
+        },
+        "sha": "e561cd89c8caf198c8c083870b55d0633379d52c33dbeb7631c6c3cd0efb79f0"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 6,
+    "stage": "minutes",
+    "summary": {
+      "en": "The committee approved new school transport principles effective 1.4.2025. The journey must be at least five kilometres for a pupil to receive free transport. Guardians are responsible for transport if the child attends a school other than the local school by choice.\n\nThe committee gave a statement to the Regional State Administrative Agency for Southwest Finland on daycare occupancy rates. The case is LSAVI/2400/2025. The target is 102 per cent in 2025 and 104 per cent in 2026.\n\nKatedralskolan i Åbo may apply for a special educational task in sports. The committee also approved the application to the Ministry of Education and Culture for experimental governance of vocational education. The meeting of 3.6.2025 was moved to Tuesday 27.5.2025 at 17.00.",
+      "fi": "Lautakunta hyväksyi uudet koulukuljetusperusteet, jotka tulevat voimaan 1.4.2025. Matka on oltava vähintään viisi kilometriä, jotta oppilas saa maksuttoman kuljetuksen. Huoltaja vastaa kuljetuksista, jos lapsi käy muuta kuin lähikouluaan omasta halustaan.\n\nLautakunta antoi lausunnon Lounais-Suomen aluehallintovirastolle päiväkotien täyttöasteista. Asia koskee tapausta LSAVI/2400/2025. Täyttöasteen tavoite on 102 prosenttia vuonna 2025 ja 104 prosenttia vuonna 2026.\n\nKatedralskolan i Åbo saa hakea urheilun erityistä koulutustehtävää. Lautakunta hyväksyi myös hakemuksen ammatillisen koulutuksen toiminnanohjauksen kokeiluun. Kokouksen 3.6.2025 siirrettiin tiistaihin 27.5.2025 kello 17.",
+      "sv": "Nämnden godkände nya skoltransportgrunder som träder i kraft 1.4.2025. Resan måste vara minst fem kilometer för att eleven ska få kostnadsfri skoltransport. Vårdnadshavare svarar för transporterna om barnet av egen vilja går i en annan skola än närskolan.\n\nNämnden gav ett utlåtande till Regionförvaltningsverket i Sydvästra Finland om daghemmens beläggningsprocent. Ärendet gäller LSAVI/2400/2025. Målet är 102 procent år 2025 och 104 procent år 2026.\n\nKatedralskolan i Åbo får ansöka om särskilt utbildningsuppdrag inom idrott. Nämnden godkände också ansökan om experimentell styrning av yrkesutbildning. Mötet 3.6.2025 flyttades till tisdag 27.5.2025 kl. 17."
+    }
+  },
   "turku/kasvatus-ja-opetuslautakunta/2025-04-15": {
     "highlights": {
       "en": [
@@ -7228,6 +7310,159 @@
       "sv": "Stadsfullmäktige i Åbo sammanträdde 15.12.2025. Det godkände planen för samlingscentrum och slutarkiv. Projektet placeras på Aerotie 14 och kostnadsberäkningen är 40,5–44,5 miljoner euro. Projektet genomförs i Kiinteistö Oy Turun Monitoimitilat. Stadsfullmäktige godkände hyresavtal med Varsinais-Suomen hyvinvointialue och beslutade att överföra 11 fastighetshelheter till Turun Vuokrakiinteistöt Oy. Objekten är brandstationerna i Jaani och Kärsämäki samt barnhemmen i Moikoinen och Puolukkatie. Det godkände också ändringsavtalet för köavtalet mellan Åbo stad och Koy Ebbankulm i Satama på Juhana Herttuan puistokatu 4. Karrinkatu daghem hyrs från Parmaco Oy för 407 592 euro per år (moms 0 %). Harkkionmäki detaljplan- och tomtindelns förslag återremitterades. Byggnadstillsynstaxan godkändes och träder i kraft 1.1.2026. Fem initiativ skickades till beredning. Ordförande tackade ledamöterna och tjänstemännen."
     }
   },
+  "turku/kaupunkiymparistolautakunta/2025-03-25": {
+    "highlights": {
+      "en": [
+        "The zoning change for Iso-Heikkilän varikko was accepted 9–3.",
+        "Plot 853-92-50-2 will be sold or leased by tender.",
+        "Pohjoinen-Itä Turku maintenance contract will be procured openly.",
+        "Election advertising accepted, Kauppatori reserved for election booths."
+      ],
+      "fi": [
+        "Iso-Heikkilän varikon kaavamuutos hyväksyttiin äänin 9–3.",
+        "Polttolaitoksenkatu 24 tontti myydään tai vuokrataan tarjouskilpailulla.",
+        "Pohjoinen-Itä Turun alueurakka yhdistetään yhdeksi hankinnaksi.",
+        "Kuntavaalien mainonta hyväksyttiin, Kauppatori varataan vaalimökeille."
+      ],
+      "sv": [
+        "Detaljplanen för Iso-Heikkilän varikko godkändes med rösterna 9–3.",
+        "Tomten på Eldningsverksgatan 24 säljs eller hyrs ut genom anbudstävling.",
+        "Pohjoinen-Itä Turun alueurakka kombineras till en upphandling.",
+        "Kommunvalets reklam godkändes, Salutorget reserveras för valbodar."
+      ]
+    },
+    "input_sha256": "50da46c7028d28aa9f98c2394eb94b18d8646013a984a685a1093fa2e880f0ae",
+    "items": {
+      "10": {
+        "brief": {
+          "en": "The Committee noted the officials' decision minutes for information and decided not to consider them.",
+          "fi": "Lautakunta merkitsi viranhaltijoiden päätöspöytäkirjat tiedoksi eikä ottanut niitä käsiteltäväkseen.",
+          "sv": "Nämnden antecknade tjänstemännens beslutsprotokoll till kännedom och beslöt att inte behandla dem."
+        },
+        "sha": "5360a16286ec99f268d0b2abaeccdffdd8b7e2ed66e86220f18cd8a4ce8d5689"
+      },
+      "11": {
+        "brief": {
+          "en": "The Committee noted the officials' decision minutes for information.",
+          "fi": "Lautakunta merkitsi viranhaltijoiden päätöspöytäkirjat tiedoksi.",
+          "sv": "Nämnden antecknade tjänstemännens beslutsprotokoll till kännedom."
+        },
+        "sha": "457db20fa63e15914190a4e1fb30dce4a12d782b157a406e00ac1ab9d7e0c6d1"
+      },
+      "12": {
+        "brief": {
+          "en": "The Committee noted the matter for information.",
+          "fi": "Lautakunta merkitsi asian tiedoksi.",
+          "sv": "Nämnden antecknade ärendet till kännedom."
+        },
+        "sha": "317d6ba8a40dc1f6dd0828e003ac22a0b20b04d136e97ac5cfeea2673471aa11"
+      },
+      "14": {
+        "brief": {
+          "en": "The Urban Environment Committee approved the proposal. The northern and eastern maintenance areas are combined. The area is called Pohjoinen-Itä Turku. Procurement is started with open procedure. The lowest price is the award criterion. The contract period is 1.10.2025–30.9.2031.",
+          "fi": "Kaupunkiympäristölautakunta hyväksyi ehdotuksen. Pohjoinen ja itäinen alueurakka yhdistetään yhdeksi. Alueen nimi on Pohjoinen-Itä Turku. Hankinta käynnistetään avoimella menettelyllä. Halvin hinta on valintaperuste. Sopimuskausi on 1.10.2025–30.9.2031.",
+          "sv": "Stadsmiljönämnden godkände förslaget. Norra och östra underhållsområdena slås samman. Området heter Pohjoinen-Itä Turku. Upphandlingen inleds med öppet förfarande. Lägsta pris är valgrund. Avtalsperioden är 1.10.2025–30.9.2031."
+        },
+        "sha": "7a431247486a01738db6d5ae0c869d04629ad8d28d37ae76ed8f85deea190811"
+      },
+      "15": {
+        "brief": {
+          "en": "The Urban Environment Committee approved the proposal. Election advertising for the municipal elections is approved. Market Square is reserved for election booths. The compensation is EUR 1,000.",
+          "fi": "Kaupunkiympäristölautakunta hyväksyi ehdotuksen. Kuntavaalien mainonta hyväksytään. Kauppatori varataan vaalimökeille. Korvaus on 1.000 euroa.",
+          "sv": "Stadsmiljönämnden godkände förslaget. Valreklam vid kommunalvalet godkänns. Salutoriet reserveras för valbodar. Ersättningen är 1 000 euro."
+        },
+        "sha": "17055c146691f3ee62c2ea91ac7d575cc81166a11bba2cb07834441401d52aed"
+      },
+      "16": {
+        "brief": {
+          "en": "The Urban Environment Committee decided to table the matter unanimously.",
+          "fi": "Kaupunkiympäristölautakunta päätti panna asian pöydälle yksimielisesti.",
+          "sv": "Stadsmiljönämnden beslöt bordlägga ärendet enhälligt."
+        },
+        "sha": "09292561dd668752ebf09e7da3b59bcfda0040d11c086b9a5526c265fdba1861"
+      },
+      "17": {
+        "brief": {
+          "en": "The Urban Environment Committee approved the proposal. Framework agreement is made for 1.3.2025–31.12.2026. Area 1 is Tie-, katu- ja aluetekniikka TKA. The agreement has an option for 2027 and 2028.",
+          "fi": "Kaupunkiympäristölautakunta hyväksyi ehdotuksen. Puitejärjestelysopimus tehdään ajalle 1.3.2025–31.12.2026. Osa-alue 1 on Tie-, katu- ja aluetekniikka TKA. Sopimukseen on optio vuosille 2027 ja 2028.",
+          "sv": "Stadsmiljönämnden godkände förslaget. Ramavtal ingås för tiden 1.3.2025–31.12.2026. Omsråde 1 är Tie-, katu- ja aluetekniikka TKA. Avtalet har option för åren 2027 och 2028."
+        },
+        "sha": "039413ca5e3eb73d961cf4c7783d01740fd0b811be768a558bc3b6142c3da708"
+      },
+      "3": {
+        "brief": {
+          "en": "The Committee decided to note the presentation of the Know Your Plot Boundaries campaign and intensified supervision for information.",
+          "fi": "Lautakunta päätti merkitä Tunne tonttisi rajat -kampanjan ja tehostetun valvonnan esittelyn tiedoksi.",
+          "sv": "Nämnden beslutade att anteckna kampanjen Känn din tomtgräns och den intensifierade övervakningens presentation till kännedom."
+        },
+        "sha": "97d92783c0976a32ccb9a9f676061a3c3776eaa2621a8cd74275f7bcb58bef77"
+      },
+      "4": {
+        "brief": {
+          "en": "The Committee decided to note the presentation of the Jungmanninkatu 4 detailed plan amendment for information.",
+          "fi": "Lautakunta päätti merkitä Jungmanninkatu 4 -asemakaavamuutoksen esittelyn tiedoksi.",
+          "sv": "Nämnden beslutade att anteckna presentationen av detaljplanändringen för Jungmanninkatu 4 till kännedom."
+        },
+        "sha": "ec76955111d4f505206efe2421681385037ad75be197112dc24a7a1044def38d"
+      },
+      "5": {
+        "brief": {
+          "en": "The Committee tabled the matter unanimously.",
+          "fi": "Lautakunta petti asian pöydälle yksimielisesti.",
+          "sv": "Nämnden bordlade ärendet enhälligt."
+        },
+        "sha": "3749e10e0d0e2699599e2da18f4f15434a567fcd20425100bbea67f9686b03f3"
+      },
+      "6": {
+        "brief": {
+          "en": "The Committee tabled the land use agreement unanimously.",
+          "fi": "Lautakunta petti maankäyttösopimuksen pöydälle yksimielisesti.",
+          "sv": "Nämnden bordlade markanvändningsavtalet enhälligt."
+        },
+        "sha": "424100e4cc2ce2d562a9332260ee0456bc92a883aeb1cebf5db2bdafaccd890f"
+      },
+      "7": {
+        "brief": {
+          "en": "The Committee approved the Iso-Heikkilä depot detailed plan amendment by 9–3 votes.",
+          "fi": "Lautakunta hyväksyi Iso-Heikkilän varikon asemakaavamuutoksen äänin 9–3.",
+          "sv": "Nämnden godkände detaljplanändringen för Iso-Heikkilä depå med rösterna 9–3."
+        },
+        "sha": "59c46f27f8e095ec0521c260bdef5479872e37d8fa3c7e539148ac27a1547514",
+        "votes": {
+          "1": {
+            "en": "The vote concerned the presenter's proposal and a rejection proposal; Yes meant the presenter's proposal, No the rejection proposal, and the presenter's proposal won 9–3.",
+            "fi": "Äänestys koski esittelijän ehdotusta ja hylkäysehdotusta; Jaa tarkoitti esittelijän ehdotusta, Ei hylkäysehdotusta, ja esittelijän ehdotus voitti äänin 9–3.",
+            "sv": "Omröstningen gällde föredragarens förslag och avslagsförslaget; Ja betydde föredragarens förslag, Nej avslagsförslaget, och föredragarens förslag vann med 9–3."
+          }
+        }
+      },
+      "8": {
+        "brief": {
+          "en": "The Committee approved the land use agreement required by the Jungmanninkatu 4 detailed plan and authorized the land use director to make minor changes.",
+          "fi": "Lautakunta hyväksyi Jungmanninkatu 4 -kaavan edellyttämän maankäyttösopimuksen ja oikeutti maankäyttöjohtajan tekemään vähäisiä muutoksia.",
+          "sv": "Nämnden godkände markanvändningsavtalet för detaljplanen Jungmanninkatu 4 och bemyndigade markanvändningschefen att göra mindre ändringar."
+        },
+        "sha": "f786931737bf191649da5ef3ec9a02f97f592d2f8c2943863ab9b61abc3db2d3"
+      },
+      "9": {
+        "brief": {
+          "en": "The Committee decided to sell or lease plot 853-92-50-2 at Polttolaitoksenkatu 24 through a bidding competition to the highest bidder; the minimum price is EUR 448,000.00.",
+          "fi": "Lautakunta päätti myydä tai vuokrata tontin 853-92-50-2 osoitteessa Polttolaitoksenkatu 24 hintatarjouskilpailulla korkeimman tarjouksen tehneelle; alin hinta on 448 000,00 euroa.",
+          "sv": "Nämnden beslöt att sälja eller hyra ut tomten 853-92-50-2 på Polttolaitoksenkatu 24 genom en anbudstävlan till den som lämnat det högsta budet; lägsta priset är 448 000,00 euro."
+        },
+        "sha": "ea8b6ce88f609a83f7ee4b1f4e9ea86af9739cafb515df9b4257ca750f9ab92f"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 6,
+    "stage": "minutes",
+    "summary": {
+      "en": "The City Environment Committee accepted the zoning change for Iso-Heikkilän varikko by a vote of 9–3. The processing of the Malminkatu zoning change and the related land use agreement was tabled unanimously. The street and traffic control plans for Itäinen Rantakatu were also tabled unanimously.\n\nThe Committee decided to sell or lease plot 853-92-50-2 at Polttolaitoksenkatu 24 through a price tender. The minimum price is EUR 448,000.00. The land use agreement required by the Jungmanninkatu 4 plan was accepted, and the land use director was authorized to make minor changes.\n\nThe procurement of the Pohjoinen-Itä Turku maintenance area contract will be started through an open procedure, and the lowest price is the selection criterion. The contract period is 1.10.2025–30.9.2031. Municipal election outdoor advertising was accepted, and Kauppatori is reserved for election booths. The compensation is EUR 1,000. The framework agreement for implementation planning was accepted for 1.3.2025–31.12.2026, with an option for 2027 and 2028. Part 1 is Tie-, katu- ja aluetekniikka TKA.",
+      "fi": "Lautakunta hyväksyi Iso-Heikkilän varikon asemakaavamuutoksen äänin 9–3. Malminkadun asemakaavanmuutoksen ja siihen liittyvän maankäyttösopimuksen käsittely pantiin pöydälle yksimielisesti. Itäisen Rantakadun katu- ja liikenteenohjaussuunnitelmat pantiin myös pöydälle yksimielisesti.\n\nLautakunta päätti myydä tai vuokrata tontin 853-92-50-2 osoitteessa Polttolaitoksenkatu 24 hintatarjouskilpailulla. Alin hinta on 448 000,00 euroa. Jungmanninkatu 4 -kaavan edellyttämä maankäyttösopimus hyväksyttiin, ja maankäyttöjohtaja sai oikeuden tehdä vähäisiä muutoksia.\n\nPohjoinen-Itä Turun alueurakan hankinta käynnistetään avoimella menettelyllä, ja halvin hinta on valintaperuste. Sopimuskausi on 1.10.2025–30.9.2031. Kuntavaalien ulkomainonta hyväksyttiin, ja Kauppatori varataan vaalimökeille. Korvaus on 1.000 euroa. Toteutussuunnittelun puitejärjestelysopimus hyväksyttiin ajalle 1.3.2025–31.12.2026, ja siinä on optio vuosille 2027 ja 2028. Osa-alue 1 on Tie-, katu- ja aluetekniikka TKA.",
+      "sv": "Stadsmiljönämnden godkände detaljplanen för Iso-Heikkilän varikko med rösterna 9–3. Malmgatans detaljplanändring och det tillhörande markanvändningsavtalet bordlades enhälligt. Även Östra Strandgatans gatu- och trafikstyrningsplaner bordlades enhälligt.\n\nNämnden beslöt sälja eller hyra ut tomten 853-92-50-2 på Eldningsverksgatan 24 genom anbudstävling. Lägsta priset är 448 000,00 euro. Markanvändningsavtalet för Jungmansgatan 4 -planen godkändes, och markanvändningschefen fick rätt att göra mindre ändringar.\n\nUpphandlingen av områdesentreprenaden Pohjoinen-Itä Turku inleds med öppet förfarande, och lägsta pris är valgrund. Avtalsperioden är 1.10.2025–30.9.2031. Kommunvalets utomhusreklam godkändes, och Salutorget reserveras för valbodar. Ersättningen är 1 000 euro. Ramavtalet för genomförandeplanering godkändes för 1.3.2025–31.12.2026, med option för åren 2027 och 2028. Delområde 1 är Tie-, katu- ja aluetekniikka TKA."
+    }
+  },
   "turku/kaupunkiymparistolautakunta/2025-04-08": {
     "highlights": {
       "en": [
@@ -9961,6 +10196,184 @@
       "en": "Turku Urban Environment Committee met on 16.12.2025. The Committee approved the Maaria–Ilmarinen local master plan and outdoor recreation plan proposals (14/2007). On the Maaria–Ilmarinen proposal, 9 votes were in favor and 4 against, so the proposal was approved. The Committee approved the deviation permit for a holiday home in Satava (P 2024-1300). On the deviation permit, 8 votes were in favor and 5 against, so the proposal was approved. The Committee approved the objectives of the detailed plan amendment for Halisten pelastus- ja ensihoitoasema (26/2025) and Juhana Herttuan puistokatu 18 and 20 (29/2025) and noted the participation and assessment plans for information. In Hirvensalo (2025-639), a detached house and an outbuilding may be built with a broken color suited to the environment; the fee is EUR 1,300. The Vaasanpuisto street, park and traffic guidance plans were approved according to appendices 1–8; a Poukamapuisto park of about 0.8 hectare is planned on the west side of Kirstinkatu. In Itäharju, Paljetie 2 / Vanha Littoistentie 20, a deviation permit is granted for an apartment building (P 2025-733); the fee is EUR 1,150. The plot tender winners were K-Rakenne Oy and Hirvensalon Talonrakennus Oy. The Committee noted the officials' decision minutes for information and decided not to consider them.",
       "fi": "Turun kaupunkiympäristölautakunta kokoontui 16.12.2025. Lautakunta hyväksyi Maaria–Ilmaristen osayleiskaava- ja ulkoilureittisuunnitelmaehdotukset (14/2007). Maaria–Ilmaristen ehdotuksesta äänestettiin: 9 ääntä puolesta ja 4 vastaan, joten ehdotus hyväksyttiin. Lautakunta hyväksyi poikkeamisluvan loma-asunnolle Satavassa (P 2024-1300). Poikkeamisluvasta äänestettiin: 8 ääntä puolesta ja 5 vastaan, joten ehdotus hyväksyttiin. Lautakunta hyväksyi asemakaavanmuutoksen tavoitteet Halisten pelastus- ja ensihoitoasemalle (26/2025) ja Juhana Herttuan puistokadulle 18 ja 20 (29/2025) ja merkitsi osallistumis- ja arviointisuunnitelmat tiedoksi. Hirvensaloon (2025-639) saa rakentaa omakotitalon ja talousrakennuksen murretulla värillä; maksu on 1300 euroa. Vaasanpuiston katu-, puisto- ja liikenteenohjaussuunnitelmat hyväksyttiin liitteiden 1–8 mukaisesti; alueelle suunnitellaan noin 0,8 hehtaarin Poukamapuisto Kirstinkadun länsipuolelle. Itäharjun Paljetie 2 / Vanha Littoistentie 20 saa poikkeusluvan asuinkerrostalolle (P 2025-733); maksu 1150 euroa. Tonttitarjouskilpailun voittajiksi valittiin K-Rakenne Oy ja Hirvensalon Talonrakennus Oy. Lautakunta merkitsi viranhaltijoiden päätöspöytäkirjat tiedoksi ja päätti olla ottamatta niitä käsiteltäväkseen.",
       "sv": "Åbo stadsmiljönämnd sammanträdde 16.12.2025. Nämnden godkände förslaget till Maaria–Ilmaristen osayleiskaava- ja ulkoilureittisuunnitelmaehdotukset (14/2007). Om Maaria–Ilmaristen förslag röstades: 9 röster för och 4 emot, så godkändes förslaget. Nämnden godkände avvikelselovet för fritidsbostad i Satava (P 2024-1300). Om avvikelselovet röstades: 8 röster för och 5 emot, så godkändes förslaget. Nämnden godkände målen för detaljplanändringen Halisten pelastus- ja ensihoitoasema (26/2025) och Juhana Herttuan puistokatu 18 och 20 (29/2025) och antecknade deltagande- och utvärderingsplanerna till kännedom. I Hirvensalo (2025-639) får man bygga ett småhus och en ekonomibyggnad med bruten färg som passar miljön; avgiften är 1 300 euro. Vaasanpuistons gatu-, park- och trafikstyrningsplaner godkändes enligt bilagorna 1–8; på området planeras cirka 0,8 hektar Poukamapuisto Kirstinkaduns västra sida. I Itäharju, Paljetie 2 / Vanha Littoistentie 20, beviljas avvikelselov för bostadshus (P 2025-733); avgiften 1 150 euro. Tomttävlingens vinnare var K-Rakenne Oy och Hirvensalon Talonrakennus Oy. Nämnden antecknade tjänstemännens beslutsprotokoll till kännedom och beslutade att inte ta upp dem till behandling."
+    }
+  },
+  "turku/kulttuuri-ja-nuorisolautakunta/2025-03-25": {
+    "highlights": {
+      "en": [
+        "Sigyn foundation receives EUR 88,450 additional grant.",
+        "Traffic park prices rise in April.",
+        "Three new service contracts to be tendered.",
+        "Representatives appointed for orchestra days in Lahti."
+      ],
+      "fi": [
+        "Sigynin säätiölle 88 450 euron lisäavustus.",
+        "Liikennepuiston hinnat nousevat huhtikuussa.",
+        "Kolme uutta palvelusopimusta kilpailutetaan.",
+        "Edustajat valittiin orkesteripäiville Lahdessa."
+      ],
+      "sv": [
+        "Sigyns stiftelse får 88 450 euro i tilläggsbidrag.",
+        "Trafikparkens priser höjs i april.",
+        "Tre nya tjänsteavtal upphandlas.",
+        "Representanter utsedda till orkesterdagarna i Lahtis."
+      ]
+    },
+    "input_sha256": "ae3954e4aafa112d34105aa6b2c16f78d51e7520935bf3ae9b8f77a5482c1203",
+    "items": {
+      "10": {
+        "brief": {
+          "en": "The Culture and Leisure Committee approved tendering the service contract for Swedish-language youth facility activities and youth work in schools. The contract period is 1 January 2026–31 December 2027 plus a two-year option.",
+          "fi": "Kulttuuri- ja nuorisolautakunta hyväksyi ehdotuksen ruotsinkielisen nuorisotilatoiminnan ja kouluissa tehtävän nuorisotyön palvelusopimuksen kilpailuttamisesta. Sopimuskausi on 1.1.2026–31.12.2027 plus kahden vuoden optio.",
+          "sv": "Kultur- och fritidsnämnden godkände förslaget att konkurrensutsätta serviceavtalet för svenskspråkig ungdomsverksamhet och ungdomsarbete i skolor. Avtalsperioden är 1.1.2026–31.12.2027 plus två års option."
+        },
+        "sha": "713c9a29247f5cfd128578b2cb24d8ed1f375171780f513e5a5d19c8eea84971"
+      },
+      "11": {
+        "brief": {
+          "en": "The Culture and Leisure Committee approved tendering the Halisten youth facility service contract. The contract period is 1 January 2026–31 December 2027 plus a two-year option.",
+          "fi": "Kulttuuri- ja nuorisolautakunta hyväksyi ehdotuksen Halisten nuorisotilatoiminnan palvelusopimuksen kilpailuttamisesta. Sopimuskausi on 1.1.2026–31.12.2027 plus kahden vuoden optio.",
+          "sv": "Kultur- och fritidsnämnden godkände förslaget att konkurrensutsätta serviceavtalet för Halisten ungdomsverksamhet. Avtalsperioden är 1.1.2026–31.12.2027 plus två års option."
+        },
+        "sha": "33a01ed7ace655b99bad573af1109acc666437c117f7f785ca084cb3764c9362"
+      },
+      "12": {
+        "brief": {
+          "en": "The Culture and Leisure Committee approved authorizing the culture director to sign Finna service agreements with the National Library. The authorization also covers power of attorney agreements with museums in Southwest Finland.",
+          "fi": "Kulttuuri- ja nuorisolautakunta hyväksyi ehdotuksen valtuuttaa kulttuurijohtaja allekirjoittamaan Finna-palvelusopimukset Kansalliskirjaston kanssa. Valtuutus koskee myös Varsinais-Suomen museoiden valtuutussopimuksia.",
+          "sv": "Kultur- och fritidsnämnden godkände förslaget att bemyndiga kulturdirektören att underteckna Finna-serviceavtal med Nationalbiblioteket. Bemyndigandet gäller också fullmaktavtal med museerna i Egentliga Finland."
+        },
+        "sha": "899b40252186e270b85c06b500bb7c3e7516e8949ba263a64d35382ecb5c334a"
+      },
+      "13": {
+        "brief": {
+          "en": "The Culture and Leisure Committee approved the Vaski cooperation agreement. The library services director was authorized to sign it on behalf of the City of Turku.",
+          "fi": "Kulttuuri- ja nuorisolautakunta hyväksyi Vaski-yhteistyösopimuksen. Kirjastopalvelujohtaja sai valtuuden allekirjoittaa sopimus Turun kaupungin puolesta.",
+          "sv": "Kultur- och fritidsnämnden godkände Vaski-samarbetsavtalet. Bibliotekstjänstedirektören fick bemyndigande att underteckna avtalet för Åbo stad."
+        },
+        "sha": "ccd9b0b2b687db72510cea41f3db34557c326b6006596befe1e07ac094390d1e"
+      },
+      "14": {
+        "brief": {
+          "en": "The Committee appointed Intendent Nikke Isomöttönen and Second Intendent Charlotta Kivistö as voting representatives for the Finnish Symphony Orchestras Association. Hannele Mustonen and Laura Rantanen represent the association at orchestra days in Lahti on 6.–8.5.2025 and spring meeting on 7.5.2025. Isomöttönen may vote if another representative is prevented.",
+          "fi": "Lautakunta nimesi intendentti Nikke Isomöttösen ja II intendentti Charlotta Kivistön äänivaltaisiksi edustajiksi Suomen Sinfoniaorkesterit ry:lle. Hannele Mustonen ja Laura Rantanen edustavat yhdistystä sen 60. valtakunnallisilla orkesteripäivillä Lahdessa 6.–8.5.2025 ja kevätkokouksessa 7.5.2025. Isomöttönen saa käyttää äänivaltaa, jos toinen edustaja on estynyt.",
+          "sv": "Nämnden utsåg intendent Nikke Isomöttönen och andre intendent Charlotta Kivistö till röstberättigade representanter för Finlands symfoniorkestrar rf. Hannele Mustonen och Laura Rantanen representerar föreningen vid dess 60. orkesterdagar i Lahtis 6.–8.5.2025 och vårmötet 7.5.2025. Isomöttönen får rösta om en annan representant är förhindrad."
+        },
+        "sha": "7317f7183bfd4496039ca3c14f81350790609d1eca34985c881eb6b75414a250"
+      },
+      "15": {
+        "brief": {
+          "en": "The Committee approved the response to a member's initiative. The initiative was marked as handled.",
+          "fi": "Lautakunta hyväksyi vastauksen jäsenen aloitteen. Aloite merkittiin käsitellyksi.",
+          "sv": "Nämnden godkände svaret på ett medlems initiativ. Initiativet markerades som behandlat."
+        },
+        "sha": "5528a56827d4295c73c8b76c13e687a9a05fe03c92e5a2f5279ea4cd8fa30d51"
+      },
+      "16": {
+        "brief": {
+          "en": "The Committee noted the youth services monthly report for information as per attachment 1.",
+          "fi": "Lautakunta merkitsi nuorisopalveluiden kuukausiraportin tiedoksi liitteen 1 mukaisesti.",
+          "sv": "Nämnden antecknade ungdomstjänsternas månadsrapport till kännedom enligt bilaga 1."
+        },
+        "sha": "3c6090376e984967e2a39940d8f4a6921d62a0fa548d5d1e279af8bbc0059464"
+      },
+      "17": {
+        "brief": {
+          "en": "The Committee noted the culture services monthly report for information as per attachment 1.",
+          "fi": "Lautakunta merkitsi kulttuurin palvelukokonaisuuden kuukausiraportin tiedoksi liitteen 1 mukaisesti.",
+          "sv": "Nämnden antecknade kulturtjänsternas månadsrapport till kännedom enligt bilaga 1."
+        },
+        "sha": "5d77456ba62935caa5c0d3263c5c335c2f70abc43d9d517e9301427bd283358e"
+      },
+      "18": {
+        "brief": {
+          "en": "The Committee decided not to exercise its right of review over officials' decisions 3 § and 4 § in youth services.",
+          "fi": "Lautakunta päätti olla käyttämättä otto-oikeuttaan nuorisopalveluiden viranhaltijapäätöksiin 3 § ja 4 §.",
+          "sv": "Nämnden beslutade att inte använda sin inställelserätt för ungdomstjänsternas tjänstemannabeslut 3 § och 4 §."
+        },
+        "sha": "b8e9c61bf996e38c9e922692cb4fced054c141c615310ae17c0136d06debadb9"
+      },
+      "19": {
+        "brief": {
+          "en": "The Committee decided not to exercise its right of review over officials' decisions in culture services.",
+          "fi": "Lautakunta päätti olla käyttämättä otto-oikeuttaan kulttuurin palvelukokonaisuuden viranhaltijapäätöksiin.",
+          "sv": "Nämnden beslutade att inte använda sin inställelserätt för kulturtjänsternas tjänstemannabeslut."
+        },
+        "sha": "af5dccd30d84263bd03bf359419c44c6e94d3340f2279d77af9aa8996725c696"
+      },
+      "20": {
+        "brief": {
+          "en": "The Committee noted for information the decisions and instructions announced by the city jurist, city board and city council.",
+          "fi": "Lautakunta merkitsi tiedoksi kaupunginjuristin, kaupunginhallituksen ja kaupunginvaltuuston ilmoittamat päätökset ja ohjeet.",
+          "sv": "Nämnden antecknade till kännedom stadsjuristens, stadsstyrelsens och stadsfullmäktiges meddelade beslut och anvisningar."
+        },
+        "sha": "a48efcd4533c6bb422ac802f0588da5ac512d67db8cb33e6e02f03c4d21206b4"
+      },
+      "3": {
+        "brief": {
+          "en": "The Committee accepted the proposal and will hear a presentation on the Turku Philharmonic Orchestra's audience work.",
+          "fi": "Lautakunta hyväksyi ehdotuksen ja kuulee Turun Filharmonisen orkesterin yleisötyön esittelyn.",
+          "sv": "Nämnden godkände förslaget och får en presentation av Åbo filharmoniska orkesterns publikarbete."
+        },
+        "sha": "ce4e1c11236ed6be96f3191f159abaeb1edbbef9b16fdc580db0fe17fc7dcaee"
+      },
+      "4": {
+        "brief": {
+          "en": "The Committee accepted the proposal and rejected Monitaideyhdistys TipTop Walkers ry's request for rectification.",
+          "fi": "Lautakunta hyväksyi ehdotuksen ja hylkäsi Monitaideyhdistys TipTop Walkers ry:n oikaisuvaatimuksen.",
+          "sv": "Nämnden godkände förslaget och avslog Monitaideyhdistys TipTop Walkers ry:s omprövningsbegäran."
+        },
+        "sha": "5c16393f88542fc92303f229110ab2de48838598e7c17e34c2a097ee12b0a1b4"
+      },
+      "5": {
+        "brief": {
+          "en": "The Committee accepted the proposal and granted Museoalus Sigynin säätiö sr an additional grant of EUR 88,450. A member was disqualified and left the handling.",
+          "fi": "Lautakunta hyväksyi ehdotuksen ja myönsi Museoalus Sigynin säätiö sr:lle lisäavustuksen 88 450 euroa. Jäsen oli esteellinen ja poistui käsittelyn ajaksi.",
+          "sv": "Nämnden godkände förslaget och beviljade Museoalus Sigynin säätiö sr ett tilläggsbidrag på 88 450 euro. En medlem var jävig och lämnade behandlingen."
+        },
+        "sha": "734cd3aab809df00e4f01d5223230cb95b17c12698e8bed28c69f3212ae78d82"
+      },
+      "6": {
+        "brief": {
+          "en": "The Committee accepted the proposal and extended the contract with Minigolf Park Avoin yhtiö for the option period 11.8.2025 - 8.8.2026.",
+          "fi": "Lautakunta hyväksyi ehdotuksen ja jatkoi Minigolf Park Avoin yhtiön sopimusta optiokaudelle 11.8.2025 - 8.8.2026.",
+          "sv": "Nämnden godkände förslaget och förlängde avtalet med Minigolf Park Avoin yhtiö för optionstiden 11.8.2025 - 8.8.2026."
+        },
+        "sha": "ed204ad8bc27687b40f8203771287209519d682232c8bbffde745f5e48fc0482"
+      },
+      "7": {
+        "brief": {
+          "en": "The Committee accepted the proposal and extended the contract with Valo Valmennusyhdistys ry for the option period 1.1.2026 – 31.12.2027.",
+          "fi": "Lautakunta hyväksyi ehdotuksen ja jatkoi Valo Valmennusyhdistys ry:n sopimusta optiokaudelle 1.1.2026 – 31.12.2027.",
+          "sv": "Nämnden godkände förslaget och förlängde avtalet med Valo Valmennusyhdistys ry för optionstiden 1.1.2026 – 31.12.2027."
+        },
+        "sha": "7e82a41df5a7a3037a054218a21b99df4c21d0dbd09fdef9de66da3af956f1b4"
+      },
+      "8": {
+        "brief": {
+          "en": "The Culture and Leisure Committee approved the proposal to raise traffic park prices from 30 April 2025. The pedal car costs EUR 3.50 for 15 minutes and the safari car EUR 8 for 30 minutes, both including VAT.",
+          "fi": "Kulttuuri- ja nuorisolautakunta hyväksyi ehdotuksen liikennepuiston hintojen korottamisesta 30.4.2025 alkaen. Polkuauto maksaa 3,5 euroa 15 minuutilta ja safariauto 8 euroa 30 minuutilta, molemmat sisältäen alv:n.",
+          "sv": "Kultur- och fritidsnämnden godkände förslaget om att höja priserna i trafikparken från och med 30.4.2025. Trampbilen kostar 3,5 euro per 15 minuter och safaribilen 8 euro per 30 minuter, båda inklusive moms."
+        },
+        "sha": "bb88711d1fd1e5a95d0d08ab35a8564bc703832946b92d6076925af679994ed3"
+      },
+      "9": {
+        "brief": {
+          "en": "The Culture and Leisure Committee approved tendering the Yökahvila service contract for 1 January 2026–31 December 2027 plus a two-year option. The tender is conditional on the city's funding decisions.",
+          "fi": "Kulttuuri- ja nuorisolautakunta hyväksyi ehdotuksen yökahvilatoiminnan palvelusopimuksen kilpailuttamisesta kaudelle 1.1.2026–31.12.2027 plus kahden vuoden optio. Kilpailutus on ehdollinen kaupungin rahoituspäätösten mukaan.",
+          "sv": "Kultur- och fritidsnämnden godkände förslaget att konkurrensutsätta serviceavtalet för Yökahvila-verksamheten för perioden 1.1.2026–31.12.2027 plus två års option. Konkurrensutsättningen är villkorad av stadens finansieringsbeslut."
+        },
+        "sha": "88951c3e3c0387c726b2123cd5912694c1b979b66e08464de08d91fec2f4e856"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 6,
+    "stage": "minutes",
+    "summary": {
+      "en": "The Committee granted Museoalus Sigynin säätiö sr an additional grant of EUR 88,450. One member was disqualified and left during consideration. The rectification request by Monitaideyhdistys TipTop Walkers ry was rejected.\n\nThe Committee extended Minigolf Park Avoin yhtiö's contract at Seikkailupuisto for 11.8.2025–8.8.2026. Valo Valmennusyhdistys ry's Hansa youth facilities contract continues for 1.1.2026–31.12.2027. Traffic park prices rise from 30.4.2025: a pedal car costs EUR 3.50 per 15 minutes and a safari car EUR 8 per 30 minutes.\n\nThe Committee decided to tender night café services, Swedish-language youth work and school youth work, and Halisten youth facility services for 1.1.2026–31.12.2027 plus a two-year option. The culture director was authorized to sign Finna service agreements with the National Library. The Vaski cooperation agreement was approved, and the library services director may sign it on behalf of the City of Turku.\n\nThe Committee appointed intendentti Nikke Isomöttönen and II intendentti Charlotta Kivistö as voting representatives for Suomen Sinfoniaorkesterit ry at the orchestra days in Lahti on 6.–8.5.2025. The response to the member's initiative was approved, and the initiative on developing the grant system was considered handled.",
+      "fi": "Lautakunta myönsi Museoalus Sigynin säätiö sr:lle lisäavustuksen 88 450 euroa. Yksi jäsen oli esteellinen ja poistui käsittelyn ajaksi. Monitaideyhdistys TipTop Walkers ry:n oikaisuvaatimus hylättiin.\n\nLautakunta jatkoi Minigolf Park Avoin yhtiön sopimusta Seikkailupuiston liikennekaupungissa ajalle 11.8.2025–8.8.2026. Valo Valmennusyhdistys ry:n Hansan nuorisotilatoiminnan sopimus jatkuu kaudella 1.1.2026–31.12.2027. Liikennepuiston hinnat nousevat 30.4.2025: polkuauto maksaa 3,5 euroa 15 minuutilta ja safariauto 8 euroa 30 minuutilta.\n\nLautakunta päätti kilpailuttaa yökahvilatoiminnan, ruotsinkielisen nuorisotilatoiminnan ja kouluissa tehtävän nuorisotyön sekä Halisten nuorisotilatoiminnan sopimuskaudelle 1.1.2026–31.12.2027 plus kahden vuoden optio. Kulttuurijohtaja sai valtuuden allekirjoittaa Finna-palvelusopimukset Kansalliskirjaston kanssa. Vaski-yhteistyösopimus hyväksyttiin, ja kirjastopalvelujohtaja saa allekirjoittaa sen Turun kaupungin puolesta.\n\nLautakunta nimesi intendentti Nikke Isomöttösen ja II intendentti Charlotta Kivistön äänivaltaisiksi edustajiksi Suomen Sinfoniaorkesterit ry:n orkesteripäiville Lahdessa 6.–8.5.2025. Jäsenen aloitteen vastaus hyväksyttiin, ja avustusjärjestelmän kehittämistä koskeva aloitete merkittiin käsitellyksi.",
+      "sv": "Nämnden beviljade Museoalus Sigynin säätiö sr ett tilläggsbidrag på 88 450 euro. En medlem var jävig och lämnade behandlingen. Monitaideyhdistys TipTop Walkers ry:s omprövningsbegäran avslogs.\n\nNämnden förlängde Minigolf Park Avoin yhtiös avtal i Seikkailupuisto för perioden 11.8.2025–8.8.2026. Valo Valmennusyhdistys ry:s avtal för Hansas ungdomsverksamhet fortsätter 1.1.2026–31.12.2027. Trafikparkens priser höjs från 30.4.2025: en trampbil kostar 3,5 euro per 15 minuter och en safaribil 8 euro per 30 minuter.\n\nNämnden beslutade att upphandla nattcafé, svenskspråkigt ungdomsarbete och skolungdomsarbete samt Halistens ungdomsverksamhet för avtalsperioden 1.1.2026–31.12.2027 plus två års option. Kulturchefen fick fullmakt att underteckna Finna-tjänsteavtal med Nationalbiblioteket. Vaski-samarbetsavtalet godkändes, och bibliotekschefen får underteckna det för Åbo stad.\n\nNämnden utsåg intendentti Nikke Isomöttönen och II intendentti Charlotta Kivistö till röstberättigade representanter för Suomen Sinfoniaorkesterit ry vid orkesterdagarna i Lahtis 6.–8.5.2025. Svaret på medlemmens initiativ godkändes, och initiativet om att utveckla bidragssystemet ansågs behandlat."
     }
   },
   "turku/kulttuuri-ja-nuorisolautakunta/2025-04-29": {
