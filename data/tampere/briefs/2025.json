@@ -12553,6 +12553,72 @@
       "sv": "Tampereen kaupunkiseudun joukkoliikennelautakunta sammanträdde 3.12.2025. Nämnden antecknade informationen om aktuella kollektivtrafikfrågor till kännedom. Informationen omfattade strategian toteutussuunnitelman valmistelu, kaupunginosakehittämisen ohjelma 2026–2029, superbussihanke, bussiliikenteen hankinnan markkinavuoropuhelu ja kilpailutukset sekä alueelliset palvelutasotavoitteet 2026–2030. Nämnden godkände Nyssens trafikplan för sommaren 2026, som gäller 1.6.–4.8.2026. Flera linjer har sommaruppehåll. Sommartidtabellen fortsätter i två arbetsdagar i början av vintersäsongen, vilket ger en kostnadsbesparing på cirka 100 000 euro. Nämnden föreslog att initiativet om kollektivtrafiken i Teisko antecknas till kännedom och anses slutbehandlat. Nämnden beslutade också att tjänstemännens beslut inte tas upp i nämnden."
     }
   },
+  "tampere/tarkastuslautakunta/2025-03-25": {
+    "highlights": {
+      "en": [
+        "Evaluation report preparation continues",
+        "2024 annual accounts reports noted for information",
+        "Conflict of interest changes published on website",
+        "Current affairs discussion noted for information"
+      ],
+      "fi": [
+        "Arviointikertomuksen valmistelu jatketaan",
+        "Tilinpäätöksen selvitykset merkitty tiedoksi",
+        "Sidonnaisuusilmoitusten muutokset julkaistaan verkossa",
+        "Ajankohtaiskatsauksen keskustelu merkitty tiedoksi"
+      ],
+      "sv": [
+        "Utvärderingsberättelsens beredning fortsätter",
+        "Årsbokslutets utredningar antecknas för kännedom",
+        "Intresseanmälningarnas ändringar publiceras på webbplatsen",
+        "Diskusionen i aktualitetsöversikten antecknas"
+      ]
+    },
+    "input_sha256": "de4837e22cdff95040be1d9808ae4b71654180f5b2d8166817265a4e94a47d1e",
+    "items": {
+      "4": {
+        "brief": {
+          "en": "Reports related to the annual accounts are noted for information. The CEO and CFO presented the annual accounts at the meeting.",
+          "fi": "Tilinpäätökseen liittyvät selvitykset merkitään tiedoksi. Konsernijohtaja ja talousjohtaja esittelivät tilinpäätöstä kokouksessa.",
+          "sv": "Utredningar som rör årsbokslutet antecknas för kännedom. Koncernchefen och ekonomichefen presenterade bokslutet på mötet."
+        },
+        "sha": "7330ccbe719d67db8883a7c783039cd158010715522f837781c51d1ddd50aaf7"
+      },
+      "5": {
+        "brief": {
+          "en": "The Audit Committee continues preparing the 2024 evaluation report. The topic is the effectiveness of the construction and maintenance service group of the built environment.",
+          "fi": "Tarkastuslautakunta jatkaa vuoden 2024 arviointikertomuksen valmistelua. Aiheena on kaupunkiympäristön rakennuttaminen ja ylläpito -palveluryhmän tuloksellisuus.",
+          "sv": "Revisionsnämnden fortsätter beredningen av utvärderingsberättelsen för 2024. Ämnet är effektiviteten inom tjänstegruppen för byggande och underhåll av stadsbyggnadsmiljön."
+        },
+        "sha": "339f2b1466e112939c99560f4f7ae7a2b238a517e8b23871181faebbb654a898"
+      },
+      "6": {
+        "brief": {
+          "en": "Changes to conflict of interest notifications are noted for information and published on the city's website.",
+          "fi": "Sidonnaisuusilmoitusten muutokset merkitään tiedoksi ja julkaistaan kaupungin verkkosivuilla.",
+          "sv": "Ändringar i intresseanmälningar antecknas för kännedom och publiceras på stadens webbplats."
+        },
+        "sha": "3610870271b5041cec9d4882cc6a558621bcd6b612375d909005a237c5340f17"
+      },
+      "7": {
+        "brief": {
+          "en": "The discussion in the current affairs review is noted for information.",
+          "fi": "Ajankohtaiskatsauksesta käyty keskustelu merkitään tiedoksi.",
+          "sv": "Diskusionen i aktualitetsöversikten antecknas för kännedom."
+        },
+        "sha": "df9f7bed254ee17a5939972dd7a0f8576370b0c07dfcae6d5fb74cd48a75edd9"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 6,
+    "stage": "minutes",
+    "summary": {
+      "en": "The Audit Committee decided to continue preparing the City of Tampere's 2024 evaluation report. The matter concerns the effectiveness of the construction and maintenance service group of the built environment. The committee approved the proposal.\n\nThe committee approved that reports related to the city's 2024 annual accounts be noted for information. The CEO and the CFO presented the annual accounts at the meeting. The committee's 2024 work programme includes evaluation of the city's economy.\n\nChanges to conflict of interest notifications are noted for information and published on the city's website. The decision concerns the conflict of interest register. The proposal was approved.\n\nThe discussion in the current affairs review is noted for information. The proposal was approved. The meeting considered four items.",
+      "fi": "Tarkastuslautakunta päätti jatkaa Tampereen kaupungin vuoden 2024 arviointikertomuksen valmistelua. Käsiteltävä aihe on kaupunkiympäristön rakennuttaminen ja ylläpito -palveluryhmän tuloksellisuus. Lautakunta hyväksyi päätösehdotuksen.\n\nLautakunta hyväksyi kaupungin vuoden 2024 tilinpäätökseen liittyvät selvitykset merkittäväksi tiedoksi. Konsernijohtaja ja talousjohtaja esittelivät tilinpäätöstä kokouksessa. Tarkastuslautakunnan vuoden 2024 työohjelmaan sisältyy kaupungin talouden arviointi.\n\nSidonnaisuusilmoitusten muutokset merkitään tiedoksi ja ne julkaistaan kaupungin verkkosivuilla. Päätös koskee sidonnaisuusrekisteriä. Päätösehdotus hyväksyttiin.\n\nAjankohtaiskatsauksesta käyty keskustelu merkitään tiedoksi. Päätösehdotus hyväksyttiin. Kokouksessa käsiteltiin neljä asiaa.",
+      "sv": "Revisionsnämnden beslutade att fortsätta beredningen av Tammerfors stads utvärderingsberättelse för år 2024. Behandlat ämne är effektiviteten inom tjänstegruppen för byggande och underhåll av stadsbyggnadsmiljön. Nämnden godkände förslaget.\n\nNämnden godkände att utredningar som rör stadens årsbokslut för 2024 antecknas för kännedom. Koncernchefen och ekonomichefen presenterade bokslutet på mötet. Nämndens verksamhetsplan för 2024 innefattar utvärdering av stadens ekonomi.\n\nÄndringar i intresseanmälningar antecknas för kännedom och publiceras på stadens webbplats. Beslutet gäller intresseanmälningsregistret. Förslaget godkändes.\n\nDiskusionen i aktualitetsöversikten antecknas för kännedom. Förslaget godkändes. Mötet behandlade fyra ärenden."
+    }
+  },
   "tampere/tarkastuslautakunta/2025-04-08": {
     "highlights": {
       "en": [
