@@ -13,7 +13,10 @@ sandboxes cannot reach these hosts. Every request goes through the polite client
 LIPAS, Kirkanta and Wikidata are enrichment: if one fails, the map is built from OSM alone and the
 failure is recorded in the output's `sources`. Usage:
 
-    python scripts/overworld/fetch_sources.py [slug ...]
+    python scripts/overworld/fetch_sources.py [--download-only] [slug ...]
+
+The Finland extract is fetched at most once a month (the workflow caches it by month); robots
+exception approved by Savvas on 2026-12-16 (config/project.yaml).
 """
 
 from __future__ import annotations
@@ -32,7 +35,7 @@ sys.path.insert(0, str(ROOT))
 
 from kunta import jsonio  # noqa: E402
 from kunta.config import load_project  # noqa: E402
-from kunta.http import FetchFailed, PoliteClient  # noqa: E402
+from kunta.http import FetchFailed, PoliteClient, RobotsDisallowed  # noqa: E402
 from kunta.overworld import geo, osm  # noqa: E402
 
 CACHE = ROOT / ".cache" / "overworld"
@@ -68,6 +71,17 @@ def run(cmd: list[str]) -> None:
     subprocess.run(cmd, check=True)
 
 
+def extract_date(pbf: Path) -> str:
+    """The extract's replication timestamp (osmium fileinfo), as the maps' `generatedAt`."""
+    out = subprocess.run(
+        ["osmium", "fileinfo", "-g", "header.option.osmosis_replication_timestamp", str(pbf)],
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+    return out.stdout.strip()
+
+
 def admin_boundaries(pbf: Path) -> Path:
     out = CACHE / "admin8.osm.pbf"
     if not out.exists() or out.stat().st_mtime < pbf.stat().st_mtime:
@@ -92,7 +106,9 @@ class _Bounds(osm.osmium.SimpleHandler):
                 self.found[code] = g.bounds
 
 
-def municipality_bounds(admin_pbf: Path, wanted: dict[str, str]) -> dict[str, tuple[float, float, float, float]]:
+def municipality_bounds(
+    admin_pbf: Path, wanted: dict[str, str]
+) -> dict[str, tuple[float, float, float, float]]:
     h = _Bounds(wanted)
     h.apply_file(str(admin_pbf), locations=True, idx="flex_mem")
     return h.found
@@ -103,7 +119,9 @@ def fetch_lipas(client: PoliteClient, url: str, code: str) -> dict:
     items: list[dict] = []
     page = 1
     while page <= 10:
-        q = urlencode({"city-codes": int(code), "type-codes": "3110,3130,3210", "page-size": 100, "page": page})
+        q = urlencode(
+            {"city-codes": int(code), "type-codes": "3110,3130,3210", "page-size": 100, "page": page}
+        )
         resp = client.get(f"{url}?{q}")
         if resp.status != 200:
             return {"status": f"HTTP {resp.status}", "items": items}
@@ -112,16 +130,19 @@ def fetch_lipas(client: PoliteClient, url: str, code: str) -> dict:
             pt = _first_point(it.get("location", {}).get("geometries"))
             if not pt:
                 continue
-            items.append({
-                "lipas_id": it.get("lipas-id"),
-                "name": it.get("name"),
-                "name_en": (it.get("name-localized") or {}).get("en"),
-                "name_sv": (it.get("name-localized") or {}).get("se") or (it.get("name-localized") or {}).get("sv"),
-                "type_code": (it.get("type") or {}).get("type-code"),
-                "www": it.get("www"),
-                "status": it.get("status"),
-                "lonlat": [round(pt[0], 5), round(pt[1], 5)],
-            })
+            items.append(
+                {
+                    "lipas_id": it.get("lipas-id"),
+                    "name": it.get("name"),
+                    "name_en": (it.get("name-localized") or {}).get("en"),
+                    "name_sv": (it.get("name-localized") or {}).get("se")
+                    or (it.get("name-localized") or {}).get("sv"),
+                    "type_code": (it.get("type") or {}).get("type-code"),
+                    "www": it.get("www"),
+                    "status": it.get("status"),
+                    "lonlat": [round(pt[0], 5), round(pt[1], 5)],
+                }
+            )
         pag = body.get("pagination") or {}
         if page >= int(pag.get("total-pages") or 1):
             break
@@ -159,14 +180,16 @@ def fetch_kirkanta(client: PoliteClient, url: str, name_fi: str) -> dict:
         if lat is None or lon is None:
             continue
         flags = {k: v for k, v in it.items() if isinstance(v, bool)}
-        items.append({
-            "kirkanta_id": it.get("id"),
-            "name": it.get("name"),
-            "slug": it.get("slug"),
-            "type": it.get("type"),
-            "flags": flags,
-            "lonlat": [round(float(lon), 5), round(float(lat), 5)],
-        })
+        items.append(
+            {
+                "kirkanta_id": it.get("id"),
+                "name": it.get("name"),
+                "slug": it.get("slug"),
+                "type": it.get("type"),
+                "flags": flags,
+                "lonlat": [round(float(lon), 5), round(float(lat), 5)],
+            }
+        )
     if raw:
         log.info("kirkanta keys of first item: %s", sorted(raw[0].keys()))
     items.sort(key=lambda i: str(i["kirkanta_id"]))
@@ -197,15 +220,27 @@ def fetch_wikidata(client: PoliteClient, url: str, qids: list[str]) -> dict:
     return {"status": "ok", "items": dict(sorted(out.items()))}
 
 
-def build_source(slug: str, entry: dict, muni: dict, bounds: tuple, pbf: Path, client: PoliteClient, cfg: dict) -> dict:
+def build_source(
+    slug: str, entry: dict, muni: dict, bounds: tuple, pbf: Path, client: PoliteClient, cfg: dict
+) -> dict:
     code = entry["code"]
     w, s, e, n = bounds
     ext = CACHE / f"{slug}.osm.pbf"
     pad = 0.02
-    run([
-        "osmium", "extract", "-b", f"{w - pad},{s - pad},{e + pad},{n + pad}", "-s", "smart",
-        str(pbf), "-o", str(ext), "--overwrite",
-    ])
+    run(
+        [
+            "osmium",
+            "extract",
+            "-b",
+            f"{w - pad},{s - pad},{e + pad},{n + pad}",
+            "-s",
+            "smart",
+            str(pbf),
+            "-o",
+            str(ext),
+            "--overwrite",
+        ]
+    )
     mx0, my0, mx1, my1 = geo.bbox_xy(bounds)
     muni_frame = geo.frame((mx0 - 1000, my0 - 1000, mx1 + 1000, my1 + 1000))
     detail_bounds = geo.bbox_xy(entry["detail_bbox"])
@@ -222,36 +257,57 @@ def build_source(slug: str, entry: dict, muni: dict, bounds: tuple, pbf: Path, c
         layers[name] = geo.path_data(geo.generalize(c.areas.get(name, []), clip, tol, min_area, grow), origin)
     blocks = geo.generalize(c.buildings, detail, 2.5, 120, grow=5)
     layers["blocks"] = geo.path_data(blocks, origin)
-    line_src = {**c.roads, "rail": c.rail, "tram": c.tram, "rivers": c.rivers, "streams": c.streams, "ferry": c.ferry}
+    line_src = {
+        **c.roads,
+        "rail": c.rail,
+        "tram": c.tram,
+        "rivers": c.rivers,
+        "streams": c.streams,
+        "ferry": c.ferry,
+    }
     for name, tol, min_len, detail_only in LINE_LAYERS:
         clip = detail if detail_only else muni_frame
         layers[name] = geo.path_data(geo.generalize_lines(line_src.get(name, []), clip, tol, min_len), origin)
     boundary = c.boundary.simplify(15) if c.boundary is not None else None
     ferry_lines = geo.generalize_lines(c.ferry, muni_frame, 25, 300)
     # Open water inside the detail box, for ambient boats when no ferry route crosses the view.
-    open_water = [
-        g.intersection(detail) for g in [*sea, *c.areas.get("water", [])] if g.intersects(detail)
-    ]
+    open_water = [g.intersection(detail) for g in [*sea, *c.areas.get("water", [])] if g.intersects(detail)]
     open_water = sorted((g for g in open_water if g.area >= 150_000), key=lambda g: -g.area)[:4]
     water_spots = [[round(p.x), round(p.y)] for p in (g.representative_point() for g in open_water)]
 
-    qids = sorted({cand["tags"]["wikidata"] for cand in c.candidates if cand["tags"].get("wikidata", "").startswith("Q")})
+    qids = sorted(
+        {
+            cand["tags"]["wikidata"]
+            for cand in c.candidates
+            if cand["tags"].get("wikidata", "").startswith("Q")
+        }
+    )
     sources = cfg["sources"]
 
     def guarded(fn, *args) -> dict:
         try:
             return fn(client, *args)
-        except (FetchFailed, ValueError, KeyError) as exc:
+        except (FetchFailed, RobotsDisallowed, ValueError, KeyError) as exc:
             log.warning("%s: %s failed: %s", slug, fn.__name__, exc)
             return {"status": f"failed: {exc}", "items": [] if fn is not fetch_wikidata else {}}
 
     lipas = guarded(fetch_lipas, sources["lipas"], code)
     kirkanta = guarded(fetch_kirkanta, sources["kirkanta"], muni["name_fi"])
-    wikidata = guarded(fetch_wikidata, sources["wikidata_sparql"], qids) if qids else {"status": "ok", "items": {}}
+    wikidata = (
+        guarded(fetch_wikidata, sources["wikidata_sparql"], qids) if qids else {"status": "ok", "items": {}}
+    )
     log.info(
         "%s: %d candidates, %d dining, %d places, lipas %s (%d), kirkanta %s (%d), wikidata %s (%d)",
-        slug, len(c.candidates), len(c.dining), len(c.places), lipas["status"], len(lipas["items"]),
-        kirkanta["status"], len(kirkanta["items"]), wikidata["status"], len(wikidata["items"]),
+        slug,
+        len(c.candidates),
+        len(c.dining),
+        len(c.places),
+        lipas["status"],
+        len(lipas["items"]),
+        kirkanta["status"],
+        len(kirkanta["items"]),
+        wikidata["status"],
+        len(wikidata["items"]),
     )
 
     def key(d: dict) -> str:
@@ -279,24 +335,33 @@ def build_source(slug: str, entry: dict, muni: dict, bounds: tuple, pbf: Path, c
         "kirkanta": kirkanta,
         "wikidata": wikidata,
         "osm_source": cfg["sources"]["osm_pbf"],
+        "extract_date": extract_date(pbf),
     }
 
 
 def main(argv: list[str]) -> None:
-    logging.basicConfig(level=logging.INFO, format="%(message)s")
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s", datefmt="%H:%M:%S")
+    download_only = "--download-only" in argv
+    argv = [a for a in argv if not a.startswith("--")]
     cfg = yaml.safe_load((ROOT / "config" / "overworld.yaml").read_text(encoding="utf-8"))
-    munis = yaml.safe_load((ROOT / "config" / "municipalities.yaml").read_text(encoding="utf-8"))["municipalities"]
+    munis = yaml.safe_load((ROOT / "config" / "municipalities.yaml").read_text(encoding="utf-8"))[
+        "municipalities"
+    ]
     slugs = argv or list(cfg["municipalities"])
     hosts = {urlsplit(u).netloc for u in cfg["sources"].values()}
     CACHE.mkdir(parents=True, exist_ok=True)
     project = load_project()
     with PoliteClient(
-        project.user_agent + " overworld-maps", allowed_hosts=hosts, robots_exceptions=project.robots_exceptions
+        project.user_agent + " overworld-maps",
+        allowed_hosts=hosts,
+        robots_exceptions=project.robots_exceptions,
     ) as client:
         pbf = CACHE / "finland-latest.osm.pbf"
         if not pbf.exists():
             size = client.download(cfg["sources"]["osm_pbf"], pbf)
             log.info("downloaded %s: %d MB", pbf.name, size >> 20)
+        if download_only:
+            return
         admin = admin_boundaries(pbf)
         wanted = {cfg["municipalities"][s]["code"]: munis[s]["name_fi"] for s in slugs}
         found = municipality_bounds(admin, wanted)
@@ -304,7 +369,12 @@ def main(argv: list[str]) -> None:
             entry = cfg["municipalities"][slug]
             bounds = found.get(entry["code"])
             if not bounds:
-                log.error("%s: no admin_level=8 boundary with ref=%s or name=%s", slug, entry["code"], munis[slug]["name_fi"])
+                log.error(
+                    "%s: no admin_level=8 boundary with ref=%s or name=%s",
+                    slug,
+                    entry["code"],
+                    munis[slug]["name_fi"],
+                )
                 continue
             data = build_source(slug, entry, munis[slug], bounds, pbf, client, cfg)
             path = OUT / f"{slug}.json"

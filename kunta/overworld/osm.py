@@ -20,10 +20,19 @@ from . import geo
 WATER = {"water", "riverbank", "reservoir", "basin"}
 
 ROAD_CLASS = {
-    "motorway": "major", "trunk": "major", "primary": "major", "secondary": "major",
-    "motorway_link": "minor", "trunk_link": "minor", "primary_link": "minor",
-    "secondary_link": "minor", "tertiary": "minor", "tertiary_link": "minor",
-    "residential": "street", "unclassified": "street", "living_street": "street",
+    "motorway": "major",
+    "trunk": "major",
+    "primary": "major",
+    "secondary": "major",
+    "motorway_link": "minor",
+    "trunk_link": "minor",
+    "primary_link": "minor",
+    "secondary_link": "minor",
+    "tertiary": "minor",
+    "tertiary_link": "minor",
+    "residential": "street",
+    "unclassified": "street",
+    "living_street": "street",
     "pedestrian": "path",
 }
 
@@ -32,11 +41,39 @@ PLACES = {"suburb", "quarter", "neighbourhood", "island", "city", "town"}
 
 # Tags kept on landmark candidates.
 KEEP = (
-    "name", "name:fi", "name:sv", "name:en", "wikidata", "wikipedia", "amenity", "leisure", "sport",
-    "tourism", "historic", "building", "heritage", "website", "contact:website", "addr:street",
-    "religion", "denomination", "man_made", "railway", "access", "indoor", "covered", "fee",
-    "building:architecture", "architect", "start_date", "museum", "operator", "official_name",
-    "alt_name", "short_name", "place_of_worship",
+    "name",
+    "name:fi",
+    "name:sv",
+    "name:en",
+    "wikidata",
+    "wikipedia",
+    "amenity",
+    "leisure",
+    "sport",
+    "tourism",
+    "historic",
+    "building",
+    "heritage",
+    "website",
+    "contact:website",
+    "addr:street",
+    "religion",
+    "denomination",
+    "man_made",
+    "railway",
+    "access",
+    "indoor",
+    "covered",
+    "fee",
+    "building:architecture",
+    "architect",
+    "start_date",
+    "museum",
+    "operator",
+    "official_name",
+    "alt_name",
+    "short_name",
+    "place_of_worship",
 )
 
 
@@ -47,12 +84,16 @@ def area_layer(tags) -> str | None:
     if landuse == "forest" or natural == "wood":
         return "forest"
     if leisure in ("park", "garden", "golf_course", "recreation_ground") or landuse in (
-        "grass", "recreation_ground", "village_green", "cemetery", "allotments"
+        "grass",
+        "recreation_ground",
+        "village_green",
+        "cemetery",
+        "allotments",
     ):
         return "park"
     if landuse in ("farmland", "meadow") or natural in ("grassland", "heath"):
         return "farmland"
-    if natural in ("beach", "sand", "bare_rock") :
+    if natural in ("beach", "sand", "bare_rock"):
         return "beach"
     if tags.get("aeroway") in ("runway", "taxiway", "apron"):
         return "airport"
@@ -64,10 +105,20 @@ def area_layer(tags) -> str | None:
 def is_candidate(tags) -> bool:
     """Could this object be a landmark on the map (before ranking)?"""
     amenity, leisure, tourism, historic = (tags.get(k) for k in ("amenity", "leisure", "tourism", "historic"))
-    if amenity in ("townhall", "library", "marketplace", "theatre", "arts_centre", "public_bath", "concert_hall"):
+    if amenity in (
+        "townhall",
+        "library",
+        "marketplace",
+        "theatre",
+        "arts_centre",
+        "public_bath",
+        "concert_hall",
+    ):
         return True
     if amenity == "place_of_worship":
-        return bool(tags.get("name")) and bool(tags.get("wikidata") or tags.get("heritage") or tags.get("historic"))
+        return bool(tags.get("name")) and bool(
+            tags.get("wikidata") or tags.get("heritage") or tags.get("historic")
+        )
     if leisure in ("water_park",) or (leisure == "sports_centre" and "swimming" in (tags.get("sport") or "")):
         return True
     if leisure == "swimming_pool" and tags.get("name") and tags.get("access") not in ("private", "customers"):
@@ -78,7 +129,17 @@ def is_candidate(tags) -> bool:
         return True
     if tourism in ("attraction", "artwork") and tags.get("wikidata"):
         return True
-    if historic in ("castle", "fort", "manor", "church", "monument", "city_gate", "ruins", "ship", "building"):
+    if historic in (
+        "castle",
+        "fort",
+        "manor",
+        "church",
+        "monument",
+        "city_gate",
+        "ruins",
+        "ship",
+        "building",
+    ):
         return bool(tags.get("name"))
     if tags.get("man_made") in ("tower", "lighthouse", "water_tower") and tags.get("wikidata"):
         return True
@@ -143,16 +204,28 @@ class _Handler(osmium.SimpleHandler):
     def _point_feature(self, oid: str, t, x: float, y: float, area_m2: float) -> None:
         if t.get("amenity") in DINING:
             self.out.dining.append(
-                {"id": oid, "kind": t["amenity"], "name": t.get("name", ""), "street": t.get("addr:street", ""),
-                 "xy": [round(x), round(y)]}
+                {
+                    "id": oid,
+                    "kind": t["amenity"],
+                    "name": t.get("name", ""),
+                    "street": t.get("addr:street", ""),
+                    "xy": [round(x), round(y)],
+                }
             )
         if t.get("place") in PLACES and t.get("name"):
             self.out.places.append(
-                {"id": oid, "place": t["place"], "names": {k: t[k] for k in ("name", "name:fi", "name:sv", "name:en") if k in t},
-                 "xy": [round(x), round(y)], "area": round(area_m2)}
+                {
+                    "id": oid,
+                    "place": t["place"],
+                    "names": {k: t[k] for k in ("name", "name:fi", "name:sv", "name:en") if k in t},
+                    "xy": [round(x), round(y)],
+                    "area": round(area_m2),
+                }
             )
         if is_candidate(t):
-            self.out.candidates.append({"id": oid, "tags": _tags(t), "xy": [round(x), round(y)], "area": round(area_m2)})
+            self.out.candidates.append(
+                {"id": oid, "tags": _tags(t), "xy": [round(x), round(y)], "area": round(area_m2)}
+            )
 
     def way(self, w) -> None:
         t = w.tags
@@ -186,9 +259,8 @@ class _Handler(osmium.SimpleHandler):
             if (g := self._line(w)) is not None:
                 self.out.streams.append(g)
             return
-        if t.get("route") == "ferry":
-            if (g := self._line(w)) is not None:
-                self.out.ferry.append(g)
+        if t.get("route") == "ferry" and (g := self._line(w)) is not None:
+            self.out.ferry.append(g)
 
     def area(self, a) -> None:
         t = a.tags
@@ -198,7 +270,8 @@ class _Handler(osmium.SimpleHandler):
         building = t.get("building") not in (None, "no") and not t.get("building:part")
         candidate = is_candidate(t) or t.get("place") in PLACES or t.get("amenity") in DINING
         boundary = (
-            t.get("boundary") == "administrative" and t.get("admin_level") == "8"
+            t.get("boundary") == "administrative"
+            and t.get("admin_level") == "8"
             and (t.get("ref") == self.boundary_ref or t.get("name") == self.boundary_name)
         )
         if not (layer or building or candidate or boundary):

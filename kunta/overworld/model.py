@@ -35,13 +35,58 @@ TIER1_MIN, TIER1_MAX = 8, 16
 TIER2_MAX = 36
 TIER3_MAX = 60
 
-TOWN_HALL_WORDS = ("kaupungintalo", "kunnantalo", "valtuusto", "stadshus", "kommunalhus", "raatihuone", "city hall")
-MAIN_LIBRARY_WORDS = ("pääkirjasto", "keskustakirjasto", "huvudbibliotek", "oodi", "metso", "kaupunginkirjasto")
+TOWN_HALL_WORDS = (
+    "kaupungintalo",
+    "kunnantalo",
+    "valtuusto",
+    "stadshus",
+    "kommunalhus",
+    "raatihuone",
+    "city hall",
+)
+MAIN_LIBRARY_WORDS = (
+    "pääkirjasto",
+    "keskustakirjasto",
+    "huvudbibliotek",
+    "oodi",
+    "metso",
+    "kaupunginkirjasto",
+)
 GENERIC_WORDS = {
-    "kaupungintalo", "kunnantalo", "virastotalo", "kirjasto", "pääkirjasto", "keskustakirjasto", "uimahalli",
-    "maauimala", "uimala", "museo", "taidemuseo", "kirkko", "tuomiokirkko", "kappeli", "linna", "teatteri",
-    "rautatieasema", "asema", "tori", "kauppahalli", "kylpylä", "talo", "kaupunginkirjasto", "kaupunginmuseo",
-    "stadshus", "bibliotek", "simhall", "museum", "kyrka", "domkyrka", "the", "and", "och", "ja",
+    "kaupungintalo",
+    "kunnantalo",
+    "virastotalo",
+    "kirjasto",
+    "pääkirjasto",
+    "keskustakirjasto",
+    "uimahalli",
+    "maauimala",
+    "uimala",
+    "museo",
+    "taidemuseo",
+    "kirkko",
+    "tuomiokirkko",
+    "kappeli",
+    "linna",
+    "teatteri",
+    "rautatieasema",
+    "asema",
+    "tori",
+    "kauppahalli",
+    "kylpylä",
+    "talo",
+    "kaupunginkirjasto",
+    "kaupunginmuseo",
+    "stadshus",
+    "bibliotek",
+    "simhall",
+    "museum",
+    "kyrka",
+    "domkyrka",
+    "the",
+    "and",
+    "och",
+    "ja",
 }
 POOL_WORDS = ["uimahalli", "maauimala", "uimala", "simhall"]
 LIBRARY_WORDS = ["kirjasto", "bibliotek"]
@@ -88,8 +133,10 @@ def category(tags: dict) -> str | None:
         return "town_hall"
     if a == "library":
         return "library"
-    if a == "public_bath" or lei in ("water_park", "swimming_pool") or (
-        lei == "sports_centre" and "swimming" in (tags.get("sport") or "")
+    if (
+        a == "public_bath"
+        or lei in ("water_park", "swimming_pool")
+        or (lei == "sports_centre" and "swimming" in (tags.get("sport") or ""))
     ):
         return "pool"
     if hist in ("castle", "fort", "city_gate", "ruins") and tags.get("name"):
@@ -104,13 +151,20 @@ def category(tags: dict) -> str | None:
         return "culture"
     if tags.get("railway") == "station" or b == "train_station":
         return "station"
-    if tour in ("attraction", "zoo", "theme_park", "aquarium") or hist or tags.get("man_made") or lei == "stadium":
+    if (
+        tour in ("attraction", "zoo", "theme_park", "aquarium")
+        or hist
+        or tags.get("man_made")
+        or lei == "stadium"
+    ):
         return "landmark"
     return None
 
 
 def pool_sprite(tags: dict, lipas_type: int | None) -> str:
-    if lipas_type in LIPAS_OUTDOOR or (tags.get("leisure") == "swimming_pool" and tags.get("covered") != "yes"):
+    if lipas_type in LIPAS_OUTDOOR or (
+        tags.get("leisure") == "swimming_pool" and tags.get("covered") != "yes"
+    ):
         return "pool_outdoor"
     if tags.get("amenity") == "public_bath" or lipas_type in LIPAS_SPA:
         return "sauna"
@@ -302,7 +356,7 @@ def _zone(members: list[dict], pts: list[tuple[float, float]], places: list[dict
         "cafes": counts["cafe"],
     }
     streets = Counter(m["street"] for m in members if m["street"])
-    top_street, top_n = (streets.most_common(1)[0] if streets else ("", 0))
+    top_street, top_n = streets.most_common(1)[0] if streets else ("", 0)
     elongated = s1 / max(s2, 15) > 2.2
     near = sorted(
         (p for p in places if p["place"] in ("neighbourhood", "quarter", "suburb")),
@@ -318,11 +372,18 @@ def _zone(members: list[dict], pts: list[tuple[float, float]], places: list[dict
     else:
         kind, geometry_type = "dining_quarter", "polygon"
         hull = convex_hull(pts)
-        ring = inflate(hull, 45) if len(hull) >= 3 else [(cx - 60, cy - 60), (cx + 60, cy - 60), (cx + 60, cy + 60), (cx - 60, cy + 60)]
+        ring = (
+            inflate(hull, 45)
+            if len(hull) >= 3
+            else [(cx - 60, cy - 60), (cx + 60, cy - 60), (cx + 60, cy + 60), (cx - 60, cy + 60)]
+        )
         geom = [[round(x), round(y)] for x, y in ring]
         if area_name:
-            names = {"fi": area_name.get("name:fi") or area_name["name"], "sv": area_name.get("name:sv") or area_name["name"],
-                     "en": area_name.get("name:en") or area_name.get("name:fi") or area_name["name"]}
+            names = {
+                "fi": area_name.get("name:fi") or area_name["name"],
+                "sv": area_name.get("name:sv") or area_name["name"],
+                "en": area_name.get("name:en") or area_name.get("name:fi") or area_name["name"],
+            }
         elif top_street:
             names = {"fi": top_street, "sv": top_street, "en": top_street}
         else:
@@ -334,7 +395,10 @@ def _zone(members: list[dict], pts: list[tuple[float, float]], places: list[dict
             highlights.append(m["name"])
         if len(highlights) == 5:
             break
-    zid = "zone:dining:" + (re.sub(r"[^a-z0-9]+", "-", _norm(names["fi"]).translate(str.maketrans("äöå", "aoa"))).strip("-") or f"{round(cx)}-{round(cy)}")
+    zid = "zone:dining:" + (
+        re.sub(r"[^a-z0-9]+", "-", _norm(names["fi"]).translate(str.maketrans("äöå", "aoa"))).strip("-")
+        or f"{round(cx)}-{round(cy)}"
+    )
     return {
         "id": zid,
         "kind": kind,
@@ -362,10 +426,12 @@ def landmarks(src: dict, to_xy) -> list[dict]:
     wd = (src.get("wikidata") or {}).get("items") or {}
     city_names = list(src["names"].values())
     lipas = [
-        {**it, "xy": [round(v) for v in to_xy(*it["lonlat"])]} for it in (src.get("lipas") or {}).get("items", [])
+        {**it, "xy": [round(v) for v in to_xy(*it["lonlat"])]}
+        for it in (src.get("lipas") or {}).get("items", [])
     ]
     kirkanta = [
-        {**it, "xy": [round(v) for v in to_xy(*it["lonlat"])]} for it in (src.get("kirkanta") or {}).get("items", [])
+        {**it, "xy": [round(v) for v in to_xy(*it["lonlat"])]}
+        for it in (src.get("kirkanta") or {}).get("items", [])
     ]
     out: list[dict] = []
     for c in src["candidates"]:
@@ -390,33 +456,45 @@ def landmarks(src: dict, to_xy) -> list[dict]:
             sprite = landmark_sprite(tags)
         elif cat == "museum":
             sprite = museum_sprite(tags)
-        score = base + 9 * math.log1p(sitelinks) + 2.5 * math.log1p(c["area"] / 100)
+        # Wikidata sitelinks when the query service answered; otherwise whether OSM links the place
+        # to Wikidata and Wikipedia at all (query.wikidata.org's robots.txt refuses bots).
+        fame = 9 * math.log1p(sitelinks) if sitelinks else 10 * bool(q) + 8 * bool(tags.get("wikipedia"))
+        score = base + fame + 2.5 * math.log1p(c["area"] / 100)
         lname = _norm(names["fi"])
         if cat == "town_hall" and any(wd_ in lname for wd_ in TOWN_HALL_WORDS):
             score += 60
         if cat == "library":
             flags = (kirk_hit or {}).get("flags") or {}
-            if any(wd_ in lname for wd_ in MAIN_LIBRARY_WORDS) or any(v for k, v in flags.items() if "main" in k.casefold()):
+            if any(wd_ in lname for wd_ in MAIN_LIBRARY_WORDS) or any(
+                v for k, v in flags.items() if "main" in k.casefold()
+            ):
                 score += 45
         if cat == "pool" and (lipas_hit or sprite == "pool_indoor"):
             score += 8
         if cat in ("museum", "culture", "landmark") and not q:
             score -= 8
-        out.append({
-            "id": "osm:" + c["id"],
-            "category": cat,
-            "group": group,
-            "sprite": sprite,
-            "fallbackSprite": sprite,
-            "animationPreset": preset,
-            "xy": c["xy"],
-            "name": names,
-            "wikidata": q or None,
-            "website": tags.get("website") or tags.get("contact:website") or (lipas_hit or {}).get("www") or None,
-            "sources": sorted({"osm"} | ({"lipas"} if lipas_hit else set()) | ({"kirjastot.fi"} if kirk_hit else set())),
-            "keywords": keywords(names["fi"], city_names),
-            "score": round(score, 2),
-        })
+        out.append(
+            {
+                "id": "osm:" + c["id"],
+                "category": cat,
+                "group": group,
+                "sprite": sprite,
+                "fallbackSprite": sprite,
+                "animationPreset": preset,
+                "xy": c["xy"],
+                "name": names,
+                "wikidata": q or None,
+                "website": tags.get("website")
+                or tags.get("contact:website")
+                or (lipas_hit or {}).get("www")
+                or None,
+                "sources": sorted(
+                    {"osm"} | ({"lipas"} if lipas_hit else set()) | ({"kirjastot.fi"} if kirk_hit else set())
+                ),
+                "keywords": keywords(names["fi"], city_names),
+                "score": round(score, 2),
+            }
+        )
     # LIPAS pools and Kirkanta libraries OSM does not have.
     for it, cat in [(i, "pool") for i in lipas] + [(i, "library") for i in kirkanta]:
         if any(p["category"] == cat and dist(p["xy"], it["xy"]) <= 120 for p in out):
@@ -427,16 +505,30 @@ def landmarks(src: dict, to_xy) -> list[dict]:
         if cat == "pool":
             sprite = pool_sprite({}, it.get("type_code"))
         src_name = "lipas" if cat == "pool" else "kirjastot.fi"
-        names = {"fi": it["name"], "sv": it.get("name_sv") or it["name"], "en": it.get("name_en") or it["name"]}
+        names = {
+            "fi": it["name"],
+            "sv": it.get("name_sv") or it["name"],
+            "en": it.get("name_en") or it["name"],
+        }
         lname = _norm(it["name"])
         score = base + (45 if cat == "library" and any(w_ in lname for w_ in MAIN_LIBRARY_WORDS) else 0)
-        out.append({
-            "id": f"{src_name}:{it.get('lipas_id') or it.get('kirkanta_id')}",
-            "category": cat, "group": group, "sprite": sprite, "fallbackSprite": sprite,
-            "animationPreset": "splash" if sprite == "pool_outdoor" else preset,
-            "xy": it["xy"], "name": names, "wikidata": None, "website": it.get("www"),
-            "sources": [src_name], "keywords": keywords(it["name"], city_names), "score": round(score, 2),
-        })
+        out.append(
+            {
+                "id": f"{src_name}:{it.get('lipas_id') or it.get('kirkanta_id')}",
+                "category": cat,
+                "group": group,
+                "sprite": sprite,
+                "fallbackSprite": sprite,
+                "animationPreset": "splash" if sprite == "pool_outdoor" else preset,
+                "xy": it["xy"],
+                "name": names,
+                "wikidata": None,
+                "website": it.get("www"),
+                "sources": [src_name],
+                "keywords": keywords(it["name"], city_names),
+                "score": round(score, 2),
+            }
+        )
     return dedupe(out)
 
 
@@ -449,8 +541,10 @@ def dedupe(pois: list[dict]) -> list[dict]:
         for k in kept:
             d = dist(p["xy"], k["xy"])
             same_name = _norm(p["name"]["fi"]) == _norm(k["name"]["fi"])
-            if (same_name and d < 250) or (p["category"] == k["category"] and d < 60) or (
-                p["wikidata"] and p["wikidata"] == k["wikidata"]
+            if (
+                (same_name and d < 250)
+                or (p["category"] == k["category"] and d < 60)
+                or (p["wikidata"] and p["wikidata"] == k["wikidata"])
             ):
                 dup = True
                 break
@@ -470,17 +564,31 @@ def assign_tiers(pois: list[dict], detail: list[int], zones: list[dict]) -> None
     by_cat: dict[str, list[dict]] = {}
     for p in sorted(pois, key=lambda p: (-p["score"], p["id"])):
         by_cat.setdefault(p["category"], []).append(p)
-    quota = {"town_hall": 1, "library": 1, "pool": 2, "castle": 2, "church": 2, "museum": 3, "landmark": 2,
-             "culture": 1, "market": 1, "station": 1}
+    quota = {
+        "town_hall": 1,
+        "library": 1,
+        "pool": 2,
+        "castle": 2,
+        "church": 2,
+        "museum": 3,
+        "landmark": 2,
+        "culture": 1,
+        "market": 1,
+        "station": 1,
+    }
     tier1: list[dict] = []
     for cat, n in quota.items():
         tier1 += [p for p in by_cat.get(cat, []) if inside(p)][:n]
     n_zones = min(3, len(zones))
     budget = TIER1_MAX - n_zones
-    tier1 = sorted(tier1, key=lambda p: (-(p["score"] + (1000 if p["category"] == "town_hall" else 0)), p["id"]))[:budget]
+    tier1 = sorted(
+        tier1, key=lambda p: (-(p["score"] + (1000 if p["category"] == "town_hall" else 0)), p["id"])
+    )[:budget]
     want_min = TIER1_MIN - n_zones
     if len(tier1) < want_min:
-        extra = [p for p in sorted(pois, key=lambda p: (-p["score"], p["id"])) if inside(p) and p not in tier1]
+        extra = [
+            p for p in sorted(pois, key=lambda p: (-p["score"], p["id"])) if inside(p) and p not in tier1
+        ]
         tier1 += extra[: want_min - len(tier1)]
     ids1 = {p["id"] for p in tier1}
     rest = [p for p in sorted(pois, key=lambda p: (-p["score"], p["id"])) if p["id"] not in ids1]
@@ -498,7 +606,9 @@ def camera(tier1: list[dict], zones: list[dict], detail: list[int], center: list
     2.6 × 1.7 km, aspect 16:10, inside the detail box."""
     pts = [p["xy"] for p in tier1] + [z["labelXY"] for z in zones if z["tier"] == 1]
     hall = next((p["xy"] for p in tier1 if p["category"] == "town_hall"), None)
-    anchor = center or hall or (pts and [sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)])
+    anchor = (
+        center or hall or (pts and [sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)])
+    )
     if pts and anchor:
         dists = sorted(dist(p, anchor) for p in pts)
         cut = max(1800.0, dists[int(0.8 * (len(dists) - 1))] * 1.15)
@@ -589,11 +699,17 @@ def labels(places: list[dict], core: list[int], detail: list[int]) -> list[dict]
         if any(dist(p["xy"], q["xy"]) < 450 for q in out):
             continue
         n = p["names"]
-        out.append({
-            "kind": p["place"],
-            "xy": p["xy"],
-            "name": {"fi": n.get("name:fi") or n["name"], "sv": n.get("name:sv") or n["name"], "en": n.get("name:en") or n.get("name:fi") or n["name"]},
-        })
+        out.append(
+            {
+                "kind": p["place"],
+                "xy": p["xy"],
+                "name": {
+                    "fi": n.get("name:fi") or n["name"],
+                    "sv": n.get("name:sv") or n["name"],
+                    "en": n.get("name:en") or n.get("name:fi") or n["name"],
+                },
+            }
+        )
         if len(out) == 40:
             break
     return out
@@ -605,7 +721,11 @@ def build(src: dict, to_xy, to_lonlat, generated_at: str, entry: dict | None = N
     pois = landmarks(src, to_xy)
     zones = dining_zones(src.get("dining", []), src.get("places", []), min_samples)[:6]
     detail = src["detail"]
-    zones = [z for z in zones if detail[0] <= z["labelXY"][0] <= detail[2] and detail[1] <= z["labelXY"][1] <= detail[3]]
+    zones = [
+        z
+        for z in zones
+        if detail[0] <= z["labelXY"][0] <= detail[2] and detail[1] <= z["labelXY"][1] <= detail[3]
+    ]
     assign_tiers(pois, detail, zones)
     pois = [p for p in pois if p["tier"]]
     tier1 = [p for p in pois if p["tier"] == 1]
@@ -644,7 +764,9 @@ def build(src: dict, to_xy, to_lonlat, generated_at: str, entry: dict | None = N
         "pois": pois,
         "zones": zones,
         "attribution": sorted(
-            {"osm"} | {s for p in pois for s in p["sources"]} | ({"wikidata"} if any(p["wikidata"] for p in pois) else set())
+            {"osm"}
+            | {s for p in pois for s in p["sources"]}
+            | ({"wikidata"} if any(p["wikidata"] for p in pois) else set())
         ),
     }
 

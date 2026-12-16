@@ -102,7 +102,9 @@ def sea_from_coastline(coast: list[LineString], frame: Polygon) -> list[Polygon]
     return [f for f, v in zip(faces, votes, strict=True) if v > 0]
 
 
-def generalize(geoms: list, clip: Polygon, tolerance: float, min_area: float, grow: float = 0.0) -> list[Polygon]:
+def generalize(
+    geoms: list, clip: Polygon, tolerance: float, min_area: float, grow: float = 0.0
+) -> list[Polygon]:
     """Union, clip, simplify and drop small pieces. `grow` > 0 merges shapes closer than 2*grow
     (buffer out and back), which turns building footprints into city blocks."""
     geoms = [g for g in geoms if g is not None and not g.is_empty]
@@ -123,15 +125,15 @@ def generalize(geoms: list, clip: Polygon, tolerance: float, min_area: float, gr
     return out
 
 
-def generalize_lines(geoms: list, clip: Polygon, tolerance: float, min_length: float = 0.0) -> list[LineString]:
+def generalize_lines(
+    geoms: list, clip: Polygon, tolerance: float, min_length: float = 0.0
+) -> list[LineString]:
     geoms = [g for g in geoms if g is not None and not g.is_empty]
     if not geoms:
         return []
     merged = linemerge([ln for g in geoms for ln in lines(g.intersection(clip))])
     return [
-        ln.simplify(tolerance, preserve_topology=False)
-        for ln in lines(merged)
-        if ln.length >= min_length
+        ln.simplify(tolerance, preserve_topology=False) for ln in lines(merged) if ln.length >= min_length
     ]
 
 

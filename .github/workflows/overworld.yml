@@ -12,7 +12,7 @@ on:
     paths:
       - config/overworld.yaml
       - kunta/overworld/**
-      - scripts/overworld/fetch_sources.py
+      - scripts/overworld/*.py
       - .github/workflows/overworld.yml
   workflow_dispatch:
     inputs:
@@ -43,7 +43,17 @@ jobs:
       - run: pip install -e '.[overworld]'
       - id: month
         run: echo "key=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
-      - uses: actions/cache@v4
+      # The ~750 MB Finland extract is downloaded at most once a month (robots exception approved by
+      # Savvas, config/project.yaml) and saved to the cache straight away, even if a later step fails.
+      - id: osm
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/overworld/finland-latest.osm.pbf
+          key: overworld-osm-${{ steps.month.outputs.key }}
+      - if: steps.osm.outputs.cache-hit != 'true'
+        run: python scripts/overworld/fetch_sources.py --download-only
+      - if: steps.osm.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
         with:
           path: .cache/overworld/finland-latest.osm.pbf
           key: overworld-osm-${{ steps.month.outputs.key }}

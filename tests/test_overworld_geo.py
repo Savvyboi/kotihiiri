@@ -25,7 +25,9 @@ def test_island_ring_is_land():
     frame = box(0, 0, 100, 100)
     coast = [
         LineString([(0, 50), (100, 50)]),  # mainland south of y=50 when walking east? land on left = north
-        LineString([(40, 20), (60, 20), (60, 30), (40, 30), (40, 20)]),  # counter-clockwise island in the south
+        LineString(
+            [(40, 20), (60, 20), (60, 30), (40, 30), (40, 20)]
+        ),  # counter-clockwise island in the south
     ]
     sea = geo.sea_from_coastline(coast, frame)
     area = sum(p.area for p in sea)
