@@ -66,6 +66,6 @@ jobs:
           if git diff --cached --quiet; then echo "No changes."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "overworld: map data from OpenStreetMap, LIPAS, Kirkanta and Wikidata"
-          for i in 1 2 3; do git pull --rebase origin "$GITHUB_REF_NAME" && git push && exit 0; sleep $((i * 5)); done
+          git commit -m "overworld: map data from OpenStreetMap, LIPAS and Kirkanta"
+          for i in 1 2 3; do git pull --rebase -X theirs origin "$GITHUB_REF_NAME" && git push && exit 0; sleep $((i * 5)); done
           exit 1

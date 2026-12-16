@@ -29,7 +29,10 @@ take at that size, and a vector basemap would look like a map app rather than a 
 route has no WebGL and no extra library, works as a plain `<img>` without JavaScript, and its
 illustrated look is drawn directly.
 
-Measured sizes are in the PR that adds each city; the target is ≤ 400 KB per SVG before gzip.
+The target is ≤ 400 KB per SVG before gzip. The first six are over it (Finnish SVG, raw / gzip):
+Helsinki 780 / 310 KB, Tampere 840 / 340 KB, Vantaa 1.0 MB / 410 KB, Turku 1.1 MB / 460 KB,
+Oulu 1.3 MB / 550 KB, Espoo 1.5 MB / 600 KB. The map loads lazily, only near the viewport; most of
+the weight is city blocks and forest outside the town centre, which is the next thing to coarsen.
 
 ## Data pipeline
 
@@ -40,7 +43,7 @@ config/overworld.yaml                 cities, municipality codes, detail boxes, 
   │    Geofabrik finland-latest.osm.pbf ──osmium tags-filter──► admin boundaries ──► bbox per city
   │                                     ──osmium extract────► {slug}.osm.pbf ──pyosmium──► layers,
   │                                                            landmark candidates, dining venues, places
-  │    LIPAS v2 (pools), Kirkanta v4 (libraries), Wikidata SPARQL (sitelinks, labels)
+  │    LIPAS v2 (pools), Kirkanta v4 (libraries); Wikidata SPARQL is tried but robots.txt refuses it
   │    └─► data/overworld/src/{slug}.json            generalized geometry as SVG path data + candidates
   │
   └─ scripts/overworld/build.py           (anywhere, no network: kunta/overworld/model.py)
@@ -54,6 +57,8 @@ config/overworld.yaml                 cities, municipality codes, detail boxes, 
   workflow caches the file by month. Never call Overpass from the site or the build.
 - **LIPAS, Kirkanta, Wikidata** are enrichment: if one fails, the map is built from OSM alone and
   the failure is recorded in the source file's `lipas` / `kirkanta` / `wikidata` status.
+  `query.wikidata.org` disallows bots in robots.txt, so Wikidata sitelinks are not fetched and fame
+  comes from OSM tags instead (below). Wikidata is credited only when it was actually used.
 - **Not yet used:** Museovirasto's RKY heritage areas (plan §5) and Statistics Finland's urban
   settlement (*taajama*) polygons. The camera is framed from the landmarks instead (below).
 - Geometry is planar ETRS-TM35FIN (EPSG:3067) throughout, in whole metres; the map file also gives
@@ -64,13 +69,16 @@ config/overworld.yaml                 cities, municipality codes, detail boxes, 
 ### Spatial rules (kunta/overworld/model.py)
 
 - **Layers.** Sea is built from `natural=coastline` (land on the left; faces voted by probes either
-  side). Water, forest, parks, fields, beaches and the airport are unioned, simplified and stripped of
+  side, weighted by shore length). The per-city extract is padded 0.1° so no coastline way is cut
+  inside the frame. Layers are generalized twice: finely inside the detail box, coarsely outside. Water, forest, parks, fields, beaches and the airport are unioned, simplified and stripped of
   slivers. Inside the city's `detail_bbox` buildings are merged into city blocks (buffer +5 m, union,
   −5 m), and streets, paths and tram lines are kept; outside it only main roads, rail and water.
 - **Landmarks.** Categories: town hall, library, pool (indoor hall, outdoor pool, public sauna),
   church (stone, wooden, cathedral, Orthodox, modern), castle, museum (classic, art, industrial,
   open-air), culture, market, station, landmark (tower, lighthouse, ship, stadium, monument).
-  Score = category base + 9·ln(1 + Wikidata sitelinks) + 2.5·ln(1 + footprint/100 m²), with a bonus
+  Score = category base + fame + 2.5·ln(1 + footprint/100 m²), where fame is 10 for an OSM `wikidata`
+  tag, 8 for `wikipedia`, 14 for `tourism=attraction`, 6 for heritage and a bonus for age (minus 30
+  for a heritage-only place with no `wikidata`); a place with a bespoke sprite gets +45, and a bonus
   for a town hall named *kaupungintalo/valtuustotalo/stadshus* and a main library
   (*pääkirjasto/keskustakirjasto/Oodi/Metso*, or Kirkanta's main-library flag). Duplicates (a node
   inside its own building, OSM and LIPAS for the same pool) merge within 60–250 m.
@@ -86,7 +94,9 @@ config/overworld.yaml                 cities, municipality codes, detail boxes, 
 - **Camera.** The tier-1 landmarks and zones, dropping those beyond 1.15× the 80th-percentile
   distance from the town hall, padded 18 %, at least 2.6 × 1.7 km, aspect 16:10, inside the detail
   box. `core_center` in the config can pin it. "Whole municipality" fits the municipality's frame.
-- **Nudging.** Tier-1 icons closer than 190 m are pushed apart, at most 110 m, and the site draws a
+- **Decluttering.** Tiers are filled greedily, skipping a landmark within 210 m of a better one
+  already in the tier; places outside the municipal boundary are dropped.
+- **Nudging.** Tier-1 icons closer than 210 m are pushed apart, at most 120 m, and the site draws a
   dotted leader line to the true spot. (The plan said 60 m; at city-centre density that left most
   hero icons overlapping.)
 
@@ -135,6 +145,7 @@ config/overworld.yaml                 cities, municipality codes, detail boxes, 
 
 - The other 90 municipalities: add them to `config/overworld.yaml` with a detail box (a QA report
   per plan Phase 4 should flag a missing town hall, main library or dining zone).
+- Bring every SVG under 400 KB (coarser blocks and forest outside the detail box).
 - Museovirasto RKY heritage quarters, *taajama* framing, a flat (2D) toggle, a static raster preview,
   and Playwright tests in CI (the checks were run by hand for the first PR).
 - The plan's Tier-2 sprite atlas (`spreet`) and MapLibre style files belong to option A and are not
