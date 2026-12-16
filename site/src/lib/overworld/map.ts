@@ -77,10 +77,10 @@ export function viewBox(m: OwMap, b: number[]): string {
   return `${x0} ${y0} ${r1(x1 - x0)} ${r1(y1 - y0)}`;
 }
 
-/** Sprite size: one sprite unit in map metres at the default view (about 1.2 px on a 1100 px map). */
+/** Sprite size: one sprite unit in map metres at the default view (about 1 px on an 1100 px map). */
 export function spriteScale(m: OwMap): number {
   const [x0, , x1] = m.camera.core;
-  return r1(((x1 - x0) / 1100) * 1.25 * 100) / 100;
+  return r1(((x1 - x0) / 1100) * 1.0 * 100) / 100;
 }
 
 function layer(m: OwMap, name: string, cls: string, extra = ''): string {
@@ -100,28 +100,32 @@ export function renderMap(m: OwMap, locale: 'fi' | 'sv' | 'en', title: string): 
   const tilt = `transform="scale(1 ${TILT})"`;
   const name = (n: L3) => esc(n[locale] || n.fi);
 
-  // Base layers, back to front.
+  // Base layers, back to front. Shapes drawn more than once (water with its contour lines, blocks
+  // with their shadow side, forest with its tree pattern) are defined once and reused.
+  const shapes = ['sea', 'water', 'blocks', 'forest', 'rivers', 'street', 'minor', 'major', 'rail'].filter((n) => m.layers[n]);
+  const shapeDefs = shapes.map((n) => `<path id="ow-l-${n}" d="${m.layers[n]}"/>`).join('');
+  const use = (n: string, cls: string, extra = '') => (m.layers[n] ? `<use href="#ow-l-${n}" class="${cls}"${extra}/>` : '');
   const base = [
     `<rect class="ow-land" x="${vx - 2000}" y="${vy / TILT - 2000}" width="${vw + 4000}" height="${vh / TILT + 4000}"/>`,
     layer(m, 'farmland', 'ow-farm'),
-    layer(m, 'forest', 'ow-forest'),
-    layer(m, 'forest', 'ow-forest-trees'),
+    use('forest', 'ow-forest'),
+    use('forest', 'ow-forest-trees'),
     layer(m, 'park', 'ow-park'),
     layer(m, 'beach', 'ow-beach'),
     layer(m, 'airport', 'ow-airport'),
     layer(m, 'plaza', 'ow-plaza'),
     // water with two soft contour lines along the shore
-    layer(m, 'sea', 'ow-shore2'), layer(m, 'water', 'ow-shore2'),
-    layer(m, 'sea', 'ow-shore1'), layer(m, 'water', 'ow-shore1'),
-    layer(m, 'rivers', 'ow-river'), layer(m, 'streams', 'ow-stream'),
-    layer(m, 'sea', 'ow-water'), layer(m, 'water', 'ow-water'),
-    layer(m, 'rivers', 'ow-river-in'),
-    layer(m, 'blocks', 'ow-block-side', ' transform="translate(0 7)"'),
-    layer(m, 'blocks', 'ow-block'),
+    use('sea', 'ow-shore2'), use('water', 'ow-shore2'),
+    use('sea', 'ow-shore1'), use('water', 'ow-shore1'),
+    use('rivers', 'ow-river'), layer(m, 'streams', 'ow-stream'),
+    use('sea', 'ow-water'), use('water', 'ow-water'),
+    use('rivers', 'ow-river-in'),
+    use('blocks', 'ow-block-side', ' transform="translate(0 7)"'),
+    use('blocks', 'ow-block'),
     layer(m, 'path', 'ow-path'),
-    layer(m, 'street', 'ow-street-case'), layer(m, 'minor', 'ow-minor-case'), layer(m, 'major', 'ow-major-case'),
-    layer(m, 'street', 'ow-street'), layer(m, 'minor', 'ow-minor'), layer(m, 'major', 'ow-major'),
-    layer(m, 'rail', 'ow-rail-case'), layer(m, 'rail', 'ow-rail'), layer(m, 'tram', 'ow-tram'),
+    use('street', 'ow-street-case'), use('minor', 'ow-minor-case'), use('major', 'ow-major-case'),
+    use('street', 'ow-street'), use('minor', 'ow-minor'), use('major', 'ow-major'),
+    use('rail', 'ow-rail-case'), use('rail', 'ow-rail'), layer(m, 'tram', 'ow-tram'),
     layer(m, 'ferry', 'ow-ferry'),
   ].join('');
 
@@ -183,7 +187,7 @@ export function renderMap(m: OwMap, locale: 'fi' | 'sv' | 'en', title: string): 
     `<pattern id="ow-dots" patternUnits="userSpaceOnUse" width="24" height="24"><circle cx="6" cy="6" r="3.2" class="ow-dot"/><circle cx="18" cy="18" r="3.2" class="ow-dot"/></pattern>`;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" class="ow-svg" viewBox="${core}" data-frame="${frame}" data-core="${core}" data-detail="${detail}" data-k="${k}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(title)}" style="--ow-fs:${fs0}">` +
-    `<title>${esc(title)}</title><style>${css}</style><defs>${patterns}${defs}</defs>` +
+    `<title>${esc(title)}</title><style><![CDATA[${css}]]></style><defs>${patterns}${shapeDefs}${defs}</defs>` +
     `<g class="ow-base" ${tilt}>${base}${mask}</g>` +
     `<g class="ow-zones">${zones}</g><g class="ow-ambient-layer">${boats}</g>` +
     `<g class="ow-labels">${labels}</g><g class="ow-sprites">${sprites}</g>${cloud}</svg>`;

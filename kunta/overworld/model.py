@@ -553,52 +553,62 @@ def dedupe(pois: list[dict]) -> list[dict]:
     return kept
 
 
+DECLUTTER_M = 270  # tier-1 icons closer than this compete; the lower-ranked one waits for zoom (tier 2)
+
+
 def assign_tiers(pois: list[dict], detail: list[int], zones: list[dict]) -> None:
-    """Tier 1: the town hall, main library, top pools and heritage icons (8–16 with dining zones);
-    tier 2: medium zoom; tier 3: close zoom. Landmarks outside the detail box get tier 3 at most."""
+    """Tier 1: the town hall, main library, top pools and heritage icons, plus up to three dining
+    zones, 8–16 in all and at least DECLUTTER_M apart (theme-park maps leave air around their hero
+    buildings); tier 2: medium zoom; tier 3: close zoom. Outside the detail box: tier 3 at most."""
     x0, y0, x1, y1 = detail
 
-    def inside(p) -> bool:
-        return x0 <= p["xy"][0] <= x1 and y0 <= p["xy"][1] <= y1
+    def inside(xy) -> bool:
+        return x0 <= xy[0] <= x1 and y0 <= xy[1] <= y1
 
+    ranked = sorted(pois, key=lambda p: (-p["score"], p["id"]))
     by_cat: dict[str, list[dict]] = {}
-    for p in sorted(pois, key=lambda p: (-p["score"], p["id"])):
+    for p in ranked:
         by_cat.setdefault(p["category"], []).append(p)
     quota = {
-        "town_hall": 1,
-        "library": 1,
-        "pool": 2,
-        "castle": 2,
-        "church": 2,
-        "museum": 3,
-        "landmark": 2,
-        "culture": 1,
-        "market": 1,
-        "station": 1,
-    }
+        "town_hall": 1, "library": 1, "pool": 2, "castle": 2, "church": 2, "museum": 3,
+        "landmark": 2, "culture": 1, "market": 1, "station": 1,
+    }  # fmt: skip
+    wanted = [p for cat, n in quota.items() for p in [q for q in by_cat.get(cat, []) if inside(q["xy"])][:n]]
+    wanted.sort(key=lambda p: (-(p["score"] + (1000 if p["category"] == "town_hall" else 0)), p["id"]))
+    spots: list[list[int]] = []
     tier1: list[dict] = []
-    for cat, n in quota.items():
-        tier1 += [p for p in by_cat.get(cat, []) if inside(p)][:n]
-    n_zones = min(3, len(zones))
-    budget = TIER1_MAX - n_zones
-    tier1 = sorted(
-        tier1, key=lambda p: (-(p["score"] + (1000 if p["category"] == "town_hall" else 0)), p["id"])
-    )[:budget]
-    want_min = TIER1_MIN - n_zones
-    if len(tier1) < want_min:
-        extra = [
-            p for p in sorted(pois, key=lambda p: (-p["score"], p["id"])) if inside(p) and p not in tier1
-        ]
-        tier1 += extra[: want_min - len(tier1)]
+
+    def free(xy) -> bool:
+        return all(dist(xy, q) >= DECLUTTER_M for q in spots)
+
+    zone_budget = min(3, len(zones))
+    for p in wanted:
+        if len(tier1) >= TIER1_MAX - zone_budget:
+            break
+        if p["category"] == "town_hall" or free(p["xy"]):
+            tier1.append(p)
+            spots.append(p["xy"])
+    zones1 = []
+    for z in zones:
+        if len(zones1) < zone_budget and free(z["labelXY"]):
+            zones1.append(z["id"])
+            spots.append(z["labelXY"])
+    if len(tier1) + len(zones1) < TIER1_MIN:
+        for p in ranked:
+            if len(tier1) + len(zones1) >= TIER1_MIN:
+                break
+            if p not in tier1 and inside(p["xy"]) and free(p["xy"]):
+                tier1.append(p)
+                spots.append(p["xy"])
     ids1 = {p["id"] for p in tier1}
-    rest = [p for p in sorted(pois, key=lambda p: (-p["score"], p["id"])) if p["id"] not in ids1]
-    tier2 = [p for p in rest if inside(p)][:TIER2_MAX]
+    rest = [p for p in ranked if p["id"] not in ids1]
+    tier2 = [p for p in rest if inside(p["xy"])][:TIER2_MAX]
     ids2 = {p["id"] for p in tier2}
-    tier3 = [p for p in rest if p["id"] not in ids2][:TIER3_MAX]
+    ids3 = {p["id"] for p in [q for q in rest if q["id"] not in ids2][:TIER3_MAX]}
     for p in pois:
-        p["tier"] = 1 if p["id"] in ids1 else 2 if p["id"] in ids2 else 3 if p in tier3 else 0
-    for i, z in enumerate(zones):
-        z["tier"] = 1 if i < n_zones else 2
+        p["tier"] = 1 if p["id"] in ids1 else 2 if p["id"] in ids2 else 3 if p["id"] in ids3 else 0
+    for z in zones:
+        z["tier"] = 1 if z["id"] in zones1 else 2
 
 
 def camera(tier1: list[dict], zones: list[dict], detail: list[int], center: list[float] | None) -> dict:
@@ -731,7 +741,7 @@ def build(src: dict, to_xy, to_lonlat, generated_at: str, entry: dict | None = N
     tier1 = [p for p in pois if p["tier"] == 1]
     center = [round(v) for v in to_xy(*entry["core_center"])] if entry.get("core_center") else None
     cam = camera(tier1, zones, detail, center)
-    nudge(tier1, min_sep=190, max_offset=110)
+    nudge(tier1, min_sep=240, max_offset=120)
     for p in pois:
         p.setdefault("displayXY", p["xy"])
         p["coords"] = list(to_lonlat(*p["xy"]))

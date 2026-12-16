@@ -77,7 +77,8 @@ def sea_from_coastline(coast: list[LineString], frame: Polygon) -> list[Polygon]
     clipped = [ln for c in coast for ln in lines(c.intersection(frame))]
     if not clipped:
         return []
-    merged = lines(linemerge(clipped))
+    # directed: linemerge may otherwise reverse a line, and the direction says which side is land.
+    merged = lines(linemerge(clipped, directed=True))
     noded = unary_union([*merged, frame.exterior])
     faces = list(polygonize(noded))
     if not faces:

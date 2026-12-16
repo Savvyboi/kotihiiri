@@ -42,15 +42,17 @@ CACHE = ROOT / ".cache" / "overworld"
 OUT = ROOT / "data" / "overworld" / "src"
 log = logging.getLogger("overworld")
 
-# (layer, tolerance m, min area m², detail only, grow m)
+# Area layers: (layer, detail tolerance m, detail min area m², outside tolerance, outside min area,
+# detail only). Inside the detail box shapes are kept finer; outside it, only what reads at the
+# whole-municipality zoom.
 AREA_LAYERS = [
-    ("water", 5, 1500, False, 0),
-    ("forest", 10, 5000, False, 0),
-    ("park", 5, 900, False, 0),
-    ("farmland", 12, 10000, False, 0),
-    ("beach", 4, 400, True, 0),
-    ("airport", 8, 2000, False, 0),
-    ("plaza", 2, 200, True, 0),
+    ("water", 4, 800, 10, 6000, False),
+    ("forest", 6, 3000, 22, 40000, False),
+    ("park", 3, 1500, 15, 15000, False),
+    ("farmland", 8, 8000, 25, 40000, False),
+    ("beach", 3, 500, 0, 0, True),
+    ("airport", 8, 2000, 15, 20000, False),
+    ("plaza", 2, 300, 0, 0, True),
 ]
 # (layer, tolerance m, min length m, detail only)
 LINE_LAYERS = [
@@ -250,12 +252,20 @@ def build_source(
     origin = (round(mx0 - 1000), round(my1 + 1000))
 
     layers: dict[str, str] = {}
+    outside = muni_frame.difference(detail)
+
+    def two_level(
+        shapes: list, tol: float, min_area: float, otol: float, omin: float, detail_only: bool
+    ) -> str:
+        fine = geo.generalize(shapes, detail, tol, min_area)
+        coarse = [] if detail_only else geo.generalize(shapes, outside, otol, omin)
+        return geo.path_data([*fine, *coarse], origin)
+
     sea = geo.sea_from_coastline(c.coast, muni_frame)
-    layers["sea"] = geo.path_data(geo.generalize(sea, muni_frame, 6, 2000), origin)
-    for name, tol, min_area, detail_only, grow in AREA_LAYERS:
-        clip = detail if detail_only else muni_frame
-        layers[name] = geo.path_data(geo.generalize(c.areas.get(name, []), clip, tol, min_area, grow), origin)
-    blocks = geo.generalize(c.buildings, detail, 2.5, 120, grow=5)
+    layers["sea"] = two_level(sea, 4, 800, 10, 6000, False)
+    for name, tol, min_area, otol, omin, detail_only in AREA_LAYERS:
+        layers[name] = two_level(c.areas.get(name, []), tol, min_area, otol, omin, detail_only)
+    blocks = geo.generalize(c.buildings, detail, 4, 300, grow=8)
     layers["blocks"] = geo.path_data(blocks, origin)
     line_src = {
         **c.roads,
@@ -289,7 +299,8 @@ def build_source(
             return fn(client, *args)
         except (FetchFailed, RobotsDisallowed, ValueError, KeyError) as exc:
             log.warning("%s: %s failed: %s", slug, fn.__name__, exc)
-            return {"status": f"failed: {exc}", "items": [] if fn is not fetch_wikidata else {}}
+            why = "robots.txt" if isinstance(exc, RobotsDisallowed) else str(exc)[:120]
+            return {"status": f"failed: {why}", "items": [] if fn is not fetch_wikidata else {}}
 
     lipas = guarded(fetch_lipas, sources["lipas"], code)
     kirkanta = guarded(fetch_kirkanta, sources["kirkanta"], muni["name_fi"])
