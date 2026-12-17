@@ -12,7 +12,7 @@ import { assetPath, useI18n, type Locale } from '../i18n';
 import { cityName, type City } from '../lib/data';
 import { COLUMNS, budgetItems, isAmount, isTotal, lineLabel, population, value, type BudgetFile, type BudgetYear } from '../lib/budget';
 import { balance, change, costGroup, incomeGroup, investGroup, line, ownUse, peers, rank, trend, type Group, type Part } from '../lib/budgetBook';
-import { flow, treemap } from '../lib/budgetViz';
+import BudgetCharts from './BudgetCharts.astro';
 import { EXPLAIN, FAQ, FIN_LABEL } from '../lib/budgetGlossary';
 import { groupAbout, groupName, groupPeers, grouped, serviceData, serviceName } from '../lib/services';
 interface Props { city: City; data: BudgetFile; y: BudgetYear; locale: Locale }
@@ -74,18 +74,9 @@ const svcRank = (id: string, v: number) => {
   const median = n % 2 ? peersList[(n - 1) / 2] : (peersList[n / 2 - 1] + peersList[n / 2]) / 2;
   return { r: peersList.filter((x) => x > v / pop + 1e-9).length + 1, n, m: median };
 };
-// Where the money flows: income sources on the left, running costs and what is left (or missing) on the right.
-const flowData = income && costs ? flow(income.parts.map((p) => ({ label: label(p), v: p.v })), costs.parts.map((p) => ({ label: label(p), v: p.v })),
-  { surplus: t('book.sankey.rest'), gap: t('book.sankey.gap') }) : undefined;
-const FW = 520, FL = 250, FR = 330;
-// Year-on-year treemap: net cost by service when the financial statements have it, else running costs by type.
+// The calculator's split: net cost by service when the financial statements have it, else running costs by type.
 const tmItems = svc ? svc.rows.filter((r) => r.net > 0).map((r) => ({ name: groupName(r.id, locale), v: r.net, d: change(r.net, svcPrevNet.get(r.id)) }))
   : costs?.parts.map((p) => ({ name: label(p), v: p.v, d: change(p.v, p.prev) })) ?? [];
-const tmYear = svc ? svcYear!.year : y.year;
-const TW = 640, TH = 300;
-const tiles = treemap(tmItems, (x) => x.v, TW, TH);
-const tone = (d: number | undefined) => d === undefined ? 'tm-na' : d >= 0 ? 'tm-up' : 'tm-down';
-const strength = (d: number | undefined) => d === undefined ? 0.15 : Math.min(0.85, 0.18 + Math.abs(d) / 25);
 // "Where do my 1 000 € go": the same split as the treemap, scaled to a sum the reader types.
 const calc = tmItems.length ? tmItems.map((x) => ({ n: x.name, s: x.v / tmItems.reduce((a, b) => a + b.v, 0) })) : undefined;
 const sections = [
@@ -130,45 +121,7 @@ const sections = [
       )}
       {own > 0 && <p class="small muted">{t('book.flow.ownUse', { v: mil(own) })}</p>}
 
-      {flowData && (
-        <figure class="sankey" aria-labelledby="sankey-h">
-          <figcaption id="sankey-h"><b>{t('book.sankey.title', { year: y.year })}</b> <span class="small muted">{t('book.sankey.lead')}</span></figcaption>
-          <div class="sankey-scroll">
-            <svg viewBox={`${-FL} -4 ${FW + FL + FR} ${flowData.height + 8}`} role="img" aria-label={t('book.sankey.aria', { year: y.year })}>
-              {flowData.links.map((l) => <path d={l.path} class:list={['sk-link', `sk-from-${l.from % 6}`]}><title>{`${flowData.left[l.from].label} → ${flowData.right[l.to].label}: ${mil(l.v)}`}</title></path>)}
-              {flowData.left.map((n, i) => <g class:list={['sk-node', `sk-from-${i % 6}`, n.tone]}>
-                <rect x="0" y={n.y} width="14" height={n.h} /><title>{`${n.label}: ${mil(n.v)}`}</title>
-                {n.h > 9 && <text x="-6" y={n.y + n.h / 2} text-anchor="end" dominant-baseline="middle">{n.label} <tspan class="sk-v">{mil(n.v)}</tspan></text>}
-              </g>)}
-              {flowData.right.map((n) => <g class:list={['sk-node', 'sk-right', n.tone]}>
-                <rect x={FW - 14} y={n.y} width="14" height={n.h} /><title>{`${n.label}: ${mil(n.v)}`}</title>
-                {n.h > 9 && <text x={FW + 6} y={n.y + n.h / 2} dominant-baseline="middle">{n.label} <tspan class="sk-v">{mil(n.v)}</tspan></text>}
-              </g>)}
-            </svg>
-          </div>
-        </figure>
-      )}
-
-      {tiles.length > 1 && (
-        <figure class="treemap" aria-labelledby="tm-h">
-          <figcaption id="tm-h"><b>{t(svc ? 'book.tm.titleSvc' : 'book.tm.title', { year: tmYear })}</b> <span class="small muted">{t('book.tm.lead', { year: tmYear - 1 })}</span></figcaption>
-          <div class="sankey-scroll"><svg viewBox={`0 0 ${TW} ${TH}`} role="img" aria-label={t(svc ? 'book.tm.titleSvc' : 'book.tm.title', { year: tmYear })}>
-            {tiles.map(({ item, x, y: ty, w, h }) => (
-              <g class:list={['tm', tone(item.d)]}>
-                <rect x={x + 1} y={ty + 1} width={Math.max(0, w - 2)} height={Math.max(0, h - 2)} style={`fill-opacity:${strength(item.d)}`} />
-                <title>{`${item.name}: ${mil(item.v)}${item.d !== undefined ? ` (${signed.format(item.d)} %)` : ''}`}</title>
-                {w > 70 && h > 34 && <text x={x + 7} y={ty + 17}>{item.name.length * 6.5 > w - 12 ? `${item.name.slice(0, Math.max(3, Math.floor((w - 12) / 6.5) - 1))}…` : item.name}</text>}
-                {w > 70 && h > 34 && (() => { const full = `${mil(item.v)}${item.d !== undefined ? ` · ${signed.format(item.d)} %` : ''}`; return <text x={x + 7} y={ty + 32} class="tm-v">{full.length * 6.5 > w - 12 ? mil(item.v) : full}</text>; })()}
-              </g>
-            ))}
-          </svg></div>
-          <p class="small muted tm-key"><span class="key tm-up"></span> {t('book.tm.up')} <span class="key tm-down"></span> {t('book.tm.down')} · {t('book.tm.strength')}</p>
-          <details class="tm-table"><summary>{t('book.tm.table')}</summary>
-            <table class="party-table"><thead><tr><th>{t('book.tm.col')}</th><th class="num">€</th><th class="num">{t('book.tm.change')}</th></tr></thead>
-              <tbody>{tmItems.map((x) => <tr><th scope="row">{x.name}</th><td class="num">{mil(x.v)}</td><td class="num">{x.d !== undefined ? `${signed.format(x.d)} %` : '–'}</td></tr>)}</tbody></table>
-          </details>
-        </figure>
-      )}
+      <BudgetCharts city={city} y={y} locale={locale} actions />
 
       {calc && (
         <form class="tax-calc" data-calc={JSON.stringify(calc)} data-intl={intl} onsubmit="return false">

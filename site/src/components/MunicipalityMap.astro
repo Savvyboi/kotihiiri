@@ -7,14 +7,16 @@ import { useI18n, type Locale } from '../i18n';
 import { cities, cityName, cityStats, disabledKey } from '../lib/data';
 import { MUNICIPALITY_MAP as MAP, shapeName, type MapShape } from '../lib/map';
 import { compareColumns, compareRows } from '../lib/compare';
+import ChartActions from './ChartActions.astro';
 
 interface Props {
   locale: Locale;
   /** Map above its legend and inset, for a narrow column (home page). */ compact?: boolean;
   /** Id the skip link before the map jumps to (default: just after the map). */ skipTo?: string;
   skipLabel?: string;
+  /** Share, embed and PNG buttons under the map (/kartta/). */ actions?: boolean;
 }
-const { locale, compact = false, skipTo, skipLabel } = Astro.props;
+const { locale, compact = false, skipTo, skipLabel, actions = false } = Astro.props;
 const { t, num, path } = useI18n(locale);
 
 const byId = new Map(cities().map((c) => [c.id, c]));
@@ -119,7 +121,7 @@ const labelX = (s: MapShape) => {
     </form>
   )}
   <div class:list={['muni-map', { compact }]}>
-    <figure class="map-main">
+    <figure class="map-main" id="kuntakartta">
       <svg viewBox={box(MAP.viewbox)} role="group" aria-label={t('map.title')} data-map>
         {/* Upcoming municipalities are hatched as well as tinted, so the three states differ without colour. */}
         <defs>
@@ -162,6 +164,7 @@ const labelX = (s: MapShape) => {
     </div>
   </div>
 </>) : <p class="empty">{t('map.missing')}</p>}
+{MAP && actions && <ChartActions locale={locale} target="kuntakartta" name={t('map.title')} embed="/embed/kartta/" />}
 {MAP && !skipTo && <span id="kartta-ohi" tabindex="-1"></span>}
 {MAP && (
   <p class="small muted map-source">

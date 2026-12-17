@@ -34,6 +34,17 @@ const fmt = (v: number | null | undefined, decimals: number, percent: boolean) =
 const groups = GROUPS.map((g) => ({ g, cols: cols.filter((c) => c.group === g) })).filter((x) => x.cols.length);
 const initial = cols.filter((c) => c.initial).map((c) => c.key);
 const i18n = { shown: t('cmp.shown', { n: '{n}' }) };
+// Presets: a column set and the column to sort by, largest first (the spec's "smart presets").
+const PRESETS: { id: string; k: Key; cols: string[]; sort: string }[] = [
+  { id: 'vaesto', k: 'cmp.preset.people', cols: ['M411', 'M476', 'M391', 'M478', 'M404', 'M410'], sort: 'M411' },
+  { id: 'tyo', k: 'cmp.preset.work', cols: ['M536', 'M162', 'M486', 'M485', 'M151'], sort: 'M536' },
+  { id: 'talous', k: 'cmp.preset.budget', cols: ['b:tax', 'b:transfers', 'b:expenses', 'b:margin', 'b:loans', 'b:tax-rate'], sort: 'b:loans' },
+  { id: 'demokratia', k: 'cmp.preset.decisions', cols: ['meetings', 'votes', 'councillors', 'initiativesPer', 'supporters'], sort: 'votes' },
+].map((p) => ({ ...p, cols: p.cols.filter((c) => cols.some((x) => x.key === c)) })).filter((p) => p.cols.length >= 2);
+const vizText = {
+  add: t('cmp.viz.add'), remove: t('cmp.viz.remove'), pct: t('cmp.viz.pct'), low: t('cmp.viz.low'), high: t('cmp.viz.high'),
+  radarAria: t('cmp.viz.radarAria'), dotAria: t('cmp.viz.dotAria'), max: t('cmp.viz.max'),
+};
 const lang = locale;
 ---
 <Base title={t('cmp.title')} locale={locale}>
@@ -65,6 +76,26 @@ const lang = locale;
         </div>
       </details>
     </form>
+    {PRESETS.length > 0 && (
+      <div class="presets" hidden data-presets>
+        <span class="small muted">{t('cmp.presets')}</span>
+        {PRESETS.map((p) => <button type="button" class="preset" data-preset={p.id} data-cols={p.cols.join(',')} data-sortkey={p.sort}>{t(p.k)}</button>)}
+      </div>
+    )}
+    <section class="cmp-viz" hidden data-viz aria-labelledby="viz-h">
+      <h2 id="viz-h">{t('cmp.viz.title')}</h2>
+      <p class="small muted">{t('cmp.viz.lead')}</p>
+      <div class="viz-pick">
+        <label>{t('cmp.viz.add')}
+          <select data-viz-add><option value="">–</option>{[...rows].sort((a, b) => a.name.localeCompare(b.name, locale)).map((r) => <option value={r.city.id}>{r.name}</option>)}</select>
+        </label>
+        <ul class="viz-chips" data-viz-chips></ul>
+      </div>
+      <div class="viz-grid" data-viz-charts hidden>
+        <figure class="viz-dots"><figcaption class="small"><b>{t('cmp.viz.dotTitle')}</b></figcaption><div data-viz-dots></div></figure>
+        <figure class="viz-radar"><figcaption class="small"><b>{t('cmp.viz.radarTitle')}</b></figcaption><div data-viz-radar></div></figure>
+      </div>
+    </section>
     <p class="small muted" aria-live="polite" data-count>{t('cmp.shown', { n: num(rows.length) })}</p>
     <div class="table-scroll cmp-scroll">
       <table class="party-table cmp-table" data-table>
@@ -82,7 +113,7 @@ const lang = locale;
           {rows.map((r) => {
             const arms = cityImages(r.city.id).arms;
             return (
-              <tr data-name={r.name} data-rank={r.city.rank} data-followed={r.values.meetings != null ? '1' : undefined}>
+              <tr data-id={r.city.id} data-name={r.name} data-rank={r.city.rank} data-followed={r.values.meetings != null ? '1' : undefined}>
                 <th scope="row" class="cmp-name">
                   <span class="cmp-muni">
                     {arms
@@ -196,6 +227,9 @@ const lang = locale;
         if (onlyFollowed) q.set('seuratut', '1');
         if (shown.join(',') !== initial.join(',')) q.set('sarakkeet', shown.join(','));
         if (sortBy) { q.set('jarjestys', sortBy); q.set('suunta', asc ? 'nouseva' : 'laskeva'); }
+        // The chart picks (?kunnat=) belong to the script below; keep them.
+        const picks = new URLSearchParams(location.search).get('kunnat');
+        if (picks) q.set('kunnat', picks);
         history.replaceState(null, '', q.size ? `?${q}` : location.pathname);
       };
       form.addEventListener('input', apply);
@@ -207,6 +241,115 @@ const lang = locale;
         });
       }
       apply();
+    })();
+  </script>
+  <script is:inline define:vars={{ vizText, lang }}>
+    // Presets, and the side-by-side charts for the municipalities picked in ?kunnat=. Every figure
+    // is placed by its percentile among all municipalities that have it, so different units share
+    // one scale; the value itself is in each label. Markers differ by shape as well as colour.
+    (() => {
+      const form = document.querySelector('[data-filters]');
+      const viz = document.querySelector('[data-viz]');
+      const table = document.querySelector('[data-table]');
+      if (!form || !viz || !table) return;
+      const presets = document.querySelector('[data-presets]');
+      if (presets) {
+        presets.hidden = false;
+        for (const b of presets.querySelectorAll('[data-preset]')) {
+          b.addEventListener('click', () => {
+            const want = b.dataset.cols.split(',');
+            for (const x of form.querySelectorAll('input[name="col"]')) x.checked = want.includes(x.value);
+            form.dispatchEvent(new Event('input'));
+            table.querySelector(`th[data-sort="${CSS.escape(b.dataset.sortkey)}"] .sort-btn`)?.click();
+            for (const o of presets.querySelectorAll('[data-preset]')) o.setAttribute('aria-pressed', String(o === b));
+          });
+        }
+      }
+      viz.hidden = false;
+      const rows = [...table.tBodies[0].rows];
+      const byId = new Map(rows.map((r) => [r.dataset.id, r]));
+      const nf = new Intl.NumberFormat(lang === 'en' ? 'en-GB' : `${lang}-FI`, { maximumFractionDigits: 1 });
+      const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      const COLORS = ['#0072b2', '#d55e00', '#009e73', '#cc79a7', '#e69f00'];
+      const mark = (i, x, y, r = 6) => {
+        const c = COLORS[i];
+        if (i === 1) return `<rect x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}" fill="${c}"/>`;
+        if (i === 2) return `<path d="M${x},${y - r - 1}L${x + r + 1},${y + r}L${x - r - 1},${y + r}Z" fill="${c}"/>`;
+        if (i === 3) return `<path d="M${x},${y - r - 1}L${x + r + 1},${y}L${x},${y + r + 1}L${x - r - 1},${y}Z" fill="${c}"/>`;
+        if (i === 4) return `<path d="M${x - r},${y - r}L${x + r},${y + r}M${x + r},${y - r}L${x - r},${y + r}" stroke="${c}" stroke-width="3"/>`;
+        return `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+      };
+      const params = new URLSearchParams(location.search);
+      let picked = (params.get('kunnat') ?? '').split(',').filter((id) => byId.has(id)).slice(0, 5);
+      const addSel = viz.querySelector('[data-viz-add]');
+      const chips = viz.querySelector('[data-viz-chips]');
+      const cols = () => [...form.querySelectorAll('input[name="col"]:checked')].map((b) => b.value);
+      const head = (k) => {
+        const th = table.tHead.querySelector(`th[data-col="${CSS.escape(k)}"]`);
+        return { l: th?.querySelector('.cmp-label')?.textContent ?? k, s: th?.querySelector('.cmp-sub')?.textContent ?? '' };
+      };
+      const val = (tr, k) => { const v = tr.querySelector(`td[data-col="${CSS.escape(k)}"]`)?.dataset.v; return v === '' || v === undefined ? null : Number(v); };
+      const pct = (k, v) => {
+        const all = rows.map((r) => val(r, k)).filter((x) => x !== null).sort((a, b) => a - b);
+        if (all.length < 2) return 0.5;
+        return all.filter((x) => x < v).length / (all.length - 1);
+      };
+      const render = () => {
+        chips.innerHTML = picked.map((id, i) => `<li><svg viewBox="-8 -8 16 16" width="14" height="14" aria-hidden="true">${mark(i, 0, 0, 5)}</svg>${esc(byId.get(id).dataset.name)} <button type="button" data-rm="${esc(id)}" aria-label="${esc(vizText.remove.replace('{name}', byId.get(id).dataset.name))}">×</button></li>`).join('');
+        addSel.disabled = picked.length >= 5;
+        const u = new URL(location.href);
+        if (picked.length) u.searchParams.set('kunnat', picked.join(',')); else u.searchParams.delete('kunnat');
+        history.replaceState(null, '', u);
+        const charts = viz.querySelector('[data-viz-charts]');
+        const ks = cols().filter((k) => picked.some((id) => val(byId.get(id), k) !== null));
+        charts.hidden = !picked.length || !ks.length;
+        if (charts.hidden) return;
+        // Dot plot (a dumbbell when two are picked): one line per figure, 0–100th percentile.
+        // Narrow screens put each label above its line instead of beside it.
+        const narrow = viz.querySelector('[data-viz-dots]').clientWidth < 520;
+        const W = narrow ? 340 : 560, L = narrow ? 8 : 190, R = 12, rowH = narrow ? 44 : 34, top = narrow ? 30 : 18;
+        const H = ks.length * rowH + top + 12;
+        let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(vizText.dotAria)}">`;
+        svg += `<text x="${L}" y="${H - 4}" class="vz-axis">${esc(vizText.low)}</text><text x="${W - R}" y="${H - 4}" class="vz-axis" text-anchor="end">${esc(vizText.high)}</text>`;
+        ks.forEach((k, j) => {
+          const y = top + j * rowH, h = head(k);
+          const lab = esc(h.l.length > (narrow ? 50 : 30) ? `${h.l.slice(0, narrow ? 49 : 29)}…` : h.l);
+          svg += narrow ? `<text x="${L}" y="${y - 12}" class="vz-l">${lab}</text>` : `<text x="${L - 10}" y="${y + 4}" text-anchor="end" class="vz-l">${lab}</text>`;
+          svg += `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" class="vz-track"/>`;
+          const pts = picked.map((id, i) => ({ i, id, v: val(byId.get(id), k) })).filter((p) => p.v !== null).map((p) => ({ ...p, x: L + pct(k, p.v) * (W - L - R) }));
+          if (pts.length > 1) svg += `<line x1="${Math.min(...pts.map((p) => p.x))}" x2="${Math.max(...pts.map((p) => p.x))}" y1="${y}" y2="${y}" class="vz-span"/>`;
+          for (const p of pts) svg += `<g>${mark(p.i, p.x, y)}<title>${esc(`${byId.get(p.id).dataset.name} · ${h.l}: ${nf.format(p.v)}${h.s ? ` (${h.s})` : ''}`)}</title></g>`;
+        });
+        viz.querySelector('[data-viz-dots]').innerHTML = `${svg}</svg>`;
+        // Radar: the first eight figures, as percentiles.
+        const rk = ks.slice(0, 8);
+        const box = viz.querySelector('[data-viz-radar]');
+        if (rk.length < 3) { box.closest('figure').hidden = true; } else {
+          box.closest('figure').hidden = false;
+          const C = 170, Rr = 110, ang = (j) => -Math.PI / 2 + (j * 2 * Math.PI) / rk.length;
+          const at = (j, f) => [C + Math.cos(ang(j)) * Rr * f, C + Math.sin(ang(j)) * Rr * f];
+          let r = `<svg viewBox="0 0 ${2 * C} ${2 * C}" role="img" aria-label="${esc(vizText.radarAria)}">`;
+          for (const f of [0.25, 0.5, 0.75, 1]) r += `<polygon points="${rk.map((_, j) => at(j, f).join(',')).join(' ')}" class="vz-ring"/>`;
+          rk.forEach((k, j) => {
+            const [x, y] = at(j, 1), [tx, ty] = at(j, 1.2), l = head(k).l;
+            r += `<line x1="${C}" y1="${C}" x2="${x}" y2="${y}" class="vz-ring"/><text x="${tx}" y="${ty}" text-anchor="${Math.abs(tx - C) < 5 ? 'middle' : tx > C ? 'start' : 'end'}" dominant-baseline="middle" class="vz-l">${esc(l.length > 18 ? `${l.slice(0, 17)}…` : l)}</text>`;
+          });
+          picked.forEach((id, i) => {
+            const pts = rk.map((k, j) => { const v = val(byId.get(id), k); return at(j, v === null ? 0 : pct(k, v)); });
+            r += `<polygon points="${pts.map((p) => p.join(',')).join(' ')}" fill="${COLORS[i]}" fill-opacity=".12" stroke="${COLORS[i]}" stroke-width="2"/>`;
+            pts.forEach(([x, y]) => { r += mark(i, x, y, 3.5); });
+          });
+          box.innerHTML = `${r}</svg>`;
+        }
+      };
+      addSel.addEventListener('change', () => {
+        if (addSel.value && !picked.includes(addSel.value) && picked.length < 5) picked.push(addSel.value);
+        addSel.value = '';
+        render();
+      });
+      chips.addEventListener('click', (e) => { const b = e.target.closest('[data-rm]'); if (b) { picked = picked.filter((x) => x !== b.dataset.rm); render(); } });
+      form.addEventListener('input', () => setTimeout(render));
+      render();
     })();
   </script>
 </Base>
@@ -236,4 +379,23 @@ const lang = locale;
   .cmp-table tbody tr:hover > * { background: var(--c-tint, var(--c-surface)); }
   .cmp-table tfoot th, .cmp-table tfoot td { position: sticky; bottom: 0; background: var(--c-bg); font-weight: 650; border-top: 2px solid var(--c-border); }
   .cmp-table tfoot .cmp-name { z-index: 3; }
+  .cmp-viz { margin: 1.2rem 0 1.5rem; padding: 1rem; border: 1px solid var(--c-border); }
+  .cmp-viz h2 { margin-top: 0; font-size: 1.2rem; }
+  .viz-pick { display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; align-items: end; }
+  .viz-pick label { display: grid; gap: .25rem; font-size: .9rem; }
+  .viz-pick select { font: inherit; padding: .3rem .4rem; }
+  .viz-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+  .viz-chips :global(li) { display: inline-flex; align-items: center; gap: .35rem; padding: .2rem .25rem .2rem .5rem; border: 1px solid var(--c-border); font-size: .9rem; }
+  .viz-chips :global(button) { font: inherit; border: 0; background: none; color: var(--c-muted); cursor: pointer; padding: 0 .3rem; font-size: 1.1rem; line-height: 1; }
+  .viz-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1.5rem; margin-top: 1rem; }
+  .viz-grid[hidden] { display: none; }
+  .viz-grid figure { margin: 0; }
+  .viz-grid :global(svg) { width: 100%; height: auto; display: block; font-size: 11px; overflow: visible; }
+  .viz-grid :global(.vz-l) { fill: var(--c-text); }
+  .viz-grid :global(.vz-axis) { fill: var(--c-muted); }
+  .viz-grid :global(.vz-track) { stroke: var(--c-border); stroke-width: 2; }
+  .viz-grid :global(.vz-span) { stroke: var(--c-muted); stroke-width: 3; }
+  .viz-grid :global(.vz-ring) { fill: none; stroke: var(--c-border); }
+  .viz-radar :global(svg) { max-width: 26rem; margin: 0 auto; padding: 0 2.5rem; box-sizing: border-box; }
+  @media (max-width: 760px) { .viz-grid { grid-template-columns: 1fr; } }
 </style>

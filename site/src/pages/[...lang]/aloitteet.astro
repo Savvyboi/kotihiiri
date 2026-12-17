@@ -3,6 +3,7 @@
 // then one table to filter by municipality, status, dates and words. Without JavaScript the newest
 // initiatives are listed; the script loads the rest from /aloitteet.json.
 import Pager from '../../components/Pager.astro';
+import ChartActions from '../../components/ChartActions.astro';
 import Base from '../../layouts/Base.astro';
 import PinNote from '../../components/PinNote.astro';
 import { assetPath, localeParams, localePath, useI18n, type Locale } from '../../i18n';
@@ -94,7 +95,7 @@ const src = (i: number) => locale === 'sv' ? `https://www.kuntalaisaloite.fi/sv/
       </label>
       <p class="small"><a href={json} download="aloitteet.json">JSON</a></p>
     </form>
-    <figure class="ini-funnel" aria-labelledby="ini-funnel-h">
+    <figure class="ini-funnel" id="eteneminen" aria-labelledby="ini-funnel-h">
       <figcaption id="ini-funnel-h"><b>{t('initiatives.funnel')}</b> <span class="small muted" data-funnel-scope>{t('votes.all')}</span></figcaption>
       <ol>
         {[t('initiatives.funnel.published'), t('initiatives.funnel.sent'), t('initiatives.funnel.big')].map((label, i) => (
@@ -106,6 +107,7 @@ const src = (i: number) => locale === 'sv' ? `https://www.kuntalaisaloite.fi/sv/
         ))}
       </ol>
       <p class="small muted">{t('initiatives.funnelNote')}</p>
+      <ChartActions locale={locale} target="eteneminen" name={t('initiatives.funnel')} />
     </figure>
     <p class="small muted" aria-live="polite" data-count>{t('initiatives.shown', { n: num(rows.length) })}</p>
     <div class="table-scroll">

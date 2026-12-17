@@ -2,6 +2,7 @@
 // Parties across every municipality (/puolueet/): council seats, how many votes each took part in,
 // how united its members vote, and which parties vote the same way.
 import Base from '../../layouts/Base.astro';
+import ChartActions from '../../components/ChartActions.astro';
 import { assetPath, localeParams, localePath, useI18n, type Locale } from '../../i18n';
 import { city as cityRec, cityName } from '../../lib/data';
 import { NAMED_PARTIES, pairKey, partyView } from '../../lib/national';
@@ -88,7 +89,7 @@ const defaultB = matrix.includes("sdp") ? "sdp" : matrix[1];
 
 
     {matrix.length > 1 && (
-      <section class="heat" data-heat>
+      <section class="heat" id="samanmielisyys" data-heat>
         <h2>{t('parties.heat.title')}</h2>
         <p class="muted">{t('parties.heat.lead')}</p>
         {scopes.length > 0 && <label class="heat-scope" hidden data-heat-scope>{t('parties.heat.scope')}
@@ -116,6 +117,7 @@ const defaultB = matrix.includes("sdp") ? "sdp" : matrix[1];
             </tbody>
           </table>
         </div>
+        <ChartActions locale={locale} target="samanmielisyys" name={t('parties.heat.title')} />
       </section>
     )}
 
