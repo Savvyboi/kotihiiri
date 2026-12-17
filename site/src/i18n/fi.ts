@@ -767,6 +767,18 @@ export const fi = {
   'parties.motions.row': "{a} hyväksytty, {r} hylätty",
   'parties.cohesion.title': "Ryhmäkuri",
   'parties.cohesion.lead': "Kuinka suuri osa jäsenten äänistä annettiin samoin kuin puolueen enemmistö.",
+  'fp.title': "Äänestysprofiili",
+  'fp.part': "Osallistuminen",
+  'fp.partSub': "äänesti {cast} äänestyksessä {n}:stä",
+  'fp.loyal': "Ryhmän linjassa",
+  'fp.loyalSub': "{n} irtiottoa ryhmän enemmistöstä",
+  'fp.twin': "Äänestää useimmin samoin kuin",
+  'fp.far': "Harvimmin samoin kuin",
+  'fp.twinSub': "{p} % {n} yhteisestä äänestyksestä",
+  'fp.att': "Läsnä kokouksissa",
+  'fp.attSub': "{present} kokouksessa {listed}:stä",
+  'fp.note': "Laskettu äänestyksistä, joissa pöytäkirja kertoo jokaisen jäsenen äänen.",
+  'fp.close': "Tiukimmat äänestykset",
 } as const;
 
 export type Dict = { [K in keyof typeof fi]: string };

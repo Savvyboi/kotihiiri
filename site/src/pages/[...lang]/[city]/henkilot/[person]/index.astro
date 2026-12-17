@@ -9,7 +9,7 @@ import PartyChip from '../../../../../components/PartyChip.astro';
 import T from '../../../../../components/T.astro';
 import { formatDate, localePath, sharedPath, t, type Locale } from '../../../../../i18n';
 import { bodyName, bodySlug, cities, councilBody, feature, itemUrl, speechExcerpt, speeches, meetingUrl, peopleFile, type City, type Person } from '../../../../../lib/data';
-import { councilRoster, personGroup, personRecords, personSlug, personUrl } from '../../../../../lib/people';
+import { councilRoster, personGroup, personRecords, personSlug, personUrl, votingTwins } from '../../../../../lib/people';
 import { partyKey, partyOf } from '../../../../../lib/parties';
 import { absUrl, cityLd } from '../../../../../lib/seo';
 
@@ -41,6 +41,20 @@ const motions = [...rec.motions].sort((a, b) => b.meeting.date.localeCompare(a.m
 const transcripts = speeches(city.id).length > 0;
 const showSpeeches = feature('SPEECHES_BY_PERSON') && transcripts;
 const talk = [...rec.speeches].sort((a, b) => b.speech.meeting_id.localeCompare(a.speech.meeting_id) || a.speech.ordinal - b.speech.ordinal);
+// Voting fingerprint: participation, loyalty to the group, voting twins, attendance.
+const listed = votes.length;
+const castN = votes.filter((v) => v.choice !== 'poissa').length;
+const sided = votes.filter((v) => v.choice !== 'poissa' && v.group).length;
+const loyal = sided ? Math.round((100 * (sided - against)) / sided) : undefined;
+const pctOf = (a: number, b: number) => Math.round((100 * a) / b);
+const peopleById = new Map(peopleFile(city.id).persons.map((p) => [p.id, p]));
+const twins = (votingTwins(city.id).get(person.id) ?? []).filter((x) => peopleById.has(x.id));
+const twin = twins[0];
+const far = twins.length > 1 ? twins[twins.length - 1] : undefined;
+const att = [...rec.attendance.values()].reduce((a, c) => ({ present: a.present + c.present, listed: a.listed + c.listed }), { present: 0, listed: 0 });
+const showFp = castN >= 5;
+const closest = votes.filter((v) => v.choice !== 'poissa').map((v) => ({ v, gap: Math.abs(v.row.vote.counts.jaa - v.row.vote.counts.ei) }))
+  .sort((a, b) => a.gap - b.gap || b.v.row.meeting.date.localeCompare(a.v.row.meeting.date)).slice(0, 5);
 const d = (iso?: string) => (iso ? formatDate(iso) : '');
 const bodyPath = (id: string) => localePath(`/${city.id}/${bodySlug(id)}/`);
 const itemHref = (i: Parameters<typeof itemUrl>[0]) => sharedPath(itemUrl(i));
@@ -65,6 +79,35 @@ const jsonld = {
     </div>
   </section>
   <div class="wrap">
+    {showFp && (
+      <section class="fp" aria-labelledby="fp-h">
+        <h2 id="fp-h"><T k="fp.title" locale={locale} /></h2>
+        <ul class="fp-cards">
+          <li><span class="fp-l"><T k="fp.part" locale={locale} /></span><b>{pctOf(castN, listed)} %</b>
+            <span class="fp-meter" aria-hidden="true"><i style={`width:${pctOf(castN, listed)}%`} /></span>
+            <span class="small muted"><T k="fp.partSub" vars={{ cast: castN, n: listed }} locale={locale} /></span></li>
+          {loyal !== undefined && <li><span class="fp-l"><T k="fp.loyal" locale={locale} /></span><b>{loyal} %</b>
+            <span class="fp-meter" aria-hidden="true"><i style={`width:${loyal}%`} /></span>
+            <span class="small muted"><T k="fp.loyalSub" vars={{ n: against }} locale={locale} /></span></li>}
+          {twin && (() => { const p = peopleById.get(twin.id)!; return <li><span class="fp-l"><T k="fp.twin" locale={locale} /></span>
+            <b class="fp-name"><a href={sharedPath(personUrl(p), locale)} data-shared>{p.name}</a><PartyChip group={personGroup(p)} /></b>
+            <span class="small muted"><T k="fp.twinSub" vars={{ p: pctOf(twin.same, twin.both), n: twin.both }} locale={locale} /></span>
+            {far && (() => { const q = peopleById.get(far.id)!; return <span class="small fp-far"><T k="fp.far" locale={locale} />: <a href={sharedPath(personUrl(q), locale)} data-shared>{q.name}</a><PartyChip group={personGroup(q)} /> · <T k="fp.twinSub" vars={{ p: pctOf(far.same, far.both), n: far.both }} locale={locale} /></span>; })()}
+          </li>; })()}
+          {att.listed > 0 && <li><span class="fp-l"><T k="fp.att" locale={locale} /></span><b>{pctOf(att.present, att.listed)} %</b>
+            <span class="fp-meter" aria-hidden="true"><i style={`width:${pctOf(att.present, att.listed)}%`} /></span>
+            <span class="small muted"><T k="fp.attSub" vars={{ present: att.present, listed: att.listed }} locale={locale} /></span></li>}
+        </ul>
+        {closest.length >= 3 && <div class="fp-close">
+          <p class="fp-l"><T k="fp.close" locale={locale} /></p>
+          <ul class="list">{closest.map(({ v }) => (
+            <li><span class="date">{d(v.row.meeting.date)}</span><span><a href={itemHref(v.row.item)} data-shared lang="fi">{v.row.item.title}</a>
+              <span class="small muted"> · {v.row.vote.counts.jaa}–{v.row.vote.counts.ei} · </span><span class="small"><span class="dot" style={`background:var(--c-${v.choice})`} /><T k={`vote.${v.choice}`} locale={locale} /></span></span></li>
+          ))}</ul>
+        </div>}
+        <p class="small muted"><T k="fp.note" locale={locale} /></p>
+      </section>
+    )}
     <div class="two-col">
       <section>
         <h2><T k="person.info" locale={locale} /></h2>
