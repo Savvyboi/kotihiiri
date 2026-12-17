@@ -8,6 +8,7 @@ import { voteOutcome, type VoteEvent, type Choice } from '../lib/data';
 import { partyColour, partyOf, PARTY_ORDER } from '../lib/parties';
 import { ballotGroup, displayName, findPerson, personUrl } from '../lib/people';
 import VoteBar from './VoteBar.astro';
+import PartyVoteBar from './PartyVoteBar.astro';
 import PartyChip from './PartyChip.astro';
 import T from './T.astro';
 import AiBrief from './AiBrief.astro';
@@ -46,8 +47,6 @@ const rank = (g?: string) => PARTY_ORDER.indexOf(partyOf(g) ?? 'none');
 const ballots = [...vote.ballots].sort((a, b) =>
   rank(groupOf(a)) - rank(groupOf(b)) || (groupOf(a) ?? '').localeCompare(groupOf(b) ?? '', 'fi')
   || a.person_ref.raw.localeCompare(b.person_ref.raw, 'fi'));
-const choices: Choice[] = ['jaa', 'ei', 'tyhja', 'poissa'];
-const dotted = ballots;
 const outcome = voteOutcome(vote);
 const sides = (['jaa', 'ei'] as const).map((c) => ({
   choice: c, n: vote.counts[c], label: c === 'jaa' ? vote.jaa_label : vote.ei_label,
@@ -66,9 +65,9 @@ const plain = votePlain(vote);
   {brief && brief.length > 0 && model && <AiBrief variants={brief} model={model} locale={locale} compact />}
   <div class="vote-sides">
     {sides.map((sd) => (
-      <div class:list={['vs-side', `vs-${sd.choice}`, { won: sd.won }]}>
+      <div class:list={['vs-side', `vs-${sd.choice}`, { won: sd.won, lost: outcome !== 'tie' && !sd.won }]}>
         <p class="vs-head"><b><T k={`vote.${sd.choice}`} locale={locale} /></b><span class="vs-n">{sd.n}</span>
-          {sd.won && <span class="vs-won"><T k="vote.wonBadge" locale={locale} /></span>}</p>
+          {outcome !== 'tie' && <span class:list={['vs-won', { lost: !sd.won }]}>{sd.won && '✓ '}<T k={sd.won ? 'vote.side.won' : 'vote.side.lost'} locale={locale} /></span>}</p>
         <p class="vs-label">{sd.label || <span class="muted">–</span>}</p>
         {sd.voters.length > 0 && (() => {
           const names = (
@@ -94,15 +93,7 @@ const plain = votePlain(vote);
   ))}
   {anyAgainst && <p class="small muted"><span class="vs-against-key" aria-hidden="true" /> <T k="vote.againstLegend" locale={locale} /></p>}
   <VoteBar counts={vote.counts} locale={locale} />
-  {hasGroups && (
-    <div class="vote-dots" aria-hidden="true">
-      {choices.map((c) => dotted.some((b) => b.choice === c) && (
-        <div class="vd-row"><span class="vd-label"><T k={`vote.${c}`} locale={locale} /></span>
-          <span class="vd-dots">{dotted.filter((b) => b.choice === c).map((b) =>
-            <i style={`background:${partyColour(groupOf(b))}`} />)}</span></div>
-      ))}
-    </div>
-  )}
+  {hasGroups && <PartyVoteBar vote={vote} city={city} locale={locale} />}
   {vote.needs_review && <p class="small muted"><T k="vote.needsReview" locale={locale} /></p>}
   {vote.ballots.length === 0 && <p class="small muted"><T k="vote.countsOnly" locale={locale} /></p>}
 

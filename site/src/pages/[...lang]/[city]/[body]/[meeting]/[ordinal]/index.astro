@@ -5,6 +5,7 @@
 import Base from '../../../../../../layouts/Base.astro';
 import Breadcrumb from '../../../../../../components/Breadcrumb.astro';
 import SourceLink from '../../../../../../components/SourceLink.astro';
+import GlossaryTerm from '../../../../../../components/GlossaryTerm.astro';
 import VoteDetail from '../../../../../../components/VoteDetail.astro';
 import Prose from '../../../../../../components/Prose.astro';
 import AiBrief from '../../../../../../components/AiBrief.astro';
@@ -97,8 +98,8 @@ const jsonld = {
       <h1 data-pagefind-meta="title" lang="fi">{item.title}</h1>
       <ul class="meta">
         {outcome && <li><span class={`badge dec dec-${outcome}`}><T k={`dec.${outcome}` as Key} locale={locale} /></span></li>}
-        {item.case_number && <li><T k="item.caseNumber" locale={locale} />: {item.case_number}</li>}
-        {item.presenter && <li><T k="item.presenter" locale={locale} />: {item.presenter}</li>}
+        {item.case_number && <li><GlossaryTerm id="diaarinumero" locale={locale}><T k="item.caseNumber" locale={locale} /></GlossaryTerm>: {item.case_number}</li>}
+        {item.presenter && <li><GlossaryTerm id="esittelija" locale={locale}><T k="item.presenter" locale={locale} /></GlossaryTerm>: {item.presenter}</li>}
         {words > 400 && <li><T k="item.readTime" vars={{ n: minutes }} locale={locale} /></li>}
       </ul>
       <p class="small muted" hidden data-locale-only><T k="lang.docsNote" locale={locale} /></p>

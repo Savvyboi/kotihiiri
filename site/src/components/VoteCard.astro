@@ -5,7 +5,7 @@ import { t, useI18n, type Locale } from '../i18n';
 import { bodyName, bodySlug, city as cityRec, cityName, itemUrl, voteOutcome, type VoteRow } from '../lib/data';
 import { groupMajorities } from '../lib/people';
 import { PARTY_ABBR, PARTY_COLOURS, partyKey } from '../lib/parties';
-import VoteBar from './VoteBar.astro';
+import PartyVoteBar from './PartyVoteBar.astro';
 import { voteVariants } from '../lib/briefs';
 import { votePlain } from '../lib/votePlain';
 interface Props { row: VoteRow; showCity?: string; locale: Locale }
@@ -26,6 +26,11 @@ const SIDES = [
   { ch: 'tyhja', k: 'vote.tyhja', mark: '○' }, { ch: 'split', k: 'vote.splitGroup', mark: '±' },
   { ch: 'poissa', k: 'vote.absentGroup', mark: '–' },
 ] as const;
+// Winning side first, so the card reads "what won" before "what lost".
+const outcomeSides = (['jaa', 'ei'] as const)
+  .map((choice) => ({ choice, n: row.vote.counts[choice], label: choice === 'jaa' ? row.vote.jaa_label : row.vote.ei_label,
+    state: outcome === 'tie' ? 'tie' : outcome === choice ? 'won' : 'lost' }))
+  .sort((a, b) => (a.state === 'won' ? -1 : b.state === 'won' ? 1 : 0));
 const bySide = SIDES.map((sd) => ({ ...sd, list: groups.filter((g) => g.choice === sd.ch) })).filter((sd) => sd.list.length);
 ---
 <article class="card linked vote-card" data-body={bodySlug(row.meeting.body_id)} data-outcome={outcome} data-city={showCity}>
@@ -44,11 +49,17 @@ const bySide = SIDES.map((sd) => ({ ...sd, list: groups.filter((g) => g.choice =
   </div>
   {plainText && <p class="vote-plain small"><b>{tr('vote.plain.title')}</b> {plainText}</p>}
   {aiLine && <p class="vc-brief small"><span class="ai-tag">AI</span> <span lang={aiLang}>{aiLine}</span></p>}
-  <VoteBar counts={row.vote.counts} legend={false} locale={locale} />
-  {(row.vote.jaa_label || row.vote.ei_label) && <dl class="vc-labels small">
-    <div class:list={{ won: outcome === 'jaa' }}><dt>{tr('vote.jaa')}</dt><dd>{clip(row.vote.jaa_label, 70) || '–'}</dd></div>
-    <div class:list={{ won: outcome === 'ei' }}><dt>{tr('vote.ei')}</dt><dd>{clip(row.vote.ei_label, 70) || '–'}</dd></div>
-  </dl>}
+  <PartyVoteBar vote={row.vote} city={row.meeting.body_id.split('/')[0]} locale={locale} />
+  {(row.vote.jaa_label || row.vote.ei_label) && (
+    <div class="vc-outcome">
+      {outcomeSides.map((sd) => (
+        <div class:list={[sd.choice, sd.state]}>
+          <p class="vo-h">{sd.state === 'won' ? `✓ ${tr('vote.side.won')}` : sd.state === 'lost' ? tr('vote.side.lost') : tr('vote.side.tie')} ({tr(`vote.${sd.choice}`)})</p>
+          <p>{clip(sd.label, 90) || '–'}</p>
+        </div>
+      ))}
+    </div>
+  )}
   {bySide.length > 0 && (
     <div class="vc-groups">
       <p class="vc-groups-h small muted">{tr('vote.groupsVoted')}</p>

@@ -729,6 +729,17 @@ export const fi = {
   'pin.showAll': "Näytä kaikki {n} kuntaa",
   'pin.showMine': "Näytä vain {name}",
   'pin.open': "Avaa kunnan sivu",
+  'gloss.what': "Mitä tämä tarkoittaa?",
+  'gloss.more': "Lisää sanastossa",
+  'vote.side.won': "Voittanut kanta",
+  'vote.side.lost': "Hävinnyt kanta",
+  'vote.side.tie': "Tasan",
+  'allVotes.presets': "Pikarajaukset",
+  'allVotes.preset.close': "Tiukat (alle 60 %)",
+  'allVotes.preset.split': "Ryhmä jakautui",
+  'allVotes.preset.proposalLost': "Pohjaesitys hävisi",
+  'allVotes.preset.council': "Valtuusto",
+  'allVotes.preset.committees': "Lautakunnat",
 } as const;
 
 export type Dict = { [K in keyof typeof fi]: string };

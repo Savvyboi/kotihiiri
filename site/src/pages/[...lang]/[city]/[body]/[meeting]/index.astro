@@ -2,6 +2,7 @@
 import Base from '../../../../../layouts/Base.astro';
 import Breadcrumb from '../../../../../components/Breadcrumb.astro';
 import SourceLink from '../../../../../components/SourceLink.astro';
+import GlossaryTerm from '../../../../../components/GlossaryTerm.astro';
 import AiBrief from '../../../../../components/AiBrief.astro';
 import { itemVariants, meetingBrief, summaryVariants } from '../../../../../lib/briefs';
 import { localized, useI18n, type Locale } from '../../../../../i18n';
@@ -72,7 +73,9 @@ const jsonld = {
       <p class="eyebrow">{body}</p>
       <h1>{t('meeting.title', { date })}</h1>
       <ul class="meta">
-        <li><span class="badge">{t(`meeting.stage.${meeting.stage}` as 'meeting.stage.agenda')}</span></li>
+        <li><span class="badge">{meeting.stage === 'agenda' || meeting.stage === 'minutes'
+          ? <GlossaryTerm id={meeting.stage === 'agenda' ? 'esityslista' : 'poytakirja'} locale={locale}>{t(`meeting.stage.${meeting.stage}`)}</GlossaryTerm>
+          : t(`meeting.stage.${meeting.stage}` as 'meeting.stage.agenda')}</span></li>
         {meeting.start_time && <li>{t('meeting.time')}: {meeting.start_time}{meeting.end_time && `–${meeting.end_time}`}</li>}
         {meeting.location && <li>{t('meeting.place')}: {meeting.location}</li>}
       </ul>

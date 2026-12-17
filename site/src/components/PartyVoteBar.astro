@@ -1,0 +1,54 @@
+---
+// One bar per side of a vote (Jaa, Ei), split into the council groups that voted that way, each
+// in its party's colour, against the whole body: the HowTheyVote.eu "stacked party bar". The
+// numbers and the groups are written out next to it (the card's score and group list, or the
+// item page's tables), so the bar is hidden from screen readers; each segment carries a title for
+// pointer users. Without per-member ballots it falls back to the plain bar (VoteBar.astro).
+import type { Locale } from '../i18n';
+import type { Choice, VoteEvent } from '../lib/data';
+import { ballotGroup } from '../lib/people';
+import { PARTY_ABBR, PARTY_COLOURS, PARTY_ORDER, lightColour, partyOf, type Party } from '../lib/parties';
+import VoteBar from './VoteBar.astro';
+import T from './T.astro';
+interface Props { vote: VoteEvent; city: string; locale: Locale }
+const { vote, city, locale } = Astro.props;
+const seats = (['jaa', 'ei', 'tyhja', 'poissa'] as Choice[]).reduce((n, c) => n + (vote.counts[c] ?? 0), 0) || 1;
+type Seg = { party: Party; group: string; n: number };
+const sides = (['jaa', 'ei'] as const).map((choice) => {
+  const by = new Map<string, Seg>();
+  for (const b of vote.ballots) {
+    if (b.choice !== choice) continue;
+    const group = ballotGroup(city, b) ?? '';
+    const party = group ? partyOf(group) ?? 'other' : 'none';
+    const key = party === 'other' ? `other:${group}` : party;
+    const s = by.get(key) ?? { party, group: party === 'other' ? group : PARTY_ABBR[party], n: 0 };
+    s.n += 1;
+    by.set(key, s);
+  }
+  const segs = [...by.values()].sort((a, b) => PARTY_ORDER.indexOf(a.party) - PARTY_ORDER.indexOf(b.party) || b.n - a.n);
+  // Ballots the count has but the list lacks (a source that names only some voters) stay grey.
+  const listed = segs.reduce((n, s) => n + s.n, 0);
+  return { choice, n: vote.counts[choice], segs, rest: Math.max(0, vote.counts[choice] - listed) };
+});
+const named = vote.ballots.some((b) => b.choice === 'jaa' || b.choice === 'ei');
+const wide = (n: number) => n >= seats * 0.07;
+const pct = (n: number) => `${((n / seats) * 100).toFixed(2)}%`;
+const winner = vote.counts.jaa > vote.counts.ei ? 'jaa' : vote.counts.ei > vote.counts.jaa ? 'ei' : '';
+---
+{named ? (
+  <div class="pvb" aria-hidden="true">
+    {sides.map((sd) => (
+      <div class:list={['pvb-row', `pvb-${sd.choice}`, { won: winner === sd.choice }]}>
+        <span class="pvb-l"><T k={`vote.${sd.choice}`} locale={locale} />{' '}<b>{sd.n}</b></span>
+        <span class="pvb-track">
+          {sd.segs.map((s) => (
+            <i class:list={{ light: lightColour(PARTY_COLOURS[s.party]) }} style={`width:${pct(s.n)};--pc:${PARTY_COLOURS[s.party]}`} title={`${s.group}: ${s.n}`}>
+              {wide(s.n) && <span>{s.party === 'other' ? s.group.split(/\s/)[0].slice(0, 6) : PARTY_ABBR[s.party]}</span>}
+            </i>
+          ))}
+          {sd.rest > 0 && <i class="pvb-rest" style={`width:${pct(sd.rest)}`} />}
+        </span>
+      </div>
+    ))}
+  </div>
+) : <VoteBar counts={vote.counts} legend={false} locale={locale} />}

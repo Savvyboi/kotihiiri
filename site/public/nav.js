@@ -123,6 +123,57 @@
     if (dlg?.open) dlg.close(); else openSearch();
   });
 
+
+  // ---- "?" explainers next to council terms (GlossaryTerm.astro) ---------------------------------
+  // Hover or focus shows the definition; a click or tap keeps it open until Escape, a click
+  // elsewhere or another term. Definitions load from /sanasto.json on first use.
+  (() => {
+    const qs = [...document.querySelectorAll('a.gt-q[data-gt]')];
+    if (!qs.length) return;
+    const more = document.querySelector('[data-gt-more]')?.textContent || '→';
+    let defs = null, loading = null, pinned = null, timer = 0;
+    const pop = document.createElement('div');
+    pop.className = 'gt-pop'; pop.id = 'gt-pop'; pop.setAttribute('role', 'tooltip'); pop.hidden = true;
+    document.body.appendChild(pop);
+    const load = () => loading || (loading = fetch(qs[0].href.replace(/\/(sv\/|en\/)?sanasto\/.*$/, '/sanasto.json'))
+      .then((r) => r.json()).then((d) => (defs = d)).catch(() => (defs = {})));
+    const place = (a) => {
+      const r = a.getBoundingClientRect();
+      const w = Math.min(320, innerWidth - 24);
+      pop.style.width = `${w}px`;
+      pop.style.left = `${Math.max(12, Math.min(r.left + scrollX - 16, scrollX + innerWidth - w - 12))}px`;
+      pop.style.top = `${r.bottom + scrollY + 8}px`;
+    };
+    const show = async (a) => {
+      await load();
+      const d = defs[a.dataset.gt];
+      if (!d) return;
+      const l = d.text[lang] ? lang : 'fi';
+      pop.innerHTML = `<b>${esc(d.term[l])}</b><span>${esc(d.text[l])}</span><a href="${esc(a.href)}">${esc(more)}</a>`;
+      qs.forEach((x) => x.setAttribute('aria-expanded', String(x === a)));
+      a.setAttribute('aria-describedby', 'gt-pop');
+      pop.hidden = false;
+      place(a);
+    };
+    const hide = () => { pop.hidden = true; pinned = null; qs.forEach((x) => { x.setAttribute('aria-expanded', 'false'); x.removeAttribute('aria-describedby'); }); };
+    for (const a of qs) {
+      a.setAttribute('role', 'button');
+      a.setAttribute('aria-expanded', 'false');
+      a.addEventListener('click', (e) => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        if (pinned === a) hide(); else { pinned = a; show(a); }
+      });
+      a.addEventListener('mouseenter', () => { clearTimeout(timer); if (!pinned) timer = setTimeout(() => show(a), 120); });
+      a.addEventListener('mouseleave', () => { clearTimeout(timer); if (!pinned) timer = setTimeout(() => { if (!pop.matches(':hover')) hide(); }, 200); });
+      a.addEventListener('focus', () => { if (!pinned) show(a); });
+      a.addEventListener('blur', (e) => { if (!pinned && !pop.contains(e.relatedTarget)) hide(); });
+    }
+    pop.addEventListener('mouseleave', () => { if (!pinned) hide(); });
+    document.addEventListener('click', (e) => { if (pinned && !pop.contains(e.target) && !e.target.closest('a.gt-q')) hide(); });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pop.hidden) { const a = pinned; hide(); a?.focus(); } });
+  })();
+
   // ---- Oma kunta ------------------------------------------------------------------------------
   // The pinned municipality (localStorage kotihiiri_pinned_municipality, an id such as "turku")
   // shows in the header and at the top of the menu, and the national list pages open filtered to

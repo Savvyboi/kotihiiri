@@ -166,6 +166,7 @@ const ld = (Array.isArray(jsonld) ? jsonld : jsonld ? [jsonld] : []).map((o) => 
       </div>
       <div class="om-body" data-omni-body></div>
     </dialog>
+    <span hidden data-gt-more><T k="gloss.more" locale={locale} /></span>
     {shared && <SharedI18n />}
     <script is:inline defer src={assetPath('/enhance.js')}></script>
     <script is:inline defer src={assetPath('/nav.js')}></script>
