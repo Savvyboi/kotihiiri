@@ -29,7 +29,11 @@
     addEventListener('keydown', (e) => { if (e.key === 'Escape' && root.classList.contains('nav-open')) { set(false); toggle.focus(); } });
     wide.addEventListener('change', () => set(false));
     // Keep the current page's row in view in a long, scrolled sidebar.
-    side.querySelector('[aria-current="page"]')?.scrollIntoView({ block: 'nearest' });
+    const cur = side.querySelector('[aria-current="page"]');
+    if (cur && wide.matches) {
+      const r = cur.getBoundingClientRect(), box = side.getBoundingClientRect();
+      if (r.bottom > box.bottom) side.scrollTop += r.bottom - box.bottom + 24;
+    }
 
     // Groups the reader shut stay shut on the next page, except the one holding this page.
     let shut = [];

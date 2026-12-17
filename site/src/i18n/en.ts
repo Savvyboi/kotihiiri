@@ -742,4 +742,12 @@ export const en: Dict = {
   'allVotes.preset.proposalLost': "Base proposal lost",
   'allVotes.preset.council': "Council",
   'allVotes.preset.committees': "Committees",
+  'person.noTranscripts': "This municipality does not publish council speeches as text, so no speeches are shown.",
+  'data.snippets': "Start with code",
+  'data.snippetsLead': "The Parquet files can be read straight from these addresses. The examples find close votes and how each group voted.",
+  'data.copy': "Copy",
+  'data.copied': "Copied",
+  'data.schema': "How the tables join",
+  'data.erAlt': "Diagram of the tables: meetings belong to bodies, items to meetings, sections, motions and votes to items, ballots to votes and persons, attendance to meetings and persons, memberships to persons and bodies.",
+  'data.erCaption': "An arrow (→) marks a column that points to another table’s id column.",
 };

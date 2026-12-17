@@ -111,16 +111,15 @@ p { margin: 0 0 1em; }
 .sb-nav { padding: .6rem .6rem .2rem; }
 .sb-rows { list-style: none; margin: 0; padding: 0; }
 .sb-rows li[hidden] { display: none; }
-.sb-row { display: flex; align-items: flex-start; gap: .65rem; padding: .45rem .6rem .45rem .7rem; color: var(--c-text); text-decoration: none; border: 1px solid transparent; }
-.sb-row:hover { background: var(--c-bg); border-color: var(--c-border); }
-.sb-row[aria-current] { background: var(--c-bg); border-color: var(--c-border); box-shadow: inset 4px 0 var(--c-primary); }
-.sb-row[aria-current="page"] b { color: var(--c-primary); }
-.sb-ic { display: inline-flex; padding-top: .1rem; color: var(--c-muted); }
-.sb-row[aria-current] .sb-ic { color: var(--c-text); }
-.sb-ic img { width: 20px; height: 20px; object-fit: contain; }
-.sb-txt { display: grid; line-height: 1.25; min-width: 0; }
-.sb-txt b { font-weight: 700; }
-.sb-txt small { font-size: .78rem; color: var(--c-muted); }
+.sb-rows a { display: grid; grid-template-columns: 20px minmax(0, 1fr); column-gap: .65rem; align-items: start; padding: .45rem .6rem .45rem .7rem;
+  color: var(--c-text); text-decoration: none; border: 1px solid transparent; line-height: 1.25; }
+.sb-rows a > svg, .sb-rows a > img { grid-row: 1 / span 2; width: 20px; height: 20px; margin-top: .1rem; fill: none; stroke: var(--c-muted); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; object-fit: contain; }
+.sb-rows a > b { font-weight: 700; grid-column: 2; }
+.sb-rows a > small { grid-column: 2; font-size: .78rem; color: var(--c-muted); }
+.sb-rows a:hover { background: var(--c-bg); border-color: var(--c-border); }
+.sb-rows a[aria-current] { background: var(--c-bg); border-color: var(--c-border); box-shadow: inset 4px 0 var(--c-primary); }
+.sb-rows a[aria-current="page"] b { color: var(--c-link); }
+.sb-rows a[aria-current] > svg { stroke: var(--c-text); }
 .sb-group, .sb-group + .sb-group { border-top: 1px solid var(--c-border); border-bottom: 0; margin: .5rem 0 0; padding: .3rem 0 0; }
 .sb-group[open] { padding-bottom: .2rem; }
 .sb-group summary { display: flex; align-items: center; gap: .6rem; padding: .55rem .6rem .45rem .7rem; cursor: pointer; list-style: none;

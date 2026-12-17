@@ -8,7 +8,7 @@ import Breadcrumb from '../../../../../components/Breadcrumb.astro';
 import PartyChip from '../../../../../components/PartyChip.astro';
 import T from '../../../../../components/T.astro';
 import { formatDate, localePath, sharedPath, t, type Locale } from '../../../../../i18n';
-import { bodyName, bodySlug, cities, councilBody, feature, itemUrl, speechExcerpt, meetingUrl, peopleFile, type City, type Person } from '../../../../../lib/data';
+import { bodyName, bodySlug, cities, councilBody, feature, itemUrl, speechExcerpt, speeches, meetingUrl, peopleFile, type City, type Person } from '../../../../../lib/data';
 import { councilRoster, personGroup, personRecords, personSlug, personUrl } from '../../../../../lib/people';
 import { partyKey, partyOf } from '../../../../../lib/parties';
 import { absUrl, cityLd } from '../../../../../lib/seo';
@@ -36,7 +36,10 @@ const totals = { jaa: 0, ei: 0, tyhja: 0, poissa: 0 };
 for (const v of votes) totals[v.choice] += 1;
 const against = votes.filter((v) => v.against).length;
 const motions = [...rec.motions].sort((a, b) => b.meeting.date.localeCompare(a.meeting.date));
-const showSpeeches = feature('SPEECHES_BY_PERSON');
+// Speeches only where the municipality publishes transcripts (so far Helsinki); elsewhere one
+// line says so instead of an empty section.
+const transcripts = speeches(city.id).length > 0;
+const showSpeeches = feature('SPEECHES_BY_PERSON') && transcripts;
 const talk = [...rec.speeches].sort((a, b) => b.speech.meeting_id.localeCompare(a.speech.meeting_id) || a.speech.ordinal - b.speech.ordinal);
 const d = (iso?: string) => (iso ? formatDate(iso) : '');
 const bodyPath = (id: string) => localePath(`/${city.id}/${bodySlug(id)}/`);
@@ -123,6 +126,7 @@ const jsonld = {
           </>}
           <p class="small muted"><T k="person.speechesNote" locale={locale} /></p>
         </>}
+        {feature('SPEECHES_BY_PERSON') && !transcripts && <p class="small muted data-note"><T k="person.noTranscripts" locale={locale} /></p>}
       </section>
 
       <aside>

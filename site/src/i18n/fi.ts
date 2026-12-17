@@ -740,6 +740,14 @@ export const fi = {
   'allVotes.preset.proposalLost': "Pohjaesitys hävisi",
   'allVotes.preset.council': "Valtuusto",
   'allVotes.preset.committees': "Lautakunnat",
+  'person.noTranscripts': "Tämä kunta ei julkaise valtuuston puheenvuoroja tekstinä, joten puheenvuoroja ei näytetä.",
+  'data.snippets': "Aloita koodilla",
+  'data.snippetsLead': "Parquet-tiedostot voi lukea suoraan näistä osoitteista. Esimerkit hakevat tiukat äänestykset ja ryhmien äänet.",
+  'data.copy': "Kopioi",
+  'data.copied': "Kopioitu",
+  'data.schema': "Taulukoiden yhteydet",
+  'data.erAlt': "Kaavio taulukoiden yhteyksistä: kokoukset kuuluvat toimielimiin, asiat kokouksiin, tekstiosat, ehdotukset ja äänestykset asioihin, äänet äänestyksiin ja henkilöihin, läsnäolot kokouksiin ja henkilöihin, jäsenyydet henkilöihin ja toimielimiin.",
+  'data.erCaption': "Nuoli (→) merkitsee saraketta, joka viittaa toisen taulukon id-sarakkeeseen.",
 } as const;
 
 export type Dict = { [K in keyof typeof fi]: string };

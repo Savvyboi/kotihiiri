@@ -742,4 +742,12 @@ export const sv: Dict = {
   'allVotes.preset.proposalLost': "Grundförslaget föll",
   'allVotes.preset.council': "Fullmäktige",
   'allVotes.preset.committees': "Nämnder",
+  'person.noTranscripts': "Kommunen publicerar inte fullmäktiges anföranden som text, så inga anföranden visas.",
+  'data.snippets': "Kom igång med kod",
+  'data.snippetsLead': "Parquet-filerna kan läsas direkt från de här adresserna. Exemplen hämtar jämna omröstningar och gruppernas röster.",
+  'data.copy': "Kopiera",
+  'data.copied': "Kopierat",
+  'data.schema': "Hur tabellerna hänger ihop",
+  'data.erAlt': "Diagram över tabellerna: möten hör till organ, ärenden till möten, textdelar, förslag och omröstningar till ärenden, röster till omröstningar och personer, närvaro till möten och personer, medlemskap till personer och organ.",
+  'data.erCaption': "Pilen (→) markerar en kolumn som pekar på en annan tabells id-kolumn.",
 };
