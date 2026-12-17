@@ -4219,6 +4219,61 @@
       "sv": "Stadsstyrelsens koncern- och fastighetsutskott sammanträdde 2025-12-15. Utskottet behandlade fem ärenden. Det godkände Pääkaupunkiseudun Kierrätyskeskus Oy:s aktieägaravtal och bemyndigade stadsdirektören att underteckna det samt göra mindre ändringar. Det godkände också projektplanen för Keltaperhon daghem. Daghemmet byggs i Tapiola på Jousenkaari 10 och ersätter Niittykummun gamla daghem. Utskottet gav ett positivt utlåtande om Setlementtiasunnot Oy:s hyreshushusprojekt på Meritie 1. Dessutom använde det inte sin granskningsrätt för fem beslut av tjänstemän vid Tilapalvelut-liikelaitos och antecknade till kännedom rapporter om Kipparin daghem och Enter Espoo Oy. Alla beslut fattades enhälligt."
     }
   },
+  "espoo/kaupunginhallituksen-konsernijaosto/2025-03-10": {
+    "highlights": {
+      "en": [
+        "Representatives and deputy representatives elected to Sydkustens annual meeting.",
+        "Representative and instructions confirmed for Länsirata Oy meeting.",
+        "Sale of Asunto Oy Laturinportt shares proposed to City Board."
+      ],
+      "fi": [
+        "Sydkustensin edustajat ja varaedustajat valittiin vuosikokoukseen.",
+        "Länsirata Oy:n edustaja ja toimiohjeet vahvistettiin.",
+        "Asunto Oy Laturinportin osakkeiden myynti esitetään kaupunginhallitukselle."
+      ],
+      "sv": [
+        "Representanter och suppleanter till Sydkustens årsmöte valda.",
+        "Länsirata Oy:s representant och instruktioner fastställda.",
+        "Försäljning av Asunto Oy Laturinporttis aktier föreslås till stadsstyrelsen."
+      ]
+    },
+    "input_sha256": "2a6ce196e84188115b6fad8eccdcbf8931ec94cb0e697dcc2f2fd7d5277841bb",
+    "items": {
+      "3": {
+        "brief": {
+          "en": "The City Board's Group Committee decided to appoint ten representatives and ten deputy representatives to Sydkustens Landskapsförbund rf's annual meeting on 24.4.2025. The representatives were selected based on the number of Swedish-speaking residents in the municipality.",
+          "fi": "Kaupunginhallituksen konsernijaosto päätti nimetä kymmenen edustajaa ja kymmenen varaedustajaa Sydkustens Landskapsförbund rf:n vuosikokoukseen 24.4.2025. Edustajat valittiin kunnan ruotsinkielisen väestön lukumäärän perusteella.",
+          "sv": "Stadsstyrelsens koncernutskott beslutade utse tio representanter och tio suppleanter till Sydkustens Landskapsförbund rf:s årsmöte den 24.4.2025. Representanterna valdes utifrån antalet svenskspråkiga invånare i kommunen."
+        },
+        "sha": "ff85c356b78cecf5903c56488a147bf2813f049149dc0795f4f44a5736b4e8d5"
+      },
+      "4": {
+        "brief": {
+          "en": "The City Board's Group Committee decided to appoint Espoo's representative to Länsirata Oy's annual general meeting on 9.4.2025 and gave the representative instructions. Espoo's ownership share in Länsirata Oy is 13.25 percent.",
+          "fi": "Kaupunginhallituksen konsernijaosto päätti nimetä Espoon kaupungin edustajaksi Länsirata Oy:n varsinaiseen yhtiökokoukseen 9.4.2025 ja antoi edustajalle toimiohjeet. Espoon kaupungin omistusosuus Länsirata Oy:stä on 13,25 prosenttia.",
+          "sv": "Stadsstyrelsens koncernutskott beslutade utse Esbo stads representant till Länsirata Oy:s ordinarie bolagsstämma den 9.4.2025 och gav representanten instruktioner. Esbo stads ägarandel i Länsirata Oy är 13,25 procent."
+        },
+        "sha": "00cd20221068c754f994671c8e4b9c625372f9648c729a8e13dc29c9a50351d3"
+      },
+      "5": {
+        "brief": {
+          "en": "The City Board's Group Committee proposed that the City Board sell Asunto Oy Laturinportt shares nos. 26511-27315 and 34509 for a debt-free purchase price of EUR 234,000. The Group Committee also proposed that the director of the Urban Environment Division be authorized to sign the deed of sale.",
+          "fi": "Kaupunginhallituksen konsernijaosto esitti, että kaupunginhallitus myy Asunto Oy Laturinportin osakkeet n:ot 26511-27315 ja 34509 velattomaan kauppahintaan 234 000 euroa. Jaosto esitti myös, että kaupunkiympäristön toimialajohtaja valtuutetaan allekirjoittamaan kauppakirja.",
+          "sv": "Stadsstyrelsens koncernutskott föreslog att stadsstyrelsen säljer Asunto Oy Laturinporttis aktier nr 26511-27315 och 34509 till en skuldfri köpesumma på 234 000 euroa. Utskottet föreslog också att miljösektorchefen får fullmakt att underteckna köpebrevet."
+        },
+        "sha": "6a76904e9e8f3ddb81565ed2730035410ec266202212625b184bb90a603e0328"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 6,
+    "stage": "minutes",
+    "summary": {
+      "en": "The City Board's Group Committee decided to appoint ten representatives and ten deputy representatives to Sydkustens Landskapsförbund rf's annual meeting on 24.4.2025. The Committee also appointed Espoo's representative to Länsirata Oy's annual general meeting on 9.4.2025 and gave the representative instructions. Espoo's ownership share in Länsirata Oy is 13.25 percent.\n\nThe Group Committee proposed that the City Board sell Asunto Oy Laturinportt shares nos. 26511-27315 and 34509 for a debt-free purchase price of EUR 234,000. The shares entitle to apartment D44 and parking space 39 at Hakkukuja 1. The director of the Urban Environment Division is authorized to sign the deed of sale.",
+      "fi": "Kaupunginhallituksen konsernijaosto päätti nimetä kymmenen edustajaa ja kymmenen varaedustajaa Sydkustens Landskapsförbund rf:n vuosikokoukseen 24.4.2025. Jaosto nimesi myös Espoon kaupungin edustajaksi Länsirata Oy:n varsinaiseen yhtiökokoukseen 9.4.2025 ja antoi edustajalle toimiohjeet. Espoon kaupungin omistusosuus Länsirata Oy:stä on 13,25 prosenttia.\n\nJaosto esitti, että kaupunginhallitus myy Asunto Oy Laturinportin osakkeet n:ot 26511-27315 ja 34509 velattomaan kauppahintaan 234 000 euroa. Osakkeet oikeuttavat huoneistoon D44 ja autohallipaikkaan 39 osoitteessa Hakkukuja 1. Kaupunkiympäristön toimialajohtaja valtuutetaan allekirjoittamaan kauppakirja.",
+      "sv": "Stadsstyrelsens koncernutskott beslutade utse tio representanter och tio suppleanter till Sydkustens Landskapsförbund rf:s årsmöte den 24.4.2025. Utskottet utsåg också Esbo stads representant till Länsirata Oy:s ordinarie bolagsstämma den 9.4.2025 och gav representanten instruktioner. Esbo stads ägarandel i Länsirata Oy är 13,25 procent.\n\nUtskottet föreslog att stadsstyrelsen säljer Asunto Oy Laturinporttis aktier nr 26511-27315 och 34509 till en skuldfri köpesumma på 234 000 euroa. Aktierna ger rätt till lägenhet D44 och parkeringsplats 39 på Hakkukuja 1. Miljösektorchefen får fullmakt att underteckna köpebrevet."
+    }
+  },
   "espoo/kaupunginhallituksen-konsernijaosto/2025-04-15": {
     "highlights": {
       "en": [
@@ -4848,6 +4903,203 @@
       "en": "The Espoo City Board Employment Committee met on 19 May 2025. The committee noted the employment situation: the number of unemployed jobseekers in the Espoo-Kauniainen employment area was 18,271 in March 2025, over 20 per cent more than a year earlier. Unemployment had increased especially among young people, foreign-born persons and the long-term unemployed. It appointed a steering group for multilateral support for employment and named its members and Henna Kaukonen-Nyholm as chair. It also noted the TYM cooperation agreement, the statement on the government proposal, and the interim report 1–4/2025 of the employment result unit. In addition, it noted decisions, letters and reports, including the Espoo youth employment programme. All proposals were adopted unanimously.",
       "fi": "Espoon kaupunginhallituksen työllisyysjaosto kokoontui 19.5.2025. Jaosto merkitsi tiedoksi työllisyyden tilannekuvan: työttömien työnhakijoiden määrä Espoo-Kauniaisten työllisyysalueella oli 18 271 maaliskuussa 2025, yli 20 prosenttia enemmän kuin vuotta aiemmin. Erityisesti nuorten, vieraskielisten ja pitkäaikaistyöttömien työttömyys oli lisääntynyt. Jaosto asetti työllistymisen monialaisen edistämisen tuen johtoryhmän ja nimesi sen jäsenet sekä puheenjohtajaksi Henna Kaukonen-Nyholmin. Se merkitsi tiedoksi myös TYM-yhteistyösopimuksen, lausunnon hallituksen esitykseen sekä työllisyyden tulosyksikön osavuosikatsauksen 1–4/2025. Lisäksi jaosto merkitsi tiedoksi päätökset, kirjelmät ja selostukset, mukaan lukien Espoon nuorten työllisyysohjelman. Kaikki esitykset hyväksyttiin yksimielisesti.",
       "sv": "Esbo stadsstyrels sysselsättningsutskott sammanträdde 19.5.2025. Utskottet antecknade sysselsättningsläget till kännedom: antalet arbetslösa arbetssökande på Esbo-Grankulla sysselsättningsområde var 18 271 i mars 2025, över 20 procent mer än året innan. Särskilt arbetslösheten hade ökat bland unga, utrikes födda och långtidsarbetslösa. Utskottet tillsatte en ledningsgrupp för fleraktörsstöd för sysselsättning och utsåg medlemmar samt Henna Kaukonen-Nyholm till ordförande. Det antecknade också till kännedom TYM-samarbetsavtalet, yttrandet över regeringens proposition samt delårsberättelsen för sysselsättningsresultatenheten 1–4/2025. Dessutom antecknade utskottet till kännedom beslut, skrivelser och redogörelser, bland annat Esbo ungdoms sysselsättningsprogram. Alla förslag godkändes enhälligt."
+    }
+  },
+  "espoo/kaupunginhallitus/2025-03-10": {
+    "highlights": {
+      "en": [
+        "Tapiola swimming hall target cost rises to EUR 55.5 million.",
+        "Tapiola stadium project plan proceeds to City Council.",
+        "Sofia Lindfors elected deputy member of Equality and Non-discrimination Committee.",
+        "Remuneration rules review returned to committee, vote 12–1."
+      ],
+      "fi": [
+        "Tapiolan uimahallin tavoitekustannus nousee 55,5 miljoonaan euroon.",
+        "Tapiolan stadionin hankesuunnitelma etenee valtuustoon.",
+        "Sofia Lindfors valittiin tasa-arvotoimikunnan varajäseneksi.",
+        "Hallintosäännön tarkistus palautettiin valmisteluun 12–1."
+      ],
+      "sv": [
+        "Tapiolan uimahallin målkostnad stiger till 55,5 miljoner euro.",
+        "Tapiolan stadionprojektplan går vidare till fullmäktige.",
+        "Sofia Lindfors valdes till suppleant i Tasa-arvo- ja yhdenvertaisuustoimikunta.",
+        "Granskningen av arvodes- och resereglerna återremitterades till paikkajakotoimikunta med rösterna 12–1."
+      ]
+    },
+    "input_sha256": "bd165c2a102228a69650ff238777aa888fb24072d6d7f6e35d7cdb40bb7be665",
+    "items": {
+      "10": {
+        "brief": {
+          "en": "The City Board proposes that the City Council approves the Espoonlahden uimahalli project plan of 3.11.2023. Construction must proceed so that the closure is short, and if Tapiolan uimahalli renovation is delayed, starting before Tapiolan uimahalli opens will be examined.",
+          "fi": "Kaupunginhallitus ehdottaa, että valtuusto hyväksyy Espoonlahden uimahallin hankesuunnitelman 3.11.2023. Urakassa käyttökatko pidetään mahdollisimman lyhyenä, ja jos Tapiolan uimahallin korjaus viivästyy, hankkeen aloittamista tarkastellaan ennen Tapiolan avaamista.",
+          "sv": "Stadsstyrelsen föreslår att fullmäktige godkänner Espoonlahden uimahallin projektplan 3.11.2023. Byggarbetet ska ske så att avbrottet blir kort, och om Tapiolan uimahall renoveras senare utreds om projektstart innan Tapiolan uimahall öppnas."
+        },
+        "sha": "f0368aa054abc414c539ad3c18e20d023f8bbeffd4f318a48298dfd6302d0c85",
+        "votes": {
+          "1": {
+            "en": "Voted on Aaltonen's amendment; result was yes 9, no 4, blank 1, absent 1, and the proposal was rejected.",
+            "fi": "Äänestettiin Aaltosen muutosehdotuksesta; tulos oli jaa 9, ei 4, tyhjä 1, poissa 1, ja ehdotus hylättiin.",
+            "sv": "Röstades om Aaltons ändringsförslag; resultatet blev ja 9, nej 4, blank 1, frånvarande 1, och förslaget avslogs."
+          },
+          "2": {
+            "en": "Voted on Gestrin's additional proposal; result was yes 7, no 5, blank 2, absent 1, and the proposal was accepted.",
+            "fi": "Äänestettiin Gestrinin lisäysehdotuksesta; tulos oli jaa 7, ei 5, tyhjä 2, poissa 1, ja ehdotus hyväksyttiin.",
+            "sv": "Röstades om Gestrins tilläggsförslag; resultatet blev ja 7, nej 5, blank 2, frånvarande 1, och förslaget godkändes."
+          }
+        }
+      },
+      "11": {
+        "brief": {
+          "en": "The City Board approved the Trastmossanpiha - Trastmossagården detailed plan amendment, drawing number 7526, area 141108, district 60 Laaksolahti.",
+          "fi": "Kaupunginhallitus hyväksyi Trastmossanpiha - Trastmossagården -asemakaavan muutoksen piirustusnumerolla 7526 alueella 141108 Laaksolahden 60. kaupunginosassa.",
+          "sv": "Stadsstyrelsen godkände detaljplanändringen Trastmossanpiha - Trastmossagården med ritningsnummer 7526 på område 141108 i stadsdel 60 Laaksolahti."
+        },
+        "sha": "c52794d4e93b1a9f8fe561dce3f65b91041403edeb552ec438472cedeac9c3e0"
+      },
+      "12": {
+        "brief": {
+          "en": "The City Board unanimously referred the council question on employment in the Espoo-Kauniainen joint area back for further preparation.",
+          "fi": "Kaupunginhallitus palautti valtuustokysymyksen työllisyyden hoidosta Espoon ja Kauniaisten yhteisalueella uudelleen valmisteltavaksi yksimielisesti.",
+          "sv": "Stadsstyrelsen remitterade enhälligt fullmäktigfrågan om sysselsättning i Espoo-Kauniainen-gemensområdet till ny beredning."
+        },
+        "sha": "38974cdfd2e29cd1c743158b207472d34810e9a99ea76e1f7db3649cd7d116b7"
+      },
+      "13": {
+        "brief": {
+          "en": "The City Board proposes that the City Council note the response and declare the question finally handled. The decision was unanimous.",
+          "fi": "Kaupunginhallitus ehdottaa, että valtuusto merkitsee vastauksen tiedoksi ja toteaa kysymyksen loppuun käsitellyksi. Päätös tehtiin yksimielisesti.",
+          "sv": "Stadsstyrelsen föreslår att stadsfullmäktige antecknar svaret till kännedom och förklarar frågan slutligt behandlad. Beslutet fattades enhälligt."
+        },
+        "sha": "a9075b9b73041bd80b368e95c1ed3f6bae0862a45bf51629a2996b4f6ae8f132"
+      },
+      "14": {
+        "brief": {
+          "en": "The City Board proposes that the City Council note the response and declare the initiative finally handled. The decision was unanimous.",
+          "fi": "Kaupunginhallitus ehdottaa, että valtuusto merkitsee vastauksen tiedoksi ja toteaa aloitteen loppuun käsitellyksi. Päätös tehtiin yksimielisesti.",
+          "sv": "Stadsstyrelsen föreslår att stadsfullmäktige antecknar svaret till kännedom och förklarar initiativet slutligt behandlat. Beslutet fattades enhälligt."
+        },
+        "sha": "a48c1e6bb5b438a749ddc6e378ae75d6e7f3973723e9b4e260468829372bc015"
+      },
+      "15": {
+        "brief": {
+          "en": "The City Board tabled the matter unanimously.",
+          "fi": "Kaupunginhallitus jätti asian pöydälle yksimielisesti.",
+          "sv": "Stadsstyrelsen sköt upp ärendet enhälligt."
+        },
+        "sha": "a098e3382bbbd60ee23a702fe6f3f31d061d64c4978ab379daa34c268a973d50"
+      },
+      "16": {
+        "brief": {
+          "en": "The City Board proposes that the City Council note the response and declare the initiative finally handled. The decision was unanimous.",
+          "fi": "Kaupunginhallitus ehdottaa, että valtuusto merkitsee vastauksen tiedoksi ja toteaa aloitteen loppuun käsitellyksi. Päätös tehtiin yksimielisesti.",
+          "sv": "Stadsstyrelsen föreslår att stadsfullmäktige antecknar svaret till kännedom och förklarar initiativet slutligt behandlat. Beslutet fattades enhälligt."
+        },
+        "sha": "2436d8a0371754989c13dc6c628dc22682e925c0b80e13fdf57649ad485110fc"
+      },
+      "17": {
+        "brief": {
+          "en": "The City Board notes the response and declares the initiative finally handled. The decision was unanimous.",
+          "fi": "Kaupunginhallitus merkitsee vastauksen tiedoksi ja toteaa aloitteen loppuun käsitellyksi. Päätös tehtiin yksimielisesti.",
+          "sv": "Stadsstyrelsen antecknar svaret till kännedom och förklarar initiativet slutligt behandlat. Beslutet fattades enhälligt."
+        },
+        "sha": "c8c2c3503db1485b3d7d67c3da34db0ff6421a42859c38e970988bf565ac79cc"
+      },
+      "18": {
+        "brief": {
+          "en": "The City Board notes the response and declares the initiative finally handled. The decision was unanimous.",
+          "fi": "Kaupunginhallitus merkitsee vastauksen tiedoksi ja toteaa aloitteen loppuun käsitellyksi. Päätös tehtiin yksimielisesti.",
+          "sv": "Stadsstyrelsen antecknar svaret till kännedom och förklarar initiativet slutligt behandlat. Beslutet fattades enhälligt."
+        },
+        "sha": "f898b5491523b5aeed11cd88f41b2e302648ad0718f78e9cfe1a39f77fe8b7c5"
+      },
+      "19": {
+        "brief": {
+          "en": "The City Board proposes that the City Council note the list. The decision was unanimous.",
+          "fi": "Kaupunginhallitus ehdottaa, että valtuusto merkitsee luettelon tiedoksi. Päätös tehtiin yksimielisesti.",
+          "sv": "Stadsstyrelsen föreslår att stadsfullmäktige antecknar listan till kännedom. Beslutet fattades enhälligt."
+        },
+        "sha": "39dc60428eca962288d4568ce805c78e3f9870887af03149715482da9e3bbfa3"
+      },
+      "20": {
+        "brief": {
+          "en": "The City Board approved the proposal unanimously but exercised its right of intervention on decision record 5.3.2025 § 5.",
+          "fi": "Kaupunginhallitus hyväksyi ehdotuksen yksimielisesti, mutta käytti otto-oikeuttaan kaupunginjohtajan päätöspöytäkirjaan 5.3.2025 § 5.",
+          "sv": "Stadsstyrelsen godkände förslaget enhälligt men använde sin interventionsrätt till stadsdirektörens beslutsprotokoll 5.3.2025 § 5."
+        },
+        "sha": "2c0f62a66868ffcf9377d03ee3beb421908d23a9fe5dd621959746e3feee852b"
+      },
+      "3": {
+        "brief": {
+          "en": "The City Board decided to return the matter to paikkajakotoimikunta. Vote 12–1, two were absent.",
+          "fi": "Kaupunginhallitus päätti palauttaa asian paikkajakotoimikuntaan uudelleen käsiteltäväksi. Äänestys oli 12–1, kaksi oli poissa.",
+          "sv": "Stadsstyrelsen beslöt att återremittera ärendet till paikkajakotoimikunta. Omröstning 12–1, två var frånvarande."
+        },
+        "sha": "7d876635c9917c7a6ed1f93f8cc3b34566ec7827021200b9ae30bc04e370e036",
+        "votes": {
+          "1": {
+            "en": "The City Board voted on Tiina Elo's proposal; Ja meant return to paikkajakotoimikunta, Ei against, it won 12–1, two absent.",
+            "fi": "Kaupunginhallitus äänesti Tiina Elon palautusehdotuksesta; Ja tarkoitti palautusta paikkajakotoimikuntaan, Ei sitä vastaan, ja ehdotus voitti äänin 12–1, kaksi oli poissa.",
+            "sv": "Stadsstyrelsen röstade om Tiina Elos återremissförslag; Ja betydde återremiss till paikkajakotoimikunta, Ei emot, och förslaget vann 12–1, två var frånvarande."
+          }
+        }
+      },
+      "4": {
+        "brief": {
+          "en": "The City Board unanimously selected Sofia Lindfors (Kok) as deputy member of Tasa-arvo- ja yhdenvertaisuustoimikunta.",
+          "fi": "Kaupunginhallitus valitsi yksimielisesti Sofia Lindforsin (Kok) Tasa-arvo- ja yhdenvertaisuustoimikunnan varajäseneksi.",
+          "sv": "Stadsstyrelsen enhälligt valde Sofia Lindfors (Kok) till suppleant i Tasa-arvo- ja yhdenvertaisuustoimikunta."
+        },
+        "sha": "30b996b4c572ee9073dd827b95ba50b416e6ba38dc558dd4709867fed0fd4f34"
+      },
+      "5": {
+        "brief": {
+          "en": "The City Board unanimously approved the division director agreement.",
+          "fi": "Kaupunginhallitus hyväksyi yksimielisesti toimialajohtajasopimuksen.",
+          "sv": "Stadsstyrelsen enhälligt godkände förvaltningsdirektörsavtalet."
+        },
+        "sha": "f280b7fedcdecd6388b71adc479b43267b31a5d4071cf9b735be61dd8cdafae9"
+      },
+      "6": {
+        "brief": {
+          "en": "The City Board unanimously changed the compositions of the election boards and committees for the 2025 regional and municipal elections.",
+          "fi": "Kaupunginhallitus täytti ja muutti yksimielisesti vuoden 2025 alue- ja kuntavaalien vaalilautakuntien ja -toimikuntien kokoonpanoja.",
+          "sv": "Stadsstyrelsen kompletterade och ändrade enhälligt valnämndernas och valkommittéernas sammansättningar för år 2025 region- och kommunval."
+        },
+        "sha": "5db658d36cdbc7d809698af79b2457630400f77a1019572ee6d23205d4eb3eb9"
+      },
+      "7": {
+        "brief": {
+          "en": "The City Board unanimously approved Espoon huleveden viemäröintialue 2024 and HSY's verbal definition of it.",
+          "fi": "Kaupunginhallitus hyväksyi yksimielisesti Espoon huleveden viemäröintialueen 2024 ja HSY:n sen sanallisen määritelmän.",
+          "sv": "Stadsstyrelsen enhälligt godkände Espoon huleveden viemäröintialue 2024 och HSY:s sanalliga definition av det."
+        },
+        "sha": "8e6d0815b2e981e841847c1c709893796576e4e5a5934f36e58e717249539553"
+      },
+      "8": {
+        "brief": {
+          "en": "The City Board approved the presenter's proposal. It proposes that the City Council approve the project plan for Tapiolan urheilupuiston stadion and parking facility. The project is called Tapiolan urheilupuiston stadion. It is located in Tapiola in the area bounded by Palloilutie, Tuohipuisto, and Koivu-Mankkaan tie. The plot area is 32,069 m2. A member's proposal for rejection lapsed for lack of support.",
+          "fi": "Kaupunginhallitus hyväksyi esittelijän ehdotuksen. Se ehdottaa, että valtuusto hyväksyy Tapiolan urheilupuiston stadionin ja pysäköintilaitoksen hankesuunnitelman. Hankkeen nimi on Tapiolan urheilupuiston stadion. Se sijaitsee Tapiolassa Palloilutien, Tuohipuiston ja Koivu-Mankkaan tien rajaamalla alueella. Tontin pinta-ala on 32 069 m2. Jäsenen hylkäysehdotus raukesi kannattamattomana.",
+          "sv": "Esbo stadsstyrelse godkände föredragandens förslag. Den föreslår att stadsfullmäktige godkänner projektplanen för Tapiolan urheilupuiston stadion och parkeringsanläggning. Projektet heter Tapiolan urheilupuiston stadion. Det ligger i Tapiola i området som avgränsas av Palloilutie, Tuohipuisto och Koivu-Mankkaan tie. Tomtens area är 32 069 m2. Ett medlems förslag om avslag föll eftersom det inte understöddes."
+        },
+        "sha": "c6466f2d71f8577f20c69c04e95b2f9bf21599598453fbd1eb0d61bcf50009f0"
+      },
+      "9": {
+        "brief": {
+          "en": "The City Board made three decisions. It proposes raising the target cost of the Tapiolan uimahalli project by EUR 9.5 million to EUR 55.5 million. It decided that the project can be started and contracts concluded. It required that the outage of the children's outdoor pool be kept as short as possible. A member's proposal for rejection lapsed for lack of support.",
+          "fi": "Kaupunginhallitus päätti kolmesta asiasta. Se ehdottaa valtuustolle, että Tapiolan uimahallin peruskorjaus- ja laajennushankkeen tavoitekustannus korotetaan 9,5 milj. eurolla 55,5 milj. euroon. Se päätti, että hanke voidaan käynnistää ja sopimukset solmia. Se edellytti, että lasten ulkoaltaan käyttökatko pyritään pitämään mahdollisimman lyhyenä. Jäsenen hylkäysehdotus raukesi kannattamattomana.",
+          "sv": "Esbo stadsstyrelse fattade tre beslut. Den föreslår stadsfullmäktige att målkostnaden för Tapiolan uimahalli höjs med 9,5 milj. euro till 55,5 milj. euro. Den beslutade att projektet kan startas och avtal kan ingås. Den krävde att avbrottet för barnens utomhusbassäng hålls så kort som möjligt. Ett medlems förslag om avslag föll eftersom det inte understöddes."
+        },
+        "sha": "ce9d07cd30eb6133277c911cc487653c741dce1d8a1cb3f2bf9853fb35e48cdf"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 6,
+    "stage": "minutes",
+    "summary": {
+      "en": "The City Board decided that the target cost of the Tapiola swimming hall renovation and expansion project is increased by 9.5 million euros to 55.5 million euros. The project can be started and contracts signed. The outage of the children's outdoor pool will be kept as short as possible.\n\nThe Board approved the project plan for the Tapiola Sports Park stadium and parking facility and proposes that the City Council approve it. The project name is Tapiolan urheilupuiston stadion. It is located in Tapiola in the area bounded by Palloilutie, Tuohipuisto and Koivu-Mankkaan tie.\n\nThe City Board approved the Espoo stormwater sewerage area 2024 and HSY's verbal definition. It also approved the Trastmossanpiha - Trastmossagården local detailed plan amendment, drawing number 7526, in area 141108 in Laaksolahti district 60. The Board returned the review of the remuneration and travel rules to the appointment committee by a vote of 12–1.\n\nThe Board elected Sofia Lindfors as deputy member of the Equality and Non-discrimination Committee. It supplemented and changed the compositions of the election boards and committees for 2025. The Board used its right of withdrawal on the city manager's decision minutes of 5.3.2025 section 5.",
+      "fi": "Kaupunginhallitus päätti, että Tapiolan uimahallin peruskorjaus- ja laajennushankkeen tavoitekustannus korotetaan 9,5 miljoonalla eurolla 55,5 miljoonaan euroon. Hanke voidaan käynnistää ja sopimukset solmia. Lasten ulkoaltaan käyttökatko pyritään pitämään mahdollisimman lyhyenä.\n\nHallitus hyväksyi Tapiolan urheilupuiston stadionin ja pysäköintilaitoksen hankesuunnitelman ja ehdottaa valtuustolle sen hyväksymistä. Hankkeen nimi on Tapiolan urheilupuiston stadion. Se sijaitsee Tapiolassa Palloilutien, Tuohipuiston ja Koivu-Mankkaan tien rajaamalla alueella.\n\nKaupunginhallitus hyväksyi Espoon huleveden viemäröintialueen 2024 ja HSY:n sen sanallisen määritelmän. Se hyväksyi myös Trastmossanpiha - Trastmossagården -asemakaavan muutoksen piirustusnumerolla 7526 alueella 141108 Laaksolahti, 60. kaupunginosa. Hallitus palautti hallintosäännön palkkio- ja matkustussäännön tarkistuksen paikkajakotoimikuntaan äänin 12–1.\n\nKaupunginhallitus valitsi Sofia Lindforsin Tasa-arvo- ja yhdenvertaisuustoimikunnan varajäseneksi. Se täytti ja muutti vuoden 2025 vaalilautakuntien kokoonpanoja. Hallitus käytti otto-oikeuttaan kaupunginjohtajan päätöspöytäkirjaan 5.3.2025 § 5.",
+      "sv": "Stadsstyrelsen beslutade att renoverings- och tilläggsprojektet för Tapiolan uimahalli får en målkostnadshöjning med 9,5 miljoner euro till 55,5 miljoner euro. Projektet kan starta och avtal kan ingås. Avstängningen av barnens utomhuspool ska hållas så kort som möjligt.\n\nStyrelsen godkände Tapiolan urheilupuiston stadionin ja pysäköintilaitoksen projektplan och föreslår att stadsfullmäktige godkänner den. Projektets namn är Tapiolan urheilupuiston stadion. Det ligger i Tapiola i området som avgränsas av Palloilutie, Tuohipuisto och Koivu-Mankkaan tie.\n\nStadsstyrelsen godkände Espoon huleveden viemäröintialueen 2024 och HSY:s verbala definition. Den godkände också Trastmossanpiha - Trastmossagården -detaljplanändringen med ritningsnummer 7526 i område 141108 i stadsdelen Laaksolahti, nummer 60. Styrelsen återremitterade granskningen av arvodes- och resereglerna till paikkajakotoimikunta med rösterna 12–1.\n\nStyrelsen valde Sofia Lindfors till suppleant i Tasa-arvo- ja yhdenvertaisuustoimikunta. Den kompletterade och ändrade sammansättningen av valnämnderna för 2025. Styrelsen använde sin återförvisningsrätt till stadsdirektörens beslutsprotokoll 5.3.2025 § 5."
     }
   },
   "espoo/kaupunginhallitus/2025-03-31": {

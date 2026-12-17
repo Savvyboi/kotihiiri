@@ -1,4 +1,54 @@
 {
+  "tampere/alueellinen-jatehuoltolautakunta/2025-03-05": {
+    "highlights": {
+      "en": [
+        "Statement goes to Ministry of Economic Affairs and Employment.",
+        "In-house entities need at least 10 per cent ownership.",
+        "Acts enter into force on 1.1.2026.",
+        "Waste sector provision applies from 1.7.2028."
+      ],
+      "fi": [
+        "Lausunto lähtee työ- ja elinkeinoministeriölle.",
+        "Sidosyksiköiden omistusosuudelle vähintään 10 prosentin vaatimus.",
+        "Lait tulevat voimaan 1.1.2026.",
+        "Jätealalla säännöstä sovelletaan 1.7.2028 alkaen."
+      ],
+      "sv": [
+        "Utlåtandet skickas till arbets- och näringsministeriet.",
+        "Intressentbolagens ägarandel minst 10 procent.",
+        "Lagarna träder i kraft 1.1.2026.",
+        "Avfallsområdet tillämpar bestämmelsen från 1.7.2028."
+      ]
+    },
+    "input_sha256": "63997b99ddf998eb8071f37b2e0b894ac21b0576428bd4bb4c4a019540de99ea",
+    "items": {
+      "3": {
+        "brief": {
+          "en": "The meeting noted the current affairs review for information.",
+          "fi": "Kokous merkitsi ajankohtaiskatsauksen tiedoksi.",
+          "sv": "Mötet antecknade den aktuella översikten till kännedom."
+        },
+        "sha": "607174d5502355e2d1be6ff3e4882e2cd6e8c48e78182424d198aca19b165f4f"
+      },
+      "4": {
+        "brief": {
+          "en": "The Board approved the statement and added it to the minutes. The statement is submitted to the Ministry of Economic Affairs and Employment.",
+          "fi": "Lautakunta hyväksyi lausunnon ja lisäsi sen pöytäkirjaan. Lausunto annetaan työ- ja elinkeinoministeriölle.",
+          "sv": "Nämnden godkände utlåtandet och fogade det till protokollet. Utlåtandet ges till arbets- och näringsministeriet."
+        },
+        "sha": "4f35b27719ce8cade19ccc80260133586428bc0053b4a703d6c291b36da17d52"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 6,
+    "stage": "minutes",
+    "summary": {
+      "en": "The Regional Waste Management Board approved the statement on amendments to the Public Procurement Act and the Special Sectors Procurement Act. The statement goes to the Ministry of Economic Affairs and Employment. It was added to the minutes in the supplemented form approved at the meeting. The request for comments must be answered by 11.3.2025.\n\nThe statement proposes that the ownership share of in-house entities be at least 10 per cent. The Acts are intended to enter into force on 1.1.2026. In the waste sector, the provision would apply from 1.7.2028. In other sectors, it would apply from 1.7.2027. The aim is to increase opportunities for small and medium-sized enterprises to participate in public procurement. It improves the responsibility of procurement and security of supply. The statement was supplemented with a note on a maximum of ten owners in the waste company.",
+      "fi": "Alueellinen jätehuoltolautakunta hyväksyi lausunnon hankintalain ja erityisalojen hankintalain muuttamisesta. Lausunto lähtee työ- ja elinkeinoministeriölle. Se lisättiin pöytäkirjaan kokouksessa täydennettynä. Lausuntopyyntöön on vastattava viimeistään 11.3.2025.\n\nLausunnossa ehdotetaan, että sidosyksiköiden omistusosuudelle asetetaan vähintään 10 prosentin vaatimus. Lait on tarkoitettu tulemaan voimaan 1.1.2026. Jätealalla säännöstä sovellettaisiin 1.7.2028 alkaen. Muilla aloilla säännöstä sovellettaisiin 1.7.2027 alkaen. Esityksen tavoitteena on lisätä pienten ja keskisuurten yritysten osallistumismahdollisuuksia. Se parantaa hankintojen vastuullisuutta ja huoltovarmuutta. Lausuntoon lisättiin maininta enintään 10 omistajasta jäteyhtiössä.",
+      "sv": "Regionala avfallsnämnden godkände utlåtandet om ändringar i upphandlingslagen och lagen om upphandling inom särskilda sektorer. Utlåtandet skickas till arbets- och näringsministeriet. Det fogades till protokollet i det utökade skick som godkändes vid mötet. Remitförfrågan ska besvaras senast 11.3.2025.\n\nUtlåtandet föreslår att intressentbolagens ägarandel ska vara minst 10 procent. Lagarna avses träda i kraft 1.1.2026. Inom avfallsområdet tillämpas bestämmelsen från 1.7.2028. På andra områden tillämpas den från 1.7.2027. Målet är att öka små och medelstora företags möjligheter att delta i offentliga upphandlingar. Det förbättrar ansvarsfullheten i upphandlingarna och försörjningsberedskapen. Utlåtandet kompletterades med en uppgift om högst tio ägare i avfallsbolaget."
+    }
+  },
   "tampere/alueellinen-jatehuoltolautakunta/2025-04-09": {
     "highlights": {
       "en": [
@@ -5708,6 +5758,197 @@
       "en": "The City Board's Group Committee met on 9 December 2025. It noted for information the results of the 2025 self-assessment survey of the boards of group entities. 93 per cent of respondents assessed board work as good or excellent, and the NPS figure was 79. It also noted for information the 2025 well-being at work results of the group's subsidiaries; 23 companies and the group participated in the survey. In addition, the committee appointed Jaakko Ryhänen and Ari Rasilainen as members of the board of Tampereen Oopperatoimintasäätiö sr for the term 2026-2028 and Tuulia Kappas as a member of the board of Kallioniemi-Säätiö sr for the same term. The 2026 meetings were decided to be held on Tuesdays at 13.00, and the November meeting was unanimously set for 10 November 2026.",
       "fi": "Kaupunginhallituksen konsernijaosto kokoontui 9.12.2025. Se merkitsi tiedoksi konserniyhteisöjen hallitusten itsearviointikyselyn tulokset vuodelta 2025. Vastaajista 93 prosenttia arvioi hallitustyöskentelyn hyväksi tai erinomaiseksi, ja NPS-luku oli 79. Jaosto merkitsi tiedoksi myös konsernin tytäryhteisöjen työhyvinvoinnin tulokset vuodelta 2025; kyselyyn osallistui 23 yhtiötä ja konserni. Lisäksi jaosto nimesi Jaakko Ryhänen ja Ari Rasilainen Tampereen Oopperatoimintasäätiö sr:n hallituksen jäseniksi kaudelle 2026-2028 sekä Tuulia Kappas Kallioniemi-Säätiö sr:n hallituksen jäseneksi samaan kauteen. Vuoden 2026 kokoukset päätettiin pitää tiistaisin klo 13.00, ja marraskuun kokouspäiväksi valittiin yksimielisesti 10.11.2026.",
       "sv": "Stadsstyrelsens koncernutskott sammanträdde 9.12.2025. Utskottet antecknade koncernbolagens styrelsers självutvärderingsenkät för 2025 till kännedom. 93 procent av svararna bedömde styrelsearbetet som bra eller utmärkt, och NPS-talet var 79. Utskottet antecknade även koncernens dotterbolags personalvälmående för 2025 till kännedom; 23 bolag och koncernen deltog i enkäten. Dessutom utsåg utskottet Jaakko Ryhänen och Ari Rasilainen till medlemmar i Tampereen Oopperatoimintasäätiö sr:s styrelse för perioden 2026-2028 samt Tuulia Kappas till medlem i Kallioniemi-Säätiö sr:s styrelse för samma period. Mötet 2026 beslutades hållas tisdagar kl. 13.00, och novembermötet fastställdes enhälligt till 10.11.2026."
+    }
+  },
+  "tampere/kaupunginhallitus/2025-03-10": {
+    "highlights": {
+      "en": [
+        "Five properties in Vuores to be bought from Lempäälä for EUR 2,622,400.",
+        "Green City Accord 2030 targets approved.",
+        "Phase 1 plan of Peltolammin hyvinvointikeskus approved.",
+        "Tampere to join Pirkanmaan Yrittäjien as supporting member."
+      ],
+      "fi": [
+        "Viisi kiinteistöä Vuoreksesta ostetaan Lempäälältä 2 622 400 eurolla.",
+        "Green City Accordin 2030-tavoitteet hyväksyttiin.",
+        "Peltolammin hyvinvointikeskuksen vaiheen 1 suunnitelma hyväksyttiin.",
+        "Tampere liittyy Pirkanmaan Yrittäjien kannatusjäseneksi."
+      ],
+      "sv": [
+        "Fem fastigheter i Vuores köps från Lempäälä för 2 622 400 euro.",
+        "Green City Accords 2030-mål godkändes.",
+        "Peltolammin hyvinvointikeskus fas 1 godkändes.",
+        "Tammerfors blir stödjande medlem i Pirkanmaan Yrittäjien."
+      ]
+    },
+    "input_sha256": "9ad331b1581c45cb7eb7392105a5ada210d121f41a57e88ef73b34b2112db149",
+    "items": {
+      "10": {
+        "brief": {
+          "en": "The City Board approved the conditional cooperation agreement between Tampere, Kooveen Tuki ry and Kiinteistö Oy Tampereen Kalevanpuistotie 2.",
+          "fi": "Kaupunginhallitus hyväksyi ehdollisen yhteistyösopimuksen Tampereen kaupungin, Kooveen Tuki ry:n ja Kiinteistö Oy Tampereen Kalevanpuistotie 2:n välillä.",
+          "sv": "Stadsstyrelsen godkände det villkorliga samarbetsavtalet mellan Tammerfors stad, Kooveen Tuki ry och Kiinteistö Oy Tampereen Kalevanpuistotie 2."
+        },
+        "sha": "dc7657f79ed372cad7e2ca0e569de04fab8bd95b810ea8f744e97c0289eb9f84"
+      },
+      "11": {
+        "brief": {
+          "en": "The City Board approved the City of Tampere's statement on the amendment of the basic agreement of Tampereen kaupunkiseudun kuntayhtymä.",
+          "fi": "Kaupunginhallitus hyväksyi Tampereen kaupungin lausunnon Tampereen kaupunkiseudun kuntayhtymän perussopimuksen muutoksesta.",
+          "sv": "Stadsstyrelsen godkände Tammerfors stads yttrande om ändring av grundavtalet för Tampereen kaupunkiseudun kuntayhtymä."
+        },
+        "sha": "ec63660eab20dc3d5613800c006e7c93153ee092addb36f90f7678804a9463d3"
+      },
+      "12": {
+        "brief": {
+          "en": "The City Board decided that Tampere becomes a supporting member of Pirkanmaan Yrittäjät. The membership costs 1,500 euros per year.",
+          "fi": "Kaupunginhallitus päätti, että Tampereen kaupunki liittyy Pirkanmaan Yrittäjien kannatusjäseneksi. Jäsenyys maksaa 1500 euroa vuodessa.",
+          "sv": "Stadsstyrelsen beslutade att Tammerfors stad blir stödmedlem i Pirkanmaan Yrittäjät. Medlemskapet kostar 1500 euro per år."
+        },
+        "sha": "56f2e19beb07e056c041a904fe722886403c6c76952d53ef14c831137e4db5f8"
+      },
+      "13": {
+        "brief": {
+          "en": "The City Board approved the proposal. Deputy Mayors Ilkka Porttikivi, Jouni Markkanen and Jaakko Mustakallio act as the Mayor's deputies in this order.",
+          "fi": "Kaupunginhallitus hyväksyi ehdotuksen. Apulaispormestarit Ilkka Porttikivi, Jouni Markkanen ja Jaakko Mustakallio ovat pormestarin varahenkilöitä tässä järjestyksessä.",
+          "sv": "Stadsstyrelsen godkände förslaget. Biträdande borgmästare Ilkka Porttikivi, Jouni Markkanen och Jaakko Mustakallio är borgmästarnas ställföreträdare i denna ordning."
+        },
+        "sha": "cef45b3b1ec41271e5a0fc027a01805baff61069ba76b070a94b0da20d71f5ea"
+      },
+      "14": {
+        "brief": {
+          "en": "The City Board approved the update of the Disability Council's operating instructions. In the updated instructions, members are elected, and candidates can be persons with disabilities, relatives and representatives of disability organisations.",
+          "fi": "Kaupunginhallitus hyväksyi vammaisneuvoston toimintaohjeen päivityksen. Päivitetyssä ohjeessa jäsenet valitaan vaaleissa, ja ehdokkaina voivat olla vammaiset henkilöt, omaiset ja vammaisjärjestöjen edustajat.",
+          "sv": "Stadsstyrelsen godkände uppdateringen av funktionshinderrådets verksamhetsinstruktion. I den uppdaterade instruktionen väljs medlemmar i val, och kandidater kan vara funktionshindrade personer, deras anhöriga och representanter för funktionshindersorganisationer."
+        },
+        "sha": "e6e0f103da2694a66c918cbb412a78f7dc64cabcf3686833db7743d6401f8193"
+      },
+      "15": {
+        "brief": {
+          "en": "The City Board proposed to the City Council that Tampere buy five properties in Vuores from Lempäälä for EUR 2,622,400. The area is about 47.57 hectares.",
+          "fi": "Kaupunginhallitus esitti valtuustolle, että Tampere ostaa viisi kiinteistöä Vuoreksesta Lempäälältä 2 622 400 eurolla. Alueen pinta-ala on noin 47,57 hehtaaria.",
+          "sv": "Stadsstyrelsen föreslog för stadsfullmäktige att Tammerfors köper fem fastigheter i Vuores från Lempäälä för 2 622 400 euro. Områdets area är cirka 47,57 hektar."
+        },
+        "sha": "185fed4852ea3d91e0d3cd00bad790eabb5fa4eb7b2d9c6762aace652ab569cc"
+      },
+      "16": {
+        "brief": {
+          "en": "The City Board approved the proposal. Teodor-Pavel Hiidenlampi leaves Pirkanmaa Youth Council, and Venla Vuorinen becomes new deputy member.",
+          "fi": "Kaupunginhallitus hyväksyi ehdotuksen. Teodor-Pavel Hiidenlammelle myönnetään ero Pirkanmaan hyvinvointialueen nuorisovaltuustosta, ja Venla Vuorinen valitaan uudeksi varajäseneksi.",
+          "sv": "Stadsstyrelsen godkände förslaget. Teodor-Pavel Hiidenlampi beviljas avsked från Birkalands välfärdsområdes ungdomsfullmäktige, och Venla Vuorinen väljs till ny suppleant."
+        },
+        "sha": "374ef9fc0c655f3a3ae9fb8add84ec1486e74d60bb80e94b3bc1787051ad51b6"
+      },
+      "17": {
+        "brief": {
+          "en": "The City Board rejected the request for rectification.",
+          "fi": "Kaupunginhallitus hylkäsi oikaisuvaatimuksen.",
+          "sv": "Stadsstyrelsen avslog omprövningsbegäran."
+        },
+        "sha": "a46ba21f1d125d5a9574956579a9851372f2555da5ef9804d89568612db7b459"
+      },
+      "18": {
+        "brief": {
+          "en": "The City Board decided that decisions appearing in the minutes will not be considered by the City Board.",
+          "fi": "Kaupunginhallitus päätti, ettei pöytäkirjoista ilmeneviä päätöksiä oteta kaupunginhallituksen käsiteltäväksi.",
+          "sv": "Stadsstyrelsen beslutade att beslut som framgår av protokollen inte tas upp av stadsstyrelsen."
+        },
+        "sha": "85b361811a8aca956757785ca40693764170d74a3b4059ed27239074b378b822"
+      },
+      "20": {
+        "brief": {
+          "en": "The City Board proposed to the City Council that Pentti Hupanen resigns from the Central Election Committee. A new member will be elected for the remaining term.",
+          "fi": "Kaupunginhallitus esitti valtuustolle, että Pentti Hupaselle myönnetään ero keskusvaalilautakunnan jäsenyydestä ja että lautakuntaan valitaan uusi jäsen jäljellä olevaksi toimikaudeksi.",
+          "sv": "Stadsstyrelsen föreslog för stadsfullmäktige att Pentti Hupanen beviljas avsked från centralvalnämnden och att en ny medlem väljs för återstående mandatperiod."
+        },
+        "sha": "e352ecd11cac1dbad9129f6fa9a9773049bbbde5960e5f6c8485b0eb80b9fe65"
+      },
+      "3": {
+        "brief": {
+          "en": "The City Board noted the status review of the Hiilineutraaleja tekoja development programme for information.",
+          "fi": "Kaupunginhallitus merkitsi Hiilineutraaleja tekoja -kehitysohjelman tilannekatsauksen tiedoksi.",
+          "sv": "Stadsstyrelsen antecknade översikten över utvecklingsprogrammet Hiilineutraaleja tekoja till kännedom."
+        },
+        "sha": "4d3613675e9b0f591a2ac41b2e810a3716f20237e506bcf56bbbcbdc1c144439",
+        "votes": {
+          "1": {
+            "en": "In the vote, the presenter's basic proposal was approved 11–2, with Ja meaning approval and Ei meaning rejection.",
+            "fi": "Äänestyksessä esittelijän pohjaehdotus hyväksyttiin äänin 11–2, kun Ja tarkoitti hyväksymistä ja Ei hylkäämistä.",
+            "sv": "I omröstningen godkändes föredragandens grundförslag rösterna 11–2, där Ja betydde godkännande och Ei avslag."
+          }
+        }
+      },
+      "4": {
+        "brief": {
+          "en": "The City Board approved the 2030 targets under the Green City Accord and noted the baseline for information.",
+          "fi": "Kaupunginhallitus hyväksyi Green City Accord -sitoumuksen tavoitteet vuodelle 2030 ja merkitsi lähtötilanteen tiedoksi.",
+          "sv": "Stadsstyrelsen godkände målen för 2030 enligt Green City Accord och antecknade utgångsläget till kännedom."
+        },
+        "sha": "4067a6bc36a37d6a5afb25713eeb631821b1cb8ea0e8ebb5f1a1b38a65141637",
+        "votes": {
+          "1": {
+            "en": "In the vote, the presenter's basic proposal was approved 11–2, with Ja meaning approval and Ei meaning rejection.",
+            "fi": "Äänestyksessä esittelijän pohjaehdotus hyväksyttiin äänin 11–2, kun Ja tarkoitti hyväksymistä ja Ei hylkäämistä.",
+            "sv": "I omröstningen godkändes föredragandens grundförslag rösterna 11–2, där Ja betydde godkännande och Ei avslag."
+          }
+        }
+      },
+      "5": {
+        "brief": {
+          "en": "The City Board approved the City of Tampere's commitment to the national green deal for circular economy.",
+          "fi": "Kaupunginhallitus hyväksyi Tampereen kaupungin sitoutumisen kansalliseen kiertotalouden green dealiin.",
+          "sv": "Stadsstyrelsen godkände Tammerfors stads åtagande till det nationella green deal-avtalet för cirkulär ekonomi."
+        },
+        "sha": "208368cee06c595a9a7ded799e2904d51b0bf8bacfa6e3bbeb9214cf71cb1947",
+        "votes": {
+          "1": {
+            "en": "In the vote, the presenter's basic proposal was approved 11–2, with Ja meaning approval and Ei meaning rejection.",
+            "fi": "Äänestyksessä esittelijän pohjaehdotus hyväksyttiin äänin 11–2, kun Ja tarkoitti hyväksymistä ja Ei hylkäämistä.",
+            "sv": "I omröstningen godkändes föredragandens grundförslag rösterna 11–2, där Ja betydde godkännande och Ei avslag."
+          }
+        }
+      },
+      "6": {
+        "brief": {
+          "en": "The City Board decided that Tampere joins the Ministry of the Environment's agreement Päästöttömät työmaat – Kestävien hankintojen green deal.",
+          "fi": "Kaupunginhallitus päätti, että Tampereen kaupunki liittyy ympäristöministeriön Päästöttömät työmaat – Kestävien hankintojen green deal -sopimukseen.",
+          "sv": "Stadsstyrelsen beslutade att Tammerfors stad ansluter sig till miljöministeriets avtal Päästöttömät työmaat – Kestävien hankintojen green deal."
+        },
+        "sha": "e92cd49c1554e8b9075146805efc50f3cc9f647832f2da2c294b4f6e46116d0b"
+      },
+      "7": {
+        "brief": {
+          "en": "The City Board proposed that the City Council approve the City of Tampere's revised financing and investment principles as attached.",
+          "fi": "Kaupunginhallitus esitti valtuustolle, että Tampereen kaupungin rahoituksen ja sijoitustoiminnan uudistetut periaatteet hyväksytään liitteen mukaisesti.",
+          "sv": "Stadsstyrelsen föreslog stadsfullmäktige att Tammerfors stads reviderade principer för finansiering och investeringsverksamhet godkänns enligt bilagan."
+        },
+        "sha": "f02bee50aedba785e15a6215ce3c083f2ec6acab97a20ed67c03745c8821ebae"
+      },
+      "8": {
+        "brief": {
+          "en": "The City Board noted the upcoming new construction and basic renovation projects for daycare centres and schools 2025–2030 for information.",
+          "fi": "Kaupunginhallitus merkitsi päiväkotien ja koulujen tulevat uudis- ja perusparannushankkeet 2025–2030 tiedoksi.",
+          "sv": "Stadsstyrelsen antecknade kommande nybyggnads- och grundrenoveringsprojekt för daghem och skolor 2025–2030 till kännedom."
+        },
+        "sha": "1af00c7744d850c4ef354ece39a2ce86d6bcb36fbea1de23a8d8472f33a011f3"
+      },
+      "9": {
+        "brief": {
+          "en": "The City Board approved Peltolammin hyvinvointikeskus phase 1 project plan as a basis for further planning.",
+          "fi": "Kaupunginhallitus hyväksyi Peltolammin hyvinvointikeskuksen vaiheen 1 hankesuunnitelman jatkosuunnittelun pohjaksi.",
+          "sv": "Stadsstyrelsen godkände Peltolammin hyvinvointikeskuksen fas 1 projektplan som grund för fortsatt planering."
+        },
+        "sha": "911a0e481e433fd16b1ed15155e935d169b7822f92d723773873229352f71631"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 6,
+    "stage": "minutes",
+    "summary": {
+      "en": "The City Board proposed to the City Council that Tampere buys five properties in Vuores from Lempäälä for EUR 2,622,400. The area is approximately 47.57 hectares. The Board also approved the phase 1 project plan of Peltolammin hyvinvointikeskus as a basis for further planning.\n\nThe Board approved the 2030 targets of the Green City Accord commitment. It also approved Tampere's accession to the national green deal on circular economy. In addition, the city will join the Ministry of the Environment's agreement Päästöttömät työmaat – Kestävien hankintojen green deal.\n\nThe Board approved the statement on the amendment of the basic agreement of the Tampere Region Municipal Federation. It decided that the City of Tampere joins Pirkanmaan Yrittäjien as a supporting member for 1,500 euros per year. Deputy Mayors Ilkka Porttikivi, Jouni Markkanen and Jaakko Mustakallio are the Mayor's deputies in this order.\n\nThe Board approved the update of the Vammaisneuvosto operating instructions. It rejected a rectification request in a compensation matter concerning termination of an employment contract. It also decided not to take decisions appearing in the minutes for consideration by the City Board. The Board proposed to the City Council that Pentti Hupas be granted resignation from the Central Election Commission and that a new member be elected.",
+      "fi": "Kaupunginhallitus esitti valtuustolle, että Tampere ostaa viisi kiinteistöä Vuoreksesta Lempäälältä 2 622 400 eurolla. Alueen pinta-ala on noin 47,57 hehtaaria. Kaupunginhallitus hyväksyi myös Peltolammin hyvinvointikeskuksen vaiheen 1 hankesuunnitelman jatkosuunnittelun pohjaksi.\n\nKaupunginhallitus hyväksyi Green City Accord -sitoumuksen tavoitteet vuodelle 2030. Se hyväksyi myös Tampereen kaupungin sitoutumisen kansalliseen kiertotalouden green dealiin. Lisäksi kaupunki liittyy ympäristöministeriön Päästöttömät työmaat – Kestävien hankintojen green deal -sopimukseen.\n\nKaupunginhallitus hyväksyi lausunnon Tampereen kaupunkiseudun kuntayhtymän perussopimuksen muutoksesta. Se päätti, että Tampereen kaupunki liittyy Pirkanmaan Yrittäjien kannatusjäseneksi 1 500 eurolla vuodessa. Apulaispormestarit Ilkka Porttikivi, Jouni Markkanen ja Jaakko Mustakallio ovat pormestarin varahenkilöitä tässä järjestyksessä.\n\nKaupunginhallitus hyväksyi vammaisneuvoston toimintaohjeen päivityksen. Se hylkäsi oikaisuvaatimuksen työsopimuksen päättämistä koskevassa korvausasiassa. Lisäksi se päätti, ettei pöytäkirjoista ilmeneviä päätöksiä oteta kaupunginhallituksen käsiteltäväksi. Kaupunginhallitus esitti valtuustolle Pentti Hupasen eroamista keskusvaalilautakunnasta ja uuden jäsenen valintaa.",
+      "sv": "Stadsstyrelsen föreslog för stadsfullmäktige att Tammerfors köper fem fastigheter i Vuores från Lempäälä för 2 622 400 euro. Områdets area är cirka 47,57 hektar. Stadsstyrelsen godkände också Peltolammin hyvinvointikeskus fas 1 som grund för fortsatt planering.\n\nStadsstyrelsen godkände Green City Accord -åtagandets mål för 2030. Den godkände också Tammerfors stads anslutning till det nationella green deal-avtalet om cirkulär ekonomi. Dessutom ansluter staden till miljöministeriets avtal Päästöttömät työmaat – Kestävien hankintojen green deal.\n\nStadsstyrelsen godkände yttrandet om ändring av grundavtalet för Tammerforsregionens kommunförbund. Den beslöt att Tammerfors stad blir stödjande medlem i Pirkanmaan Yrittäjien för 1 500 euro per år. Biträdande borgmästare Ilkka Porttikivi, Jouni Markkanen och Jaakko Mustakallio är borgmästares ställföreträdare i denna ordning.\n\nStadsstyrelsen godkände uppdateringen av Vammaisneuvostos verksamhetsinstruktion. Den avslog en omprövningsbegäran i ett ersättningsärende om uppsägning av ett anställningsavtal. Dessutom beslöt den att inte ta upp beslut som framgår av protokollen till stadsstyrelsens behandling. Stadsstyrelsen föreslog för stadsfullmäktige att Pentti Hupas beviljas avsked från centralvalnämnden och att en ny medlem väljs."
     }
   },
   "tampere/kaupunginhallitus/2025-03-17": {
@@ -15171,6 +15412,53 @@
       "en": "The Regional Environmental Health Committee of the Urban Development Board met on 11.12.2025. The committee approved all proposals for decision. It noted the current review of veterinary care, food safety and health protection, and communications including statements from Orivesi and Juupajoki. The committee decided the spring 2026 meeting dates: 19.2., 23.4. and 28.5.2026 at 16.00. Authority was delegated to officials subordinate to the committee from 1.1.2026 under several acts, including food control. The supervision plan for 2025–2028 was updated for 2026. The environmental health fee was approved to enter into force on 1.1.2026, and it became possible to charge a supervision fee for nicotine product sales points. Fees for practicing veterinarians were confirmed for 2026. Responsibility for veterinary care and supplementary services was defined under the new act.",
       "fi": "Yhdyskuntalautakunnan alueellisen ympäristöterveydenhuollon jaosto kokoontui 11.12.2025. Jaosto hyväksyi kaikki esitetyt päätösehdotukset. Se merkitsi tiedoksi ajankohtaiskatsauksen eläinlääkintähuollosta, elintarviketurvallisuudesta ja terveydensuojelusta sekä tiedotusaineistot Oriveden ja Juupajoen kannanotoista. Jaosto päätti kevätkauden 2026 kokousajat: 19.2., 23.4. ja 28.5.2026 klo 16.00. Toimivaltaa siirrettiin jaoston alaisille viranhaltijoille 1.1.2026 alkaen useilla laeilla, myös elintarvikevalvonnassa. Valvontasuunnitelma vuosille 2025–2028 päivitettiin vuodelle 2026. Ympäristöterveyden taksa hyväksyttiin voimaan 1.1.2026, ja siihen lisättiin mahdollisuus periä valvontamaksua nikotiinituotteiden myyntipisteistä. Praktikkoeläinlääkäreiden palkkiot vahvistettiin vuodelle 2026. Eläinlääkintähuollon järjestämisvastuu ja täydentävät palvelut määriteltiin uudeksi laiksi.",
       "sv": "Yhdyskuntalautakunnan alueellisen ympäristöterveydenhuollon jaosto sammanträdde 11.12.2025. Nämnden godkände alla framlagda beslutsförslag. Den antecknade en aktuell översikt över veterinärvård, livsmedelssäkerhet och hälsoskydd samt utlåtanden från Orivesi och Juupajoki till kännedom. Nämnden beslöt om vårsäsongens 2026 sammanträden: 19.2., 23.4. och 28.5.2026 kl. 16.00. Befogenhet överfördes till nämndens underlydande tjänstemän från och med 1.1.2026 enligt flera lagar, även livsmedelskontroll. Tillsynsplanen för 2025–2028 uppdaterades för 2026. Miljöhälsoavgiften godkändes med ikraftträdande 1.1.2026, och det blev möjligt att ta ut en tillsynsavgift för försäljningsställen för nikotinprodukter. Praktikerveterinärernas arvoden fastställdes för 2026. Ansvaret för veterinärvård och kompletterande tjänster definierades enligt den nya lagen."
+    }
+  },
+  "tampere/yhdyskuntalautakunnan-ymparisto-ja-rakennusjaosto/2025-03-11": {
+    "highlights": {
+      "en": [
+        "Kaakamonkaari 10: two apartment buildings approved",
+        "Vehnäsenkatu 2: three buildings and parking garage",
+        "Building permits granted under appendix conditions"
+      ],
+      "fi": [
+        "Kaakamonkaari 10: kaksi asuinkerrostaloa hyväksytty",
+        "Vehnäsenkatu 2: kolme taloa ja pysäköintihalli",
+        "Rakennusluvat myönnettiin liitteiden ehdoin"
+      ],
+      "sv": [
+        "Kaakamonkaari 10: två bostadshus godkända",
+        "Vehnäsenkatu 2: tre hus och parkeringsgarage",
+        "Bygglov beviljades enligt bilagornas villkor"
+      ]
+    },
+    "input_sha256": "1ef76c4e39baa8ed0c2248189dbcd2652cd428e197bb745a76a99269e61660f2",
+    "items": {
+      "4": {
+        "brief": {
+          "en": "The committee approved the building permit application by MVH Tammi Oy and MVH-Jalava Oy for Kaakamonkaari 10. The permit is granted under the conditions in the appendices.",
+          "fi": "Jaosto hyväksyi MVH Tammi Oy:n ja MVH-Jalava Oy:n rakennuslupahakemuksen Kaakamonkaari 10:lle. Lupa myönnetään liitteissä mainituin ehdoin.",
+          "sv": "Utskottet godkände MVH Tammi Oy:s och MVH-Jalava Oy:s bygglovsansökan för Kaakamonkaari 10. Lov beviljas enligt villkoren i bilagorna."
+        },
+        "sha": "a7e1b6783dd4fa02d2b1d9f4a01a74b4514797a750f53897bf4b23935d4b7c90"
+      },
+      "5": {
+        "brief": {
+          "en": "The committee approved Kiinteistö Oy Messukylänkatu 23's building permit for the plot at Vehnäsenkatu 2 and Messukylänkatu 21. Three apartment buildings, an outbuilding, and an underground parking garage will be built.",
+          "fi": "Jaosto hyväksyi Kiinteistö Oy Messukylänkatu 23:n rakennusluvan Vehnäsenkatu 2 ja Messukylänkatu 21 -tontille. Rakennetaan kolme asuinkerrostaloa, talousrakennus ja maanalainen pysäköintihalli.",
+          "sv": "Utskottet godkände Kiinteistö Oy Messukylänkatu 23:s bygglov för tomten Vehnäsenkatu 2 och Messukylänkatu 21. Tre bostadshus, en ekonomibyggnad och en underjordisk parkeringshall byggs."
+        },
+        "sha": "b947ac058486ea96704c01be33ca4ce0109677be4e4bba55628f26246cc62aa9"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 6,
+    "stage": "minutes",
+    "summary": {
+      "en": "The Environment and Building Committee approved two building permit applications at its meeting on 2025-03-11. Both permits were granted as proposed and subject to the conditions in the appendices. Residential buildings will be constructed in both projects.\n\nIn the Kaakamonkaari 10 project, MVH Tammi Oy and MVH-Jalava Oy may build two apartment buildings. The case number is LP-837-2021-05561. The permit is based on MRL section 125.1.\n\nOn the plot at Vehnäsenkatu 2 and Messukylänkatu 21, Kiinteistö Oy Messukylänkatu 23 will build three apartment buildings. An outbuilding and an underground parking garage will also be built. Old industrial and storage buildings will be demolished. The case number is LP-837-2023-02860. The permit is based on MRL section 125.1.",
+      "fi": "Ympäristö- ja rakennusjaosto hyväksyi kaksi rakennuslupahakemusta kokouksessaan 2025-03-11. Molemmat luvat myönnettiin esityksen mukaisesti liitteissä mainituin ehdoin. Kummassakin hankkeessa rakennetaan asuinkerrostaloja.\n\nKaakamonkaari 10 -hankkeessa MVH Tammi Oy ja MVH-Jalava Oy rakentavat kaksi asuinkerrostaloa. Asian numero on LP-837-2021-05561. Lupa perustuu MRL 125.1 §:ään.\n\nVehnäsenkatu 2 ja Messukylänkatu 21 -tontilla Kiinteistö Oy Messukylänkatu 23 rakentaa kolme asuinkerrostaloa, talousrakennuksen ja maanalaisen pysäköintihallin. Vanhat teollisuus- ja varastorakennukset puretaan. Asian numero on LP-837-2023-02860. Lupa perustuu MRL 125.1 §:ään.",
+      "sv": "Miljö- och byggnadsutskottet godkände två bygglovsansökningar vid sitt möte den 2025-03-11. Båda lov beviljades enligt förslagen och med de villkor som anges i bilagorna. I båda projekten byggs bostadshus.\n\nI projektet Kaakamonkaari 10 får MVH Tammi Oy och MVH-Jalava Oy bygga två bostadshus. Ärendets nummer är LP-837-2021-05561. Lovet grundas på MRL 125.1 §.\n\nPå tomten Vehnäsenkatu 2 och Messukylänkatu 21 ska Kiinteistö Oy Messukylänkatu 23 bygga tre bostadshus. En ekonomibyggnad och en underjordisk parkeringshall ska också byggas. Gamla industri- och förrådsbyggnader rivs. Ärendets nummer är LP-837-2023-02860. Lovet grundas på MRL 125.1 §."
     }
   },
   "tampere/yhdyskuntalautakunnan-ymparisto-ja-rakennusjaosto/2025-04-08": {
