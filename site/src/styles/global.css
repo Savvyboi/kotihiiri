@@ -985,3 +985,28 @@ main:focus { outline: none; }
 .mini-bar .e { background: var(--c-ei); background-image: repeating-linear-gradient(135deg, transparent 0 2px, rgb(255 255 255 / .55) 2px 3.5px); }
 .mini-bar .ty { background: var(--c-tyhja); }
 @media (max-width: 40em) { .mini-bar { display: none; } }
+
+/* Parties page: heatmap scope, gauges (cohesion, motions) and the two-party comparator. */
+.heat-scope { display: inline-grid; gap: .2rem; margin: 0 0 .6rem; font-size: .9rem; font-weight: 650; }
+.heat-scope[hidden] { display: none; }
+.heat-scope select { font: inherit; padding: .45rem .6rem; border: 1px solid var(--c-text); background: var(--c-bg); color: var(--c-text); min-width: 12rem; }
+.agree-matrix thead th { vertical-align: bottom; }
+.agree-matrix th i { display: block; height: 4px; margin-top: 3px; }
+.agree-matrix tbody th { text-align: left; white-space: nowrap; }
+.agree-matrix tbody th i { display: inline-block; width: 4px; height: 1em; margin: 0 .4rem -.1em 0; }
+.gauges { list-style: none; margin: .6rem 0 0; padding: 0; display: grid; gap: .45rem; max-width: 46rem; }
+.gauges li { display: grid; grid-template-columns: 11rem minmax(0, 1fr) 3.4rem; align-items: center; gap: .3rem .8rem; }
+.g-track { height: 14px; background: var(--c-surface2); display: flex; }
+.g-track i { display: block; height: 100%; }
+.g-track.split { background: var(--c-ei); background-image: repeating-linear-gradient(135deg, transparent 0 3px, rgb(255 255 255 / .55) 3px 5px); }
+.g-track.split .ok { background: var(--c-jaa); }
+.g-val { font-family: var(--font-head); font-weight: 800; text-align: right; }
+.g-sub { grid-column: 2 / -1; margin-top: -.25rem; }
+@media (max-width: 40em) { .gauges li { grid-template-columns: 7.5rem minmax(0, 1fr) 3rem; } }
+.seg { display: inline-flex; border: 0; padding: 0; margin: 0; align-self: end; }
+.seg label { display: inline-flex; align-items: center; gap: .3rem; padding: .45rem .7rem; border: 1px solid var(--c-border); cursor: pointer; font-weight: 650; }
+.seg label + label { margin-left: -1px; }
+.seg label:has(input:checked) { background: var(--c-text); color: var(--c-bg); border-color: var(--c-text); }
+.seg input { accent-color: currentColor; }
+.cmp-list b.jaa { color: var(--c-jaa); }
+.cmp-list b.ei { color: var(--c-ei); }

@@ -2,7 +2,8 @@
 // Parties across every municipality (/puolueet/): council seats, how many votes each took part in,
 // how united its members vote, and which parties vote the same way.
 import Base from '../../layouts/Base.astro';
-import { localeParams, useI18n, type Locale } from '../../i18n';
+import { assetPath, localeParams, localePath, useI18n, type Locale } from '../../i18n';
+import { city as cityRec, cityName } from '../../lib/data';
 import { NAMED_PARTIES, pairKey, partyView } from '../../lib/national';
 import { PARTY_ABBR, PARTY_COLOURS, partyKey, type Party } from '../../lib/parties';
 
@@ -32,6 +33,20 @@ const allies = stats.filter((s) => shown.includes(s.party)).map((s) => ({
   }).filter((x): x is { party: Party; p: number; n: number } => !!x).sort((a, b) => b.p - a.p || b.n - a.n),
 }));
 const name = (p: Party) => t(partyKey(p));
+// Matrix scopes: all municipalities, or one with at least 10 votes that name their voters.
+const scopes = [...view.cityPairs].filter(([, m]) => Math.max(...[...m.values()].map((x) => x.both)) >= 10)
+  .map(([id]) => ({ id, name: cityName(cityRec(id)!, locale) })).sort((a, b) => a.name.localeCompare(b.name, locale));
+const cohesion = stats.filter((s) => s.cast >= 20).map((s) => ({ party: s.party, p: pct(s.together, s.cast)! })).sort((a, b) => b.p - a.p);
+const motionRows = NAMED_PARTIES.map((p) => ({ party: p, ...view.motions.get(p)! })).filter((m) => m.adopted + m.rejected >= 5)
+  .map((m) => ({ ...m, n: m.adopted + m.rejected, p: pct(m.adopted, m.adopted + m.rejected)! })).sort((a, b) => b.p - a.p);
+const cmpI18n = { sum: t('parties.cmp.sum'), none: t('parties.cmp.none'), more: t('parties.cmp.more'), jaa: t('vote.jaa'), ei: t('vote.ei') };
+const partyNames = Object.fromEntries(matrix.map((p) => [p, name(p)]));
+const cityNames = Object.fromEntries(scopes.map((s) => [s.id, s.name]));
+const dataUrl = assetPath('/puolueet.json');
+const prefix = localePath('/').replace(/\/$/, '');
+const lang = locale;
+const defaultA = matrix.includes("kok") ? "kok" : matrix[0];
+const defaultB = matrix.includes("sdp") ? "sdp" : matrix[1];
 ---
 <Base title={t('parties.pageTitle')} locale={locale}>
   <section class="hero">
@@ -71,6 +86,86 @@ const name = (p: Party) => t(partyKey(p));
       <div><dt>{t('parties.col.cohesion')}</dt><dd>{t('parties.help.cohesion')}</dd></div>
     </dl>
 
+
+    {matrix.length > 1 && (
+      <section class="heat" data-heat>
+        <h2>{t('parties.heat.title')}</h2>
+        <p class="muted">{t('parties.heat.lead')}</p>
+        {scopes.length > 0 && <label class="heat-scope" hidden data-heat-scope>{t('parties.heat.scope')}
+          <select>
+            <option value="">{t('parties.heat.all')}</option>
+            {scopes.map((sc) => <option value={sc.id}>{sc.name}</option>)}
+          </select>
+        </label>}
+        <div class="table-scroll">
+          <table class="agree-matrix" data-tpl={t('parties.agree.cell')}>
+            <thead><tr><th></th>{matrix.map((p) => <th scope="col"><abbr title={name(p)}>{PARTY_ABBR[p]}</abbr><i style={`background:${PARTY_COLOURS[p]}`} /></th>)}</tr></thead>
+            <tbody>
+              {matrix.map((a) => (
+                <tr>
+                  <th scope="row"><i style={`background:${PARTY_COLOURS[a]}`} /><abbr title={name(a)}>{PARTY_ABBR[a]}</abbr></th>
+                  {matrix.map((b) => {
+                    if (a === b) return <td class="self"></td>;
+                    const pr = pair(a, b);
+                    const p = pr && pr.both >= MIN_SHARED ? pct(pr.same, pr.both) : undefined;
+                    return <td class:list={{ none: p === undefined, dark: p !== undefined && p >= 60 }} data-a={a} data-b={b} style={p === undefined ? undefined : `--v:${p / 100}`}
+                      title={p === undefined ? undefined : t('parties.agree.cell', { a: name(a), b: name(b), p, n: num(pr!.both) })}>{p ?? '–'}</td>;
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    )}
+
+    {cohesion.length > 0 && (
+      <section>
+        <h2>{t('parties.cohesion.title')}</h2>
+        <p class="muted">{t('parties.cohesion.lead')}</p>
+        <ul class="gauges">
+          {cohesion.map((c) => (
+            <li><span class="g-name"><i class="party-dot" style={`background:${PARTY_COLOURS[c.party]}`} />{name(c.party)}</span>
+              <span class="g-track" aria-hidden="true"><i style={`width:${c.p}%;background:${PARTY_COLOURS[c.party]}`} /></span>
+              <b class="g-val">{c.p} %</b></li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {matrix.length > 1 && (
+      <section class="cmp" id="vertailija">
+        <h2>{t('parties.cmp.title')}</h2>
+        <p class="muted">{t('parties.cmp.lead')}</p>
+        <form class="vote-filters" hidden data-cmp>
+          <label>{t('parties.cmp.a')}<select name="a">{matrix.map((p) => <option value={p} selected={p === defaultA}>{name(p)}</option>)}</select></label>
+          <label>{t('parties.cmp.b')}<select name="b">{matrix.map((p) => <option value={p} selected={p === defaultB}>{name(p)}</option>)}</select></label>
+          {scopes.length > 0 && <label>{t('parties.heat.scope')}<select name="kunta"><option value="">{t('parties.heat.all')}</option>{scopes.map((sc) => <option value={sc.id}>{sc.name}</option>)}</select></label>}
+          <fieldset class="seg"><legend class="visually-hidden">{t('parties.cmp.title')}</legend>
+            <label><input type="radio" name="tapa" value="sama" checked /> {t('parties.cmp.same')}</label>
+            <label><input type="radio" name="tapa" value="eri" /> {t('parties.cmp.diff')}</label>
+          </fieldset>
+        </form>
+        <p aria-live="polite" data-cmp-sum></p>
+        <ul class="list cmp-list" data-cmp-list></ul>
+        <noscript><p class="small muted">{t('parties.cmp.noscript')}</p></noscript>
+      </section>
+    )}
+
+    {motionRows.length > 0 && (
+      <section>
+        <h2>{t('parties.motions.title')}</h2>
+        <p class="muted">{t('parties.motions.lead')}</p>
+        <ul class="gauges">
+          {motionRows.map((m) => (
+            <li><span class="g-name"><i class="party-dot" style={`background:${PARTY_COLOURS[m.party]}`} />{name(m.party)}</span>
+              <span class="g-track split" aria-hidden="true"><i class="ok" style={`width:${m.p}%`} /></span>
+              <b class="g-val">{m.p} %</b><span class="small muted g-sub">{t('parties.motions.row', { a: num(m.adopted), r: num(m.rejected) })}</span></li>
+          ))}
+        </ul>
+      </section>
+    )}
+
     {allies.length > 1 && (
       <section>
         <h2>{t('parties.agree.title')}</h2>
@@ -92,31 +187,70 @@ const name = (p: Party) => t(partyKey(p));
             </article>
           ))}
         </div>
-        <details class="agree-table">
-          <summary>{t('parties.agree.asTable')}</summary>
-          <div class="table-scroll">
-            <table class="agree-matrix">
-              <thead><tr><th></th>{matrix.map((p) => <th scope="col"><abbr title={name(p)}>{PARTY_ABBR[p]}</abbr></th>)}</tr></thead>
-              <tbody>
-                {matrix.map((a) => (
-                  <tr>
-                    <th scope="row"><abbr title={name(a)}>{PARTY_ABBR[a]}</abbr></th>
-                    {matrix.map((b) => {
-                      if (a === b) return <td class="self"></td>;
-                      const pr = pair(a, b);
-                      const p = pr && pr.both >= MIN_SHARED ? pct(pr.same, pr.both) : undefined;
-                      return p === undefined ? <td class="none">–</td> : (
-                        <td class={p >= 60 ? 'dark' : undefined} style={`--v:${p / 100}`} title={t('parties.agree.cell', { a: name(a), b: name(b), p, n: num(pr!.both) })}>{p}</td>
-                      );
-                    })}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </details>
       </section>
     )}
     <p class="small muted" style="margin-top:2rem">{t('parties.note', { votes: num(view.votes), munis: num(view.munis) })}</p>
   </div>
+  <script is:inline define:vars={{ dataUrl, prefix, lang, cmpI18n, partyNames, cityNames }}>
+    (() => {
+      let data = null;
+      const load = async () => data || (data = await (await fetch(dataUrl)).json());
+      const nf = new Intl.NumberFormat(lang === 'en' ? 'en-GB' : `${lang}-FI`);
+      const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      // Matrix: national figures are in the page; a municipality's come from the JSON.
+      const heat = document.querySelector('[data-heat]');
+      const scope = heat?.querySelector('[data-heat-scope]');
+      if (scope) {
+        const table = heat.querySelector('table');
+        const cells = [...table.querySelectorAll('td[data-a]')];
+        const national = cells.map((td) => [td.textContent, td.getAttribute('style'), td.title, td.className]);
+        scope.hidden = false;
+        scope.querySelector('select').addEventListener('change', async (e) => {
+          const c = e.target.value;
+          if (!c) { cells.forEach((td, i) => { [td.textContent] = national[i]; td.setAttribute('style', national[i][1] || ''); td.title = national[i][2]; td.className = national[i][3]; }); return; }
+          const pairs = (await load()).pairs[c] || {};
+          const order = Object.keys(partyNames);
+          for (const td of cells) {
+            const [a, b] = [td.dataset.a, td.dataset.b].sort((x, y) => order.indexOf(x) - order.indexOf(y));
+            const pr = pairs[`${a}|${b}`];
+            if (!pr || pr[0] < 10) { td.textContent = '–'; td.removeAttribute('style'); td.title = ''; td.className = 'none'; continue; }
+            const p = Math.round((100 * pr[1]) / pr[0]);
+            td.textContent = p; td.style.setProperty('--v', p / 100); td.className = p >= 60 ? 'dark' : '';
+            td.title = table.dataset.tpl.replace('{a}', partyNames[td.dataset.a]).replace('{b}', partyNames[td.dataset.b]).replace('{p}', p).replace('{n}', nf.format(pr[0]));
+          }
+        });
+      }
+      // Two-party comparator.
+      const form = document.querySelector('[data-cmp]');
+      if (!form) return;
+      const sum = document.querySelector('[data-cmp-sum]');
+      const list = document.querySelector('[data-cmp-list]');
+      const params = new URLSearchParams(location.search);
+      for (const k of ['a', 'b', 'kunta']) if (params.get(k) && form.elements[k]) form.elements[k].value = params.get(k);
+      if (params.get('tapa') === 'eri') form.elements.tapa.value = 'eri';
+      form.hidden = false;
+      const MAX = 50;
+      const date = (d) => { const [y, m, dd] = d.split('-').map(Number); return `${dd}.${m}.${y}`; };
+      const run = async () => {
+        const { votes } = await load();
+        const a = form.elements.a.value, b = form.elements.b.value, c = form.elements.kunta?.value || '', same = form.elements.tapa.value === 'sama';
+        const both = votes.filter((v) => v.s[a] && v.s[b] && a !== b && (!c || v.c === c));
+        const agree = both.filter((v) => v.s[a] === v.s[b]);
+        const shown = same ? agree : both.filter((v) => v.s[a] !== v.s[b]);
+        sum.textContent = both.length ? cmpI18n.sum.replace('{a}', partyNames[a]).replace('{b}', partyNames[b]).replace('{same}', nf.format(agree.length))
+          .replace('{n}', nf.format(both.length)).replace('{p}', Math.round((100 * agree.length) / both.length)) : cmpI18n.none;
+        const ch = (x) => (x === 'j' ? cmpI18n.jaa : cmpI18n.ei);
+        list.innerHTML = shown.slice(0, MAX).map((v) => `<li><span class="date">${date(v.d)}</span><span><a href="${esc(prefix + v.u + (lang === 'fi' ? '' : `?lang=${lang}`))}" lang="fi">${esc(v.t)}</a>`
+          + `<br><span class="small muted">${esc(cityNames[v.c] || v.c)} · ${esc(partyNames[a])}: <b class="${v.s[a] === 'j' ? 'jaa' : 'ei'}">${ch(v.s[a])}</b> · ${esc(partyNames[b])}: <b class="${v.s[b] === 'j' ? 'jaa' : 'ei'}">${ch(v.s[b])}</b></span></span></li>`).join('')
+          + (shown.length > MAX ? `<li class="small muted">${cmpI18n.more.replace('{n}', MAX)}</li>` : '');
+        const q = new URLSearchParams({ a, b });
+        if (c) q.set('kunta', c);
+        if (!same) q.set('tapa', 'eri');
+        history.replaceState(null, '', `?${q}${location.hash}`);
+      };
+      form.addEventListener('change', run);
+      // Load the votes only when the comparator comes near the screen.
+      new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { o.disconnect(); run(); } }, { rootMargin: '400px' }).observe(form);
+    })();
+  </script>
 </Base>
