@@ -3196,6 +3196,48 @@
       "sv": "Uleåborgs stadsstyrelses revisionsutskott sammanträdde den 2 december 2025. Utskottet antecknade till kännedom revisionschefens aktuella ärenden om internrevision. Det behandlade också ett förslag om sina egna ordinarie sammanträden år 2026. Föreslagna sammanträdesdagar var tisdagen den 17 februari, måndagen den 9 mars, måndagen den 14 september och måndagen den 21 december 2026. Dessutom antecknade utskottet till kännedom den diskussion som förts om utvärderings- och granskningsbehoven för internrevisionens verksamhetsplan för 2026. Diskusionen ska beaktas när stadsdirektören upprättar den slutliga verksamhetsplanen. Planen är hemlig och ska antecknas till kännedom för utskottet vid dess första sammanträde år 2026."
     }
   },
+  "oulu/kaupunginhallitus/2025-03-17": {
+    "highlights": {
+      "en": [
+        "City Board accepted financial statement treatment.",
+        "Financial statements go to City Council.",
+        "Finance group may make technical corrections.",
+        "Financial period result was EUR 6.0 million surplus."
+      ],
+      "fi": [
+        "Kaupunginhallitus hyväksyi tilinpäätöksen käsittelyn.",
+        "Tilinpäätökset etenevät kaupunginvaltuuston käsiteltäväksi.",
+        "Talous- ja rahoitusryhmä voi korjata tasekirjaa teknisesti.",
+        "Tilikauden tulos oli 6,0 miljoonaa euroa ylijäämäinen."
+      ],
+      "sv": [
+        "Stadsstyrelsen godkände bokslutsbehandlingen.",
+        "Boksluten går till stadsfullmäktige.",
+        "Finansgruppen får göra tekniska rättningar.",
+        "Resultatet var 6,0 miljoner euro överskjutande."
+      ]
+    },
+    "input_sha256": "85a5712947f823fa3289c02171338a1678b171a6f1a75748294bb1292251b94a",
+    "items": {
+      "1": {
+        "brief": {
+          "en": "The City Board approved the handling of municipal enterprises' and balance sheet units' financial statement results. The statements are sent to the City Council for approval.",
+          "fi": "Kaupunginhallitus hyväksyi liikelaitosten ja taseyksiköiden tilinpäätösten tulosten käsittelyn. Tilinpäätökset lähetetään kaupunginvaltuuston hyväksyttäväksi.",
+          "sv": "Stadsstyrelsen godkände behandlingen av affärsverkens och balanserade enheters resultat. Handlingarna skickas till stadsfullmäktige för godkännande."
+        },
+        "sha": "5df78acf65cd06cafc124ee3af4b7e9dd6ec48bf88bb820c21a67aa1ad0b4ce9"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 6,
+    "stage": "minutes",
+    "summary": {
+      "en": "The City Board of Oulu accepted the proposals concerning the city's financial statements on 17.3.2025. The Board accepted the treatment of the results of the enterprises and balance sheet units according to the bodies' proposals. The financial statements are sent to the City Council for approval together with the city's financial statements.\n\nThe City of Oulu's result for the financial period was a surplus of EUR 6.0 million. Compared with 2023, the result weakened by EUR 5.6 million. The surplus for the financial period was about EUR 6.6 million, and it weakened by EUR 6.0 million from the previous year.\n\nThe City of Oulu's and the Group's financial statements will be approved in the City Board on 24.3.2025. The Finance and Funding Group has the right to make technical corrections to the balance sheet.",
+      "fi": "Oulun kaupunginhallitus hyväksyi kaupungin tilinpäätökseen liittyvät ehdotukset 17.3.2025. Hallitus hyväksyi liikelaitosten ja taseyksiköiden tilinpäätösten tulosten käsittelyn toimielinten esitysten mukaisesti. Tilinpäätökset lähetetään kaupunginvaltuuston hyväksyttäväksi kaupungin tilinpäätöksen yhteydessä.\n\nOulun kaupungin tilikauden tulos muodostui 6,0 milj. euroa ylijäämäiseksi. Vuoteen 2023 verrattuna tulos heikkeni 5,6 milj. eurolla. Tilikauden ylijäämä oli noin 6,6 milj. euroa ja se heikentyi 6,0 milj. euroa edellisestä vuodesta.\n\nOulun kaupungin ja konsernin tilinpäätös hyväksytään kaupunginhallituksessa 24.3.2025. Talous- ja rahoitusryhmällä on oikeus tehdä tasekirjaan teknisiä korjauksia.",
+      "sv": "Stadsstyrelsen i Uleåborg godkände förslagen som gäller stadens bokslut den 17.3.2025. Styrelsen godkände behandlingen av resultaten för affärsverken och balansenheterna enligt organens förslag. Boksluten skickas till stadsfullmäktige för godkännande tillsammans med stadens bokslut.\n\nUleåborgs stads resultat för räkenskapsperioden blev 6,0 miljoner euro överskjutande. Jämfört med 2023 försämrades resultatet med 5,6 miljoner euro. Räkenskapsperiodens överskott var cirka 6,6 miljoner euro, och det försämrades med 6,0 miljoner euro från föregående år.\n\nUleåborgs stads och koncernens bokslut godkänns i stadsstyrelsen den 24.3.2025. Finans- och finansieringsgruppen har rätt att göra tekniska rättningar i balansboken."
+    }
+  },
   "oulu/kaupunginhallitus/2025-03-24": {
     "highlights": {
       "en": [
@@ -8202,6 +8244,64 @@
       "sv": "Oulun seudun ympäristötoimi -liikelaitos styrelse sammanträdde 17.12.2025. Styrelsen godkände budgeten för 2026, finansplanen för 2027–2028 samt planen för intern kontroll och riskhantering för 2026. Servicetaxorna justerades: miljöskydd 81 euro och miljö- och hälsovård 79 euro i timmen från och med 1.1.2026. Styrelsen godkände miljöskyddets tillsynsprogram och avfallslagens tillsynsplan för 2026 samt tillsynsplanen för veterinärvård för 2026–2028 och sände den senare till kännedom till Regionförvaltningsverket i Norra Finland. Veterinärtjänsterna fastställdes som en regional SGEI-uppgift enligt kommissionens beslut 2012/21/EU. Destia Oy beviljades jordtäktstillstånd och miljötillstånd på Juminkangas i Ylikiiminki på fastigheterna Sorajumi 564-420-3-30 och Hiekkajumi 564-420-4-65, giltiga till 31.10.2035. Tillståndsavgiften är 3 310 euro och säkerheten 6 000 euro. Suomen Tehopurku Oy:s och Winfra Oy:s ansökningar lämnades utan behandling eftersom sökandena drog tillbaka dem. Vitet på 2 000 euro som förelagts Virpi Marina Oy döms inte ut. Manga House Oy:s omprövningsbegäran avslogs; påföljdsavgiften är 500 euro. Styrelsen fick flera ärenden till kännedom."
     }
   },
+  "oulu/rakennuslautakunta/2025-03-12": {
+    "highlights": {
+      "en": [
+        "Three building permits approved",
+        "Aleksinkulma and Hansa building renovated and extended",
+        "Varikon Korjaamo building becomes restaurant and commercial building",
+        "Arina builds commercial building and parking garage at Paraatikatu 7"
+      ],
+      "fi": [
+        "Kolme rakennuslupaa hyväksyttiin",
+        "Aleksinkulman ja Hansarakennuksen perusparannus ja laajennus",
+        "Varikon Korjaamon rakennus muutetaan ravintola- ja liikerakennukseksi",
+        "Arina rakentaa liikerakennuksen ja pysäköintilaitoksen Paraatikadulla"
+      ],
+      "sv": [
+        "Tre bygglov godkändes",
+        "Aleksinkulman och Hansarakennus renoveras och utökas",
+        "Varikon Korjaamos byggnad blir restaurang- och affärsbyggnad",
+        "Arina bygger affärsbyggnad och parkeringshus på Paraatikatu 7"
+      ]
+    },
+    "input_sha256": "d97d603698aad6c274b8714459e9ec3a2f8f521e5755587dc5dbab5b61b3879b",
+    "items": {
+      "2": {
+        "brief": {
+          "en": "The Building Board approved building permit application 564-2025-187. The permit concerns renovation and extension of the Aleksinkulma log building and Hansa building at Torikatu 10.",
+          "fi": "Rakennuslautakunta hyväksyi rakennuslupahakemuksen 564-2025-187. Lupa koskee Aleksinkulman hirsirakennuksen ja Hansarakennuksen perusparannusta ja laajennusta Torikatu 10:ssä.",
+          "sv": "Byggnadsnämnden godkände bygglovsansökan 564-2025-187. Lovet gäller grundrenovering och tillbyggnad av Aleksinkulman timmerbyggnad och Hansarakennus på Torikatu 10."
+        },
+        "sha": "0454200ac41278569f0a30217723827cc4641826b154bb997be2eaa9ef1499c2"
+      },
+      "3": {
+        "brief": {
+          "en": "The Building Board approved Kiinteistöosakeyhtiö Varikon Korjaamo's building permit application 564-2025-176. The permit concerns change of use, renovation and repair and alteration works at Lipporannantie 2.",
+          "fi": "Rakennuslautakunta hyväksyi Kiinteistöosakeyhtiö Varikon Korjaamon rakennuslupahakemuksen 564-2025-176. Lupa koskee käyttötarkoituksen muutosta, perusparannusta ja korjaus- ja muutostöitä Lipporannantiellä 2.",
+          "sv": "Byggnadsnämnden godkände Kiinteistöosakeyhtiö Varikon Korjaamos bygglovsansökan 564-2025-176. Lovet gäller ändrad användning, grundrenovering och reparations- och ändringsarbeten på Lipporannantie 2."
+        },
+        "sha": "93869c58a33ed17a49f7d2ae0150046ae62936e5f1d01c394d484d148761e696"
+      },
+      "4": {
+        "brief": {
+          "en": "The Building Board approved Osuuskauppa Arina's building permit application 564-2025-182. The permit concerns a new commercial building and a two-storey parking garage at Paraatikatu 7.",
+          "fi": "Rakennuslautakunta hyväksyi Osuuskauppa Arinan rakennuslupahakemuksen 564-2025-182. Lupa koskee uutta liikerakennusta ja kaksitasoista pysäköintilaitosta Paraatikadulla 7.",
+          "sv": "Byggnadsnämnden godkände Osuuskauppa Arinas bygglovsansökan 564-2025-182. Lovet gäller en ny affärsbyggnad och ett parkeringshus i två våningar på Paraatikatu 7."
+        },
+        "sha": "92c10af7de066b08ab24cfaadb83ddd3635a89a3210250826c68f7ed0bc3a412"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 6,
+    "stage": "minutes",
+    "summary": {
+      "en": "The Building Board approved three building permit applications at its meeting on 12 March 2025. Permits were granted to Oulun Tilapalvelut -liikelaitos, Kiinteistöosakeyhtiö Varikon Korjaamo and Osuuskauppa Arina. All permits include the right to start construction work before the decision enters into force.\n\nOulun Tilapalvelut -liikelaitos may extend and renovate the Aleksinkulma log building and Hansa building at Torikatu 10. The building right is not exceeded. The permit includes conditions such as submission of plans and inspections.\n\nKiinteistöosakeyhtiö Varikon Korjaamo will change the building at Lipporannantie 2 into a restaurant and commercial building. Osuuskauppa Arina will build a commercial building and a parking garage at Paraatikatu 7. The permit decisions include minor deviations from the local detailed plan and regulations.",
+      "fi": "Rakennuslautakunta hyväksyi kolme rakennuslupahakemusta kokouksessaan 12.3.2025. Lupia myönnettiin Oulun Tilapalvelut -liikelaitokselle, Kiinteistöosakeyhtiö Varikon Korjaamolle ja Osuuskauppa Arinalle. Kaikki luvat sisältävät oikeuden aloittaa rakennustyöt ennen lainvoimaa.\n\nOulun Tilapalvelut -liikelaitos saa laajentaa ja peruskorjata Aleksinkulman hirsirakennusta ja Hansarakennusta Torikatu 10:ssä. Rakennusoikeus ei ylity. Lupaan liitettyjä ehtoja ovat muun muassa suunnitelmien esittäminen ja katselmukset.\n\nKiinteistöosakeyhtiö Varikon Korjaamo muuttaa Lipporannantiellä 2 sijaitsevan rakennuksen ravintola- ja liikerakennukseksi. Osuuskauppa Arina rakentaa Paraatikadulla 7 liikerakennuksen ja pysäköintilaitoksen. Lupapäätöksiin sisältyy lieviä poikkeamia asemakaavasta ja säädöksistä.",
+      "sv": "Byggnadsnämnden godkände tre bygglovsansökningar vid sitt möte den 12 mars 2025. Lov beviljades Oulun Tilapalvelut -liikelaitos, Kiinteistöosakeyhtiö Varikon Korjaamo och Osuuskauppa Arina. Alla lov innebär rätt att påbörja byggnadsarbeten innan beslutet vunnit laga kraft.\n\nOulun Tilapalvelut -liikelaitos får utöka och grundrenovera Aleksinkulman timmerbyggnad och Hansarakennus på Torikatu 10. Byggnadsrätten överskrids inte. Lovet innehåller villkor som att planer ska presenteras och besiktningar ska göras.\n\nKiinteistöosakeyhtiö Varikon Korjaamo ändrar byggnaden på Lipporannantie 2 till restaurang- och affärsbyggnad. Osuuskauppa Arina bygger en affärsbyggnad och ett parkeringshus på Paraatikatu 7. Lovbesluten innehåller mindre avvikelser från detaljplanen och föreskrifterna."
+    }
+  },
   "oulu/rakennuslautakunta/2025-04-02": {
     "highlights": {
       "en": [
@@ -12832,6 +12932,352 @@
       "en": "Technical Municipal Enterprises Board met on 2025-12-16. Oulun Tilapalvelut -liikelaitos's director's review and financial monitoring were noted for information. Oulun Vesi -liikelaitos's director's review and financial monitoring were noted for information. The Board approved Oulun Tilapalvelut -liikelaitos's usage plan for 2026, financial plan for 2027-2028 and internal control and risk management plan. Teknisten liikelaitosten johtokunta approved Oulun Vesi -liikelaitos's usage plan for 2026, financial plan for 2027–2028 and internal control and risk management plan. Oulun Vesi -liikelaitos's binding financial targets for 2026 are operating surplus EUR 9,538, distribution to owner EUR 3,307 and investments EUR 24,790. The proposal was that Teknisten liikelaitosten johtokunta notes Vaasa Administrative Court's decision on Viinivaara-hanke under the Water Act. The decision is not yet legally valid. Teknisten liikelaitosten johtokunta decided to move the meeting on 15.1.2026 to 22.1.2026.",
       "fi": "Teknisten liikelaitosten johtokunta kokoontui 2025-12-16. Oulun Tilapalvelut -liikelaitoksen johtajan tilannekatsaus ja talouden seuranta merkittiin tiedoksi. Samoin Oulun Vesi -liikelaitoksen johtajan tilannekatsaus ja talouden seuranta merkittiin tiedoksi. Johtokunta hyväksyi Oulun Tilapalvelut -liikelaitoksen käyttösuunnitelman 2026, taloussuunnitelman 2027-2028 sekä sisäisen valvonnan ja riskienhallinnan suunnitelman. Teknisten liikelaitosten johtokunta hyväksyi Oulun Vesi -liikelaitoksen käyttösuunnitelman 2026, taloussuunnitelman 2027–2028 sekä sisäisen valvonnan ja riskienhallinnan suunnitelman. Oulun Vesi -liikelaitoksen sitovat taloudelliset tavoitteet vuodelle 2026 ovat liikeylijäämä 9 538 euroa, tuloutus omistajalle 3 307 euroa ja investoinnit 24 790 euroa. Esitys oli, että Teknisten liikelaitosten johtokunta merkitsee Vaasan hallinto-oikeuden Viinivaara-hankkeen vesilain mukaisen lupapäätöksen. Päätös ei ole vielä lainvoimainen. Teknisten liikelaitosten johtokunta päätti siirtää 15.1.2026 pidettävän kokouksen pidettäväksi 22.1.2026.",
       "sv": "Teknisten liikelaitosten johtokunta sammanträdde 2025-12-16. Oulun Tilapalvelut -liikelaitoksen ledningens lägesrapport och ekonomiska uppföljning antecknades för kännedom. Oulun Vesi -liikelaitoksen ledningens lägesrapport och ekonomiska uppföljning antecknades för kännedom. Styrelsen godkände Oulun Tilapalvelut -liikelaitosens användningsplan för 2026, finansplanen för 2027-2028 samt planen för intern kontroll och riskhantering. Teknisten liikelaitosten johtokunta godkände Oulun Vesi -liikelaitosens användningsplan för 2026, finansplanen för 2027–2028 samt planen för intern kontroll och riskhantering. Oulun Vesi -liikelaitosens bindande ekonomiska mål för 2026 är rörelseöverskott 9 538 euroa, utdelning till ägaren 3 307 euroa och investeringar 24 790 euroa. Föreslaget var att Teknisten liikelaitosten johtokunta antecknar Vasa förvaltningsdomstols beslut om Viinivaara-hanke enligt vattenlagen. Beslutet är inte ännu lagakraftvunnet. Teknisten liikelaitosten johtokunta beslöt att flytta mötet den 15.1.2026 till den 22.1.2026."
+    }
+  },
+  "oulu/yhdyskuntalautakunta/2025-03-18": {
+    "highlights": {
+      "en": [
+        "Culture environment theme general plan rejected in vote 9–3.",
+        "Building orders issued for several properties.",
+        "Hiukkavaara plot reservation extended to 2026.",
+        "Ritaharju sublease allowed for electric vehicle charging."
+      ],
+      "fi": [
+        "Kulttuuriympäristön teemayleiskaava hylättiin äänestyksellä 9–3.",
+        "Rakentamiskehotuksia annettiin useille kiinteistöille.",
+        "Hiukkavaaran tontin varausta jatkettiin vuoteen 2026.",
+        "Ritaharjussa sallittiin alivuokraus sähköautojen latausta varten."
+      ],
+      "sv": [
+        "Kulturmiljöns temaöversiktsplan avslogs efter omröstning 9–3.",
+        "Byggnadsförelägganden gavs för flera fastigheter.",
+        "Hiukkavaara-tomtreservation förlängdes till 2026.",
+        "Ritaharju tillåter andrahandsuthyrning för elbilsladdning."
+      ]
+    },
+    "input_sha256": "281d39624e2582981eb8d27087d4e15a3d0c08a6308903c542ccdb991f8c6d80",
+    "items": {
+      "1": {
+        "brief": {
+          "en": "The committee heard two briefings and noted them for information. The briefings concerned the professional builders' plot allocation plan 2025 and the development of bicycle parking.",
+          "fi": "Lautakunta kuuli kaksi infoa ja merkitsi ne tiedoksi. Infot koskivat ammattirakentajien tontinluovutussuunnitelmaa 2025 ja pyöräpysäköinnin kehittämistä.",
+          "sv": "Nämnden hörde två genomgångar och antecknade dem till kännedom. Genomgångarna gällde yrkesbyggarnas tomtöverlåtelseplan 2025 och utveckling av cykelparkering."
+        },
+        "sha": "6f22d803749fd30c934a4c2390f4991d3388065cb6204a8621c33c0461fcb9ed"
+      },
+      "10": {
+        "brief": {
+          "en": "The committee issued a building order to the owner of property 564-401-31-231 at Haavikuja 3. Maa ja mittaus was authorized to respond to appeals.",
+          "fi": "Lautakunta antoi rakentamiskehotuksen kiinteistön 564-401-31-231 omistajalle osoitteessa Haavikuja 3. Maa ja mittaus valtuutettiin vastaamaan valituksista.",
+          "sv": "Nämnden gav en byggnadsföreläggande till ägaren av fastighet 564-401-31-231 på Haavikuja 3. Maa ja mittaus bemyndigades att svara på besvär."
+        },
+        "sha": "2ceeb61f5662c6579d14aaf1af87418de182522871fe8181fa7529d56d0950b8"
+      },
+      "11": {
+        "brief": {
+          "en": "Yhdyskuntalautakunta accepted the proposal. It issued a construction order to the owner of property 564-133-316-7 at Hakapolku 13.",
+          "fi": "Yhdyskuntalautakunta hyväksyi päätösehdotuksen. Se antoi kiinteistön 564-133-316-7 omistajalle rakentamiskehotuksen osoitteessa Hakapolku 13.",
+          "sv": "Yhdyskuntalautakunta godkände beslutsförslaget. Den gav fastighetens ägare byggnadsföreläggande för tomten på adressen Hakapolku 13."
+        },
+        "sha": "37428e4f182cbc1a162014d567c581483c73f97a5cb23767c0fe9e3d30e4dbcc"
+      },
+      "12": {
+        "brief": {
+          "en": "Yhdyskuntalautakunta accepted the proposal. It issued a construction order to the owner of property 564-121-37-7 at Halssitie 14.",
+          "fi": "Yhdyskuntalautakunta hyväksyi päätösehdotuksen. Se antoi kiinteistön 564-121-37-7 omistajalle rakentamiskehotuksen osoitteessa Halssitie 14.",
+          "sv": "Yhdyskuntalautakunta godkände beslutsförslaget. Den gav fastighetens ägare byggnadsföreläggande för tomten på adressen Halssitie 14."
+        },
+        "sha": "19c4a010a1d1d2b6f62b43a6e7240f1b0c4248414d93c03f538117dc0f5b7622"
+      },
+      "13": {
+        "brief": {
+          "en": "Yhdyskuntalautakunta accepted the proposal. It issued a construction order to the owners of property 564-80-29-4 at Kaijonpolku 6.",
+          "fi": "Yhdyskuntalautakunta hyväksyi päätösehdotuksen. Se antoi kiinteistön 564-80-29-4 omistajille rakentamiskehotuksen osoitteessa Kaijonpolku 6.",
+          "sv": "Yhdyskuntalautakunta godkände beslutsförslaget. Den gav fastighetens ägare byggnadsföreläggande för tomten på adressen Kaijonpolku 6."
+        },
+        "sha": "6aa12e7d72e34e417e85010f02210edcb09691dbac7cd809352436497accefb8"
+      },
+      "14": {
+        "brief": {
+          "en": "Yhdyskuntalautakunta accepted the proposal. It issued a construction order to the owner of property 564-133-303-5 at Kangaspisto 3.",
+          "fi": "Yhdyskuntalautakunta hyväksyi päätösehdotuksen. Se antoi kiinteistön 564-133-303-5 omistajalle rakentamiskehotuksen osoitteessa Kangaspisto 3.",
+          "sv": "Yhdyskuntalautakunta godkände beslutsförslaget. Den gav fastighetens ägare byggnadsföreläggande för tomten på adressen Kangaspisto 3."
+        },
+        "sha": "8f9d8038e27e8dd0825e43f8ba9d0a586df4262738a7b8eda8619c8c4710d084"
+      },
+      "15": {
+        "brief": {
+          "en": "Yhdyskuntalautakunta accepted the proposal. It issued a construction order to the owners of property 564-77-61-2 at Kotilaisentie 12.",
+          "fi": "Yhdyskuntalautakunta hyväksyi päätösehdotuksen. Se antoi kiinteistön 564-77-61-2 omistajille rakentamiskehotuksen osoitteessa Kotilaisentie 12.",
+          "sv": "Yhdyskuntalautakunta godkände beslutsförslaget. Den gav fastighetens ägare byggnadsföreläggande för tomten på adressen Kotilaisentie 12."
+        },
+        "sha": "10edb72668980341575cf0507cac2400f53d3c1130d29d9074728f2a353d85b4"
+      },
+      "16": {
+        "brief": {
+          "en": "Yhdyskuntalautakunta accepted the proposal. It issued a construction order to the owners of property 564-402-1-146 at Kotivainiontie 9.",
+          "fi": "Yhdyskuntalautakunta hyväksyi päätösehdotuksen. Se antoi kiinteistön 564-402-1-146 omistajille rakentamiskehotuksen osoitteessa Kotivainiontie 9.",
+          "sv": "Yhdyskuntalautakunta godkände beslutsförslaget. Den gav fastighetens ägare byggnadsföreläggande för tomten på adressen Kotivainiontie 9."
+        },
+        "sha": "b0f82cf4d6755ddef11df558ec19ee7e0b8ac9427bc466fe4ea59c58b41b5299"
+      },
+      "17": {
+        "brief": {
+          "en": "Yhdyskuntalautakunta accepted the proposal. It issued a construction order to the owners of property 564-403-7-70 at Lusikkatie 6.",
+          "fi": "Yhdyskuntalautakunta hyväksyi päätösehdotuksen. Se antoi kiinteistön 564-403-7-70 omistajille rakentamiskehotuksen osoitteessa Lusikkatie 6.",
+          "sv": "Yhdyskuntalautakunta godkände beslutsförslaget. Den gav fastighetens ägare byggnadsföreläggande för tomten på adressen Lusikkatie 6."
+        },
+        "sha": "5e5b2472886565a64350c899d0fa8453b16049572b980bd70df4dfe2e4b199ce"
+      },
+      "18": {
+        "brief": {
+          "en": "Yhdyskuntalautakunta accepted the proposal. It issued a construction order to the owners of property 564-22-109-1 at Onnelantie 13.",
+          "fi": "Yhdyskuntalautakunta hyväksyi päätösehdotuksen. Se antoi kiinteistön 564-22-109-1 omistajille rakentamiskehotuksen osoitteessa Onnelantie 13.",
+          "sv": "Yhdyskuntalautakunta godkände beslutsförslaget. Den gav fastighetens ägare byggnadsföreläggande för tomten på adressen Onnelantie 13."
+        },
+        "sha": "066565c38516b3888ebfde7fc482d26e2a265046bafee79488cc89190973d72c"
+      },
+      "19": {
+        "brief": {
+          "en": "Yhdyskuntalautakunta accepted the proposal. It issued a construction order to the owner of property 564-409-31-347 at Papintie 3.",
+          "fi": "Yhdyskuntalautakunta hyväksyi päätösehdotuksen. Se antoi kiinteistön 564-409-31-347 omistajalle rakentamiskehotuksen osoitteessa Papintie 3.",
+          "sv": "Yhdyskuntalautakunta godkände beslutsförslaget. Den gav fastighetens ägare byggnadsföreläggande för tomten på adressen Papintie 3."
+        },
+        "sha": "69718bc28d9727afce6d3e5527a10f66df29afc759183e1d8bee73ce347c32ab"
+      },
+      "2": {
+        "brief": {
+          "en": "The committee noted for information that greetings from Oulu Youth Council ONE were brought to the meeting.",
+          "fi": "Lautakunta merkitsi tiedoksi, että Oulun nuorisovaltuusto ONE:n terveiset tuotiin kokoukseen.",
+          "sv": "Nämnden antecknade till kännedom att Oulun nuorisovaltuusto ONE:s hälsningar fördes fram vid mötet."
+        },
+        "sha": "896c14f2c24e5478a432d9051a190506879f46ccf35cbe0d8a16dadd61d7cb56"
+      },
+      "20": {
+        "brief": {
+          "en": "Yhdyskuntalautakunta accepted the proposal. It issued a construction order to the owner of property 564-409-59-296 at Puistotie 10.",
+          "fi": "Yhdyskuntalautakunta hyväksyi päätösehdotuksen. Se antoi kiinteistön 564-409-59-296 omistajalle rakentamiskehotuksen osoitteessa Puistotie 10.",
+          "sv": "Yhdyskuntalautakunta godkände beslutsförslaget. Den gav fastighetens ägare byggnadsföreläggande för tomten på adressen Puistotie 10."
+        },
+        "sha": "1a7c2591f5458f33a8ec0681a6a0c5738c135d531f4c5cb4bec4825529141bc0"
+      },
+      "21": {
+        "brief": {
+          "en": "Yhdyskuntalautakunta approved the proposal and issued a construction order to the owners of property 564-24-72-3 at Purantie 5.",
+          "fi": "Yhdyskuntalautakunta hyväksyi esityksen ja antoi rakentamiskehotuksen kiinteistön 564-24-72-3 omistajille osoitteessa Purantie 5.",
+          "sv": "Yhdyskuntalautakunta godkände förslaget och gav ett byggnadsföreläggande till ägarna av fastighet 564-24-72-3 på adressen Purantie 5."
+        },
+        "sha": "1ff7e98bb0c2c88dd6caafc1ebff6811a3fbea33bea1b57cf9b27c18de83891e"
+      },
+      "22": {
+        "brief": {
+          "en": "Yhdyskuntalautakunta approved the proposal and issued a construction order to the owners of property 564-77-200-5 at Riekonmarjatie 10.",
+          "fi": "Yhdyskuntalautakunta hyväksyi esityksen ja antoi rakentamiskehotuksen kiinteistön 564-77-200-5 omistajille osoitteessa Riekonmarjatie 10.",
+          "sv": "Yhdyskuntalautakunta godkände förslaget och gav ett byggnadsföreläggande till ägarna av fastighet 564-77-200-5 på adressen Riekonmarjatie 10."
+        },
+        "sha": "1cbdd76e1e105e6b94734ef64b0d3cf63200a89257b5b7b8da71679fa9e18f5d"
+      },
+      "23": {
+        "brief": {
+          "en": "Yhdyskuntalautakunta approved the proposal and issued a construction order to the owners of property 564-404-11-124 at Salotie 14a.",
+          "fi": "Yhdyskuntalautakunta hyväksyi esityksen ja antoi rakentamiskehotuksen kiinteistön 564-404-11-124 omistajille osoitteessa Salotie 14a.",
+          "sv": "Yhdyskuntalautakunta godkände förslaget och gav ett byggnadsföreläggande till ägarna av fastighet 564-404-11-124 på adressen Salotie 14a."
+        },
+        "sha": "205e6624981cc61c924e6a57062d376ee8b83e451ff05d7452b41704a29af9be"
+      },
+      "24": {
+        "brief": {
+          "en": "Yhdyskuntalautakunta approved the proposal and issued a construction order to the owner of property 564-67-21-21 at Sangintie 33.",
+          "fi": "Yhdyskuntalautakunta hyväksyi esityksen ja antoi rakentamiskehotuksen kiinteistön 564-67-21-21 omistajalle osoitteessa Sangintie 33.",
+          "sv": "Yhdyskuntalautakunta godkände förslaget och gav ett byggnadsföreläggande till ägaren av fastighet 564-67-21-21 på adressen Sangintie 33."
+        },
+        "sha": "fb03cace4e52a9aa2eedb32a137cbb0dbb3a2e4613f64de66b7c5a588b719c11"
+      },
+      "25": {
+        "brief": {
+          "en": "Yhdyskuntalautakunta approved the proposal and issued a construction order to the owner of property 564-430-11-331 at Suosirrintie 9.",
+          "fi": "Yhdyskuntalautakunta hyväksyi esityksen ja antoi rakentamiskehotuksen kiinteistön 564-430-11-331 omistajalle osoitteessa Suosirrintie 9.",
+          "sv": "Yhdyskuntalautakunta godkände förslaget och gav ett byggnadsföreläggande till ägaren av fastighet 564-430-11-331 på adressen Suosirrintie 9."
+        },
+        "sha": "be05c67f70a49d5b5607403c927b8987b209dfad1405cc4117c8a3d4a488a797"
+      },
+      "26": {
+        "brief": {
+          "en": "Yhdyskuntalautakunta approved the proposal and issued a construction order to the owner of property 564-430-11-330 at Suosirrintie 10.",
+          "fi": "Yhdyskuntalautakunta hyväksyi esityksen ja antoi rakentamiskehotuksen kiinteistön 564-430-11-330 omistajalle osoitteessa Suosirrintie 10.",
+          "sv": "Yhdyskuntalautakunta godkände förslaget och gav ett byggnadsföreläggande till ägaren av fastighet 564-430-11-330 på adressen Suosirrintie 10."
+        },
+        "sha": "5c6ff1fb07f62c99411c69efd49186573463be722accb1669248fd2d1bdf3266"
+      },
+      "27": {
+        "brief": {
+          "en": "Yhdyskuntalautakunta approved the proposal and issued a construction order to the owner of property 564-22-111-1 at Tarhurinkuja 15.",
+          "fi": "Yhdyskuntalautakunta hyväksyi esityksen ja antoi rakentamiskehotuksen kiinteistön 564-22-111-1 omistajalle osoitteessa Tarhurinkuja 15.",
+          "sv": "Yhdyskuntalautakunta godkände förslaget och gav ett byggnadsföreläggande till ägaren av fastighet 564-22-111-1 på adressen Tarhurinkuja 15."
+        },
+        "sha": "f609de270dd833c15966114d859ff40293a430ecade5679e1a168bbd8256ef46"
+      },
+      "28": {
+        "brief": {
+          "en": "Yhdyskuntalautakunta approved the proposal and issued a construction order to the owner of property 564-22-45-4 at Turkanheimontie 11.",
+          "fi": "Yhdyskuntalautakunta hyväksyi esityksen ja antoi rakentamiskehotuksen kiinteistön 564-22-45-4 omistajalle osoitteessa Turkanheimontie 11.",
+          "sv": "Yhdyskuntalautakunta godkände förslaget och gav ett byggnadsföreläggande till ägaren av fastighet 564-22-45-4 på adressen Turkanheimontie 11."
+        },
+        "sha": "3fed6bbf155e1cbdeb2ee9aebb5c4848ded12e7311f95d49465912d9e84f5247"
+      },
+      "29": {
+        "brief": {
+          "en": "Yhdyskuntalautakunta approved the proposal and issued a construction order to the owners of property 564-410-18-29 at Turvakonkuja 18.",
+          "fi": "Yhdyskuntalautakunta hyväksyi esityksen ja antoi rakentamiskehotuksen kiinteistön 564-410-18-29 omistajille osoitteessa Turvakonkuja 18.",
+          "sv": "Yhdyskuntalautakunta godkände förslaget och gav ett byggnadsföreläggande till ägarna av fastighet 564-410-18-29 på adressen Turvakonkuja 18."
+        },
+        "sha": "5a7ea47cf7e353798c3a0496a7a9517fc1f7a4c5df31769a1ed0dc093cf4211f"
+      },
+      "3": {
+        "brief": {
+          "en": "The committee approved the proposal and did not take the decisions of the regional boards and officials for consideration. The decisions included the city engineer's decision on MAL project Vt 20 junctions at Purontie and VRJ Pohjois-Suomi Oy construction.",
+          "fi": "Lautakunta hyväksyi esityksen eikä ottanut seudullisten jaosten ja viranhaltijoiden päätöksiä käsiteltäväkseen. Päätöksiin kuului kaupungininsinöörin päätös MAL-hankkeen Vt 20:n liittymistä Purontien kohdalla ja rakentamisen tilaamisesta VRJ Pohjois-Suomi Oy:ltä.",
+          "sv": "Nämnden godkände förslaget och tog inte regionala nämnders och tjänstemäns beslut till behandling. Besluten inkluderade stadsingenjörens beslut om MAL-projektets Vt 20-anslutningar vid Purontie och byggupphandling från VRJ Pohjois-Suomi Oy."
+        },
+        "sha": "4a0db00273a40629ad5eab2930c6e25c3403967910071cf750bbb26abb9141da"
+      },
+      "30": {
+        "brief": {
+          "en": "Yhdyskuntalautakunta approved the proposal and issued a construction order to the owners of property 564-121-718-1 at Vaappukuja 3.",
+          "fi": "Yhdyskuntalautakunta hyväksyi esityksen ja antoi rakentamiskehotuksen kiinteistön 564-121-718-1 omistajille osoitteessa Vaappukuja 3.",
+          "sv": "Yhdyskuntalautakunta godkände förslaget och gav ett byggnadsföreläggande till ägarna av fastighet 564-121-718-1 på adressen Vaappukuja 3."
+        },
+        "sha": "04197fb067d17da324f6ed10267d9dc5ee143d4f4b3ca0ada04c922b4c90ad80"
+      },
+      "31": {
+        "brief": {
+          "en": "Yhdyskuntalautakunta accepted the proposal and gave a building order to the owner of property 564-23-14-4 at Valurinkuja 2a. Maa ja mittaus will handle possible appeals in the Administrative Court and the Supreme Administrative Court.",
+          "fi": "Yhdyskuntalautakunta hyväksyi päätösehdotuksen ja antoi kiinteistön 564-23-14-4 omistajalle rakentamiskehotuksen osoitteessa Valurinkuja 2a. Maa ja mittaus vastaa mahdollisista valituksista hallinto-oikeudessa ja korkeimmassa hallinto-oikeudessa.",
+          "sv": "Yhdyskuntalautakunta godkände förslaget och gav ägaren till fastigheten 564-23-14-4 en byggnadsföreläggande för tomten på Valurinkuja 2a. Maa ja mittaus svarar för eventuella besvär i förvaltningsdomstolen och högsta förvaltningsdomstolen."
+        },
+        "sha": "e05d3deb6ba491597f75dd36b42c61596591381eb6d925df4a07b564d04d2e4b"
+      },
+      "32": {
+        "brief": {
+          "en": "Yhdyskuntalautakunta accepted the proposal and gave a building order to the owners of property 564-410-19-177 at Verkkomäenrinne 6. Maa ja mittaus will handle possible appeals.",
+          "fi": "Yhdyskuntalautakunta hyväksyi päätösehdotuksen ja antoi kiinteistön 564-410-19-177 omistajille rakentamiskehotuksen osoitteessa Verkkomäenrinne 6. Maa ja mittaus vastaa mahdollisista valituksista.",
+          "sv": "Yhdyskuntalautakunta godkände förslaget och gav ägarna till fastigheten 564-410-19-177 en byggnadsföreläggande för tomten på Verkkomäenrinne 6. Maa ja mittaus svarar för eventuella besvär."
+        },
+        "sha": "ebe8f660aed6fb2c37a5d4fad0a00b499e41ca6269aace8929c9c534d3e41d38"
+      },
+      "33": {
+        "brief": {
+          "en": "Yhdyskuntalautakunta accepted the proposal and gave a building order to the owners of property 564-430-48-29 at Visakoivunkuja 7. Maa ja mittaus will handle possible appeals.",
+          "fi": "Yhdyskuntalautakunta hyväksyi päätösehdotuksen ja antoi kiinteistön 564-430-48-29 omistajille rakentamiskehotuksen osoitteessa Visakoivunkuja 7. Maa ja mittaus vastaa mahdollisista valituksista.",
+          "sv": "Yhdyskuntalautakunta godkände förslaget och gav ägarna till fastigheten 564-430-48-29 en byggnadsföreläggande för tomten på Visakoivunkuja 7. Maa ja mittaus svarar för eventuella besvär."
+        },
+        "sha": "6b8d56e976e3975869fd6ec32577ada0a686bc536a5dcf35296816b2f2c57c5b"
+      },
+      "34": {
+        "brief": {
+          "en": "Yhdyskuntalautakunta accepted the proposal and extended the reservation for plot 2 in block 71 in Hiukkavaara (71) until 28.2.2026. A reservation fee of EUR 1,320 will be charged and plot 564-71-71-2 was reserved by Synkroni Oy.",
+          "fi": "Yhdyskuntalautakunta hyväksyi päätösehdotuksen ja jatkoi Hiukkavaaran (71) kaupunginosan korttelin 71 tontin 2 varausaikaa 28.2.2026 saakka. Varausmaksua peritään 1320 euroa ja tontin 564-71-71-2 varasi Synkroni Oy.",
+          "sv": "Yhdyskuntalautakunta godkände förslaget och förlängde reservationstiden för tomt 2 i kvarter 71 i stadsdelen Hiukkavaara (71) till 28.2.2026. En reservationsavgift på 1320 euro tas ut och tomten 564-71-71-2 reserverades av Synkroni Oy."
+        },
+        "sha": "3513d31e74c051267c9b5fd3c34c933fbc9b93831a348870f8dc1ced3aa9771a"
+      },
+      "35": {
+        "brief": {
+          "en": "The committee approved the proposal. KOy Oulu Shopping Center may sublease approximately 612 square metres of plot 564-79-30-7 at Ritaharjuntie 49 to Nima Energy Finland Projects Oy for electric vehicle charging stations. The sublease rent per square metre may not exceed the main lease's square metre rent.",
+          "fi": "Yhdyskuntalautakunta hyväksyi esityksen. KOy Oulu Shopping Center saa alivuokrata noin 612 neliömetriä tontista 564-79-30-7 osoitteessa Ritaharjuntie 49 Nima Energy Finland Projects Oy:lle sähköautojen latausasemia varten. Alivuokra maaneliötä kohti ei saa ylittää päävuokrasopimuksen neliövuokraa.",
+          "sv": "Yhdyskuntalautakunta godkände förslaget. KOy Oulu Shopping Center får hyra ut ungefär 612 kvadratmeter av tomten 564-79-30-7 på adressen Ritaharjuntie 49 till Nima Energy Finland Projects Oy för laddstationer för elbilar. Andrahandshyran per kvadratmeter får inte överstiga huvudavtalets kvadratmeterhyra."
+        },
+        "sha": "7aaf872b870eb50de45afd7e0f6777484b2590c740641b46d7deff6b7d0b4ed4"
+      },
+      "36": {
+        "brief": {
+          "en": "Yhdyskuntalautakunta rejected the kulttuuriympäristön teemayleiskaava. The committee voted on approving the kulttuuriympäristön teemayleiskaava: jaa meant supporting the preparer's proposal and ei meant supporting Eeva-Maria Parkkinen's counter-proposal, and the ei votes won 9–3.",
+          "fi": "Yhdyskuntalautakunta hylkäsi kulttuuriympäristön teemayleiskaavan. Äänestettiin kulttuuriympäristön teemayleiskaavan hyväksymisestä: jaa tarkoitti esittelijän päätösesityksen kannattamista ja ei Eeva-Maria Parkkisen muutosesityksen kannattamista, ja ei-äänet voittivat äänin 9–3.",
+          "sv": "Yhdyskuntalautakunta hylkäsi kulttuuriympäristön teemayleiskaavan. Röstades om att godkänna kulttuuriympäristön teemayleiskaavan: jaa betydde att man stödde föredragandens beslutsförslag och ei att man stödde Eeva-Maria Parkkisens ändringsförslag, och ei-rösterna vann med 9–3."
+        },
+        "sha": "6002c9cfc81a86e4e1c9aa5b2190db2ca1d5d88023ecbf265e1a6025429b624b"
+      },
+      "37": {
+        "brief": {
+          "en": "The committee approved the proposal and will place Jaakonpolku street and environment plan on public display for 14 days.",
+          "fi": "Yhdyskuntalautakunta hyväksyi esityksen ja asettaa Jaakonpolun katu- ja ympäristösuunnitelman julkisesti nähtäville 14 päiväksi.",
+          "sv": "Yhdyskuntalautakunta godkände förslaget och ställer Jaakonpoluns gatu- och miljöplan offentligt fram i 14 dagar."
+        },
+        "sha": "c401ece10c46a50b7c3e27004719446665280e277b6c20cc23f264ad5b722dbe"
+      },
+      "38": {
+        "brief": {
+          "en": "The committee approved the proposal and will place Ratsu-Halosen tie street and environment plan on public display for 14 days.",
+          "fi": "Yhdyskuntalautakunta hyväksyi esityksen ja asettaa Ratsu-Halosen tien katu- ja ympäristösuunnitelman julkisesti nähtäville 14 päiväksi.",
+          "sv": "Yhdyskuntalautakunta godkände förslaget och ställer Ratsu-Halosen tien gatu- och miljöplan offentligt fram i 14 dagar."
+        },
+        "sha": "dd649bed80900679e06e176f400995e5087beba14080510cf6d397b1679d7598"
+      },
+      "39": {
+        "brief": {
+          "en": "The committee approved the proposal and will give a statement to Pohjois-Pohjanmaan liitto on the material of the second draft phase of the energia- ja ilmastovaihemaakuntakaava.",
+          "fi": "Yhdyskuntalautakunta hyväksyi esityksen ja antaa Pohjois-Pohjanmaan liitolle muistutuksen energia- ja ilmastovaihemaakuntakaavan toisen ehdotusvaiheen aineistosta.",
+          "sv": "Yhdyskuntalautakunta godkände förslaget och ger Pohjois-Pohjanmaan liitto ett yttrande om energia- ja ilmastovaihemaakuntakaavans andra utkastfasens material."
+        },
+        "sha": "cc85a5f49b59a5b64f15fa803f8c6f7ccbe6205ced97d022d24dcd0268c930a1"
+      },
+      "4": {
+        "brief": {
+          "en": "The committee approved the continued delegation, which enters into force on 19.3.2025.",
+          "fi": "Lautakunta hyväksyi jatkodelegoinnin, joka tulee voimaan 19.3.2025.",
+          "sv": "Nämnden godkände fortsatt delegering, som träder i kraft 19.3.2025."
+        },
+        "sha": "218d460d082a0cc5517307f8f6276da6791a32a38bd6f11b56a853e5435d2db9"
+      },
+      "5": {
+        "brief": {
+          "en": "The committee gave Traficom a statement on Samat Nordic Oy's terminal's internal rescue plan at Terminaalitie 8. The deadline for the statement is 21.3.2025.",
+          "fi": "Lautakunta antoi Traficomille lausunnon Samat Nordic Oy:n terminaalin sisäisestä pelastussuunnitelmasta Terminaalitie 8:lla. Lausunnon määräaika on 21.3.2025.",
+          "sv": "Nämnden gav Traficom ett utlåtande om Samat Nordic Oy:s interna räddningsplan för terminalen på Terminaalitie 8. Utlåtandets sista dag är 21.3.2025."
+        },
+        "sha": "9270d8a373f52eae902f039022715f5c7ab355d48f271e06df1ea3b19d3cf2d2"
+      },
+      "6": {
+        "brief": {
+          "en": "The committee issued a building order to the owner of property 564-409-55-176 at Aarnonkuja 6. Maa ja mittaus was authorized to respond to appeals.",
+          "fi": "Lautakunta antoi rakentamiskehotuksen kiinteistön 564-409-55-176 omistajalle osoitteessa Aarnonkuja 6. Maa ja mittaus valtuutettiin vastaamaan valituksista.",
+          "sv": "Nämnden gav en byggnadsföreläggande till ägaren av fastighet 564-409-55-176 på Aarnonkuja 6. Maa ja mittaus bemyndigades att svara på besvär."
+        },
+        "sha": "8474e4aa2df7077f762b36eb738a4dba9d0ab68e3977deb20a0cd86f8fa971ea"
+      },
+      "7": {
+        "brief": {
+          "en": "The committee issued a building order to the owners of property 564-401-15-290 at Ahvenkuja 7. Maa ja mittaus was authorized to respond to appeals.",
+          "fi": "Lautakunta antoi rakentamiskehotuksen kiinteistön 564-401-15-290 omistajille osoitteessa Ahvenkuja 7. Maa ja mittaus valtuutettiin vastaamaan valituksista.",
+          "sv": "Nämnden gav en byggnadsföreläggande till ägarna av fastighet 564-401-15-290 på Ahvenkuja 7. Maa ja mittaus bemyndigades att svara på besvär."
+        },
+        "sha": "d87ef0cd0f3d44b1f9798c3dc3ed844040c6339cab532fa39d7ef2a79544d858"
+      },
+      "8": {
+        "brief": {
+          "en": "The committee decided not to issue a building order in 2025 to the owner of property 564-401-31-44 at Ahvenkuja 10. Maa ja mittaus was authorized to respond to appeals.",
+          "fi": "Lautakunta päätti olla antamatta rakentamiskehotusta vuonna 2025 kiinteistön 564-401-31-44 omistajalle osoitteessa Ahvenkuja 10. Maa ja mittaus valtuutettiin vastaamaan valituksista.",
+          "sv": "Nämnden beslutade att inte ge en byggnadsföreläggande år 2025 till ägaren av fastighet 564-401-31-44 på Ahvenkuja 10. Maa ja mittaus bemyndigades att svara på besvär."
+        },
+        "sha": "a2a89c8063b6f4ff95d1cb8d0a28be5b1d8cdaf4881bf78e0ce0b7368b52cf61"
+      },
+      "9": {
+        "brief": {
+          "en": "The committee issued a building order to the owners of property 564-24-89-1 at Haarantie 1. Maa ja mittaus was authorized to respond to appeals.",
+          "fi": "Lautakunta antoi rakentamiskehotuksen kiinteistön 564-24-89-1 omistajille osoitteessa Haarantie 1. Maa ja mittaus valtuutettiin vastaamaan valituksista.",
+          "sv": "Nämnden gav en byggnadsföreläggande till ägarna av fastighet 564-24-89-1 på Haarantie 1. Maa ja mittaus bemyndigades att svara på besvär."
+        },
+        "sha": "6feb1874f6d018d997c183973ceeeca445971bdc404060877bf6130ab48692b8"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 6,
+    "stage": "minutes",
+    "summary": {
+      "en": "Yhdyskuntalautakunta rejected the culture environment theme general plan. A vote was held on its approval: Ja meant support for the presenter's decision proposal and Ei meant support for Eeva-Maria Parkkinen's amendment. The No votes won 9–3.\n\nYhdyskuntalautakunta issued building orders to property owners at several addresses, for example Aarnonkuja 6, Ahvenkuja 7, Hakapolku 13 and Kaijonpolku 6. Maa ja mittaus was authorized to respond to possible appeals. Yhdyskuntalautakunta decided not to issue a building order in 2025 at Ahvenkuja 10.\n\nThe reservation period for plot 2 in block 71 of district 71 in Hiukkavaara was extended until 28.2.2026. A reservation fee of 1320 euros is charged, and plot 564-71-71-2 was reserved by Synkroni Oy. KOy Oulu Shopping Center may sublease about 612 square meters of plot 564-79-30-7 at Ritaharjuntie 49 to Nima Energy Finland Projects Oy for electric vehicle charging stations.\n\nYhdyskuntalautakunta gave a statement to Traficom on Samat Nordic Oy's terminal internal rescue plan at Terminaalitie 8. The deadline is 21.3.2025. The street and environment plans for Jaakonpolku and Ratsu-Halosen tie are put on public display for 14 days. Yhdyskuntalautakunta approved continued delegation, which enters into force on 19.3.2025.",
+      "fi": "Yhdyskuntalautakunta hylkäsi kulttuuriympäristön teemayleiskaavan. Äänestettiin sen hyväksymisestä: jaa tarkoitti esittelijän päätösehdotuksen kannattamista ja ei Eeva-Maria Parkkisen muutosesityksen kannattamista. Ei-äänet voittivat äänin 9–3.\n\nLautakunta antoi rakentamiskehotuksia kiinteistöjen omistajille useissa osoitteissa, esimerkiksi Aarnonkuja 6, Ahvenkuja 7, Hakapolku 13 ja Kaijonpolku 6. Maa ja mittaus valtuutettiin vastaamaan mahdollisista valituksista. Lautakunta päätti olla antamatta rakentamiskehotusta vuonna 2025 osoitteessa Ahvenkuja 10.\n\nHiukkavaaran (71) kaupunginosan korttelin 71 tontin 2 varausaikaa jatkettiin 28.2.2026 saakka. Varausmaksua peritään 1320 euroa, ja tontin 564-71-71-2 varasi Synkroni Oy. KOy Oulu Shopping Center saa alivuokrata noin 612 neliömetriä tontista 564-79-30-7 osoitteessa Ritaharjuntie 49 Nima Energy Finland Projects Oy:lle sähköautojen latausasemia varten.\n\nLautakunta antoi Traficomille lausunnon Samat Nordic Oy:n terminaalin sisäisestä pelastussuunnitelmasta Terminaalitie 8:lla. Määräaika on 21.3.2025. Jaakonpolun ja Ratsu-Halosen tien katu- ja ympäristösuunnitelmat asetetaan julkisesti nähtäville 14 päiväksi. Lautakunta hyväksyi jatkodelegoinnin, joka tulee voimaan 19.3.2025.",
+      "sv": "Yhdyskuntalautakunta avslog kulturmiljöns temaöversiktsplan. Omröstning om godkännande: jaa betydde stöd för föredragandens beslutsförslag och ei stöd för Eeva-Maria Parkkisens ändringsförslag. Nej-rösterna vann med 9–3.\n\nYhdyskuntalautakunta gav byggnadsförelägganden till fastighetsägare på flera adresser, till exempel Aarnonkuja 6, Ahvenkuja 7, Hakapolku 13 och Kaijonpolku 6. Maa ja mittaus bemyndigades att svara för eventuella besvär. Yhdyskuntalautakunta beslutade att inte ge ett byggnadsföreläggande under 2025 på Ahvenkuja 10.\n\nHiukkavaara (71) stadsdel, kvarter 71, tomt 2 reservation förlängdes till 28.2.2026. Reservationsavgift är 1320 euro, och tomten 564-71-71-2 reserverades av Synkroni Oy. KOy Oulu Shopping Center får hyra ut ungefär 612 kvadratmeter av tomten 564-79-30-7 på Ritaharjuntie 49 till Nima Energy Finland Projects Oy för laddstationer för elbilar.\n\nYhdyskuntalautakunta gav ett utlåtande till Traficom om Samat Nordic Oy:s terminals interna räddningsplan på Terminaalitie 8. Senast 21.3.2025. Jaakonpolun och Ratsu-Halosen tien gatu- och miljöplaner läggs fram offentligt i 14 dagar. Yhdyskuntalautakunta godkände fortsatt delegering som träder i kraft 19.3.2025."
     }
   },
   "oulu/yhdyskuntalautakunta/2025-03-25": {
