@@ -1023,3 +1023,68 @@ main:focus { outline: none; }
 .fp-meter i { display: block; height: 100%; background: var(--c-primary); }
 .fp-far { margin-top: .3rem; padding-top: .3rem; border-top: 1px solid var(--c-border); }
 .fp-close { margin-top: 1rem; }
+
+/* Item page: "Asian kulku" stepper (same case number across bodies, oldest first) */
+.case-path { margin: 1.5rem 0; }
+.case-h { font-size: 1rem; margin: 0 0 .5rem; }
+.case-steps { list-style: none; margin: 0; padding: 0; display: flex; gap: 0; overflow-x: auto; scroll-snap-type: x proximity; }
+.cs { flex: 0 0 auto; min-width: 11rem; max-width: 15rem; position: relative; padding-top: 1rem; scroll-snap-align: start; }
+.cs::before { content: ''; position: absolute; top: .4rem; left: 0; right: 0; height: 2px; background: var(--c-border); }
+.cs:first-child::before { left: .5rem; }
+.cs:last-child::before { right: auto; width: .5rem; }
+.cs::after { content: ''; position: absolute; top: 0; left: .2rem; width: .6rem; height: .6rem; margin-top: .1rem; background: var(--c-bg); border: 2px solid var(--c-muted); }
+.cs.now::after { background: var(--c-link); border-color: var(--c-link); }
+.cs-card { display: flex; flex-direction: column; align-items: flex-start; gap: .2rem; margin: .4rem .5rem 0 0; padding: .5rem .6rem; border: 1px solid var(--c-border); color: inherit; text-decoration: none; height: calc(100% - .4rem); box-sizing: border-box; }
+a.cs-card:hover { border-color: var(--c-link); }
+.cs.now .cs-card { border-color: var(--c-link); border-width: 2px; padding: calc(.5rem - 1px) calc(.6rem - 1px); }
+.cs-date { font-size: .8rem; color: var(--c-muted); }
+.cs-body { font-weight: 600; line-height: 1.25; }
+.cs-vote { color: var(--c-muted); font-variant-numeric: tabular-nums; }
+
+/* /aloitteet/: status funnel and deadline badges */
+.ini-funnel { margin: 1rem 0 1.25rem; padding: .75rem 1rem; border: 1px solid var(--c-border); }
+.ini-funnel ol { list-style: none; margin: .5rem 0; padding: 0; display: grid; gap: .35rem; }
+.ini-funnel li { display: grid; grid-template-columns: minmax(8rem, 14rem) 1fr minmax(5.5rem, auto); gap: .6rem; align-items: center; }
+.if-track { height: 1rem; background: var(--c-border); display: block; }
+.if-bar { display: block; height: 100%; background: var(--c-link); transition: width .2s; }
+.if-n { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.ini-funnel p { margin: 0; }
+@media (max-width: 40em) { .ini-funnel li { grid-template-columns: 1fr auto; } .if-track { grid-column: 1 / -1; grid-row: 2; } }
+.badge.ini-open { border-color: var(--c-link); color: var(--c-link); }
+.badge.ini-big { font-weight: 700; }
+.ini-late { color: var(--c-ei); }
+@media (prefers-reduced-motion: reduce) { .if-bar { transition: none; } }
+
+/* Budget book: money flow, year-on-year treemap, "where do my euros go" */
+.sankey, .treemap { margin: 1.8rem 0 0; }
+.sankey figcaption, .treemap figcaption { margin-bottom: .5rem; }
+.sankey-scroll { overflow-x: auto; }
+.sankey svg { width: 100%; min-width: 44rem; height: auto; display: block; font-size: 15px; }
+.sk-link { fill: var(--c-link); fill-opacity: .16; }
+.sk-link:hover { fill-opacity: .4; }
+.sk-from-1.sk-link, .sk-from-1 rect { fill: #e69f00; }
+.sk-from-2.sk-link, .sk-from-2 rect { fill: #009e73; }
+.sk-from-3.sk-link, .sk-from-3 rect { fill: #cc79a7; }
+.sk-from-4.sk-link, .sk-from-4 rect { fill: #56b4e9; }
+.sk-from-5.sk-link, .sk-from-5 rect { fill: #d55e00; }
+.sk-node rect { fill: var(--c-link); }
+.sk-right rect { fill: var(--c-muted); }
+.sk-node.rest rect { fill: var(--c-jaa); }
+.sk-node.gap rect { fill: var(--c-ei); }
+.sk-node text { fill: var(--c-text); }
+.sk-v { fill: var(--c-muted); }
+.treemap svg { width: 100%; height: auto; display: block; font-size: 12px; }
+.tm rect { fill: var(--c-muted); stroke: none; }
+.tm.tm-up rect, .tm-key .tm-up { fill: #d55e00; background: #d55e00; }
+.tm.tm-down rect, .tm-key .tm-down { fill: #0072b2; background: #0072b2; }
+.tm text { fill: var(--c-text); font-weight: 650; }
+.tm text.tm-v { font-weight: 400; }
+.tm-key .key { display: inline-block; width: .8rem; height: .8rem; vertical-align: -1px; }
+.tm-table { margin-top: .5rem; }
+.tax-calc { margin: 1.8rem 0 0; padding: 1rem; border: 1px solid var(--c-border); max-width: 40rem; }
+.tax-calc label { display: block; margin-bottom: .8rem; }
+.tc-in { display: inline-flex; align-items: center; gap: .3rem; margin-top: .4rem; }
+.tc-in input { width: 8rem; font: inherit; font-size: 1.2rem; padding: .25rem .4rem; }
+.treemap svg { min-width: 34rem; }
+.tc-lead { display: block; margin-top: .2rem; }
+.hero .badge.dec-noted, .hero .badge.dec-other { background: #fff; color: #1c0b09; }
