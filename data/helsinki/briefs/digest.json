@@ -1,10 +1,7 @@
 {
-  "input_sha256": "325616cada5cf111b407eb8d9d72a60ae185bf492440326334b80ab5676dc622",
+  "input_sha256": "2768e14216ec46d9c6b6c34afdd2f2e11d866832ce220406a258b0e495523702",
   "lang": "fi",
   "meetings": [
-    "helsinki/kaupunginhallitus/2026-11-09",
-    "helsinki/kasvatus-ja-koulutuslautakunta/2026-11-10",
-    "helsinki/kaupunkiymparistolautakunta/2026-11-10",
     "helsinki/kaupunginhallitus/2026-11-16",
     "helsinki/kaupunkiymparistolautakunta/2026-11-17",
     "helsinki/kulttuuri-ja-vapaa-aikalautakunta/2026-11-17",
@@ -26,65 +23,98 @@
     "helsinki/kasvatus-ja-koulutuslautakunnan-ruotsinkielinen-jaosto/2026-12-08",
     "helsinki/kaupunkiymparistolautakunta/2026-12-08",
     "helsinki/kulttuuri-ja-vapaa-aikalautakunta/2026-12-08",
-    "helsinki/sosiaali-terveys-ja-pelastuslautakunta/2026-12-08"
+    "helsinki/sosiaali-terveys-ja-pelastuslautakunta/2026-12-08",
+    "helsinki/kaupunkiymparistolautakunnan-rakennusten-ja-yleisten-alueiden-jaosto/2026-12-10",
+    "helsinki/kaupunginhallitus/2026-12-14",
+    "helsinki/sosiaali-terveys-ja-pelastuslautakunta/2026-12-15"
   ],
   "model": "nvidia/nemotron-3.5-super-vl:free",
-  "period_end": "2026-12-08",
-  "period_start": "2026-11-08",
+  "period_end": "2026-12-15",
+  "period_start": "2026-11-15",
   "points": [
     {
       "meeting_id": "helsinki/kaupunginvaltuusto/2026-11-18",
       "text": {
-        "en": "The City Council approved the 2027 budget and the financial plan for 2027–2029. The proposal to return the matter was rejected by 76–3 votes. The changes to the administrative regulations enter into force on 1.1.2027 and 1.6.2027.",
-        "fi": "Kaupunginvaltuusto hyväksyi vuoden 2027 talousarvion ja taloussuunnitelman 2027–2029. Palautusehdotus hylättiin äänin 76–3. Hallintosäännön muutokset tulevat voimaan 1.1.2027 ja 1.6.2027. Valtuusto hyväksyi asemakaavat nrot 12996, 12997 ja 12981.",
-        "sv": "Stadsfullmäktige godkände budgeten för 2027 och finansplanen för 2027–2029. Återförsäkningsförslaget avslogs med rösterna 76–3. Ändringarna i förvaltningsstadgan träder i kraft 1.1.2027 och 1.6.2027."
+        "en": "The City Council approved the 2027 budget and the 2027–2029 financial plan. The recommitment proposal was rejected 76–3.",
+        "fi": "Valtuusto hyväksyi talousarvion vuodelle 2027 ja taloussuunnitelman 2027–2029. Palautusehdotus hylättiin äänin 76–3.",
+        "sv": "Stadsfullmäktige godkände budgeten för 2027 och finansplanen 2027–2029. Återremissförslaget röstades ned med 76–3."
+      },
+      "title": {
+        "en": "Budget 2027 approved",
+        "fi": "Talousarvio 2027 hyväksyttiin",
+        "sv": "Budget 2027 godkändes"
       }
     },
     {
       "meeting_id": "helsinki/kaupunginhallitus/2026-11-16",
       "text": {
-        "en": "The City Board established 36 new positions in the social, health and rescue sector from 1.12.2026. The positions include 25 health centre doctor posts and five fire inspector posts.",
-        "fi": "Kaupunginhallitus perusti 36 uutta virkaa sosiaali-, terveys- ja pelastustoimialalle 1.12.2026 alkaen. Virkoja ovat muun muassa 25 terveyskeskuslääkärin ja viisi palotarkastajan virkaa.",
-        "sv": "Stadsstyrelsen inrättade 36 nya tjänster inom social-, hälso- och räddningssektorn från och med 1.12.2026. Tjänsterna omfattar bland annat 25 hälsocentersläkartjänster och fem brandinspektionstjänster."
+        "en": "The City Board established 36 new positions in social, health and rescue services from 1 December 2026. The positions include health centre doctors and fire inspectors.",
+        "fi": "Kaupunginhallitus perusti 36 uutta virkaa sosiaali-, terveys- ja pelastustoimialalle 1.12.2026 alkaen. Virkoja ovat muun muassa lääkärin ja palotarkastajan virat.",
+        "sv": "Stadsstyrelsen inrättade 36 nya tjänster inom social-, hälso- och räddningssektorn från och med 1.12.2026. Tjänsterna inkluderar bland annat hälsocentralläkare och brandinspektörer."
+      },
+      "title": {
+        "en": "36 new social and health positions",
+        "fi": "36 uutta virkaa sote-toimialalle",
+        "sv": "36 nya tjänster inom social- och hälsovård"
       }
     },
     {
-      "meeting_id": "helsinki/kaupunkiymparistolautakunta/2026-11-10",
+      "meeting_id": "helsinki/kaupunginhallitus/2026-11-30",
       "text": {
-        "en": "The Urban Environment Committee approved the plan for the sale and development of buildings, under which 14 built properties will be sold around Helsinki.",
-        "fi": "Kaupunkiympäristölautakunta hyväksyi rakennusten myynti- ja kehittämissuunnitelman, jossa 14 rakennettua kohdetta myydään eri puolilla Helsinkiä.",
-        "sv": "Stadsmiljönämnden godkände planen för försäljning och utveckling av byggnader, där 14 byggda objekt säljs runt om i Helsingfors."
+        "en": "The City Board proposed that the City Council approve the project plan for renovation and extension of Sophie Mannerheimin pääkoulu. The maximum price estimate is EUR 19,997,000.",
+        "fi": "Kaupunginhallitus esitti valtuustolle Sophie Mannerheimin pääkoulun perusparannuksen ja laajennuksen hankesuunnitelman hyväksymistä. Enimmäishinta-arvio on 19 997 000 euroa.",
+        "sv": "Stadsstyrelsen föreslog att fullmäktige godkänner projektplanen för renovering och utbyggnad av Sophie Mannerheimin pääkoulu. Högsta prisuppskattning är 19 997 000 euro."
+      },
+      "title": {
+        "en": "School renovation on Lääkärinkatu",
+        "fi": "Koulun perusparannus Lääkärinkadulla",
+        "sv": "Skolrenovering på Lääkärinkatu"
       }
     },
     {
-      "meeting_id": "helsinki/kasvatus-ja-koulutuslautakunta/2026-11-10",
+      "meeting_id": "helsinki/kaupunginhallitus/2026-12-14",
       "text": {
-        "en": "The Education Committee decided that the activities of daycare Kivikko at Johtokiventie 3 Latokartano will end on 1.8.2027. The Committee proposed to the City Council a EUR 6.9 million overrun appropriation for budget item 2 10 03 Compensation and grants.",
-        "fi": "Kasvatus- ja koulutuslautakunta päätti, että päiväkoti Kivikon toiminta osoitteessa Johtokiventie 3 Latokartano päättyy 1.8.2027.",
-        "sv": "Fostrings- och utbildningsnämnden beslutade att verksamheten på daghemmet Kivikko på Johtokiventie 3 i Latokartano upphör 1.8.2027."
-      }
-    },
-    {
-      "meeting_id": "helsinki/kulttuuri-ja-vapaa-aikalautakunta/2026-12-08",
-      "text": {
-        "en": "The Culture and Leisure Committee approved the 2027 operating budget and operating plan for the culture and leisure sector. The operating margin is −273.5 million euros, expenses 311.5 million euros and revenue 38.0 million euros.",
-        "fi": "Kulttuuri- ja vapaa-aikalautakunta hyväksyi kulttuurin ja vapaa-ajan toimialan vuoden 2027 tulosbudjetin ja toimintasuunnitelman. Toimintakate on −273,5 miljoonaa euroa, menot 311,5 miljoonaa euroa ja tulot 38,0 miljoonaa euroa.",
-        "sv": "Kultur- och fritidsnämnden godkände kultur- och fritidssektionens resultatbudget och verksamhetsplan för 2027. Driftbalansen är −273,5 miljoner euro, kostnaderna 311,5 miljoner euro och intäkterna 38,0 miljoner euro."
+        "en": "The City Board granted organisations a total of EUR 6,829,052 in subsidies for 2027. It also reserved EUR 179,698 for small grants.",
+        "fi": "Kaupunginhallitus myönsi järjestöille avustuksia yhteensä 6 829 052 euroa vuodelle 2027. Lisäksi varattiin 179 698 euroa pienavustushakuun.",
+        "sv": "Stadsstyrelsen beviljade organisationer sammanlagt 6 829 052 euro i bidrag för 2027. Dessutom reserverades 179 698 euro för småstöd."
+      },
+      "title": {
+        "en": "6.8 million euros in organisation grants",
+        "fi": "Järjestöavustuksia 6,8 miljoonaa euroa",
+        "sv": "6,8 miljoner euro i organisationsbidrag"
       }
     },
     {
       "meeting_id": "helsinki/sosiaali-terveys-ja-pelastuslautakunta/2026-12-08",
       "text": {
-        "en": "The Social, Health and Rescue Committee approved the 2027 operating plan and proposed a one-off appropriation of EUR 26 million for care queues. The Committee granted organisations subsidies of EUR 1,680,000 for 2027.",
-        "fi": "Sosiaali-, terveys- ja pelastuslautakunta hyväksyi vuoden 2027 toimintasuunnitelman ja esitti 26 miljoonan euron kertaluonteista määrärahaa hoitojonoille. Lautakunta myönsi järjestöille avustuksia 1 680 000 euroa vuodelle 2027.",
-        "sv": "Social-, hälso- och räddningsnämnden godkände verksamhetsplanen för 2027 och föreslog ett engångsbelopp på 26 miljoner euro för vårdköer. Nämnden beviljade organisationer bidrag på 1 680 000 euro för 2027."
+        "en": "The Social, Health and Rescue Committee approved the 2027 action plan and proposed a one-time appropriation of EUR 26 million for treatment queues.",
+        "fi": "Sosiaali-, terveys- ja pelastuslautakunta hyväksyi vuoden 2027 toimintasuunnitelman ja esitti 26 miljoonan euron kertaluonteista määrärahaa hoitojonoille.",
+        "sv": "Social-, hälso- och räddningsnämnden godkände verksamhetsplanen för 2027 och föreslog ett engångsanslag på 26 miljoner euro till vårdköer."
+      },
+      "title": {
+        "en": "EUR 26 million for treatment queues",
+        "fi": "Hoitojonoille 26 miljoonaa euroa",
+        "sv": "26 miljoner euro till vårdköer"
+      }
+    },
+    {
+      "meeting_id": "helsinki/kulttuuri-ja-vapaa-aikalautakunta/2026-12-08",
+      "text": {
+        "en": "The Culture and Leisure Committee decided on a family pass trial for sports services. The family pass costs EUR 10 during the campaign and is valid in four swimming halls.",
+        "fi": "Kulttuuri- ja vapaa-aikalautakunta päätti liikuntapalveluiden perhelippukokeilusta. Perhelippu maksaa kampanjanaikana 10 euroa ja käy neljässä uimahallissa.",
+        "sv": "Kultur- och fritidsnämnden beslutade om ett familjebiljettförsök för idrottstjänster. Familjebiljett kostar 10 euro under kampanjperioden och gäller i fyra simhallar."
+      },
+      "title": {
+        "en": "Family swimming pass for EUR 10",
+        "fi": "Perhelippu uimahalleihin 10 eurolla",
+        "sv": "Familjebiljett till simhallar för 10 euro"
       }
     }
   ],
-  "prompt": 5,
+  "prompt": 6,
   "summary": {
-    "en": "The City Council of Helsinki approved on 18.11.2026 the 2027 budget and the financial plan for 2027–2029. The proposal to return the matter was rejected by 76–3 votes. The Council also approved three zoning plans: Eteläsataman saarten zoning plan No. 12996, Mellunmäen keskuksen zoning plan change No. 12997 and Kontulankujan zoning plan change No. 12981. The City Board established 36 new positions in the social, health and rescue sector from 1.12.2026. Daycare Kivikko at Johtokiventie 3 Latokartano will end on 1.8.2027. The Culture and Leisure Committee approved the 2027 operating budget: operating margin −273.5 million euros, expenses 311.5 million euros and revenue 38.0 million euros. The family ticket costs 10 euros during the campaign period at the swimming halls Itäkeskus, Pirkkola, Jakomäki and Yrjönkatu. The value of the service voucher for 24-hour housing for older people will rise by 15 per cent from 1.2.2027.",
-    "fi": "Helsingin kaupunginvaltuusto hyväksyi 18.11.2026 vuoden 2027 talousarvion ja taloussuunnitelman 2027–2029. Palautusehdotus hylättiin äänin 76–3. Valtuusto hyväksyi myös kolme asemakaavaa: Eteläsataman saarten asemakaava nro 12996, Mellunmäen keskuksen asemakaavan muutos nro 12997 ja Kontulankujan asemakaavan muutos nro 12981. Kaupunginhallitus perusti 36 uutta virkaa sosiaali-, terveys- ja pelastustoimialalle 1.12.2026 alkaen. Päiväkoti Kivikon toiminta osoitteessa Johtokiventie 3 Latokartano päättyy 1.8.2027. Kulttuuri- ja vapaa-aikalautakunta hyväksyi vuoden 2027 tulosbudjetin: toimintakate −273,5 miljoonaa euroa, menot 311,5 miljoonaa euroa ja tulot 38,0 miljoonaa euroa. Perhelippu maksaa kampanjanaikana 10 euroa uimahalleissa Itäkeskus, Pirkkola, Jakomäki ja Yrjönkatu. Ikääntyneiden ympärivuorokautisen palveluasumisen palvelusetelin arvo nousee 15 prosentilla 1.2.2027 alkaen.",
-    "sv": "Stadsfullmäktige i Helsingfors godkände 18.11.2026 budgeten för 2027 och finansplanen för 2027–2029. Återförsäkningsförslaget avslogs med rösterna 76–3. Fullmäktige godkände också tre detaljplaner: Eteläsataman saarten detaljplan nr 12996, Mellunmäen keskuksen detaljplanändring nr 12997 och Kontulankujan detaljplanändring nr 12981. Stadsstyrelsen inrättade 36 nya tjänster inom social-, hälso- och räddningssektorn från och med 1.12.2026. Daghemmet Kivikkos verksamhet på Johtokiventie 3 i Latokartano upphör 1.8.2027. Kultur- och fritidsnämnden godkände resultatbudgeten för 2027: driftbalans −273,5 miljoner euro, kostnader 311,5 miljoner euro och intäkter 38,0 miljoner euro. Familjebiljetten kostar 10 euro under kampanjperioden i simhallarna Itäkeskus, Pirkkola, Jakomäki och Yrjönkatu. Värdet på servicechecken för dygnsvård för äldre höjs med 15 procent från och med 1.2.2027."
+    "en": "Recent decisions covered the city budget, zoning and school renovations. Social and health services will get new positions and organisations receive grants. Sports and elderly services are also renewed.",
+    "fi": "Viime viikoilla päätettiin kaupungin talousarviosta, kaavoituksesta ja koulujen perusparannuksista. Sosiaali- ja terveyspalveluihin lisätään virkoja ja järjestöille myönnetään avustuksia. Myös liikuntapalveluita ja ikääntyneiden palveluja uudistettiin.",
+    "sv": "Under de senaste veckorna fattades beslut om stadens budget, planläggning och skolrenoveringar. Social- och hälsovården får nya tjänster och organisationer beviljas bidrag. Även motions- och äldretjänster förnyas."
   }
 }

@@ -1,9 +1,7 @@
 {
-  "input_sha256": "950fd080f246cefa9f472f50c486c8862a0a2d82c1771d77557385c388e090ca",
+  "input_sha256": "105d76bb0aa7cbeef9bcd52af9c272c7eaa26ddb07a915c5b170277c85cf0cd9",
   "lang": "fi",
   "meetings": [
-    "espoo/kasvun-ja-oppimisen-lautakunta/2026-11-11",
-    "espoo/kaupunkisuunnittelulautakunta/2026-11-11",
     "espoo/kaupunginhallituksen-konserni-ja-tilajaosto/2026-11-16",
     "espoo/valtuusto/2026-11-16",
     "espoo/kulttuuri-ja-nuorisolautakunta/2026-11-18",
@@ -19,14 +17,96 @@
     "espoo/kaupunginhallituksen-elinkeino-ja-kilpailukykyjaosto/2026-12-07",
     "espoo/kaupunginhallitus/2026-12-07",
     "espoo/kaupunkisuunnittelulautakunta/2026-12-09",
-    "espoo/ymparisto-ja-rakennuslautakunta/2026-12-10"
+    "espoo/ymparisto-ja-rakennuslautakunta/2026-12-10",
+    "espoo/valtuusto/2026-12-14"
   ],
   "model": "nvidia/nemotron-3.5-super-vl:free",
-  "period_end": "2026-12-10",
-  "period_start": "2026-11-10",
-  "points": [],
-  "prompt": 5,
+  "period_end": "2026-12-14",
+  "period_start": "2026-11-14",
+  "points": [
+    {
+      "meeting_id": "espoo/valtuusto/2026-12-03",
+      "text": {
+        "en": "City Council approved the City Board's proposal for the 2027 budget and financial plan for 2028–2029 at the meeting on 3 December 2026.",
+        "fi": "Valtuusto hyväksyi kaupunginhallituksen ehdotuksen vuoden 2027 talousarvioksi ja taloussuunnitelmaksi 2028–2029 kokouksessa 3.12.2026.",
+        "sv": "Stadsfullmäktige godkände stadsstyrelsens förslag till budget för 2027 och finansplan för 2028–2029 i mötet 3.12.2026."
+      },
+      "title": {
+        "en": "Budget 2027 approved",
+        "fi": "Talousarvio 2027 hyväksyttiin",
+        "sv": "Budget 2027 godkänd"
+      }
+    },
+    {
+      "meeting_id": "espoo/valtuusto/2026-12-14",
+      "text": {
+        "en": "City Council approved the updated Carbon neutral Espoo roadmap with amendments at the meeting on 14 December 2026. The target is a 90 percent emissions reduction by 2040.",
+        "fi": "Valtuusto hyväksyi päivitetyn Hiilineutraali Espoo -tiekartan muutoksin kokouksessa 14.12.2026. Tavoite on 90 prosentin päästövähennys vuoteen 2040 mennessä.",
+        "sv": "Stadsfullmäktige godkände den uppdaterade koldioxidneutrala Espoo-vägkartan med ändringar i mötet 14.12.2026. Målet är 90 procents utsläppsminskning till 2040."
+      },
+      "title": {
+        "en": "Carbon neutral Espoo roadmap updated",
+        "fi": "Hiilineutraali Espoo -tiekartta päivitetty",
+        "sv": "Hiilineutraali Espoo -tiekartta uppdaterad"
+      }
+    },
+    {
+      "meeting_id": "espoo/valtuusto/2026-12-14",
+      "text": {
+        "en": "City Council approved the updated building order after a vote with amendments. The order enters into force on 1 January 2027.",
+        "fi": "Valtuusto hyväksyi uusitun rakennusjärjestyksen äänestyksen jälkeen muutoksella. Järjestys tulee voimaan 1.1.2027.",
+        "sv": "Stadsfullmäktige godkände den uppdaterade byggnadsordningen efter omröstning med ändringar. Ordningen träder i kraft 1.1.2027."
+      },
+      "title": {
+        "en": "New building order in force",
+        "fi": "Uusi rakennusjärjestys voimaan",
+        "sv": "Ny byggnadsordning i kraft"
+      }
+    },
+    {
+      "meeting_id": "espoo/valtuusto/2026-12-14",
+      "text": {
+        "en": "City Council approved the proposal for the Kera school and daycare project at Kukkavaasinkatu 5 at the meeting on 14 December 2026.",
+        "fi": "Valtuusto hyväksyi Keran uuden yläkoulun, päiväkodin ja nuorisotilan hankesuunnitelman osoitteeseen Kukkavaasinkatu 5 kokouksessa 14.12.2026.",
+        "sv": "Stadsfullmäktige godkände förslaget till Kera skola- och daghemsprojekt på Kukkavaasinkatu 5 i mötet 14.12.2026."
+      },
+      "title": {
+        "en": "Kera school and daycare project",
+        "fi": "Keran koulu- ja päiväkotihanke",
+        "sv": "Kera skola- och daghemsprojekt"
+      }
+    },
+    {
+      "meeting_id": "espoo/ymparisto-ja-rakennuslautakunta/2026-12-10",
+      "text": {
+        "en": "Environment and Building Committee proposed to the City Board that six new nature protection areas be established on city land. The protection area is approximately 85.3 hectares.",
+        "fi": "Ympäristö- ja rakennuslautakunta esitti kaupunginhallitukselle kuuden uuden luonnonsuojelualueen perustamista Espoon maille. Suojeluala on noin 85,3 hehtaaria.",
+        "sv": "Miljö- och byggnadsnämnden föreslog för stadsstyrelsen att sex nya naturskyddsområden inrättas på Esbos marker. Skyddsområdet är cirka 85,3 hektar."
+      },
+      "title": {
+        "en": "Six new nature protection areas",
+        "fi": "Kuusi uutta luonnonsuojelualuetta",
+        "sv": "Sex nya naturskyddsområden"
+      }
+    },
+    {
+      "meeting_id": "espoo/kaupunginhallituksen-elinkeino-ja-kilpailukykyjaosto/2026-12-07",
+      "text": {
+        "en": "Business and Competitiveness Committee decided to launch city renewal programmes in Matinkylä and Espoo centre as pilot areas 2026–2029.",
+        "fi": "Elinkeino- ja kilpailukykyjaosto päätti käynnistää kaupunkiuudistusohjelmat Matinkylässä ja Espoon keskuksessa pilottialueina 2026–2029.",
+        "sv": "Näringslivs- och konkurrenskraftsutskottet beslutade att starta stadsförnyelseprogram i Mattby och Esbo centrum som pilotområden 2026–2029."
+      },
+      "title": {
+        "en": "City renewal programmes started",
+        "fi": "Kaupunkiuudistusohjelmat käynnistyivät",
+        "sv": "Stadsförnyelseprogram startade"
+      }
+    }
+  ],
+  "prompt": 6,
   "summary": {
-    "fi": "Espoon kaupungin toimielimet tekivät marraskuun ja joulukuun aikana useita päätöksiä. Valtuusto hyväksyi vuoden 2027 talousarvion ja taloussuunnitelman vuosille 2028–2029 (kokous 14). Kaupunginhallitus päätti lakkauttaa Kalajärven Espoo-infon kiinteän asiointipisteen 31.12.2026; asiakkaita palvellaan Liikkuvalla palvelulla (kokous 8). Elinkeino- ja kilpailukykyjaosto käynnisti kaupunkiuudistusohjelmat Matinkylässä ja Espoon keskuksessa pilottialueina vuosille 2026–2029 (kokous 15). Ympäristö- ja rakennuslautakunta esitti kaupunginhallitukselle kuuden uuden luonnonsuojelualueen perustamista Espoon maille; suojeluala on noin 85,3 hehtaaria (kokous 18). Valtuusto nimitti Mervi Heinaron elinvoiman toimialajohtajaksi 1.1.2027 alkaen; palkka on 11 735,93 euroa kuukaudessa (kokous 4). Kaupunginhallitus hyväksyi Espoon yleiskaava 2060 -ehdotuksen nähtäville asetettavaksi alueella 800100; asukastilaisuudet pidetään 14., 19. ja 27.1.2027 (kokous 16)."
+    "en": "The municipality recently decided on the budget, climate roadmap and building order. It also handled a school and daycare project and new nature protection areas. Some planning and service changes moved forward in the decision-making process.",
+    "fi": "Kunnassa päätettiin viime viikoilla muun muassa talousarviosta, ilmastotiekartasta ja rakennusjärjestyksestä. Käsiteltiin myös koulu- ja päiväkotihanketta sekä uusia luonnonsuojelualueita. Joitakin kaavoitus- ja palvelumuutoksia eteni päätöksentekoon.",
+    "sv": "Kommunen beslutade under de senaste veckorna bland annat om budget, klimatvägkarta och byggnadsordning. Behandling skedde också av skol- och daghemsprojekt samt nya naturskyddsområden. Vissa planerings- och tjänsteändringar gick vidare i beslutsprocessen."
   }
 }
