@@ -56,26 +56,126 @@ p { margin: 0 0 1em; }
 .skip { position: absolute; left: -999px; top: 8px; background: var(--c-surface); padding: 8px 12px; z-index: 10; }
 .skip:focus { left: 8px; }
 
-/* Header */
-.site-header { background: var(--c-bg); color: var(--c-text); border-bottom: 1px solid var(--c-border); }
-.site-header .wrap { display: flex; align-items: center; gap: 1.2rem; min-height: 64px; flex-wrap: wrap; }
-.brand { display: flex; align-items: center; gap: .55rem; color: inherit; text-decoration: none; font-family: var(--font-head); font-weight: 900; font-size: 1.3rem; letter-spacing: -.02em; }
-.brand svg { width: 30px; height: 30px; }
-.brand .city { font-weight: 500; opacity: .85; }
-.site-nav { margin-left: auto; }
-.site-nav ul { display: flex; gap: .15rem; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
-.site-nav a { color: inherit; text-decoration: none; padding: .45rem .45rem .35rem; font-weight: 600; font-size: .95rem; border-bottom: 3px solid transparent; }
-.site-nav a:hover { border-bottom-color: var(--c-border); }
-.site-nav a[aria-current="page"], .site-nav a[aria-current="true"] { border-bottom-color: var(--c-link); }
-.city-switch { background: var(--c-surface2); border-top: 1px solid var(--c-border); }
-.city-switch .wrap { display: flex; align-items: center; gap: 1rem; }
-.city-switch .cities { flex: 1 1 auto; min-width: 0; }
-.city-switch .cities ul { display: flex; gap: .2rem; list-style: none; margin: 0 0 0 -.75rem; padding: .35rem 0; overflow-x: auto; }
-.city-switch .cities a { color: var(--c-text); text-decoration: none; padding: .3rem .75rem; font-size: .92rem; white-space: nowrap; border-bottom: 3px solid transparent; }
-.city-switch .cities a:hover { border-bottom-color: var(--c-border); }
-.city-switch .cities a[aria-current="page"] { border-bottom-color: var(--c-link); font-weight: 750; }
-.city-switch .off { opacity: .55; }
+/* Header: the name on the left; "Oma kunta", search and languages on the right. The menu is the
+   sidebar below it (SiteNav.astro), beside the page on wide windows, a drawer on narrow ones. */
+.site-header { background: var(--c-bg); color: var(--c-text); border-bottom: 1px solid var(--c-border); position: relative; z-index: 30; }
+.hd { display: flex; align-items: center; gap: .6rem 1rem; min-height: 64px; padding: .4rem 16px; }
+.brand { display: flex; align-items: center; gap: .55rem; color: inherit; text-decoration: none; font-family: var(--font-head); font-weight: 900; font-size: 1.3rem; letter-spacing: -.02em; min-width: 0; }
+.brand svg { width: 30px; height: 30px; flex: none; }
+.brand .city { font-weight: 500; opacity: .85; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hd-tools { margin-left: auto; display: flex; align-items: center; gap: .6rem; }
+.ic { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.menu-toggle, .search-btn, .pin-btn {
+  display: inline-flex; align-items: center; gap: .45rem; min-height: 40px; padding: .35rem .7rem;
+  background: var(--c-bg); color: var(--c-text); border: 1px solid var(--c-text); border-radius: var(--radius);
+  font: inherit; font-weight: 650; font-size: .92rem; text-decoration: none; cursor: pointer;
+}
+.menu-toggle:hover, .search-btn:hover, .pin-btn:hover { background: var(--c-surface2); }
+.menu-toggle[hidden] { display: none; }
+.search-btn kbd { font: 600 .72rem/1 var(--font); border: 1px solid var(--c-border); padding: .22rem .35rem; color: var(--c-muted); }
+.pin { position: relative; }
+.pin[hidden] { display: none; }
+.pin-btn { border-color: var(--c-border); padding-block: .2rem; text-align: left; }
+.pin-btn .pin-txt { display: grid; line-height: 1.15; }
+.pin-btn small { font-size: .7rem; font-weight: 600; color: var(--c-muted); }
+.pin-btn b { font-size: .9rem; max-width: 11rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pin-arms { display: inline-flex; }
+.pin-arms.has-arms .ic { display: none; }
+.pin-arms img { width: 20px; height: 20px; object-fit: contain; }
+.pin-chev { width: 16px; height: 16px; }
+.pin-btn[aria-expanded="true"] .pin-chev { transform: rotate(180deg); }
+.pin-pop { position: absolute; right: 0; top: calc(100% + 6px); width: min(22rem, calc(100vw - 24px)); z-index: 40;
+  background: var(--c-bg); border: 1px solid var(--c-text); padding: .9rem 1rem 1rem; box-shadow: 4px 4px 0 var(--c-border); }
+.pin-pop[hidden] { display: none; }
+.pin-h { font-family: var(--font-head); font-weight: 800; font-size: 1.05rem; margin: 0 0 .3rem; }
+.pin-q { display: grid; gap: .2rem; margin: .4rem 0 .5rem; }
+.pin-q input { font: inherit; padding: .45rem .55rem; border: 1px solid var(--c-text); border-radius: var(--radius); background: var(--c-bg); color: var(--c-text); }
+.pin-list { list-style: none; margin: 0; padding: 0; max-height: 16rem; overflow: auto; border-top: 1px solid var(--c-border); border-bottom: 1px solid var(--c-border); }
+.pin-list button, .pin-clear { display: flex; align-items: center; gap: .55rem; width: 100%; min-height: 36px; padding: .3rem .4rem;
+  background: none; border: 0; color: var(--c-text); font: inherit; font-size: .95rem; text-align: left; cursor: pointer; }
+.pin-list button:hover, .pin-list button:focus-visible, .pin-clear:hover { background: var(--c-surface2); }
+.pin-list button[aria-pressed="true"] { font-weight: 750; box-shadow: inset 4px 0 var(--c-primary); }
+.pin-list img, .pin-list i { width: 20px; height: 20px; object-fit: contain; flex: none; }
+.pin-clear { color: var(--c-muted); font-size: .88rem; margin-top: .3rem; }
+.pin-note { margin: 1rem 0 0; padding: .5rem .75rem; background: var(--c-surface2); border-left: 4px solid var(--c-primary); font-size: .95rem; }
+.pin-note[hidden] { display: none; }
+.linkish { background: none; border: 0; padding: 0; font: inherit; color: var(--c-link); text-decoration: underline; text-underline-offset: .18em; cursor: pointer; min-height: 24px; }
 
+/* Sidebar menu ("Reddit-style", after vahtikissa.fi): rows with an icon, a name and a short
+   explanation, in groups that fold. The row of the page being read has a 4 px bar in the field
+   colour. Group heads are small caps of the heading face, the one place with capitals. */
+.shell { display: block; }
+.page { min-width: 0; }
+.sidebar { background: var(--c-surface2); border-bottom: 1px solid var(--c-border); font-size: .95rem; }
+.sb-head { display: none; }
+.sb-nav { padding: .6rem .6rem .2rem; }
+.sb-rows { list-style: none; margin: 0; padding: 0; }
+.sb-rows li[hidden] { display: none; }
+.sb-row { display: flex; align-items: flex-start; gap: .65rem; padding: .45rem .6rem .45rem .7rem; color: var(--c-text); text-decoration: none; border: 1px solid transparent; }
+.sb-row:hover { background: var(--c-bg); border-color: var(--c-border); }
+.sb-row[aria-current] { background: var(--c-bg); border-color: var(--c-border); box-shadow: inset 4px 0 var(--c-primary); }
+.sb-row[aria-current="page"] b { color: var(--c-primary); }
+.sb-ic { display: inline-flex; padding-top: .1rem; color: var(--c-muted); }
+.sb-row[aria-current] .sb-ic { color: var(--c-text); }
+.sb-ic img { width: 20px; height: 20px; object-fit: contain; }
+.sb-txt { display: grid; line-height: 1.25; min-width: 0; }
+.sb-txt b { font-weight: 700; }
+.sb-txt small { font-size: .78rem; color: var(--c-muted); }
+.sb-group, .sb-group + .sb-group { border-top: 1px solid var(--c-border); border-bottom: 0; margin: .5rem 0 0; padding: .3rem 0 0; }
+.sb-group[open] { padding-bottom: .2rem; }
+.sb-group summary { display: flex; align-items: center; gap: .6rem; padding: .55rem .6rem .45rem .7rem; cursor: pointer; list-style: none;
+  font-family: var(--font-head); font-weight: 800; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; }
+.sb-group summary::-webkit-details-marker { display: none; }
+.sb-group summary::before { content: none; }
+.sb-group summary:hover { background: var(--c-bg); color: var(--c-text); }
+.sb-group summary > span { flex: 1; }
+.sb-chev { width: 18px; height: 18px; transition: transform .15s; }
+.sb-group:not([open]) .sb-chev { transform: rotate(-90deg); }
+.sb-group .sb-rows { margin-left: 1.05rem; padding-left: .25rem; border-left: 1px solid var(--c-border); }
+.sb-settings { padding: .6rem 1.3rem 1.2rem; border-top: 1px solid var(--c-border); margin: .5rem .6rem 0; }
+.sb-label { display: flex; align-items: center; gap: .6rem; margin: .2rem 0 .5rem; font-family: var(--font-head); font-weight: 800; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; }
+.sb-settings .theme-switch { margin: 0; flex-wrap: wrap; }
+.sb-backdrop { display: none; }
+
+/* Wide windows: the sidebar stands beside the page and scrolls on its own. */
+@media (min-width: 75em) {
+  .shell { display: grid; grid-template-columns: 17rem minmax(0, 1fr); }
+  .sidebar { position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; overscroll-behavior: contain;
+    border-bottom: 0; border-right: 1px solid var(--c-border); scrollbar-width: thin; }
+  .menu-toggle { display: none !important; }
+}
+/* Narrower windows, with JavaScript: the sidebar is a drawer from the left behind the Valikko button. */
+@media (max-width: 74.99em) {
+  .js .sidebar { position: fixed; z-index: 50; top: 0; bottom: 0; left: 0; width: min(21rem, 88vw); overflow-y: auto; overscroll-behavior: contain;
+    border-right: 1px solid var(--c-text); transform: translateX(-102%); visibility: hidden; transition: transform .2s ease, visibility 0s linear .2s; }
+  .js.nav-open .sidebar { transform: none; visibility: visible; transition: transform .2s ease; }
+  .js .sb-head { display: flex; align-items: center; justify-content: space-between; padding: .7rem .8rem .2rem 1.3rem; }
+  .sb-title { font-family: var(--font-head); font-weight: 900; font-size: 1.2rem; }
+  .sb-close { display: inline-flex; padding: .45rem; background: none; border: 1px solid var(--c-border); color: var(--c-text); cursor: pointer; }
+  .js.nav-open .sb-backdrop { display: block; position: fixed; inset: 0; z-index: 45; background: rgb(0 0 0 / .45); }
+  .js.nav-open body { overflow: hidden; }
+}
+@media (max-width: 40em) {
+  .hd { padding-inline: 12px; gap: .5rem; }
+  .brand { font-size: 1.15rem; }
+  .brand .city { display: none; }
+  .search-btn .sb-l, .search-btn kbd, .menu-toggle span { display: none; }
+  .search-btn, .menu-toggle { padding: .35rem .55rem; }
+  .pin-btn .pin-txt, .pin-chev { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .pin-btn { padding: .35rem .55rem; }
+  .brand { flex: none; }
+  .lang-switch a { padding: .3rem .3rem; }
+}
+@media (max-width: 26em) { .hd-tools { gap: .35rem; } .lang-switch a { padding: .3rem .2rem; } }
+
+/* Search window (Ctrl K) */
+.omnibar { width: min(46rem, calc(100vw - 24px)); max-height: min(44rem, calc(100vh - 48px)); margin: 8vh auto auto; padding: 0;
+  border: 1px solid var(--c-text); border-radius: var(--radius); background: var(--c-bg); color: var(--c-text); }
+.omnibar::backdrop { background: rgb(0 0 0 / .5); }
+.om-head { display: flex; align-items: center; gap: 1rem; padding: .7rem 1rem; border-bottom: 4px solid var(--c-rule); position: sticky; top: 0; background: var(--c-bg); z-index: 1; }
+.om-head h2 { margin: 0; font-size: 1.3rem; flex: 1; }
+.om-close { display: inline-flex; padding: .45rem; background: none; border: 1px solid var(--c-border); color: var(--c-text); cursor: pointer; }
+.om-body { padding: 1rem; min-height: 8rem; }
 .demo-banner { background: #fff4c2; color: #4a3b00; font-size: .9rem; padding: .55rem 0; border-bottom: 1px solid #e8d77a; }
 
 /* Hero: a flat colour field (the page's colour) cut by a vertical zip, a darker field beyond it.
@@ -124,38 +224,10 @@ p { margin: 0 0 1em; }
   .photo-credit { position: static; max-width: none; margin: 1rem -50px 0 0; text-align: left; background: none; padding: 0; opacity: .85; }
 }
 
-.lang-switch { margin-left: auto; }
 .lang-switch ul { display: flex; gap: .15rem; list-style: none; margin: 0; padding: 0; }
-.lang-switch a { color: inherit; text-decoration: none; padding: .3rem .5rem; font-size: .82rem; font-weight: 650; opacity: .75; }
+.lang-switch a { color: inherit; text-decoration: none; padding: .3rem .45rem; font-size: .82rem; font-weight: 650; opacity: .75; }
 .lang-switch a[aria-current="true"] { opacity: 1; box-shadow: inset 0 -2px currentColor; }
 .lang-switch a:hover { opacity: 1; background: var(--c-border); }
-
-/* Compact menu: when the main menu doesn't fit on one line beside the name (phones,
-   narrow windows, long Swedish labels), the script in Base.astro adds .compact and they fold behind
-   one button with the cities. Without JavaScript the full header shows. */
-.menu-toggle { display: none; }
-.site-menu { display: contents; }
-.compact .brand { flex: 1 1 0; min-width: 0; }
-.compact .brand .city { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.compact .menu-toggle {
-  display: inline-flex; align-items: center; gap: .45rem; margin-left: auto; padding: .45rem .75rem;
-  background: none; color: inherit; border: 1px solid var(--c-text); border-radius: var(--radius);
-  font: inherit; font-weight: 650; font-size: .95rem; cursor: pointer;
-}
-.menu-toggle svg { fill: none; stroke: currentColor; stroke-width: 2; }
-.menu-toggle .cross, .menu-toggle[aria-expanded="true"] .bars { display: none; }
-.menu-toggle[aria-expanded="true"] .cross { display: inline; }
-.compact .site-menu, .compact .city-switch { display: none; }
-.compact.menu-open .site-menu { display: block; flex-basis: 100%; padding-bottom: .9rem; }
-.compact .site-nav { max-width: 36rem; margin-left: 0; }
-.compact.menu-open .city-switch { display: block; }
-.compact .site-nav ul { flex-direction: column; gap: 0; }
-.compact .site-nav a { display: block; padding: .7rem .2rem; font-size: 1.05rem; border-bottom: 1px solid var(--c-border); }
-.compact .site-nav a[aria-current="page"], .compact .site-nav a[aria-current="true"] { border-bottom-color: var(--c-border); box-shadow: inset 4px 0 var(--c-primary); padding-left: .8rem; }
-.compact.menu-open .city-switch .wrap { flex-direction: column; align-items: flex-start; gap: 0; padding-bottom: .6rem; }
-.compact .lang-switch { margin-left: -.5rem; }
-.compact .lang-switch a { display: inline-block; padding: .45rem .7rem; font-size: .92rem; }
-.compact.menu-open .city-switch .cities ul { flex-wrap: wrap; overflow: visible; padding: .5rem 0 .7rem; }
 
 .city-tabs ul, .year-tabs ul { display: flex; gap: .3rem; list-style: none; margin: 1.2rem 0 0; padding: 0; flex-wrap: wrap; border-bottom: 1px solid var(--c-border); }
 .city-tabs a, .year-tabs a { display: block; padding: .55rem .9rem; text-decoration: none; color: var(--c-muted); font-weight: 650; border-bottom: 3px solid transparent; margin-bottom: -1px; }
@@ -300,12 +372,12 @@ tr.against td { background: color-mix(in srgb, var(--c-accent) 18%, transparent)
 details { border-top: 1px solid var(--c-border); border-bottom: 1px solid var(--c-border); padding: 0; margin: .6rem 0; }
 details + details { margin-top: calc(-.6rem - 1px); }
 details summary { cursor: pointer; font-weight: 650; }
-details:not(.more, .explain, .explain-row, .fold) > summary { list-style: none; display: flex; align-items: baseline; gap: .6rem; padding: .65rem 0; }
-details:not(.more, .explain, .explain-row, .fold) > summary::-webkit-details-marker { display: none; }
-details:not(.more, .explain, .explain-row, .fold) > summary::after { content: "+"; margin-left: auto; font-family: var(--font-head); font-weight: 700; font-size: 1.15rem; line-height: 1; color: var(--c-link); }
-details:not(.more, .explain, .explain-row, .fold)[open] > summary::after { content: "−"; }
-details:not(.more, .explain, .explain-row, .fold)[open] > summary { border-bottom: 1px solid var(--c-border); margin-bottom: .6rem; }
-details:not(.more, .explain, .explain-row, .fold)[open] { padding-bottom: .6rem; }
+details:not(.more, .explain, .explain-row, .fold, .sb-group) > summary { list-style: none; display: flex; align-items: baseline; gap: .6rem; padding: .65rem 0; }
+details:not(.more, .explain, .explain-row, .fold, .sb-group) > summary::-webkit-details-marker { display: none; }
+details:not(.more, .explain, .explain-row, .fold, .sb-group) > summary::after { content: "+"; margin-left: auto; font-family: var(--font-head); font-weight: 700; font-size: 1.15rem; line-height: 1; color: var(--c-link); }
+details:not(.more, .explain, .explain-row, .fold, .sb-group)[open] > summary::after { content: "−"; }
+details:not(.more, .explain, .explain-row, .fold, .sb-group)[open] > summary { border-bottom: 1px solid var(--c-border); margin-bottom: .6rem; }
+details:not(.more, .explain, .explain-row, .fold, .sb-group)[open] { padding-bottom: .6rem; }
 details summary:hover { color: var(--c-link); }
 .prose { white-space: pre-line; max-width: 46rem; }
 .decision { background: var(--c-tint); border-left: 5px solid var(--c-primary); border-radius: 0; padding: 1rem 1.2rem; margin: 1rem 0 1.5rem; }
@@ -537,7 +609,7 @@ details.explain-row p { margin: .3rem 0 0; font-size: .92rem; max-width: 44rem; 
   .part-bar.plan span, .trend .bar.plan rect + rect, .trend-key .key-plan { background: color-mix(in srgb, var(--c-link) 45%, var(--c-bg)); fill: color-mix(in srgb, var(--c-link) 45%, var(--c-bg)); }
 }
 @media print {
-  .site-header, .site-footer, nav, .print-btn { display: none !important; }
+  .site-header, .site-footer, nav, .sidebar, .sb-backdrop, .omnibar, .print-btn { display: none !important; }
   .budget-book section { break-inside: avoid-page; }
   .table-scroll { overflow: visible !important; }
   a { color: inherit; text-decoration: none; }
@@ -740,8 +812,6 @@ a.city-card:hover h3 { text-decoration: underline; text-decoration-thickness: 2p
 .theme-switch button:hover { border-color: var(--c-text); position: relative; }
 .theme-switch button[aria-pressed="true"] { background: var(--c-text); color: var(--c-bg); border-color: var(--c-text); }
 .theme-switch button:focus-visible { position: relative; z-index: 1; }
-.lang-switch { margin-left: .4rem; }
-.compact .theme-switch { margin: .4rem 0; }
 
 /* Ledger: the city's recent meetings, one row per meeting (CityLedger.astro, HomeLedger.astro). */
 .ledger, .home-ledger { margin-top: 2.4rem; }
@@ -807,7 +877,7 @@ a.city-card:hover h3 { text-decoration: underline; text-decoration-thickness: 2p
 
 /* Accessibility (WCAG 2.2 AA, see /saavutettavuus/). */
 /* Targets at least 24 × 24 CSS px (2.5.8): small links and buttons in bands and chips. */
-.lang-switch a, .city-switch .cities a, .breadcrumb a, .topic-chips a, .year-tabs a, .pager a, .site-footer a, .feed-link a { min-height: 24px; display: inline-flex; align-items: center; }
+.lang-switch a, .breadcrumb a, .topic-chips a, .year-tabs a, .pager a, .site-footer a, .feed-link a { min-height: 24px; display: inline-flex; align-items: center; }
 .feed-link a { gap: .3em; }
 th button.sort, .sort-btn { min-height: 24px; }
 summary { min-height: 24px; }

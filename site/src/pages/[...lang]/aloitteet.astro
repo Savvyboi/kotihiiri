@@ -4,6 +4,7 @@
 // initiatives are listed; the script loads the rest from /aloitteet.json.
 import Pager from '../../components/Pager.astro';
 import Base from '../../layouts/Base.astro';
+import PinNote from '../../components/PinNote.astro';
 import { assetPath, localeParams, localePath, useI18n, type Locale } from '../../i18n';
 import { city as cityRec, cityName } from '../../lib/data';
 import { allInitiativeRows } from '../../lib/initiatives';
@@ -48,6 +49,7 @@ const src = (i: number) => locale === 'sv' ? `https://www.kuntalaisaloite.fi/sv/
   <div class="wrap">
     <p class="small muted">{t('initiatives.note')}</p>
     {rows.length === 0 ? <p class="empty">{t('initiatives.none')}</p> : <>
+    <PinNote locale={locale} />
     <form class="vote-filters" aria-label={t('initiatives.filters')} hidden data-filters>
       <label>{t('allVotes.muni')}
         <select name="kunta">
