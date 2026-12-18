@@ -123,6 +123,61 @@
       "sv": "Ungdomsutskottet för tillväxt- och lärandenämnden sammanträdde 15.5.2025. Utskottet behandlade tre ärenden och godkände föredragandens förslag i varje fall enhälligt.\n\nUtskottet antecknade till kännedom Ungdomsbarometern 2024 resultat. Barometern berättar om ungas värderingar och attityder. Framtidstro är på rekordlåg nivå, men politik intresserar unga mer än tidigare.\n\nUtskottet antecknade till kännedom ungdomstjänsternas genomförandessiffror för tiden 1.1.–31.3.2025. Inom regionalt ungdomsarbete fanns 51434 möten med unga, vilket är 38,4 procent fler än året innan. På Ohjaamotalo fanns 9763 möten, 5,3 procent färre.\n\nUtskottet antecknade till kännedom ungdomstjänsternas sommarverksamhetsplan för 2025. Under sommaren ordnas fyra nattläger, 33 dagläger och 19 kurser. Avgiftsfria aktiviteter är 12."
     }
   },
+  "espoo/kasvun-ja-oppimisen-lautakunta/2025-02-12": {
+    "highlights": {
+      "en": [
+        "Summer voucher compensation raised to EUR 350.",
+        "Statement on air purification in early childhood education.",
+        "Rectification request on client fees rejected."
+      ],
+      "fi": [
+        "Kesäsetelikorvaus nousee 350 euroon.",
+        "Lausunto ilmanpuhdistuksesta päiväkodeissa.",
+        "Asiakasmaksujen oikaisuvaatimus hylättiin."
+      ],
+      "sv": [
+        "Sommarsedelsersättning höjs till 350 euro.",
+        "Utlåtande om luftrening i småbarnspedagogik.",
+        "Omprövningsbegäran om avgifter avslogs."
+      ]
+    },
+    "input_sha256": "a7370604e165739fbff8ed33b89f3a5474ed28a18f47f211ca850c7970c0b537",
+    "items": {
+      "10": {
+        "brief": {
+          "en": "The committee rejected the rectification request concerning early childhood education client fee decisions. The applicant was given the possibility of a refund if the administrative court decision gives reason for it.",
+          "fi": "Lautakunta hylkäsi oikaisuvaatimuksen varhaiskasvatuksen asiakasmaksupäätöksistä. Oikaisuvaatimuksen tekijälle varattiin mahdollisuus palautukseen, jos hallinto-oikeuden päätöksen perusteella siihen on aihetta.",
+          "sv": "Nämnden avslog omprövningsbegäran om avgiftsbesluten inom småbarnspedagogiken. Den som begärde omprövning beviljades möjlighet till återbetalning om förvaltningsdomstolens beslut ger anledning till det."
+        },
+        "sha": "b14e53782a1a7225be171fde77e8152774ab12d014d25dc819b525d90ed29613"
+      },
+      "3": {
+        "brief": {
+          "en": "The committee decided to raise the employer compensation for the summer voucher from EUR 300 to EUR 350. The increase gives more employers the opportunity to hire a young person from Espoo for a summer job.",
+          "fi": "Lautakunta päätti korottaa kesäsetelistä työnantajalle maksettavaa korvausta 300 eurosta 350 euroon. Korotus antaa yhä useammalle työnantajalle mahdollisuuden palkata espoolainen nuori kesätöihin.",
+          "sv": "Nämnden beslutade att höja ersättningen som arbetsgivaren får för sommarsedeln från 300 euro till 350 euro. Höjningen ger fler arbetsgivare möjlighet att anställa en esboobisk ung för sommarjobb."
+        },
+        "sha": "cc010b34ca8d8566e4075cb0690228304d5d350aa5e241d35a0c1dcedc28f059"
+      },
+      "4": {
+        "brief": {
+          "en": "The committee issued a statement on the council initiative on using air purification in early childhood education to combat diseases. The statement was issued unanimously.",
+          "fi": "Lautakunta antoi lausunnon valtuustoaloitteesta ilmanpuhdistuksen hyödyntämisestä varhaiskasvatuksessa tautien torjumiseksi. Lausunto annettiin yksimielisesti.",
+          "sv": "Nämnden gav ett utlåtande om fullmäktigeinitiativet om att använda luftrening inom småbarnspedagogiken för att bekämpa sjukdomar. Utlåtandet gavs enhälligt."
+        },
+        "sha": "be96d26a6469fe8117d464a6af9e7b75500994921a082ba2f5b0765470d9a9ae"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 6,
+    "stage": "minutes",
+    "summary": {
+      "en": "The Growth and Learning Committee decided to raise the employer compensation for the summer voucher from EUR 300 to EUR 350. The committee decided unanimously. The summer voucher is intended for young people in Espoo. Espoo grants 1,000–2,000 summer vouchers annually. The employer must pay the young person at least EUR 500 for 60 working hours plus 9 percent holiday compensation.\n\nThe committee issued a statement on the council initiative on using air purification in early childhood education to combat diseases. The initiative was submitted on 16.9.2024. The committee issued the statement unanimously.\n\nThe committee rejected the rectification request concerning early childhood education client fee decisions. The decisions concerned the periods 1.1.–31.5.2024 and 1.6.–30.6.2024. The committee decided unanimously. The applicant was given the possibility of a refund if the administrative court decision gives reason for it.",
+      "fi": "Kasvun ja oppimisen lautakunta päätti korottaa kesäsetelistä työnantajalle maksettavaa korvausta 300 eurosta 350 euroon. Lautakunta päätti yksimielisesti. Kesäseteli on tarkoitettu espoolaisille nuorille. Espoo myöntää vuosittain 1000–2000 kesäseteliä. Työnantajan on maksettava nuorelle vähintään 500 euroa 60 työtunnista sekä lomakorvaus 9 prosenttia.\n\nLautakunta antoi lausunnon valtuustoaloitteesta, jossa esitetään ilmanpuhdistuksen käyttöä varhaiskasvatuksessa tautien torjumiseksi. Aloite jätettiin 16.9.2024. Lautakunta antoi lausunnon yksimielisesti.\n\nLautakunta hylkäsi oikaisuvaatimuksen varhaiskasvatuksen asiakasmaksupäätöksistä. Päätökset koskivat ajanjaksoja 1.1.–31.5.2024 ja 1.6.–30.6.2024. Lautakunta päätti yksimielisesti. Oikaisuvaatimuksen tekijälle varattiin mahdollisuus palautukseen, jos hallinto-oikeuden päätöksen perusteella siihen on aihetta.",
+      "sv": "Tillväxt- och lärandenämnden beslutade att höja ersättningen som arbetsgivaren får för sommarsedeln från 300 euro till 350 euro. Nämnden beslutade enhälligt. Sommarsedeln är avsedd för esboobiska unga. Esbo beviljar årligen 1000–2000 sommarsedlar. Arbetsgivaren ska betala den unga minst 500 euro för 60 arbetstimmar samt semesterersättning med 9 procent.\n\nNämnden gav ett utlåtande om fullmäktigeinitiativet om att använda luftrening inom småbarnspedagogiken för att bekämpa sjukdomar. Initiativet lämnades in 16.9.2024. Nämnden gav utlåtandet enhälligt.\n\nNämnden avslog omprövningsbegäran om avgiftsbesluten inom småbarnspedagogiken. Besluten gällde perioderna 1.1.–31.5.2024 och 1.6.–30.6.2024. Nämnden beslutade enhälligt. Den som begärde omprövning beviljades möjlighet till återbetalning om förvaltningsdomstolens beslut ger anledning till det."
+    }
+  },
   "espoo/kasvun-ja-oppimisen-lautakunta/2025-02-26": {
     "highlights": {
       "en": [
@@ -8596,6 +8651,80 @@
       "sv": "Esbo stadsstyrelse sammanträddes 15.12.2025. Den enhälligt godkände föredragandens förslag om lagligheten av stadsfullmäktiges beslut: stadsfullmäktiges beslut från 4.12. och 8.12.2025 är inte lagstridiga, så de verkställs.\n\nStadsstyrelsen föreslår för stadsfullmäktige flera personval: Petra Manneh (SDP) till suppleant i fritids- och välfärdsnämnden, Tapio Pesola (Vihr.) till suppleant i tekniska nämnden och Niklas Mannfolk till god man för fastighetsförrättningar. Till nämndeman i Västra Nylands tingsrätt föreslås någon annan i stället för Markku Svenski.\n\nStadsstyrelsen godkände detaljplanändringen och markanvändningsavtalet för Tapiola centrum. Byggnadsrätten ökar med 5 200 k-m2. Den godkände också detaljplanen för Skogsträskvägen i Karhusuo med rösterna 11–4.\n\nEsbos anställningsstöd betalas ut år 2026. Stödet är 5 000 euro per anställning för arbetslösa arbetssökande under 30 år och utländskspråkiga.\n\nÅr 2026 inrättas 96 nya tjänster, 51 ändringar görs och fem tjänster avskaffas. Stadsstyrelsen antecknade även november månadsrapport till kännedom och använde inte sin indragningsrätt beträffande nämndernas och tjänstemännens beslut."
     }
   },
+  "espoo/kaupunkisuunnittelulautakunta/2025-02-12": {
+    "highlights": {
+      "en": [
+        "Espoontori plan change tabled to 26.2.2025",
+        "Trastmossagården plan proceeds to City Board",
+        "Löjtnantsgränden on display from 3.2.2025",
+        "Babordsberget plan change approved"
+      ],
+      "fi": [
+        "Espoontorin kaavamuutos pöydälle 26.2.2025",
+        "Trastmossanpihan kaava etenee kaupunginhallitukseen",
+        "Luutnantinkuja nähtäville 3.2.2025",
+        "Paapuurinkallion kaavamuutos hyväksyttiin"
+      ],
+      "sv": [
+        "Espoontors planändring bordlades till 26.2.2025",
+        "Trastmossagårdens plan går vidare till stadsstyrelsen",
+        "Löjtnantsgränden framlagd 3.2.2025",
+        "Babordsbergens planändring godkändes"
+      ]
+    },
+    "input_sha256": "4997bfe200a813b3b4e1c10124d1f6a4e748e95883510338d79be3fcbe3b1e66",
+    "items": {
+      "3": {
+        "brief": {
+          "en": "The Committee decided to table the Espoontori plan change to 26.2.2025. Consideration continues at the next meeting.",
+          "fi": "Lautakunta päätti jättää Espoontorin asemakaavan muutoksen pöydälle 26.2.2025. Asian käsittely jatkuu seuraavassa kokouksessa.",
+          "sv": "Nämnden beslutade att bordlägga Espoontors planändring till 26.2.2025. Behandlingen fortsätter vid nästa möte."
+        },
+        "sha": "3d7aea49e3f09ce08256baa67b821775a7429cf34dfddb629c5720ac0d261f8e"
+      },
+      "4": {
+        "brief": {
+          "en": "The Committee approved the Trastmossagården plan change proposal for submission to the City Board in area 141108 in Laaksolahti. The change enables detached house construction near Rastasniityntie.",
+          "fi": "Lautakunta hyväksyi Trastmossanpihan asemakaavan muutosehdotuksen esitettäväksi kaupunginhallitukselle alueella 141108 Laaksolahdessa. Muutos mahdollistaa pientalorakentamista Rastasniityntien läheisyydessä.",
+          "sv": "Nämnden godkände Trastmossagårdens planändringsförslag för remiss till stadsstyrelsen i område 141108 i Laaksolahti. Ändringen möjliggör småhusbebyggelse nära Rastasniityntie."
+        },
+        "sha": "31ac6a1e05c013ed7e2237437b7070d502130949042b75c9b68037e4ceee4be7"
+      },
+      "5": {
+        "brief": {
+          "en": "The Committee approved the Löjtnantsgränden plan change proposal for public display in area 114003 in Leppävaara. It selected Julia Lindholm as chair of the event.",
+          "fi": "Lautakunta hyväksyi Luutnantinkujan asemakaavan muutosehdotuksen nähtäville alueella 114003 Leppävaarassa. Se valitsi Julia Lindholmin tilaisuuden puheenjohtajaksi.",
+          "sv": "Nämnden godkände Löjtnantsgrändens planändringsförslag för framläggning i område 114003 i Leppävaara. Den valde Julia Lindholm till mötesordförande."
+        },
+        "sha": "aef104f950fe35822367f352322e326f21141877c38ce3d30fdab478a17d98cd"
+      },
+      "6": {
+        "brief": {
+          "en": "The Committee approved the Babordsberget plan change in area 421203 in Saunalahti. The apartment building block area is changed to a nearby recreation area.",
+          "fi": "Lautakunta hyväksyi Paapuurinkallion asemakaavan muutoksen alueella 421203 Saunalahdessa. Asuinkerrostalojen korttelialue muutetaan lähivirkistysalueeksi.",
+          "sv": "Nämnden godkände Babordsbergens planändring i område 421203 i Saunalahti. Lägenhetshusområdet ändras till närfritidsområde."
+        },
+        "sha": "6abe2b336fdfd4bab75c860ef5f177217b8ded1d2e0ece2016ac9728891234cf"
+      },
+      "7": {
+        "brief": {
+          "en": "The Committee stated that the prerequisites for an up-to-dateness assessment of the Sepänkylä I plan are not met for property 49–447–2–56 in area 160200. The assessment is therefore not carried out.",
+          "fi": "Lautakunta totesi, että Sepänkylä I -kaavan ajanmukaisuuden arvioinnin edellytykset eivät täyty kiinteistöllä 49–447–2–56 alueella 160200. Arviointia ei siis tehdä.",
+          "sv": "Nämnden fastställde att förutsättningarna för en aktualitetsbedömning av Sepänkylä I-planen inte är uppfyllda för fastigheten 49–447–2–56 i område 160200. Bedömning görs alltså inte."
+        },
+        "sha": "def3e63ac9e5429d4dfbffe30911d4ea1c4fc7a7ccc30929eb8d84325751f34b"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 6,
+    "stage": "minutes",
+    "summary": {
+      "en": "The Urban Environment Committee decided unanimously to table the Espoontori plan change to the meeting on 26.2.2025. Consideration therefore continues at the next meeting. The change concerns area 613802 in Espoon keskus.\n\nThe Committee approved the Trastmossanpiha and Luutnantinkuja plan change proposals for submission to the City Board. The Trastmossanpiha change concerns area 141108 in Laaksolahti and enables detached house construction. The Luutnantinkuja change is on display from 3.2.2025 in area 114003 in Leppävaara.\n\nThe Paapuurinkallio plan change was approved in Saunalahti in area 421203. The up-to-dateness assessment of the Sepänkylä I plan is not carried out because the prerequisites are not met in area 160200.",
+      "fi": "Kaupunkisuunnittelulautakunta päätti yksimielisesti jättää Espoontorin asemakaavan muutoksen pöydälle 26.2.2025 pidettävään kokoukseen. Käsittely jatkuu siis seuraavassa kokouksessa. Muutos koskee aluetta 613802 Espoon keskuksen 40. kaupunginosassa.\n\nLautakunta hyväksyi esitettäväksi kaupunginhallitukselle Trastmossanpihan ja Luutnantinkujan asemakaavan muutosehdotukset. Trastmossanpihan muutos koskee aluetta 141108 Laaksolahdessa ja mahdollistaa pientalorakentamista. Luutnantinkujan muutos on nähtävillä 3.2.2025 alkaen Leppävaarassa alueella 114003.\n\nPaapuurinkallion asemakaavan muutos hyväksyttiin Saunalahdessa alueella 421203. Sepänkylä I -kaavan ajanmukaisuuden arviointia ei toteuteta, koska edellytykset eivät täyty alueella 160200.",
+      "sv": "Esbo stadsbyggnadsnämnd beslutade enhälligt att bordlägga planändringen för Espoontori till mötet den 26.2.2025. Behandlingen fortsätter alltså vid nästa möte. Ändringen gäller område 613802 i stadsdelen Espoon keskus.\n\nNämnden godkände att planändringsförslagen för Trastmossagården och Löjtnantsgränden skickas till stadsstyrelsen. Trastmossagårdens ändring gäller område 141108 i Laaksolahti och möjliggör småhusbebyggelse. Löjtnantsgrändens ändring framläggs från 3.2.2025 i område 114003 i Leppävaara.\n\nPaapuurinkallions planändring godkändes i Saunalahti i område 421203. Aktualitetsbedömningen av Sepänkylä I-planen genomförs inte, eftersom förutsättningarna inte är uppfyllda i område 160200."
+    }
+  },
   "espoo/kaupunkisuunnittelulautakunta/2025-02-26": {
     "highlights": {
       "en": [
@@ -12881,6 +13010,96 @@
       "en": "The Espoo Audit Committee met on 3 December 2025. The Committee noted the first interim report of the 2025 statutory audit and the external audit unit's memoranda. It also noted its own and the audit unit's third interim report for January–October and the assessment of budget implementation. The Committee gave the City Council a statement on the third interim report and group report and proposed that the Council note it. It decided to hold a joint meeting with Länsi-Uudenmaan hyvinvointialueen tarkastuslautakunta on 4 March 2026 at 17:00. In addition, the Committee noted the responses to the 2024 evaluation report and will continue following up the observations. All decisions were unanimous.",
       "fi": "Espoon tarkastuslautakunta kokoontui 3.12.2025. Lautakunta merkitsi tiedoksi vuoden 2025 tilintarkastuksen ensimmäisen väliraportin ja ulkoisen tarkastuksen yksikön muistiinpanot. Se merkitsi tiedoksi myös oman ja tilintarkastuksen kolmannen osavuosikatsauksen tammi–lokakuulta sekä arvion talousarvion toteutumisesta. Lautakunta antoi valtuustolle lausunnon kolmannesta osavuosikatsauksesta ja konserniraportista ja esitti, että valtuusto merkitsee sen tiedoksi. Se päätti pitää yhteiskokouksen Länsi-Uudenmaan hyvinvointialueen tarkastuslautakunnan kanssa 4.3.2026 klo 17. Lisäksi lautakunta merkitsi tiedoksi vastaukset vuoden 2024 arviointikertomukseen ja jatkaa havaintojen seurantaa. Kaikki päätökset tehtiin yksimielisesti.",
       "sv": "Esbo revisionsutskott sammanträdde 3.12.2025. Utskottet antecknade till kännedom den första delrapporten för 2025 års lagstadgade revision och externa revisionsenhetens anteckningar. Det antecknade också till kännedom sin egen och revisionens tredje delårsrapport för januari–oktober samt bedömningen av budgetgenomförandet. Utskottet gav stadsfullmäktige ett utlåtande om tredje delårsrapporten och koncernrapporten och föreslog att fullmäktige antecknar det till kännedom. Det beslutade att hålla ett gemensamt möte med Länsi-Uudenmaan hyvinvointialueen tarkastuslautakunta den 4.3.2026 kl. 17. Dessutom antecknade utskottet till kännedom svaren på utvärderingsberättelsen för 2024 och fortsätter uppföljningen av iakttagelserna. Alla beslut fattades enhälligt."
+    }
+  },
+  "espoo/tekninen-lautakunta/2025-02-19": {
+    "highlights": {
+      "en": [
+        "The Committee approved Kaupunkitekniikan keskus financial review and plan.",
+        "The Committee approved up to EUR 75,000 for Aalto University.",
+        "The Committee proposed the Espoon huleveden viemäröintialue map to the City Board.",
+        "The Committee approved Hansatie street and park plans."
+      ],
+      "fi": [
+        "Lautakunta hyväksyi Kaupunkitekniikan keskuksen talousraportin ja suunnitelman.",
+        "Lautakunta hyväksyi enintään 75 000 euron lahjoituksen Aalto-yliopistolle.",
+        "Lautakunta esitti Espoon huleveden viemäröintialueen kaupunginhallitukselle.",
+        "Lautakunta hyväksyi Hansatien katu- ja puistosuunnitelmat."
+      ],
+      "sv": [
+        "Nämnden godkände centrents årsredovisning och driftbudget.",
+        "Nämnden godkände en donation på högst 75 000 euro till Aalto-universitetet.",
+        "Nämnden föreslog huleveden viemäröintialue för stadsstyrelsen.",
+        "Nämnden godkände Hansatien gatu- och parkområdesplaner."
+      ]
+    },
+    "input_sha256": "67394903344c6c4662488183cd907a83db7c28379dae5c040492813850199704",
+    "items": {
+      "3": {
+        "brief": {
+          "en": "The Technical Committee unanimously accepted the proposal and noted financial annual review and activity report of Kaupunkitekniikan keskus for 2024.",
+          "fi": "Tekninen lautakunta hyväksyi esittelijän ehdotuksen yksimielisesti ja merkitsi tiedoksi Kaupunkitekniikan keskuksen talouden vuosikatsauksen 2024 sekä toimintakertomuksen vuodelta 2024.",
+          "sv": "Tekniska nämnden godkände enhälligt föredragandens förslag och antecknade Kaupunkitekniikan keskus ekonomiska årsöversikt och verksamhetsberättelse för 2024."
+        },
+        "sha": "e3bf180f57277907bc20c4f18b80ba399abd4d9b16f481f3d5c391b6f4d8e7bf"
+      },
+      "4": {
+        "brief": {
+          "en": "The Technical Committee unanimously approved the operating plan for Kaupunkitekniikan keskus for 2025.",
+          "fi": "Tekninen lautakunta hyväksyi yksimielisesti Kaupunkitekniikan keskuksen käyttötalouden käyttösuunnitelman vuodelle 2025.",
+          "sv": "Tekniska nämnden godkände enhälligt användningsplanen för Kaupunkitekniikan keskus för 2025."
+        },
+        "sha": "3ba285135563ad836970802fb03c7db1eb4d563847d0edc7c8ebbb5beb9b06a7"
+      },
+      "5": {
+        "brief": {
+          "en": "The Technical Committee unanimously accepted a donation of at most EUR 75,000 to Aalto University's road and paving technology professorship. It authorized the director to sign the agreement.",
+          "fi": "Tekninen lautakunta hyväksyi yksimielisesti enintään 75 000 euron lahjoituksen Aalto-yliopiston tie- ja päällystetekniikan professuurille. Lautakunta valtuutti johtajan allekirjoittamaan sopimuksen.",
+          "sv": "Tekniska nämnden godkände enhälligt en donation på högst 75 000 euro till Aalto-universitetets väg- och beläggningstekniska professur. Nämnden bemyndigade chefen att underteckna avtalet."
+        },
+        "sha": "1e52a391fdc0cbf64b3359338ffaa5c7b255cdd56757007693a2941369f348a4"
+      },
+      "6": {
+        "brief": {
+          "en": "The Technical Committee proposed to the City Board that the Espoo stormwater sewer area 2024 map and HSY's verbal definition of the stormwater sewer area be approved.",
+          "fi": "Tekninen lautakunta esitti kaupunginhallitukselle Espoon huleveden viemäröintialue 2024 -kartan ja HSY:n huleveden viemäröintialueen sanallisen määritelmän hyväksyttäväksi.",
+          "sv": "Tekniska nämnden föreslog för stadsstyrelsen att Esbos dagvattenavledningsområde 2024-karta och HSY:s verbala definition av dagvattenavledningsområdet godkänns."
+        },
+        "sha": "8a085fd7c8c7aab463bd59b13404033e1854a05ae2943904f143fe74d8a5ee68"
+      },
+      "7": {
+        "brief": {
+          "en": "The Technical Committee approved the street and park plans for Hansatie between Räävelintie–Hansapyörä and Asemapäällikönpuisto and ordered them to enter into force before gaining legal force.",
+          "fi": "Tekninen lautakunta hyväksyi Hansatien katu- ja puistosuunnitelmat välillä Räävelintie–Hansapyörä ja Asemapäällikönpuisto ja määräsi ne tulemaan voimaan ennen lainvoimaa.",
+          "sv": "Tekniska nämnden godkände gatu- och parksplanerna för Hansavägen mellan Revalsvägen–Hansacirkeln och Stinsparken och bestämde att de träder i kraft innan de vunnit laga kraft."
+        },
+        "sha": "19b672e6a088dbf7aad2261677fc75b60542ba310abcc167bdb90d269b9d00ee"
+      },
+      "8": {
+        "brief": {
+          "en": "The Technical Committee noted for information the significant infrastructure procurement decisions for January 2025 and the information that Espoo Hatsinanpuisto won the Vuoden Ympäristörakenne 2024 competition.",
+          "fi": "Tekninen lautakunta merkitsi tiedoksi tammikuulta 2025 merkittävät infrahankintapäätökset ja tiedon Espoon Hatsinanpuiston voitosta Vuoden Ympäristörakenne 2024 -kilpailussa.",
+          "sv": "Tekniska nämnden antecknade till kännedom de betydande infrastrukturupphandlingsbesluten för januari 2025 och informationen om att Esbo Hatsinapuisto vann tävlingen Vuoden Ympäristörakenne 2024."
+        },
+        "sha": "d1a4414b27447b227b2527feae91c42d4b3bb01a2b994c483f638da0b101da42"
+      },
+      "9": {
+        "brief": {
+          "en": "The Technical Committee noted for information the officials' decisions and did not use its right of takeover under section 92 of the Local Government Act.",
+          "fi": "Tekninen lautakunta merkitsi tiedoksi viranhaltijoiden päätökset ja ei käyttänyt kuntalain 92 § mukaista otto-oikeuttaan niihin.",
+          "sv": "Tekniska nämnden antecknade till kännedom tjänstemännens beslut och använde inte sin återtaganderätt enligt 92 § i kommunallagen."
+        },
+        "sha": "f03e4a15093ed9c461ccc2b8699fdb0d565327529802ed4411709d6e8f768798"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 6,
+    "stage": "minutes",
+    "summary": {
+      "en": "The Technical Committee approved the financial review for 2024 and annual report for 2024 of Kaupunkitekniikan keskus. The Committee also approved the operating plan for 2025 of Kaupunkitekniikan keskus. The Committee made both decisions unanimously.\n\nThe Technical Committee approved a donation of up to EUR 75,000 to Aalto University's road and paving technology professorship. The Committee authorized the director to sign the agreement.\n\nThe Technical Committee proposed to the City Board approval of the Espoon huleveden viemäröintialue 2024 map and HSY's verbal definition. The Technical Committee approved the street and park plans for Hansatie between Räävelintie–Hansapyörä and Asemapäällikönpuisto. The Committee ordered them to enter into force before legal validity.",
+      "fi": "Tekninen lautakunta hyväksyi Kaupunkitekniikan keskuksen talouden vuosikatsauksen 2024 ja toimintakertomuksen vuodelta 2024. Lautakunta hyväksyi myös keskuksen käyttötalouden käyttösuunnitelman vuodelle 2025. Lautakunta teki molemmat päätökset yksimielisesti.\n\nTekninen lautakunta hyväksyi enintään 75 000 euron lahjoituksen Aalto-yliopiston tie- ja päällystetekniikan professuurille. Lautakunta valtuutti johtajan allekirjoittamaan sopimuksen.\n\nTekninen lautakunta esitti kaupunginhallitukselle Espoon huleveden viemäröintialue 2024 -kartan ja HSY:n huleveden viemäröintialueen sanallisen määritelmän hyväksyttäväksi. Lautakunta hyväksyi Hansatien katu- ja puistosuunnitelmat välillä Räävelintie–Hansapyörä ja Asemapäällikönpuisto. Lautakunta määräsi ne tulemaan voimaan ennen lainvoimaa.",
+      "sv": "Tekniska nämnden godkände Stadstekniska centrents årsredovisning för 2024 och verksamhetsberättelsen för 2024. Nämnden godkände också centrets driftbudget för 2025. Nämnden fattade båda besluten enhälligt.\n\nTekniska nämnden godkände en donation på högst 75 000 euro till Aalto-universitetets väg- och beläggningstekniska professur. Nämnden bemyndigade direktören att underteckna avtalet.\n\nTekniska nämnden föreslog för stadsstyrelsen godkännande av Espoon huleveden viemäröintialue 2024 -karta och HSY:s beskrivning av huleveden viemäröintialue. Nämnden godkände Hansatien gatu- och parkområdesplaner mellan Räävelintie–Hansapyörä och Asemapäällikönpuisto. Nämnden beslutade att de träder i kraft före laga kraft."
     }
   },
   "espoo/tekninen-lautakunta/2025-03-19": {
