@@ -30,8 +30,11 @@ log = logging.getLogger(__name__)
 
 # Text before the signatures that can name other councillors (the answer, quotes of earlier
 # initiatives); where the document marks its signatures, only the part after the mark is read.
-_SIGN_MARK = re.compile(r"allekirjoitukset|allekirjoittaneet|allekirjoittajat|aloitteen tekijä|"
-                        r"me allekirjoittaneet|underteckn", re.I)
+_SIGN_MARK = re.compile(
+    r"allekirjoitukset|allekirjoittaneet|allekirjoittajat|aloitteen tekijä|"
+    r"me allekirjoittaneet|underteckn",
+    re.I,
+)
 
 
 @dataclass
@@ -47,7 +50,7 @@ def signers_in(text: str, roster: Roster) -> list[dict[str, str]]:
     before the signatures count too, so the text from the first signature mark on is read, plus
     the opening lines where the document names its authors."""
     m = _SIGN_MARK.search(text)
-    part = text[m.start():] if m else text
+    part = text[m.start() :] if m else text
     head = text[: m.start()] if m else ""
     found = roster.find(head[:400]) + roster.find(part)
     out: list[dict[str, str]] = []

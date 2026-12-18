@@ -95,8 +95,19 @@ _SENT_ON = re.compile(r"valmist\w*vaksi|lähett\w+ (?:valtuusto)?aloitte", re.I)
 _DATE_FI = re.compile(r"(\d{1,2})\.(\d{1,2})\.(\d{4})")
 _WORD = re.compile(r"[A-Za-zÅÄÖåäöÀ-ÿ][\wÀ-ÿ'’:-]*")
 _STOP = {
-    "valtuustoaloite", "aloite", "koskien", "kaupunginhallitukselle", "selvittämiseksi", "selvittämisestä",
-    "ja", "sekä", "tai", "että", "on", "the", "x",
+    "valtuustoaloite",
+    "aloite",
+    "koskien",
+    "kaupunginhallitukselle",
+    "selvittämiseksi",
+    "selvittämisestä",
+    "ja",
+    "sekä",
+    "tai",
+    "että",
+    "on",
+    "the",
+    "x",
 }
 
 
@@ -266,7 +277,7 @@ def groups_in(text: str) -> list[str]:
         if "ja" in take:
             i = take.index("ja")
             if i >= 2:  # a person's name before "ja"
-                take = take[i + 1:]
+                take = take[i + 1 :]
         while take and take[0] in _INTRO:
             take.pop(0)
         if not take or take[-1] == "ja":
@@ -277,8 +288,20 @@ def groups_in(text: str) -> list[str]:
     return out
 
 
-_INTRO = {"Vastaus", "Valtuutettu", "Varavaltuutettu", "Oulun", "Tampereen", "Vantaan", "Espoon", "Turun",
-          "Ryhmäaloite:", "-", "–", "Ryhmäaloite"}
+_INTRO = {
+    "Vastaus",
+    "Valtuutettu",
+    "Varavaltuutettu",
+    "Oulun",
+    "Tampereen",
+    "Vantaan",
+    "Espoon",
+    "Turun",
+    "Ryhmäaloite:",
+    "-",
+    "–",
+    "Ryhmäaloite",
+}
 
 
 def others_in(text: str) -> int | None:
@@ -301,18 +324,20 @@ def split_title(title: str) -> tuple[str, str]:
         author, t = m.group(1), t[: m.start()].strip()
     # Tampere: "Valtuustoaloite … – Saana Kuusipalo ym." (the last dash before a name).
     m = re.search(r"\s[–-]\s+([^–]{3,200})$", t)
-    if m and re.match(r"^valtuustoaloit", t, re.I) and (
-        "ym." in m.group(1) or "valtuustoryhm" in m.group(1) or len(m.group(1).split()) <= 8
+    if (
+        m
+        and re.match(r"^valtuustoaloit", t, re.I)
+        and ("ym." in m.group(1) or "valtuustoryhm" in m.group(1) or len(m.group(1).split()) <= 8)
     ):
         author, t = (author + " " + m.group(1)).strip(), t[: m.start()].strip()
     m = _INITIATIVE_WORD.search(t)
     if m and not t[: m.start()].strip():  # "Ryhmäaloite: X:n ja 7 muun valtuutetun aloite …"
         later = _INITIATIVE_WORD.search(t, m.end())
-        if later and t[m.end(): later.start()].strip(" :"):
-            t = t[m.end():].strip(" :")
+        if later and t[m.end() : later.start()].strip(" :"):
+            t = t[m.end() :].strip(" :")
             m = _INITIATIVE_WORD.search(t)
     if m:
-        before, after = t[: m.start()], t[m.end():]
+        before, after = t[: m.start()], t[m.end() :]
         author = (before + " " + author).strip()
         after = re.sub(r"^[\s:,;]+", "", after)
         after = _TOPIC_LEAD.sub("", after)
@@ -334,7 +359,7 @@ def _lead(text: str) -> str:
     sent = m.group(0)
     end = _LEAD_END.search(sent)
     # Keep the count ("ja 24 muuta valtuutettua") with the names.
-    tail = sent[end.start(): end.start() + 80] if end else ""
+    tail = sent[end.start() : end.start() + 80] if end else ""
     return (sent[: end.start()] if end else sent) + (" " + tail if tail else "")
 
 
@@ -377,13 +402,23 @@ def _mention(
     atts = [
         {"title": collapse_ws(a["title"]), "url": a["url"]}
         for a in item.get("attachments", [])
-        if a.get("url") and re.search(r"aloite\b|aloite[^t]|aloitteen\b", a.get("title", ""), re.I)
+        if a.get("url")
+        and re.search(r"aloite\b|aloite[^t]|aloitteen\b", a.get("title", ""), re.I)
         and not re.search(r"yhteenveto|vastaus|lausun", a.get("title", ""), re.I)
     ]
     return Mention(
-        item_id=item["id"], body_id=body_id, date=date, kind=kind, stage=stage, topic=topic,
-        authors=authors, groups=groups, others=others, author_text=collapse_ws(author_part)[:200],
-        source_url=item.get("source_url"), attachments=atts,
+        item_id=item["id"],
+        body_id=body_id,
+        date=date,
+        kind=kind,
+        stage=stage,
+        topic=topic,
+        authors=authors,
+        groups=groups,
+        others=others,
+        author_text=collapse_ws(author_part)[:200],
+        source_url=item.get("source_url"),
+        attachments=atts,
     )
 
 
@@ -460,8 +495,16 @@ def mentions(city: str, roster: Roster, data_dir: Path = DATA_DIR) -> list[Menti
                 for entry, filed_on in list_entries(text):
                     if _SKIP.search(entry):
                         continue
-                    m = _mention(roster, title=entry, lead_text="", item=item, body_id=body_id,
-                                 date=filed_on or meeting["date"], kind="filed", stage=stage)
+                    m = _mention(
+                        roster,
+                        title=entry,
+                        lead_text="",
+                        item=item,
+                        body_id=body_id,
+                        date=filed_on or meeting["date"],
+                        kind="filed",
+                        stage=stage,
+                    )
                     if m is not None:
                         m.attachments = []
                         out.append(m)
@@ -470,8 +513,10 @@ def mentions(city: str, roster: Roster, data_dir: Path = DATA_DIR) -> list[Menti
                 continue
             decision = _decision_text(item)
             if body_id == council:
-                answer = not title.lower().startswith(("valtuutettu", "varavaltuutettu")) or "vastaus" in \
-                    title.lower()
+                answer = (
+                    not title.lower().startswith(("valtuutettu", "varavaltuutettu"))
+                    or "vastaus" in title.lower()
+                )
                 answered = re.search(r"vastau|tiedoksi|loppuun", decision, re.I)
                 filed = _SENT_ON.search(decision) and not answered
                 kind = "filed" if filed or (not answer and not decision) else "answer"
@@ -481,8 +526,16 @@ def mentions(city: str, roster: Roster, data_dir: Path = DATA_DIR) -> list[Menti
                 kind = "board"
             else:
                 kind = "statement"
-            m = _mention(roster, title=title, lead_text=text, item=item, body_id=body_id,
-                         date=meeting["date"], kind=kind, stage=stage)
+            m = _mention(
+                roster,
+                title=title,
+                lead_text=text,
+                item=item,
+                body_id=body_id,
+                date=meeting["date"],
+                kind=kind,
+                stage=stage,
+            )
             if m is None:
                 continue
             if kind == "board" and _ANSWERED.search(decision) and not _TO_COUNCIL.search(decision):
@@ -576,8 +629,9 @@ def build_record(city: str, ms: list[Mention]) -> dict[str, Any]:
         "others": max(counts) if counts else None,
         "filed": filed,
         "first_seen": ms[0].date,
-        "status": "answered" if final else ("in_progress" if any(e["kind"] != "filed" for e in events) else
-                                            "filed"),
+        "status": "answered"
+        if final
+        else ("in_progress" if any(e["kind"] != "filed" for e in events) else "filed"),
         "answered": final[-1]["date"] if final else None,
         "events": events,
         "documents": attachments[:4],
