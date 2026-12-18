@@ -435,6 +435,9 @@ export const fi = {
   'search.placeholder': 'Hae päätöksistä',
   'search.zero': 'Ei tuloksia haulle [SEARCH_TERM]',
   'search.missing': 'Hakuhakemistoa ei ole vielä rakennettu.',
+  'search.filter.city': 'Kunta',
+  'search.filter.body': 'Toimielin',
+  'search.filter.year': 'Vuosi',
 
   'data.title': 'Avoin data',
   'data.lead': 'Kaikki sivuston aineisto on ladattavissa koneluettavassa muodossa.',

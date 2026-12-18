@@ -1,7 +1,7 @@
 # Kotihiiri
 
 What the city councils of Finland's six largest cities decide, how members vote and what they
-say. A static site on GitHub Pages, fed by a polite weekly scraper. Inspired by
+say. A static site on Cloudflare R2 (kotihiiri.eu), fed by a polite weekly scraper. Inspired by
 [mijnkamer.be](https://mijnkamer.be/), adapted from the Belgian parliament to Finnish city
 councils (kaupunginvaltuusto), boards and committees.
 
@@ -97,8 +97,9 @@ council group where the person is a councillor.
 
 ## Deployment
 
-`.github/workflows/pages.yml` builds `site/` and deploys to GitHub Pages on every push to `main`.
-Enable Pages with source "GitHub Actions" in the repository settings.
+`.github/workflows/pages.yml` builds `site/` and uploads it to the R2 bucket `kotihiiri-site`, served at
+https://kotihiiri.eu/, on every push to `main`. GitHub Pages (source "GitHub Actions") only serves a
+redirect from the old `savvyboi.github.io/kotihiiri/` addresses to the same path on kotihiiri.eu.
 
 ## Search engines and AI search
 
