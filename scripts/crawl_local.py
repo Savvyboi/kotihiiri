@@ -175,6 +175,10 @@ def main() -> int:
             failed.append(city)
             continue
         kunta("people", "--city", city)
+        # Council initiatives from the minutes, then signers from their documents (PLAN.md §21).
+        six = ("helsinki", "espoo", "tampere", "vantaa", "oulu", "turku")
+        if city in six and kunta("council-initiatives", "--cities", city) == 0:
+            kunta("council-signers", "--city", city, "--max-docs", "60")
         if kunta("validate", "--city", city) != 0:
             print(f"{city}: validation failed; left out", file=sys.stderr)
             failed.append(city)

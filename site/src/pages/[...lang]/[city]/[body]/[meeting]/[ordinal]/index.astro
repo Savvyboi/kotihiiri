@@ -17,6 +17,9 @@ import { displayName, findPerson, personUrl, speaker } from '../../../../../../l
 import { decisionOutcome, excerpt, leadText, wordCount } from '../../../../../../lib/structure';
 import { caseChain, largestEuro } from '../../../../../../lib/cases';
 import { absUrl, bodyLd, metaText, publisherRef } from '../../../../../../lib/seo';
+import PartyChip from '../../../../../../components/PartyChip.astro';
+import { councilInitiativesUrl, eventItemPath, initiativeAnchor, initiativeByItem } from '../../../../../../lib/councilInitiatives';
+import { personGroup } from '../../../../../../lib/people';
 
 export function getStaticPaths() {
   return cities().flatMap((city) => meetingFiles(city.id).flatMap(({ meeting, items }) => items.map((item) => ({
@@ -54,7 +57,14 @@ const talk = (speechesByItem(city.id).get(item.id) ?? []).map((s) => {
   const p = speaker(city.id, s.speaker_ref);
   return { s, name: p?.name ?? s.speaker_ref.raw, href: p && sharedPath(personUrl(p)), paras: s.text.split(/\n{2,}/) };
 });
+// The council initiative this item handles, if any (PLAN.md §21): authors, signers and the other steps.
+const ci = initiativeByItem(city.id).get(item.id);
+const ciPeople = (list: { name: string; person_id: string }[] = []) => list.map((s) => {
+  const p = speaker(city.id, { raw: s.name, person_id: s.person_id });
+  return { name: p?.name ?? s.name, href: p && sharedPath(personUrl(p)), group: p && personGroup(p) };
+});
 const toc = [
+  ci && { id: 'valtuustoaloite', k: 'ci.item' },
   decision && { id: 'paatos', k: 'item.decision' },
   item.votes.length > 0 && { id: 'aanestykset', k: 'item.votes', n: item.votes.length },
   item.motions.length > 0 && !item.votes.length && { id: 'ehdotukset', k: 'item.motions', n: item.motions.length },
@@ -146,6 +156,29 @@ const jsonld = {
     )}
 
     {briefMeta && <AiBrief variants={briefVariants} model={briefMeta.model} locale={locale} />}
+
+    {ci && (
+      <section class="ci-box" id="valtuustoaloite" data-pagefind-ignore>
+        <h2><T k="ci.item" locale={locale} /></h2>
+        <p class="small"><T k="ci.itemLead" locale={locale} /></p>
+        <p>{ciPeople(ci.authors).map((p, i) => <>{i > 0 && ', '}{p.href ? <a href={p.href} data-shared>{p.name}</a> : p.name}<PartyChip group={p.group} /></>)}
+          {(ci.groups ?? []).map((g, i) => <>{(i > 0 || (ci.authors ?? []).length > 0) && ', '}{g}</>)}
+          {!ci.authors?.length && !ci.groups?.length && ci.author_text}
+          {ci.others !== undefined && ci.others > 0 && <span class="muted"> <T k="ci.others" vars={{ n: ci.others }} locale={locale} /></span>}</p>
+        {ci.signers && ci.signers.length > 0 && (
+          <details class="small">
+            <summary><T k="ci.signers" vars={{ n: ci.signers.length }} locale={locale} /></summary>
+            <ul class="inline-list">{ciPeople(ci.signers).map((p) => <li>{p.href ? <a href={p.href} data-shared>{p.name}</a> : p.name}<PartyChip group={p.group} /></li>)}</ul>
+          </details>
+        )}
+        <ol class="ci-events small">
+          {ci.events.map((e) => (
+            <li>{formatDate(e.date)} · <T k={`ci.event.${e.kind}` as Key} locale={locale} /> · {e.item_id === item.id ? <strong>{bodyName(e.body_id)}</strong> : <a href={sharedPath(eventItemPath(e.item_id))} data-shared>{bodyName(e.body_id)}</a>}</li>
+          ))}
+        </ol>
+        <p class="small"><a href={`${sharedPath(councilInitiativesUrl(city.id))}#${initiativeAnchor(ci)}`}><T k="ci.allCity" locale={locale} /></a></p>
+      </section>
+    )}
 
     {decision && (
       <section class="decision" id="paatos">

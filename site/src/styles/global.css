@@ -1145,3 +1145,11 @@ a.cs-card:hover { border-color: var(--c-link); }
 .sql textarea { width: 100%; box-sizing: border-box; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9rem; padding: .6rem; border: 1px solid var(--c-border); background: var(--c-surface); color: var(--c-text); }
 .sql-out { max-height: 32rem; overflow: auto; }
 .sql-out table { font-size: .85rem; }
+
+/* Council initiatives (valtuustoaloitteet, PLAN.md §21) */
+.inline-list { list-style: none; padding: 0; margin: .3rem 0; display: flex; flex-wrap: wrap; gap: .2rem .9rem; }
+.ci-events { margin: .3rem 0; padding-left: 1.2rem; }
+.council-initiatives details { margin-top: .3rem; }
+.council-initiatives td { vertical-align: top; }
+.ci-box { border: 1px solid var(--c-border); padding: .8rem 1rem; margin: 1rem 0; }
+.ci-box h2 { margin-top: 0; }

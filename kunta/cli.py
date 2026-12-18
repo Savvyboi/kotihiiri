@@ -320,6 +320,47 @@ def audit(
         typer.echo(line)
 
 
+@app.command("council-initiatives")
+def council_initiatives(
+    cities: str = typer.Option("helsinki,espoo,tampere,vantaa,oulu,turku", "--cities"),
+) -> None:
+    """Council initiatives (valtuustoaloitteet) from stored minutes → data/{city}/council_initiatives.json:
+    authors, how many others signed, and every item that handled them. Makes no requests (PLAN.md §21)."""
+    from .council_initiatives import run
+
+    for city, (n, changed) in run([c.strip() for c in cities.split(",") if c.strip()]).items():
+        typer.echo(f"{city}: {n} council initiatives, changed={changed}")
+
+
+@app.command("council-signers")
+def council_signers(
+    city: str = typer.Option(..., "--city"),
+    max_docs: int = typer.Option(150, "--max-docs", help="documents to fetch in this run"),
+    recheck: bool = typer.Option(False, "--recheck", help="read documents already checked again"),
+) -> None:
+    """Signers of council initiatives from the initiative documents attached to their items, matched
+    against the council roster (PLAN.md §21). Stores names and the document URL only."""
+    from .council_signers import run_city
+    from .http import FetchFailed, RobotsDisallowed
+
+    with _client(city) as client:
+
+        def fetch(url: str) -> bytes:
+            resp = client.get(url)
+            if resp.status >= 400:
+                raise FetchFailed(f"{url}: HTTP {resp.status}")
+            return resp.content
+
+        try:
+            stats = run_city(city, fetch, max_docs=max_docs, recheck=recheck)
+        except RobotsDisallowed as exc:
+            _fail(str(exc))
+    typer.echo(
+        f"{city}: {stats.checked} documents read, {stats.found} with signers, {stats.failed} failed, "
+        f"{stats.skipped} left for the next run"
+    )
+
+
 @app.command()
 def initiatives(
     cities: str = typer.Option("all", "--cities", help="comma-separated slugs, or `all` in the registry"),
