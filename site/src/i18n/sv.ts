@@ -437,6 +437,9 @@ export const sv: Dict = {
   'search.placeholder': 'Sök bland besluten',
   'search.zero': 'Inga resultat för [SEARCH_TERM]',
   'search.missing': 'Sökindexet har inte byggts ännu.',
+  'search.filter.city': 'Kommun',
+  'search.filter.body': 'Organ',
+  'search.filter.year': 'År',
 
   'data.title': 'Öppna data',
   'data.lead': 'Allt material på webbplatsen kan laddas ned i maskinläsbar form.',

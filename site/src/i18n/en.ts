@@ -437,6 +437,9 @@ export const en: Dict = {
   'search.placeholder': 'Search decisions',
   'search.zero': 'No results for [SEARCH_TERM]',
   'search.missing': 'The search index has not been built yet.',
+  'search.filter.city': 'Municipality',
+  'search.filter.body': 'Body',
+  'search.filter.year': 'Year',
 
   'data.title': 'Open data',
   'data.lead': 'All data on this site can be downloaded in machine-readable form.',

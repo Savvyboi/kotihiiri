@@ -10,6 +10,8 @@ const { locale } = Astro.props;
 const { t } = useI18n(locale);
 const bundle = assetPath('/pagefind/');
 const strings = { placeholder: t('search.placeholder'), zero_results: t('search.zero'), missing: t('search.missing') };
+// Pagefind shows filter keys as they are in the index (city, body, year): give them the page's language.
+const filterNames = { city: t('search.filter.city'), body: t('search.filter.body'), year: t('search.filter.year') };
 const lang = locale;
 ---
 <Base title={t('search.title')} locale={locale} noindex>
@@ -18,13 +20,18 @@ const lang = locale;
     <link href={`${bundle}pagefind-ui.css`} rel="stylesheet" />
     <div id="search"></div>
     <noscript><p class="empty">{t('search.noscript')}</p></noscript>
-    <script is:inline type="module" define:vars={{ bundle, strings, lang }}>
+    <script is:inline type="module" define:vars={{ bundle, strings, lang, filterNames }}>
       try {
         await import(`${bundle}pagefind-ui.js`);
         // Only Finnish pages are indexed (documents are Finnish), so search that index in every locale.
-        const ui = new window.PagefindUI({ element: '#search', showSubResults: true, bundlePath: bundle,
+        // No result has an image, so showImages only left an empty column beside every result.
+        const ui = new window.PagefindUI({ element: '#search', showSubResults: true, showImages: false, bundlePath: bundle,
           translations: { placeholder: strings.placeholder, zero_results: strings.zero_results },
           processResult: (r) => {
+            // Results from six cities look alike: show city, body and year under each one.
+            const tags = {};
+            for (const k of ['city', 'body', 'year']) if (r.filters?.[k]?.length) tags[filterNames[k]] = r.filters[k].join(', ');
+            r.meta = { ...r.meta, ...tags };
             if (lang === 'fi') return r;
             const withLang = (u) => u.replace(/^([^?#]*)(\?[^#]*)?/, (_, p, q) => `${p}${q ? `${q}&` : '?'}lang=${lang}`);
             r.url = withLang(r.url);
@@ -34,6 +41,13 @@ const lang = locale;
         // Pagefind's box has only a placeholder: give it a proper name for assistive tech.
         const name = () => document.querySelector('.pagefind-ui__search-input')?.setAttribute('aria-label', strings.placeholder);
         name(); requestAnimationFrame(name);
+        const relabel = () => {
+          for (const el of document.querySelectorAll('.pagefind-ui__filter-name, .pagefind-ui__filter-group-label')) {
+            const key = el.dataset.key ?? el.textContent.trim().toLowerCase();
+            if (filterNames[key] && el.textContent !== filterNames[key]) { el.dataset.key = key; el.textContent = filterNames[key]; }
+          }
+        };
+        new MutationObserver(relabel).observe(document.getElementById('search'), { childList: true, subtree: true });
         // /haku/?q=… opens with that search (the site's SearchAction in its JSON-LD).
         const q = new URLSearchParams(location.search).get('q');
         if (q) ui.triggerSearch(q);
