@@ -150,6 +150,11 @@ jobs:
             [ "$code" = 0 ] && kunta people --city "$c"
             # Speech transcripts of new council meetings (M6; only Helsinki publishes them as text).
             [ "$code" = 0 ] && [ "$c" = helsinki ] && kunta speeches --city helsinki
+            # Council initiatives from the minutes, then signers from the initiative documents (§21).
+            case "$c" in helsinki|espoo|tampere|vantaa|oulu|turku)
+              [ "$code" = 0 ] && kunta council-initiatives --cities "$c" \
+                && kunta council-signers --city "$c" --max-docs 60 ;;
+            esac
             if [ "$code" = 0 ] && kunta validate --city "$c"; then
               ok="$ok $c"
             else
