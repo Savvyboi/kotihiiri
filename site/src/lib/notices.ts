@@ -5,7 +5,7 @@
 // "today" or "upcoming" is decided in the reader's browser.
 import { bodies, bodyName, cities, itemUrl, meetingFiles, meetingUrl, voteOutcome, type MeetingFile } from './data';
 import { meetingBrief, summaryVariants } from './briefs';
-import { councilInitiatives, councilInitiativesUrl, initiativeAnchor } from './councilInitiatives';
+import { councilInitiatives, councilInitiativesUrl, initiativeAnchor, signerCount } from './councilInitiatives';
 import { initiatives, initiativeUrl } from './initiatives';
 
 /** Opening formalities are on every agenda; they are not what a meeting is about. */
@@ -92,12 +92,11 @@ export function cityNotices(cityId: string, locale: string): Notice[] {
   }
   for (const x of councilInitiatives(cityId)) {
     const href = `${councilInitiativesUrl(cityId)}#${initiativeAnchor(x)}`;
-    const signers = (x.others ?? 0) + Math.max(1, x.authors?.length ?? 0);
     const filed = x.events.find((e) => e.kind === 'filed');
     const date = x.filed ?? filed?.date;
     if (date) {
       out.push({ key: `${x.id}#filed`, date, city: cityId, kind: 'ciFiled', title: clip(x.title, 160), titleLang: 'fi', href,
-        body: filed ? bodyName(filed.body_id) : undefined, people: x.others !== undefined ? signers : undefined });
+        body: filed ? bodyName(filed.body_id) : undefined, people: signerCount(x) });
     }
     const answer = x.events.filter((e) => e.kind === 'answer').at(-1);
     if (x.answered || answer) {
