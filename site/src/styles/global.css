@@ -358,7 +358,7 @@ th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(-
 th { font-size: .86rem; font-weight: 650; color: var(--c-muted); }
 thead th { border-bottom: 2px solid var(--c-rule); vertical-align: bottom; }
 td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
-.table-scroll { overflow-x: auto; }
+.table-scroll { overflow-x: auto; position: relative; }
 .dot { display: inline-block; width: .7em; height: .7em; border-radius: 50%; margin-right: .4em; vertical-align: 0; }
 tr.against td { background: color-mix(in srgb, var(--c-accent) 18%, transparent); }
 

@@ -63,16 +63,19 @@ const embedUrl = embed ? absUrl(`${locale === 'fi' ? '' : `/${locale}`}${embed}`
       if (act === 'share') {
         const u = new URL(location.href); u.hash = box.dataset.target!;
         if (navigator.share) { try { await navigator.share({ title: box.dataset.name, url: u.href }); return; } catch { /* cancelled: fall through to copy */ } }
-        await navigator.clipboard?.writeText(u.href); say(box.dataset.copied!);
+        if (navigator.clipboard) { await navigator.clipboard.writeText(u.href); say(box.dataset.copied!); }
       } else if (act === 'embed') {
         const panel = box.querySelector<HTMLElement>('[data-embed-box]')!;
         panel.hidden = !panel.hidden; b.setAttribute('aria-expanded', String(!panel.hidden));
         const ta = panel.querySelector('textarea')!;
         // The page's own filters (?mittari= on the map) carry over to the embed.
-        ta.value = `<iframe src="${box.dataset.embed}${location.search}" title="${box.dataset.embedTitle}" width="100%" height="520" style="border:0" loading="lazy"></iframe>`;
+        const attr = (v: string) => v.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+        const q = new URLSearchParams(location.search).toString();
+        ta.value = `<iframe src="${attr(box.dataset.embed! + (q ? `?${q}` : ''))}" title="${attr(box.dataset.embedTitle ?? '')}" width="100%" height="520" style="border:0" loading="lazy"></iframe>`;
         if (!panel.hidden) ta.select();
       } else if (act === 'copy-embed') {
-        await navigator.clipboard?.writeText(box.querySelector('textarea')!.value); say(box.dataset.copied!);
+        const ta = box.querySelector('textarea')!;
+        if (navigator.clipboard) { await navigator.clipboard.writeText(ta.value); say(box.dataset.copied!); } else ta.select();
       } else if (act === 'png') {
         const s = svg(); if (s) { try { await png(s, `kotihiiri-${slug}.png`); } catch { /* the browser refused: nothing to download */ } }
       }
