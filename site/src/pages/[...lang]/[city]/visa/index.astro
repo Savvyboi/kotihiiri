@@ -1,0 +1,31 @@
+---
+// A city's quiz (src/lib/quiz.ts): councillors' groups, how votes ended and who spoke, drawn
+// from the city's own minutes.
+import Base from '../../../../layouts/Base.astro';
+import CityHero from '../../../../components/CityHero.astro';
+import CityTabs from '../../../../components/CityTabs.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import { localized, useI18n, type Locale } from '../../../../i18n';
+import { cities, cityName, type City } from '../../../../lib/data';
+import { cityQuiz, hasCityQuiz } from '../../../../lib/quiz';
+
+export function getStaticPaths() {
+  return localized(cities().filter((c) => c.enabled && hasCityQuiz(c.id)).map((city) => ({ params: { city: city.id }, props: { city } })));
+}
+interface Props { city: City; locale: Locale }
+const { city, locale } = Astro.props;
+const { t, path } = useI18n(locale);
+const name = cityName(city, locale);
+const quiz = cityQuiz(city.id, locale);
+---
+<Base title={`${name}: ${t('quiz.city.title')}`} description={t('quiz.city.lead')} city={city.id} locale={locale}>
+  <CityHero city={city} locale={locale} />
+  <div class="wrap">
+    <CityTabs city={city} locale={locale} current="quiz" />
+    <h2>{t('quiz.city.title')}</h2>
+    <p class="lead">{t('quiz.city.lead')}</p>
+    <noscript><p class="small muted">{t('quiz.noscript')}</p></noscript>
+    <Quiz quiz={quiz} locale={locale} pick={3} id={`quiz-${city.id}`} />
+    <p><a href={path('/visat/')}>{t('quiz.civicsLink')} →</a></p>
+  </div>
+</Base>

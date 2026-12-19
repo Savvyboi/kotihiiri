@@ -61,3 +61,12 @@ along the foot of the page header and the pattern of section rules follow the mu
 read, from its architecture, cityscape and nature. The six cities are drawn by hand; the other
 municipalities get a palette from their coat of arms' colour and one of six landscapes. Light or
 dark follows the system. Details, palettes and sources: [KOTI.md](KOTI.md).
+
+**Quizzes (added 2026-12-19).** `/visat/` and `/{city}/visa/`, after vahtikissa.fi's games. A
+civics quiz on how a municipality decides (every answer cites a section of kuntalaki 410/2015 or
+the glossary) and a quiz per city built from its data in `src/lib/quiz.ts`: which party a
+councillor sits for, which side won a vote (closest votes first), who gave a speech (Helsinki), and
+the council's seats where a vote table lists them all. The pools are picked by a hash of stable ids,
+so the build stays deterministic. Without JavaScript a quiz is a study list with each answer in a
+fold; `public/quiz.js` draws three questions per section at random, one at a time, and keeps
+nothing (no storage, no requests).

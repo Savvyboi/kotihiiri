@@ -1,0 +1,114 @@
+---
+// A quiz (src/lib/quiz.ts). Without JavaScript it is a study list: every question with its
+// options and a folded answer. public/quiz.js makes it a game: a random draw of `pick` questions
+// per section, shuffled options, one question at a time, and a score at the end.
+import { assetPath, useI18n, type Locale } from '../i18n';
+import type { Quiz } from '../lib/quiz';
+interface Props { quiz: Quiz; locale: Locale; pick?: number; id: string }
+const { quiz, locale, pick = 4, id } = Astro.props;
+const { t } = useI18n(locale);
+const label = new Map(quiz.sections.map((s) => [s.id, s.label]));
+const strings = {
+  check: t('quiz.check'), next: t('quiz.next'), finish: t('quiz.finish'), again: t('quiz.again'),
+  right: t('quiz.right'), wrong: t('quiz.wrong'), choose: t('quiz.choose'), progress: t('quiz.progress'),
+  score: t('quiz.score'), result: t('quiz.result'), yours: t('quiz.yours'),
+};
+const ordered = quiz.sections.flatMap((s) => quiz.questions.filter((q) => q.section === s.id));
+---
+<section class="quiz" id={id} data-quiz data-pick={pick} data-strings={JSON.stringify(strings)}
+  data-sections={JSON.stringify(quiz.sections)} aria-label={t('quiz.region')}>
+  <p class="quiz-status" aria-live="polite" data-quiz-status></p>
+  <ol class="quiz-list">
+    {ordered.map((q) => {
+      const correct = q.options.find((o) => o.id === q.correct);
+      return (
+        <li class="quiz-q" id={`${id}-${q.id}`} data-section={q.section} data-correct={q.correct}>
+          <fieldset>
+            <legend>
+              <span class="quiz-section">{label.get(q.section)}</span>
+              <span class="quiz-prompt">{q.prompt}</span>
+            </legend>
+            {q.context && <p class="quiz-context" lang={q.context.lang}>{q.context.text}</p>}
+            {q.quote && <blockquote class="quiz-quote" lang={q.quote.lang}><p>{q.quote.text}</p></blockquote>}
+            <div class="quiz-options">
+              {q.options.map((o) => (
+                <label class="quiz-option">
+                  <input type="radio" name={`${id}-${q.id}`} value={o.id} />
+                  <span lang={o.lang}>{o.label}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <details class="quiz-answer">
+            <summary>{t('quiz.show')}</summary>
+            <p class="quiz-verdict" tabindex="-1" data-quiz-verdict></p>
+            <p><strong>{t('quiz.correct')}:</strong> <span lang={correct?.lang}>{correct?.label}</span></p>
+            <p>{q.explain}</p>
+            {q.sources.length > 0 && (
+              <p class="quiz-sources">
+                {q.sources.map((s) => s.external
+                  ? <a href={s.href} rel="external noopener">{s.label} ↗</a>
+                  : <a href={s.href}>{s.label} →</a>)}
+              </p>
+            )}
+          </details>
+        </li>
+      );
+    })}
+  </ol>
+  <div class="quiz-result" data-quiz-result hidden></div>
+</section>
+<script is:inline defer src={assetPath('/quiz.js')}></script>
+
+<style is:global>
+  .quiz { margin: 1.5rem 0 2.5rem; max-width: 46rem; }
+  .quiz-list { list-style: none; margin: 0; padding: 0; }
+  .quiz-q { border-top: 4px solid var(--c-text); padding: 1rem 0 1.25rem; }
+  .quiz-q fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .quiz-q legend { padding: 0; margin-bottom: .6rem; }
+  .quiz-section { display: block; font-size: .85rem; font-weight: 650; color: var(--c-muted); margin-bottom: .2rem; }
+  .quiz-prompt { display: block; font-family: var(--font-head); font-weight: 800; font-size: 1.3rem; line-height: 1.25; }
+  .quiz-context { margin: 0 0 .6rem; color: var(--c-muted); }
+  .quiz-quote { margin: 0 0 .8rem; padding: .2rem 0 .2rem 1rem; border-left: 4px solid var(--c-zip, var(--c-primary)); font-size: 1.05rem; }
+  .quiz-quote p { margin: 0; }
+  .quiz-options { display: grid; }
+  .quiz-option { display: flex; gap: .65rem; align-items: flex-start; padding: .65rem .8rem; border: 1px solid var(--c-border); margin-top: -1px; cursor: pointer; background: var(--c-surface); }
+  .quiz-option:hover { background: var(--c-tint); }
+  .quiz-option input { margin: .25rem 0 0; width: 1.1rem; height: 1.1rem; flex: none; accent-color: var(--c-text); }
+  .quiz-option:has(input:checked) { outline: 2px solid var(--c-text); outline-offset: -2px; position: relative; }
+  .quiz-option[data-state="right"] { border-left: 6px solid var(--c-jaa); }
+  .quiz-option[data-state="wrong"] { border-left: 6px solid var(--c-ei); }
+  .quiz-option[data-mark]::after { content: attr(data-mark); margin-left: auto; padding-left: .5rem; font-size: .85rem; font-weight: 700; white-space: nowrap; }
+  .quiz-answer { margin-top: .75rem; }
+  .quiz-answer > p { margin: .4rem 0; max-width: 42rem; }
+  .quiz-verdict:empty { display: none; }
+  .quiz-verdict { font-family: var(--font-head); font-weight: 800; font-size: 1.15rem; }
+  .quiz-verdict[data-right="true"] { color: var(--c-jaa); }
+  .quiz-verdict[data-right="false"] { color: var(--c-ei); }
+  .quiz-sources { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; font-size: .95rem; }
+  .quiz-actions { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-top: .9rem; }
+  .quiz-btn { font: inherit; font-weight: 700; min-height: 44px; padding: .5rem 1.2rem; border: 2px solid var(--c-text); border-radius: 0; background: var(--c-text); color: var(--c-bg); cursor: pointer; }
+  .quiz-btn:hover { background: var(--c-surface); color: var(--c-text); }
+  .quiz-btn.secondary { background: var(--c-surface); color: var(--c-text); }
+  .quiz-hint { color: var(--c-ei); font-weight: 650; }
+  .quiz-status { margin: 0 0 .5rem; font-weight: 650; }
+  .quiz-status:empty { display: none; }
+  .quiz-progress { display: block; width: 100%; height: 6px; margin: 0 0 .5rem; appearance: none; border: 0; background: var(--c-surface2); }
+  .quiz-progress::-webkit-progress-bar { background: var(--c-surface2); }
+  .quiz-progress::-webkit-progress-value { background: var(--c-text); }
+  .quiz-progress::-moz-progress-bar { background: var(--c-text); }
+  /* game mode (quiz.js) */
+  .quiz.is-game .quiz-q { display: none; }
+  .quiz.is-game .quiz-q.is-current { display: block; }
+  .quiz.is-game .quiz-answer > summary, .quiz.is-game .quiz-section { display: none; }
+  .quiz-result { border-top: 4px solid var(--c-text); padding-top: 1rem; }
+  .quiz-result h2 { margin: 0 0 .3rem; }
+  .quiz-score { font-family: var(--font-head); font-weight: 900; font-size: 3rem; line-height: 1; margin: .2rem 0 .8rem; }
+  .quiz-sections { list-style: none; padding: 0; margin: 0 0 1rem; }
+  .quiz-sections li { display: flex; justify-content: space-between; gap: 1rem; padding: .45rem 0; border-bottom: 1px solid var(--c-border); }
+  .quiz-sections li span { font-variant-numeric: tabular-nums; font-weight: 700; }
+  .quiz-review { margin-top: 1rem; }
+  .quiz-review ol { padding-left: 1.3rem; }
+  .quiz-review li { margin: .5rem 0; }
+  @media (prefers-reduced-motion: reduce) { .quiz * { transition: none !important; } }
+</style>
