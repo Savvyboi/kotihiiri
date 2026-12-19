@@ -1,7 +1,7 @@
 # Kotihiiri
 
 What the city councils of Finland's six largest cities decide, how members vote and what they
-say. A static site on GitHub Pages, fed by a polite weekly scraper. Inspired by
+say. A static site on Cloudflare R2 (kotihiiri.eu), fed by a polite weekly scraper. Inspired by
 [mijnkamer.be](https://mijnkamer.be/), adapted from the Belgian parliament to Finnish city
 councils (kaupunginvaltuusto), boards and committees.
 
@@ -19,6 +19,7 @@ councils (kaupunginvaltuusto), boards and committees.
 | M3 Tampere adapter (CaseM pages, inline votes) | live since 2026-10-13 |
 | M4 Vantaa … M8 operations | not started |
 | AI briefs of meetings, items and votes (PLAN.md §20) | `kunta briefs`, run from `scripts/crawl_local.py` |
+| Council initiatives with authors and signers (PLAN.md §21) | `kunta council-initiatives` + `kunta council-signers`, weekly after `kunta people` |
 
 Oulu and the robots-blocked registry municipalities are crawled under the robots override in `config/project.yaml` (PLAN.md §2.1 rule 1b). Turku is in the override too and is read through the public JSON API behind paatokset.turku.fi. Its hosts do not answer GitHub's servers, so the weekly workflow skips it and `python scripts/crawl_local.py turku` crawls it from a home connection and pushes the data.
 
@@ -97,8 +98,22 @@ council group where the person is a councillor.
 
 ## Deployment
 
-`.github/workflows/pages.yml` builds `site/` and deploys to GitHub Pages on every push to `main`.
-Enable Pages with source "GitHub Actions" in the repository settings.
+`.github/workflows/pages.yml` builds `site/` and uploads it to the R2 bucket `kotihiiri-site`, served at
+https://kotihiiri.eu/, on every push to `main`. GitHub Pages (source "GitHub Actions") only serves a
+redirect from the old `savvyboi.github.io/kotihiiri/` addresses to the same path on kotihiiri.eu.
+
+## Installable app (PWA)
+
+The site installs as an app (`site/public/site.webmanifest`: standalone window, shortcuts to
+meetings, votes, map and search) and works offline through a service worker (`site/public/sw.js`,
+registered by production builds only). Nothing is downloaded ahead of time except the offline page
+`/ei-yhteytta/` and the files it needs: pages are fetched from the network first and kept as the
+reader opens them (the latest 80), content-hashed files are served from the cache, images are
+refreshed in the background. JSON, CSV and feeds always go to the network. Offline, a page the reader
+has opened comes from the cache and any other shows the offline page, which lists the saved ones.
+`site/scripts/sw.mjs` writes the offline page's files and a version hash into `dist/sw.js` after the
+build, so a changed worker or offline page replaces the old caches, and an unchanged build writes the
+same file.
 
 ## Search engines and AI search
 

@@ -20,9 +20,9 @@ const origin = (process.env.CANONICAL_URL?.trim() || `https://${String(project.s
 const municipalities = new Set(Object.keys(YAML.parse(
   fs.readFileSync(path.join(ROOT, 'config/municipalities.yaml'), 'utf8')).municipalities));
 
-// Kept out: the search page (noindex) and the folders that hold no pages.
+// Kept out: the search and offline pages (noindex) and the folders that hold no pages.
 const SKIP_DIRS = new Set(['_astro', 'pagefind', 'images', 'i18n', '.well-known']);
-const NOINDEX = /^(?:(?:sv|en)\/)?haku\/$/;
+const NOINDEX = /^(?:(?:(?:sv|en)\/)?haku|ei-yhteytta)\/$/;
 
 /** Site paths ("helsinki/kaupunginvaltuusto/") of every built index.html, unsorted. */
 function pages() {

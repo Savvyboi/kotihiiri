@@ -1,0 +1,82 @@
+---
+// A city's council initiatives (valtuustoaloitteet, PLAN.md §21), newest first: who made each one,
+// how many councillors signed it (every signer where the initiative document listed them), and the
+// items that handled it, from filing to the answer. Data: `kunta council-initiatives`.
+import Base from '../../../../layouts/Base.astro';
+import CityHero from '../../../../components/CityHero.astro';
+import CityTabs from '../../../../components/CityTabs.astro';
+import PartyChip from '../../../../components/PartyChip.astro';
+import { localized, sharedPath, useI18n, type Key, type Locale } from '../../../../i18n';
+import { bodyName, cities, cityName, type City } from '../../../../lib/data';
+import { personGroup, personUrl, speaker } from '../../../../lib/people';
+import { councilInitiatives, eventItemPath, initiativeAnchor, type CouncilSigner } from '../../../../lib/councilInitiatives';
+
+export function getStaticPaths() {
+  return localized(cities().filter((c) => councilInitiatives(c.id).length > 0).map((city) => ({ params: { city: city.id }, props: { city } })));
+}
+interface Props { city: City; locale: Locale }
+const { city, locale } = Astro.props;
+const { t, date, num } = useI18n(locale);
+const list = councilInitiatives(city.id);
+const name = cityName(city, locale);
+const answered = list.filter((x) => x.status === 'answered').length;
+const person = (s: CouncilSigner) => {
+  const p = speaker(city.id, { raw: s.name, person_id: s.person_id });
+  return { name: p?.name ?? s.name, href: p && sharedPath(personUrl(p), locale), group: p && personGroup(p) };
+};
+const statusClass = { answered: 'dec-approved', in_progress: 'dec-amended', filed: 'dec-noted' } as const;
+---
+<Base title={`${t('ci.title')}: ${name}`} city={city.id} locale={locale}>
+  <CityHero city={city} locale={locale}>
+    <ul class="stats">
+      <li><b>{num(list.length)}</b>{t('ci.stat.total')}</li>
+      <li><b>{num(answered)}</b>{t('ci.stat.answered')}</li>
+      <li><b>{num(list.length - answered)}</b>{t('ci.stat.pending')}</li>
+    </ul>
+  </CityHero>
+  <div class="wrap">
+    <CityTabs city={city} locale={locale} current="councilInitiatives" />
+    <h2>{t('ci.title')}</h2>
+    <p class="lead">{t('ci.lead')}</p>
+    <p class="small muted">{t('ci.note')}</p>
+    <div class="table-scroll">
+      <table class="council-initiatives" data-sortable={t('table.sort')} data-filterable={t('ci.filter')}>
+        <thead><tr><th>{t('ci.col.date')}</th><th>{t('ci.col.title')}</th><th>{t('ci.col.authors')}</th><th>{t('ci.col.status')}</th></tr></thead>
+        <tbody>
+          {list.map((x) => (
+              <tr id={initiativeAnchor(x)}>
+                <td class="nowrap" data-sort={x.filed ?? x.first_seen}>{date(x.filed ?? x.first_seen)}</td>
+                <td>
+                  <span lang={city.lang ?? 'fi'}>{x.title}</span>
+                  {x.signers && x.signers.length > 0 && (
+                    <details class="small">
+                      <summary>{t('ci.signers', { n: num(x.signers.length) })}</summary>
+                      <ul class="inline-list">{x.signers.map((s) => { const p = person(s); return <li>{p.href ? <a href={p.href}>{p.name}</a> : p.name}<PartyChip group={p.group} /></li>; })}</ul>
+                      <p class="muted">{t('ci.signersNote')}{x.signers_source && <> <a href={x.signers_source} rel="external noopener">{t('ci.document')} ↗</a></>}</p>
+                    </details>
+                  )}
+                  <details class="small">
+                    <summary>{t('ci.handling', { n: x.events.length })}</summary>
+                    <ol class="ci-events">
+                      {x.events.map((e) => (
+                        <li><span class="nowrap">{date(e.date)}</span> · {t(`ci.event.${e.kind}` as Key)} · <a href={sharedPath(eventItemPath(e.item_id), locale)}>{bodyName(e.body_id)}</a>{e.stage === 'agenda' && <> ({t('ci.agenda')})</>}</li>
+                      ))}
+                    </ol>
+                  </details>
+                </td>
+                <td>
+                  {(x.authors ?? []).map((a, i) => { const p = person(a); return <>{i > 0 && ', '}{p.href ? <a href={p.href}>{p.name}</a> : p.name}<PartyChip group={p.group} /></>; })}
+                  {(x.groups ?? []).map((g, i) => <>{(i > 0 || (x.authors ?? []).length > 0) && ', '}<span lang="fi">{g}</span></>)}
+                  {!x.authors?.length && !x.groups?.length && x.author_text && <span class="muted" lang="fi">{x.author_text}</span>}
+                  {x.others !== undefined && x.others > 0 && <span class="small muted nowrap"> {t('ci.others', { n: num(x.others) })}</span>}
+                  
+                </td>
+                <td class="nowrap" data-sort={x.status}><span class={`badge dec ${statusClass[x.status]}`}>{t(`ci.status.${x.status}` as Key)}</span>
+                  {x.answered && <br />}{x.answered && <span class="small muted">{date(x.answered)}</span>}</td>
+              </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</Base>
