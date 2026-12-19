@@ -775,6 +775,11 @@ export const fi = {
   'quiz.yours': "vastauksesi",
   'quiz.noscript': "Ilman JavaScriptiä visa näkyy listana: avaa vastaus kunkin kysymyksen alta.",
   'quiz.src.law': "Kuntalaki · {n} §",
+  'offline.title': 'Ei verkkoyhteyttä',
+  'offline.lead': 'Tätä sivua ei ole tallennettu laitteellesi, eikä sitä voi nyt hakea. Yritä uudelleen, kun yhteys palaa.',
+  'offline.retry': 'Yritä uudelleen',
+  'offline.saved': 'Sivut, jotka voit lukea ilman yhteyttä',
+  'offline.none': 'Laitteellesi ei ole vielä tallennettu sivuja. Avaamasi sivut tallentuvat, ja voit lukea niitä myöhemmin ilman yhteyttä.',
 } as const;
 
 export type Dict = { [K in keyof typeof fi]: string };

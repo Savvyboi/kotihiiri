@@ -777,4 +777,9 @@ export const en: Dict = {
   'quiz.yours': "your answer",
   'quiz.noscript': "Without JavaScript the quiz is a list: open the answer under each question.",
   'quiz.src.law': "Local Government Act · section {n} (in Finnish)",
+  'offline.title': 'No connection',
+  'offline.lead': "This page isn't saved on your device and can't be fetched right now. Try again once you're back online.",
+  'offline.retry': 'Try again',
+  'offline.saved': 'Pages you can read offline',
+  'offline.none': 'No pages are saved on your device yet. Pages you open are saved, so you can read them later without a connection.',
 };
