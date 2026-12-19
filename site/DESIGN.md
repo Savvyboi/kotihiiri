@@ -84,3 +84,9 @@ dotted underline, a small round ?, the definition from `/sanasto.json` in a popo
 or tap, and a plain link to `/sanasto/` without JavaScript. Votes show one bar per side split by
 council group in party colours (`PartyVoteBar.astro`) against the whole body, and say which side
 won and which lost in words; the bars stay `aria-hidden` beside written numbers.
+
+**Quizzes (added 2026-12-19).** `/visat/`, after vahtikissa.fi's games: a civics quiz on how a
+municipality decides (`src/lib/quiz.ts`), every answer citing a section of kuntalaki 410/2015 or
+the glossary. Without JavaScript it is a study list with each answer in a fold; `public/quiz.js`
+draws three questions per section at random, one at a time, and keeps nothing (no storage, no
+requests).
