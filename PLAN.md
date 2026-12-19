@@ -476,7 +476,7 @@ Finnish UI at the root, Swedish under `/sv/`, English under `/en/` (since 2026-1
 /{city}/{body}/{date}/                     meeting: attendance, items, video link, source links
 /{city}/{body}/{date}/{ordinal}/           item: decision, full text sections (history collapsed), motions, votes, speeches, attachments, case timeline
 /{city}/asia/{case-number-slug}/           case timeline across bodies (items sharing case_number)
-/{city}/henkilot/{person}/                 memberships, attendance %, voting record, motions; speeches with excerpts (§2.2 rule 9)
+/{city}/henkilot/{person}/                 memberships, attendance %, voting record (CSV download), motions, council initiatives; speeches with excerpts (§2.2 rule 9); derived figures, §22
 /{city}/ryhmat/{group}/                    group cohesion, splits
 /haku/                                     Pagefind search (filters: city, body, year, kind)
 /vertailu/                                 every statistic per municipality in one sortable table (columns can be picked)
@@ -868,3 +868,20 @@ A councillor asked to see valtuustoaloitteet: which councillor made which initia
 - **Where it runs.** After `kunta people` in `weekly.yml` and `scripts/crawl_local.py`, for the six cities; `council-signers` reads at most 60 new documents per city per run. Output `data/{city}/council_initiatives.json` (deterministic; signer lists survive a rebuild).
 - **Site.** `/{city}/valtuustoaloitteet/` (a city tab "Valtuustoaloitteet"; the old "Aloitteet" tab is now "Kuntalaisaloitteet"): one sortable, searchable table with the date filed, the title, the authors with party chips and "+ N muuta allekirjoittajaa", the signers folded away, every handling step linked to its item, and the status. Person pages list the initiatives the person made or signed; item pages that handle an initiative show a box with its authors, signers and other steps.
 - **First run 2026-12-18:** Helsinki 594, Espoo 135, Tampere 116, Vantaa 184, Oulu 159, Turku 181 initiatives from minutes since 2025; about 3 % have no recognised author (mostly Oulu budget initiatives answered in committees without names). Signers not read yet: the attachment hosts are not reachable from the session that built this, so the first weekly run fills them.
+
+## 22. Richer person pages (added 2026-12-18)
+
+Savvas asked what else councillor pages could show, taking notes from vahtikissa.fi (an MP tracker: activity figures, vote search and download, speeches, characteristic words, background, interests and gifts, campaign funding, a lobbying network, follow-in-browser). Everything below is computed at build time from data we already store (`site/src/lib/personStats.ts`); no new source.
+
+- **Activity figures** in the page header: council attendance %, share of council votes cast with the person's group majority (votes where they voted and the group majority took a side), counts of votes, motions, council initiatives and speeches.
+- **Who they vote with:** for each council group, how often the person's jaa/ei/tyhjä matched that group's majority (council votes only, ≥ 10 shared votes), and the five councillors from other groups (other party, too) who voted the same way most often, ranked by the lower bound of the Wilson interval so 31/32 beats 10/10. "No group" is not shown as a group. Absences are left out; blank is a position of its own. The page says agreement is behaviour, not cooperation.
+- **Initiative partners:** councillors who made or signed at least two of the same council initiatives (§21), most shared first.
+- **Distinctive words** (Helsinki, where speeches are text): words of five letters or more used three times or more that the person uses more than the city's other speakers, by weighted log-odds with an informative Dirichlet prior (Monroe, Colaresi & Quinn 2008), z > 1.96, top 20; at least five speeches; words used by more than a quarter of the regular speakers (five speeches or more) left out; interjections in brackets removed; word forms as printed (no stemming).
+- **CSV download** of the vote table (visible rows after the search filter), made in the browser by `enhance.js` (`button[data-csv-for]`), so no extra file per person.
+
+Possible follow-ups that need new sources (robots and §2.2 checks first, each a human decision):
+- **Campaign funding** (vaalirahoitusilmoitukset, kuntavaalit 2025) from Valtiontalouden tarkastusvirasto's vaalirahoitusvalvonta.fi; elected councillors and deputies must file. Show total cost, funding and named supporters above the reporting threshold, as vahtikissa does for MPs.
+- **Declarations of interests** (sidonnaisuusilmoitukset, Kuntalaki 84 §) that each city publishes for board members, committee chairs and council chairs.
+- **Background**: occupation and age from Oikeusministeriö's 2025 candidate data (ehdokastiedot), which the election result tables we use do not carry.
+- **Follow a councillor** stored only in the browser (localStorage), with a page of followed people's latest votes and initiatives; no account.
+

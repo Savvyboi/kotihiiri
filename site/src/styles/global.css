@@ -870,3 +870,22 @@ main:focus { outline: none; }
 .council-initiatives td { vertical-align: top; }
 .ci-box { border: 1px solid var(--c-border); padding: .8rem 1rem; margin: 1rem 0; }
 .ci-box h2 { margin-top: 0; }
+
+/* Person page: agreement with each council group, and chip lists (co-signers, distinctive words) */
+.agree-bars { list-style: none; padding: 0; margin: .8rem 0; display: grid; gap: .45rem; }
+.agree-bars li { display: grid; grid-template-columns: 14rem 1fr 10.5rem; gap: .3rem .8rem; align-items: center; }
+.agree-bars li.own .agree-label { font-weight: 700; }
+.agree-label { display: flex; gap: .4rem; align-items: center; min-width: 0; }
+.agree-label .muted { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.agree-bar { display: block; height: 10px; background: var(--c-border); border-radius: 1px; overflow: hidden; }
+.agree-bar span { display: block; height: 100%; }
+.agree-pct { white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) {
+  .agree-bars li { grid-template-columns: 1fr auto; }
+  .agree-bar { grid-column: 1 / -1; grid-row: 2; }
+}
+.chips { list-style: none; padding: 0; margin: .6rem 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.chips li { border: 1px solid var(--c-border); border-radius: 999px; padding: .15rem .65rem; }
+.csv-download { margin: .4rem 0; }
+.hero .stats + .small { margin-top: .8rem; }
+.btn-link { background: none; border: 0; padding: 0; font: inherit; color: var(--c-link, var(--c-primary)); text-decoration: underline; cursor: pointer; }
