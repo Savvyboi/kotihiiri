@@ -5,8 +5,8 @@
 // A filter (public/enhance.js, form[data-row-filter]) narrows the rows to the council and board or
 // to meetings with votes; without JavaScript every row shows.
 import { useI18n, type Key, type Locale } from '../i18n';
-import { bodies, bodyName, itemUrl, meetingFiles, meetingUrl, voteOutcome, type MeetingFile } from '../lib/data';
-import { meetingBrief, summaryVariants } from '../lib/briefs';
+import { bodies, bodyName, itemUrl, meetingFiles, meetingUrl, voteOutcome } from '../lib/data';
+import { meetingPoints } from '../lib/notices';
 interface Props { city: string; locale: Locale; limit?: number }
 const { city, locale, limit = 12 } = Astro.props;
 const { t, path, num, shared } = useI18n(locale);
@@ -19,22 +19,11 @@ const month = new Intl.DateTimeFormat(tag, { month: 'long', year: 'numeric', tim
 const day = (d: string) => String(Number(d.slice(8, 10)));
 const noon = (d: string) => new Date(`${d}T12:00:00Z`);
 const clip = (s: string, n = 120) => (s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s);
-// Opening formalities are on every agenda; they are not what a meeting is about.
-const FORMAL = /kokouksen (avaa|laillisuu|päätösvaltai)|laillisuus ja päätösvaltaisuus|pöytäkirjan tarkast|esityslistan hyväksy|työjärjestyks|ilmoitusasi|läsnäolo|kokouksen järjestäytym|sihteerin valinta|tiedoksi saatet/i;
-function points(mf: MeetingFile): { text: string; lang: string }[] {
-  const brief = meetingBrief(mf.meeting.id, mf.meeting.stage);
-  const v = brief ? summaryVariants(brief, locale)[0] : undefined;
-  if (v?.highlights?.length) return v.highlights.slice(0, 3).map((text) => ({ text, lang: v.lang }));
-  const items = [...mf.items].sort((a, b) => a.ordinal - b.ordinal);
-  const voted = items.filter((i) => i.votes.length);
-  const rest = items.filter((i) => !i.votes.length && !FORMAL.test(i.title));
-  return [...voted, ...rest].slice(0, 3).map((i) => ({ text: clip(i.title), lang: 'fi' }));
-}
 const view = rows.map((mf) => {
   const votes = [...mf.items].sort((a, b) => a.ordinal - b.ordinal)
     .flatMap((item) => item.votes.map((vote) => ({ item, vote, outcome: voteOutcome(vote) })));
   const kind = kindOf.get(mf.meeting.body_id);
-  return { mf, votes, main: kind === 'council' || kind === 'board', points: points(mf) };
+  return { mf, votes, main: kind === 'council' || kind === 'board', points: meetingPoints(mf, locale) };
 });
 ---
 {rows.length > 0 && (

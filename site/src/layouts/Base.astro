@@ -40,6 +40,7 @@ const { rest: pageRest } = splitLocale(Astro.url.pathname);
 // The 404 and offline pages have no /sv/ or /en/ twin: their language links go to each home page.
 const rest = /\/(?:404(?:\.html|\/)?|ei-yhteytta\/)$/.test(pageRest) ? '/' : pageRest;
 const nav = [
+  { href: '/ilmoitustaulu/', key: 'nav.noticeboard' },
   { href: '/kokoukset/', key: 'nav.meetings' },
   { href: '/aanestykset/', key: 'nav.votes' },
   { href: '/aiheet/', key: 'nav.topics' },
