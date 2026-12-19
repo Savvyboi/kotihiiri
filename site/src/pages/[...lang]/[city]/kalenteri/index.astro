@@ -1,0 +1,192 @@
+---
+// One municipality's meeting calendar (src/lib/notices.ts): a month grid per month for the last
+// twelve months up to the newest meeting, each followed by the month's meetings as a list (the
+// list is what a phone and a screen reader read; the grid is a map of it). Without JavaScript every
+// month shows, newest first; with it one month shows at a time, opening on the reader's current
+// month, and today's square is marked. A subscription file (/{city}/kalenteri.ics) carries the
+// same meetings into any calendar app.
+import Base from '../../../../layouts/Base.astro';
+import CityHero from '../../../../components/CityHero.astro';
+import CityTabs from '../../../../components/CityTabs.astro';
+import { assetPath, localized, useI18n, type Key, type Locale } from '../../../../i18n';
+import { cities, cityName, meetingFiles, type City } from '../../../../lib/data';
+import { calendarMeetings, calendarMonths, type CalMeeting, type KindGroup } from '../../../../lib/notices';
+
+export function getStaticPaths() {
+  return localized(cities().filter((c) => meetingFiles(c.id).length).map((city) => ({ params: { city: city.id }, props: { city } })));
+}
+interface Props { city: City; locale: Locale }
+const { city, locale } = Astro.props;
+const { t, path, num } = useI18n(locale);
+const name = cityName(city, locale);
+const all = calendarMeetings(city.id);
+const months = calendarMonths(all);
+const shown = all.filter((m) => m.date.slice(0, 7) >= months[0]);
+const tag = locale === 'fi' ? 'fi-FI' : locale === 'sv' ? 'sv-FI' : 'en-GB';
+const monthName = new Intl.DateTimeFormat(tag, { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const wdName = new Intl.DateTimeFormat(tag, { weekday: 'long', timeZone: 'UTC' });
+const dm = new Intl.DateTimeFormat(tag, { day: 'numeric', month: locale === 'en' ? 'long' : 'numeric', timeZone: 'UTC' });
+const dayName = { format: (d: Date) => `${wdName.format(d)} ${dm.format(d)}` };
+const wdShort = new Intl.DateTimeFormat(tag, { weekday: 'short', timeZone: 'UTC' });
+// 2024-01-01 was a Monday: the week starts on Monday in Finland.
+const weekdays = [...Array(7)].map((_, i) => new Date(Date.UTC(2024, 0, 1 + i)));
+const cap = (s: string) => s.charAt(0).toLocaleUpperCase(tag) + s.slice(1);
+const groups: KindGroup[] = (['main', 'committee', 'other'] as KindGroup[]).filter((g) => shown.some((m) => m.group === g));
+const groupLabel = (g: KindGroup) => t(g === 'main' ? 'ledger.kind.main' : g === 'committee' ? 'cal.group.committee' : 'cal.group.other');
+
+interface Cell { iso: string; day: number; meetings: CalMeeting[] }
+function weeks(ym: string): (Cell | null)[][] {
+  const [y, m] = ym.split('-').map(Number);
+  const first = new Date(Date.UTC(y, m - 1, 1));
+  const days = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  const lead = (first.getUTCDay() + 6) % 7;
+  const cells: (Cell | null)[] = [...Array(lead)].map(() => null);
+  for (let d = 1; d <= days; d++) {
+    const iso = `${ym}-${String(d).padStart(2, '0')}`;
+    cells.push({ iso, day: d, meetings: shown.filter((x) => x.date === iso) });
+  }
+  while (cells.length % 7) cells.push(null);
+  return [...Array(cells.length / 7)].map((_, i) => cells.slice(i * 7, i * 7 + 7));
+}
+const view = [...months].reverse().map((ym, i, arr) => {
+  const list = shown.filter((x) => x.date.startsWith(ym));
+  const days = [...new Set(list.map((x) => x.date))];
+  return { ym, label: cap(monthName.format(new Date(`${ym}-15T12:00:00Z`))), list, days, weeks: weeks(ym),
+    newer: arr[i - 1], older: arr[i + 1] };
+});
+const ics = assetPath(`/${city.id}/kalenteri.ics`);
+const count = (n: number) => (n === 1 ? t('cal.oneMeeting') : t('cal.meetings', { n: num(n) }));
+const MAX_CHIPS = 3;
+---
+<Base title={`${t('cal.title')}: ${name}`} city={city.id} locale={locale} description={t('cal.lead')}>
+  <CityHero city={city} locale={locale}>
+    <p class="lead">{t('cal.lead')}</p>
+  </CityHero>
+  <div class="wrap">
+    <CityTabs city={city} locale={locale} current="calendar" />
+    <div class="cal-tools">
+      {groups.length > 1 && (
+        <label class="cal-filter" hidden data-cal-filter>{t('ledger.kind')}
+          <select><option value="">{t('votes.all')}</option>{groups.map((g) => <option value={g}>{groupLabel(g)}</option>)}</select>
+        </label>
+      )}
+      <div class="cal-ics">
+        <a href={ics} class="cal-ics-link"><svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15"><rect x="1.5" y="2.5" width="13" height="12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1.5 6.5h13M5 1v3M11 1v3" stroke="currentColor" stroke-width="1.6"/></svg>{t('cal.subscribe')}</a>
+        <p class="small muted">{t('cal.subscribeLead')}</p>
+      </div>
+    </div>
+    <div class="cal" data-cal>
+      {view.map((mo) => (
+        <section class="cal-month" id={`kk-${mo.ym}`} data-month={mo.ym} aria-labelledby={`kk-h-${mo.ym}`}>
+          <div class="cal-head">
+            <h2 id={`kk-h-${mo.ym}`}>{mo.label}</h2>
+            <span class="muted">{count(mo.list.length)}</span>
+            <nav class="cal-nav" aria-label={t('cal.month')}>
+              {mo.older ? <a href={`#kk-${mo.older}`} data-go={mo.older} rel="prev"><span aria-hidden="true">←</span> <span class="visually-hidden">{t('cal.prev')}</span></a> : <span class="off" aria-hidden="true">←</span>}
+              <button type="button" data-go-today hidden>{t('cal.thisMonth')}</button>
+              {mo.newer ? <a href={`#kk-${mo.newer}`} data-go={mo.newer} rel="next"><span class="visually-hidden">{t('cal.next')}</span> <span aria-hidden="true">→</span></a> : <span class="off" aria-hidden="true">→</span>}
+            </nav>
+          </div>
+          <table class="cal-grid" aria-hidden="true">
+            <thead><tr>{weekdays.map((d) => <th scope="col">{wdShort.format(d)}</th>)}</tr></thead>
+            <tbody>
+              {mo.weeks.map((wk) => (
+                <tr>{wk.map((c) => c ? (
+                  <td class:list={['cal-cell', { has: c.meetings.length }]} data-date={c.iso}>
+                    {c.meetings.length
+                      ? <a class="cal-day" href={`#pv-${c.iso}`} tabindex="-1">{c.day}</a>
+                      : <span class="cal-day">{c.day}</span>}
+                    {c.meetings.length > 0 && (
+                      <ul class="cal-chips">
+                        {c.meetings.slice(0, MAX_CHIPS).map((m) => (
+                          <li class={`cal-chip g-${m.group} s-${m.stage}`} data-g={m.group}><a href={path(m.href)} tabindex="-1">{m.time && <span class="cal-time">{m.time}</span>} {m.body}</a></li>
+                        ))}
+                        {c.meetings.length > MAX_CHIPS && <li class="cal-more"><a href={`#pv-${c.iso}`} tabindex="-1">{t('cal.more', { n: num(c.meetings.length - MAX_CHIPS) })}</a></li>}
+                      </ul>
+                    )}
+                    {c.meetings.length > 0 && <span class="cal-dots">{c.meetings.slice(0, 4).map((m) => <i class={`g-${m.group}`} data-g={m.group}></i>)}</span>}
+                  </td>
+                ) : <td class="cal-cell blank"></td>)}</tr>
+              ))}
+            </tbody>
+          </table>
+          {mo.days.length ? (
+            <ol class="cal-list">
+              {mo.days.map((d) => (
+                <li class="cal-list-day" id={`pv-${d}`} data-date={d}>
+                  <h3>{cap(dayName.format(new Date(`${d}T12:00:00Z`)))} <span class="badge cal-when" data-when hidden></span></h3>
+                  <ul>
+                    {mo.list.filter((m) => m.date === d).map((m) => (
+                      <li class={`cal-row g-${m.group}`} data-g={m.group}>
+                        <span class="cal-row-time">{m.time ? (m.end ? `${m.time}–${m.end}` : m.time) : <span class="muted small">{t('cal.noTime')}</span>}</span>
+                        <span class="cal-row-main">
+                          <a href={path(m.href)}>{m.body}</a>
+                          <span class="small muted">{[t(`meeting.stage.${m.stage}` as Key), `${num(m.items)} ${t('city.stats.items')}`, m.votes ? `${num(m.votes)} ${t('city.stats.votes')}` : '', m.location ?? ''].filter(Boolean).join(' · ')}</span>
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ol>
+          ) : <p class="muted cal-none">{t('cal.none')}</p>}
+        </section>
+      ))}
+    </div>
+    <p class="small muted"><a href={path(`/${city.id}/kokoukset/`)}>{t('city.allMeetings', { n: num(all.length) })}</a> · <a href={path(`/${city.id}/ilmoitustaulu/`)}>{t('notice.board')}</a></p>
+  </div>
+</Base>
+<script is:inline define:vars={{ when: { today: t('notice.today'), tomorrow: t('notice.tomorrow'), upcoming: t('notice.upcoming') } }}>
+  (() => {
+    const cal = document.querySelector('[data-cal]');
+    if (!cal) return;
+    const iso = (d) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Helsinki' }).format(d);
+    const today = iso(new Date());
+    const tomorrow = iso(new Date(Date.now() + 864e5));
+    for (const c of cal.querySelectorAll('.cal-cell[data-date]')) {
+      if (c.dataset.date === today) c.classList.add('is-today');
+      else if (c.dataset.date < today) c.classList.add('is-past');
+    }
+    for (const d of cal.querySelectorAll('.cal-list-day[data-date]')) {
+      const v = d.dataset.date;
+      const label = v === today ? when.today : v === tomorrow ? when.tomorrow : v > today ? when.upcoming : '';
+      const b = d.querySelector('[data-when]');
+      if (label && b) { b.textContent = label; b.hidden = false; }
+    }
+    // One month at a time: the one named in the address, else this month, else the nearest one.
+    const months = [...cal.querySelectorAll('.cal-month')];
+    const ids = months.map((m) => m.dataset.month);
+    const thisMonth = today.slice(0, 7);
+    const home = ids.includes(thisMonth) ? thisMonth : ids.find((m) => m < thisMonth) ?? ids[0];
+    const show = (ym, focus) => {
+      for (const m of months) m.hidden = m.dataset.month !== ym;
+      const cur = months.find((m) => m.dataset.month === ym);
+      for (const b of cal.querySelectorAll('[data-go-today]')) b.hidden = ym === home;
+      if (focus && cur) { const h = cur.querySelector('h2'); h.tabIndex = -1; h.focus({ preventScroll: true }); }
+    };
+    const fromHash = () => {
+      const m = location.hash.match(/^#(?:kk|pv)-(\d{4}-\d{2})/);
+      return m && ids.includes(m[1]) ? m[1] : null;
+    };
+    show(fromHash() ?? home, false);
+    cal.classList.add('one-month');
+    cal.addEventListener('click', (e) => {
+      const go = e.target.closest('[data-go]');
+      if (go) { e.preventDefault(); history.replaceState(null, '', `#kk-${go.dataset.go}`); show(go.dataset.go, true); return; }
+      if (e.target.closest('[data-go-today]')) { history.replaceState(null, '', location.pathname); show(home, true); }
+    });
+    addEventListener('hashchange', () => { const m = fromHash(); if (m) show(m, false); });
+    // Filter by kind of body: chips, dots and list rows; days left empty hide.
+    const filter = document.querySelector('[data-cal-filter]');
+    if (filter) {
+      filter.hidden = false;
+      const sel = filter.querySelector('select');
+      sel.addEventListener('change', () => {
+        const g = sel.value;
+        for (const el of cal.querySelectorAll('[data-g]')) el.hidden = !!g && el.dataset.g !== g;
+        for (const d of cal.querySelectorAll('.cal-list-day')) d.hidden = ![...d.querySelectorAll('.cal-row')].some((r) => !r.hidden);
+        for (const c of cal.querySelectorAll('.cal-cell.has')) c.classList.toggle('dim', ![...c.querySelectorAll('.cal-chip')].some((r) => !r.hidden));
+      });
+    }
+  })();
+</script>
