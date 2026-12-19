@@ -19,8 +19,9 @@ first, then in `src/styles/`.
    Source Sans 3 for text and tables. Both self-hosted from npm (`@fontsource-variable/*`), so no
    font request leaves the site. Schibsted's tabular figures space out dots and commas, so figures
    in it use proportional digits.
-4. **Layout.** One 1120 px column. Header: the name and main menu on paper, a band with the
-   cities, the theme button and the languages. The meetings of a city are a **ledger**
+4. **Layout.** One 1120 px column beside a sidebar menu. Header: the name on the left; the "Oma
+   kunta" picker, the search button (Ctrl/⌘ K) and the languages on the right. The menu is a
+   sidebar (see *Sidebar menu* below). The meetings of a city are a **ledger**
    (`CityLedger.astro`), the first thing under the city tabs: one row per meeting with the day in
    large figures, the body, stage and item count, up to three main items (the meeting brief's
    highlights, else the voted and non-formal items), and the meeting's vote with its score in large
@@ -61,6 +62,28 @@ along the foot of the page header and the pattern of section rules follow the mu
 read, from its architecture, cityscape and nature. The six cities are drawn by hand; the other
 municipalities get a palette from their coat of arms' colour and one of six landscapes. Light or
 dark follows the system. Details, palettes and sources: [KOTI.md](KOTI.md).
+
+**Sidebar menu (added 2026-12-17).** At Savvas's request the header's eleven links and city band
+became a "Reddit-style" sidebar like vahtikissa.fi's (`SiteNav.astro`, `public/nav.js`): each row
+has a line icon (one cached sprite, `/nav-icons.svg`), a name and a one-line explanation; rows sit
+in five folding groups (Päätöksenteko, Toimijat, Talous ja vertailu, Kunnat, Data ja tietoa), with
+Etusivu and Haku above them and the theme buttons below. The six cities show their coats of arms.
+From 1200 px the sidebar stands beside the page and scrolls on its own; narrower windows open it as
+a drawer from the Valikko button. Group heads are the one place with capitals (small, spaced
+Schibsted), as in the reference. The page being read has the 4 px field-colour bar. Groups are
+`<details>`, so the menu works without JavaScript; the groups a reader shut stay shut
+(localStorage). Ctrl/⌘ K opens Pagefind in a dialog on every page.
+
+**Oma kunta (added 2026-12-17).** The header picker pins a municipality in this browser
+(`localStorage kotihiiri_pinned_municipality`); the menu then starts with it, and the national
+lists (kokoukset, äänestykset, aloitteet, valtuutetut) open filtered to it with a note offering all
+municipalities again.
+
+**Explainers and vote bars (added 2026-12-17).** Council terms can carry a "?" (`GlossaryTerm.astro`):
+dotted underline, a small round ?, the definition from `/sanasto.json` in a popover on hover, focus
+or tap, and a plain link to `/sanasto/` without JavaScript. Votes show one bar per side split by
+council group in party colours (`PartyVoteBar.astro`) against the whole body, and say which side
+won and which lost in words; the bars stay `aria-hidden` beside written numbers.
 
 **Calendar and noticeboard (added 2026-12-19).** The noticeboard (`Noticeboard.astro`) heads each
 day like a ledger (the day in large figures over a 4 px ink rule) and lays its notices out as cards

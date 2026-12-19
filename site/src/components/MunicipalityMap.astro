@@ -6,14 +6,17 @@
 import { useI18n, type Locale } from '../i18n';
 import { cities, cityName, cityStats, disabledKey } from '../lib/data';
 import { MUNICIPALITY_MAP as MAP, shapeName, type MapShape } from '../lib/map';
+import { compareColumns, compareRows } from '../lib/compare';
+import ChartActions from './ChartActions.astro';
 
 interface Props {
   locale: Locale;
   /** Map above its legend and inset, for a narrow column (home page). */ compact?: boolean;
   /** Id the skip link before the map jumps to (default: just after the map). */ skipTo?: string;
   skipLabel?: string;
+  /** Share, embed and PNG buttons under the map (/kartta/). */ actions?: boolean;
 }
-const { locale, compact = false, skipTo, skipLabel } = Astro.props;
+const { locale, compact = false, skipTo, skipLabel, actions = false } = Astro.props;
 const { t, num, path } = useI18n(locale);
 
 const byId = new Map(cities().map((c) => [c.id, c]));
@@ -39,6 +42,58 @@ const counts = MAP
   ? (['followed', 'pending', 'other'] as Status[]).map((k) => ({ k, n: MAP.municipalities.filter((s) => statusOf(s) === k).length }))
   : [];
 const box = (v: number[]) => v.join(' ');
+const mainIndex = new Map((MAP?.municipalities ?? []).map((m, i) => [m.code, i]));
+// /kartta/ only: colour the municipalities by a statistic (choropleth) and zoom to a region.
+// Values exist for the municipalities on our list; the rest stay grey as "no data".
+const METRICS = ['M411', 'M476', 'M478', 'M404', 'M486', 'M162', 'b:tax', 'b:loans', 'b:margin', 'initiativesPer'];
+const choro = (() => {
+  if (compact || !MAP) return undefined;
+  const cols = compareColumns(locale).filter((c) => METRICS.includes(c.key)).sort((a, b) => METRICS.indexOf(a.key) - METRICS.indexOf(b.key));
+  const rows = new Map(compareRows(locale).map((r) => [r.city.id, r.values]));
+  const metrics = cols.map((c) => ({
+    k: c.key, d: c.decimals, p: c.percent,
+    l: c.labelKey ? t(c.labelKey as 'map.title') : c.label,
+    s: c.subKey ? t(c.subKey as 'map.title', c.subVars) : c.sub,
+    v: MAP.municipalities.map((m) => (m.id ? rows.get(m.id)?.[c.key] ?? null : null)),
+  })).filter((m) => m.v.filter((x) => x !== null).length >= 5);
+  return metrics.length ? metrics : undefined;
+})();
+// Zoom presets: the whole country and a box around each followed municipality, in the map's aspect.
+const bbox = (d: string) => {
+  let x = 0, y = 0, minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  for (const seg of d.match(/[Mlz][^Mlz]*/g) ?? []) {
+    const nums = (seg.slice(1).match(/-?\d+(?:\.\d+)?/g) ?? []).map(Number);
+    for (let i = 0; i + 1 < nums.length; i += 2) {
+      if (seg[0] === 'M' && i === 0) { x = nums[0]; y = nums[1]; } else { x += nums[i]; y += nums[i + 1]; }
+      minX = Math.min(minX, x); maxX = Math.max(maxX, x); minY = Math.min(minY, y); maxY = Math.max(maxY, y);
+    }
+  }
+  return [minX, minY, maxX, maxY];
+};
+// Regions by the municipalities they span; a preset shows when at least two of them are on the map.
+const REGIONS: [string, string[]][] = [
+  ['map.zoom.south', ['hanko', 'turku', 'helsinki', 'kotka', 'hamina', 'lahti', 'hameenlinna']],
+  ['map.zoom.west', ['pori', 'rauma', 'seinajoki', 'vaasa', 'kokkola', 'tampere']],
+  ['map.zoom.east', ['kuopio', 'joensuu', 'savonlinna', 'mikkeli', 'iisalmi', 'lappeenranta']],
+  ['map.zoom.north', ['oulu', 'kemi', 'tornio', 'rovaniemi', 'kuusamo', 'kajaani']],
+  ['map.zoom.tampere', ['tampere', 'nokia', 'kangasala', 'lempaala', 'ylojarvi', 'pirkkala']],
+  ['map.zoom.turku', ['turku', 'raisio', 'kaarina', 'naantali', 'lieto']],
+];
+const zooms = (() => {
+  if (compact || !MAP) return [];
+  const [, , VW, VH] = MAP.viewbox;
+  const ratio = VW / VH;
+  const byShape = new Map(MAP.municipalities.filter((m) => m.id).map((m) => [m.id!, m]));
+  return REGIONS.flatMap(([k, ids]) => {
+    const boxes = ids.map((id) => byShape.get(id)).filter(Boolean).map((m) => bbox(m!.d));
+    if (boxes.length < 2) return [];
+    let [a, b, c, d] = [Math.min(...boxes.map((x) => x[0])), Math.min(...boxes.map((x) => x[1])), Math.max(...boxes.map((x) => x[2])), Math.max(...boxes.map((x) => x[3]))];
+    let w = (c - a) * 1.25, h = (d - b) * 1.25;
+    if (w / h > ratio) h = w / ratio; else w = h * ratio;
+    const x = Math.round((a + c) / 2 - w / 2), y = Math.round((b + d) / 2 - h / 2);
+    return [{ name: t(k as 'map.title'), vb: `${x} ${y} ${Math.round(w)} ${Math.round(h)}` }];
+  });
+})();
 /** Inset label x, nudged so a long name near the edge (Kirkkonummi) stays inside the frame. */
 const labelX = (s: MapShape) => {
   const [x0, , w] = MAP!.inset!.viewbox;
@@ -49,24 +104,40 @@ const labelX = (s: MapShape) => {
 <div class="map-block">
 {/* The main map holds a link per followed or upcoming municipality: keyboard users can jump past it. */}
 {MAP && <a class="map-skip" href={`#${skipTo ?? 'kartta-ohi'}`}>{skipLabel ?? t('map.skip')}</a>}
-{MAP ? (
+{MAP ? (<>
+  {choro && (
+    <form class="map-tools" aria-label={t('map.tools')} onsubmit="return false" hidden data-map-tools data-nodata={t('map.noData')}>
+      <label>{t('map.metric')}
+        <select name="metric">
+          <option value="">{t('map.metric.status')}</option>
+          {choro.map((m) => <option value={m.k}>{m.l}{m.s ? ` (${m.s})` : ''}</option>)}
+        </select>
+      </label>
+      {zooms.length > 0 && <fieldset class="map-zoom"><legend>{t('map.zoom')}</legend>
+        <button type="button" data-vb={box(MAP.viewbox)} aria-pressed="true">{t('map.zoom.all')}</button>
+        {zooms.map((z) => <button type="button" data-vb={z.vb} aria-pressed="false">{z.name}</button>)}
+      </fieldset>}
+      <script type="application/json" data-choro set:html={JSON.stringify(choro)} />
+    </form>
+  )}
   <div class:list={['muni-map', { compact }]}>
-    <figure class="map-main">
+    <figure class="map-main" id="kuntakartta">
       <svg viewBox={box(MAP.viewbox)} role="group" aria-label={t('map.title')} data-map>
         {/* Upcoming municipalities are hatched as well as tinted, so the three states differ without colour. */}
         <defs>
           <pattern id="mm-hatch" patternUnits="userSpaceOnUse" width="70" height="70" patternTransform="rotate(45)"><rect width="70" height="70" class="hatch-bg" /><rect width="26" height="70" class="hatch-line" /></pattern>
         </defs>
-        {MAP.municipalities.map((s) => {
+        {MAP.municipalities.map((s, i) => {
           const st = statusOf(s);
-          const shape = <path d={s.d} class={`m-${st}`} data-name={name(s)} data-detail={detail(s)}><title>{name(s)}: {detail(s)}</title></path>;
+          const shape = <path d={s.d} class={`m-${st}`} data-i={i} data-name={name(s)} data-detail={detail(s)}><title>{name(s)}: {detail(s)}</title></path>;
           return st === 'other' ? shape : <a href={path(`/${s.id}/`)} aria-label={`${name(s)}: ${detail(s)}`}>{shape}</a>;
         })}
         {MAP.inset && <rect class="inset-frame" x={MAP.inset.viewbox[0]} y={MAP.inset.viewbox[1]} width={MAP.inset.viewbox[2]} height={MAP.inset.viewbox[3]} aria-hidden="true" />}
       </svg>
     </figure>
     <div class="map-side">
-      <ul class="map-legend">
+      <div class="choro-legend" data-choro-legend hidden><p class="small"><b data-choro-title></b></p><ol></ol></div>
+      <ul class="map-legend" data-status-legend>
         {counts.map(({ k, n }) => <li><span class={`swatch m-${k}`} aria-hidden="true"></span>{t(`map.legend.${k}`)} <span class="muted">{num(n)}</span></li>)}
       </ul>
       <p class="visually-hidden">{t('map.patterns')}</p>
@@ -78,7 +149,7 @@ const labelX = (s: MapShape) => {
             </defs>
             {MAP.inset.municipalities.map((s) => {
               const st = statusOf(s);
-              const shape = <path d={s.d} class={`m-${st}`} data-name={name(s)} data-detail={detail(s)}><title>{name(s)}: {detail(s)}</title></path>;
+              const shape = <path d={s.d} class={`m-${st}`} data-i={mainIndex.get(s.code)} data-name={name(s)} data-detail={detail(s)}><title>{name(s)}: {detail(s)}</title></path>;
               // The inset repeats links from the main map; keep it out of the tab order.
               return st === 'other' ? shape : <a href={path(`/${s.id}/`)} tabindex="-1" aria-hidden="true">{shape}</a>;
             })}
@@ -89,10 +160,11 @@ const labelX = (s: MapShape) => {
           <figcaption class="small muted">{t('map.inset')}</figcaption>
         </figure>
       )}
-      <p class="map-label" data-map-label aria-hidden="true" hidden><b></b><span class="small muted"></span></p>
+      <p class="map-label" data-map-label aria-hidden="true" hidden><b></b><span class="small muted"></span><span class="map-metric" data-map-metric></span></p>
     </div>
   </div>
-) : <p class="empty">{t('map.missing')}</p>}
+</>) : <p class="empty">{t('map.missing')}</p>}
+{MAP && actions && <ChartActions locale={locale} target="kuntakartta" name={t('map.title')} embed="/embed/kartta/" />}
 {MAP && !skipTo && <span id="kartta-ohi" tabindex="-1"></span>}
 {MAP && (
   <p class="small muted map-source">
@@ -103,10 +175,63 @@ const labelX = (s: MapShape) => {
 
 </div>
 <script>
+  // /kartta/: choropleth by the chosen statistic (five quantile classes, one hue by lightness, so it
+  // reads without colour vision), and zoom buttons that move the main map's viewBox.
+  const tools = document.querySelector<HTMLFormElement>('[data-map-tools]');
+  if (tools) {
+    tools.hidden = false;
+    type M = { k: string; l: string; s: string; d: number; p: boolean; v: (number | null)[] };
+    const metrics: M[] = JSON.parse(tools.querySelector('[data-choro]')!.textContent!);
+    const main = document.querySelector<SVGSVGElement>('.map-main svg')!;
+    const paths = [...document.querySelectorAll<SVGPathElement>('.muni-map path[data-i]')];
+    const legend = document.querySelector<HTMLElement>('[data-choro-legend]')!;
+    const statusLegend = document.querySelector<HTMLElement>('[data-status-legend]')!;
+    const lang = document.documentElement.lang || 'fi';
+    const fmt = (m: M, v: number) => `${new Intl.NumberFormat(lang === 'en' ? 'en-GB' : `${lang}-FI`, { maximumFractionDigits: m.d, minimumFractionDigits: 0 }).format(v)}${m.p ? ' %' : ''}`;
+    const nodata = tools.dataset.nodata ?? '–';
+    const apply = (key: string) => {
+      const m = metrics.find((x) => x.k === key);
+      main.closest('.muni-map')!.classList.toggle('choro', Boolean(m));
+      legend.hidden = !m; statusLegend.hidden = Boolean(m);
+      for (const p of paths) { p.removeAttribute('data-q'); delete p.dataset.metric; }
+      if (!m) return;
+      const vals = m.v.filter((x): x is number => x !== null).sort((a, b) => a - b);
+      const q = [1, 2, 3, 4].map((i) => vals[Math.floor((i * vals.length) / 5)]);
+      const cls = (v: number) => q.filter((b) => v >= b).length;
+      for (const p of paths) {
+        const v = m.v[Number(p.dataset.i)];
+        if (v === null) { p.dataset.metric = `${m.l}: ${nodata}`; continue; }
+        p.setAttribute('data-q', String(cls(v)));
+        p.dataset.metric = `${m.l}: ${fmt(m, v)}`;
+      }
+      legend.querySelector('[data-choro-title]')!.textContent = `${m.l}${m.s ? ` (${m.s})` : ''}`;
+      const edges = [vals[0], ...q, vals[vals.length - 1]];
+      legend.querySelector('ol')!.innerHTML = [0, 1, 2, 3, 4].map((i) => `<li><span class="swatch" data-q="${i}"></span>${fmt(m, edges[i])} – ${fmt(m, edges[i + 1])}</li>`).join('')
+        + `<li><span class="swatch m-other"></span>${nodata}</li>`;
+    };
+    const sel = tools.elements.namedItem('metric') as HTMLSelectElement;
+    const params = new URLSearchParams(location.search);
+    if (params.get('mittari') && metrics.some((m) => m.k === params.get('mittari'))) sel.value = params.get('mittari')!;
+    sel.addEventListener('change', () => {
+      apply(sel.value);
+      const u = new URL(location.href);
+      if (sel.value) u.searchParams.set('mittari', sel.value); else u.searchParams.delete('mittari');
+      history.replaceState(null, '', u);
+    });
+    apply(sel.value);
+    for (const b of tools.querySelectorAll<HTMLButtonElement>('[data-vb]')) {
+      b.addEventListener('click', () => {
+        main.setAttribute('viewBox', b.dataset.vb!);
+        main.classList.toggle('zoomed', b !== tools.querySelector('[data-vb]'));
+        for (const o of tools.querySelectorAll('[data-vb]')) o.setAttribute('aria-pressed', String(o === b));
+      });
+    }
+  }
   // A label beside the map with the name and status of the municipality under the pointer or focus.
   const label = document.querySelector<HTMLElement>('[data-map-label]');
   if (label) {
     const [nameEl, detailEl] = [label.querySelector('b')!, label.querySelector('span')!];
+    const metricEl = label.querySelector<HTMLElement>('[data-map-metric]');
     let current: Element | null = null;
     const show = (p: Element | null) => {
       if (p === current) return;
@@ -116,6 +241,7 @@ const labelX = (s: MapShape) => {
       p.classList.add('hover');
       nameEl.textContent = (p as HTMLElement).dataset.name ?? '';
       detailEl.textContent = (p as HTMLElement).dataset.detail ?? '';
+      if (metricEl) metricEl.textContent = (p as HTMLElement).dataset.metric ?? '';
       label.hidden = false;
     };
     for (const svg of document.querySelectorAll('[data-map]')) {
@@ -182,6 +308,32 @@ const labelX = (s: MapShape) => {
   .map-label { margin: 0; padding: .6rem .8rem; background: var(--c-surface); border: 1px solid var(--c-border); border-radius: var(--radius); display: grid; }
   .map-label[hidden] { display: none; }
   .map-source { margin-top: 1rem; }
+  .map-tools { display: flex; flex-wrap: wrap; gap: .8rem 1.5rem; align-items: end; margin: 1.5rem 0 0; }
+  .map-tools[hidden] { display: none; }
+  .map-tools label { display: grid; grid-template-columns: minmax(0, 1fr); gap: .25rem; font-size: .9rem; max-width: 100%; }
+  .map-tools select { font: inherit; padding: .3rem .4rem; max-width: 100%; }
+  .map-zoom { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .3rem; }
+  .map-zoom legend { font-size: .9rem; padding: 0; margin-bottom: .25rem; }
+  .map-zoom button { font: inherit; font-size: .85rem; padding: .3rem .6rem; border: 1px solid var(--c-border); background: var(--c-bg); color: var(--c-text); cursor: pointer; }
+  .map-zoom button[aria-pressed='true'] { border-color: var(--c-link); background: var(--c-link); color: var(--c-bg); }
+  .map-main svg.zoomed path { stroke-width: 1.2px; }
+  .muni-map { --q0: color-mix(in srgb, var(--c-link) 12%, var(--c-bg)); --q1: color-mix(in srgb, var(--c-link) 32%, var(--c-bg)); --q2: color-mix(in srgb, var(--c-link) 52%, var(--c-bg)); --q3: color-mix(in srgb, var(--c-link) 74%, var(--c-bg)); --q4: color-mix(in srgb, var(--c-link) 100%, var(--c-text) 25%); }
+  .choro path[data-q] { fill: var(--q0); stroke-dasharray: none; stroke: var(--c-bg); }
+  .choro path[data-q='1'] { fill: var(--q1); } .choro path[data-q='2'] { fill: var(--q2); }
+  .choro path[data-q='3'] { fill: var(--q3); } .choro path[data-q='4'] { fill: var(--q4); }
+  .choro path:not([data-q]) { fill: var(--m-other); stroke-dasharray: none; stroke: var(--c-bg); }
+  .choro path.hover, .choro a:focus-visible path { stroke: var(--c-text); stroke-width: 2px; }
+  .map-legend[hidden], .choro-legend[hidden] { display: none; }
+  .choro-legend ol { list-style: none; margin: .3rem 0 0; padding: 0; display: grid; gap: .3rem; font-size: .9rem; }
+  .choro-legend :global(li) { display: flex; align-items: center; gap: .5rem; font-variant-numeric: tabular-nums; }
+  .choro-legend :global(.swatch[data-q='0']) { background: var(--q0); } .choro-legend :global(.swatch[data-q='1']) { background: var(--q1); }
+  .choro-legend :global(.swatch[data-q='2']) { background: var(--q2); } .choro-legend :global(.swatch[data-q='3']) { background: var(--q3); }
+  .choro-legend :global(.swatch[data-q='4']) { background: var(--q4); }
+  .choro-legend p { margin: 0; }
+  .choro-legend :global(.swatch) { width: 1.1rem; height: 1.1rem; flex: none; border: 1px solid var(--c-border); }
+  .choro-legend :global(.swatch.m-other) { background: var(--m-other); }
+  .map-metric:empty { display: none; }
+  .map-metric { font-weight: 650; margin-top: .2rem; }
   .muni-map.compact { grid-template-columns: 1fr; margin: 0; }
   .muni-map.compact .map-side { position: static; grid-template-columns: 1fr 1fr; align-items: start; }
   .muni-map.compact .map-label { grid-column: 1 / -1; }

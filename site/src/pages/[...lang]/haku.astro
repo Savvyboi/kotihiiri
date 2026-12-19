@@ -9,7 +9,7 @@ interface Props { locale: Locale }
 const { locale } = Astro.props;
 const { t } = useI18n(locale);
 const bundle = assetPath('/pagefind/');
-const strings = { placeholder: t('search.placeholder'), zero_results: t('search.zero'), missing: t('search.missing') };
+const strings = { placeholder: t('search.placeholder'), zero_results: t('search.zero'), missing: t('search.missing'), hits: t('search.hitsTitle', { q: '{q}' }), year: t('search.hitsYear', { n: '{n}', y: '{y}' }) };
 // Pagefind shows filter keys as they are in the index (city, body, year): give them the page's language.
 const filterNames = { city: t('search.filter.city'), body: t('search.filter.body'), year: t('search.filter.year') };
 const lang = locale;
@@ -18,6 +18,10 @@ const lang = locale;
   <section class="hero"><div class="wrap"><h1>{t('search.title')}</h1><p class="lead">{t('search.lead')}</p></div></section>
   <div class="wrap" style="margin-top:1.5rem">
     <link href={`${bundle}pagefind-ui.css`} rel="stylesheet" />
+    <figure class="hits-chart" hidden data-hits aria-live="polite">
+      <figcaption class="small"><b data-hits-title></b></figcaption>
+      <ol></ol>
+    </figure>
     <div id="search"></div>
     <noscript><p class="empty">{t('search.noscript')}</p></noscript>
     <script is:inline type="module" define:vars={{ bundle, strings, lang, filterNames }}>
@@ -51,6 +55,29 @@ const lang = locale;
         // /haku/?q=… opens with that search (the site's SearchAction in its JSON-LD).
         const q = new URLSearchParams(location.search).get('q');
         if (q) ui.triggerSearch(q);
+        // Hits over time: Pagefind counts the matches per "year" filter; draw them as bars above the results.
+        const pf = await import(`${bundle}pagefind.js`);
+        const box = document.querySelector('[data-hits]');
+        const nf = new Intl.NumberFormat(lang === 'en' ? 'en-GB' : `${lang}-FI`);
+        let timer, seq = 0;
+        const draw = async (term) => {
+          const mine = ++seq;
+          if (!term || term.trim().length < 2) { box.hidden = true; return; }
+          const r = await pf.search(term);
+          if (mine !== seq) return;
+          const years = Object.entries(r?.filters?.year ?? {}).filter(([, n]) => n > 0).sort(([a], [b]) => a.localeCompare(b));
+          if (years.length < 2) { box.hidden = true; return; }
+          const max = Math.max(...years.map(([, n]) => n));
+          box.querySelector('[data-hits-title]').textContent = strings.hits.replace('{q}', term.trim());
+          box.querySelector('ol').innerHTML = years.map(([y, n]) => {
+            const label = strings.year.replace('{n}', nf.format(n)).replace('{y}', y);
+            return `<li title="${label}"><span class="hc-n">${nf.format(n)}</span><span class="hc-bar" style="height:${Math.max(3, (n / max) * 100)}%"></span><span class="hc-y">${y}</span><span class="visually-hidden">${label}</span></li>`;
+          }).join('');
+          box.hidden = false;
+        };
+        const input = () => document.querySelector('.pagefind-ui__search-input');
+        document.getElementById('search').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => draw(input()?.value ?? ''), 350); });
+        if (q) draw(q);
       } catch (e) {
         document.getElementById('search').textContent = strings.missing;
       }

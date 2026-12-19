@@ -1,0 +1,15 @@
+---
+// /embed/kartta/: the municipality map for an <iframe>; ?mittari= colours it by a statistic.
+import Embed from '../../../../layouts/Embed.astro';
+import MunicipalityMap from '../../../../components/MunicipalityMap.astro';
+import { localeParams, t, type Locale } from '../../../../i18n';
+
+export function getStaticPaths() {
+  return localeParams().map(({ lang, locale }) => ({ params: { lang }, props: { locale } }));
+}
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+---
+<Embed title={t('map.title', {}, locale)} locale={locale} source="/kartta/">
+  <MunicipalityMap locale={locale} />
+</Embed>

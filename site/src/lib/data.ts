@@ -284,10 +284,16 @@ export interface AllVotesRow {
   jl: string; el: string; // what Jaa and Ei meant
   n: number; // ballots with a name
   r: 0 | 1; // flagged for review
+  /** Present (1) only when true, to keep the file small (lib/voteFlags.ts): */
+  pl?: 1; // the original proposal (pohjaesitys) lost
+  sp?: 1; // at least one council group voted on both sides
 }
 
-export function allVotesRows(): AllVotesRow[] {
-  return memo('allVotesRows', () => {
+type RowExtra = (v: { item: AgendaItem; meeting: Meeting; vote: VoteEvent }) => Partial<AllVotesRow>;
+/** Every vote as a row. `extra` adds fields computed elsewhere (lib/voteFlags.ts), which needs
+ * modules that import this one. */
+export function allVotesRows(extra?: RowExtra): AllVotesRow[] {
+  return memo(extra ? 'allVotesRows+' : 'allVotesRows', () => {
     const clip = (s: string, n: number) => (s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s);
     const rows: AllVotesRow[] = [];
     for (const c of cities().filter((x) => x.enabled)) {
@@ -298,6 +304,7 @@ export function allVotesRows(): AllVotesRow[] {
           t: clip(item.title, 200), u: itemUrl(item),
           j: vote.counts.jaa, e: vote.counts.ei, ty: vote.counts.tyhja, p: vote.counts.poissa,
           jl: clip(vote.jaa_label, 140), el: clip(vote.ei_label, 140), n: vote.ballots.length, r: vote.needs_review ? 1 : 0,
+          ...extra?.({ item, meeting, vote }),
         });
       }
     }

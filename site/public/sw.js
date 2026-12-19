@@ -98,7 +98,7 @@ async function image(event) {
 }
 
 const HASHED = /^(?:_astro\/|pagefind\/(?:fragment|index|filter)\/|pagefind\/[^/]+\.pf_meta$)/;
-const IMAGES = /^(?:images\/|favicon|apple-touch-icon\.png$|icon-[^/]+\.png$|logo-512\.png$|og\.png$)/;
+const IMAGES = /^(?:images\/|favicon|apple-touch-icon\.png$|icon-[^/]+\.png$|logo-512\.png$|og\.png$|nav-icons\.svg$)/;
 
 self.addEventListener('fetch', (event) => {
   const { request } = event;

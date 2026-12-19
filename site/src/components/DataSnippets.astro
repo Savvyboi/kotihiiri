@@ -1,0 +1,106 @@
+---
+// Copy-paste starters for the Parquet files (/data/), as Our World in Data offers under its charts:
+// Python (pandas), R (arrow) and the DuckDB command line, each with the real file addresses. Tabs
+// with JavaScript; without it the three blocks are listed one after another.
+import { t, type Locale } from '../i18n';
+import { absUrl } from '../lib/seo';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const url = (name: string) => absUrl(`/data/files/${name}.parquet`);
+const tabs = [
+  { id: 'python', label: 'Python / pandas', code: `import pandas as pd
+
+votes = pd.read_parquet("${url('votes')}")
+ballots = pd.read_parquet("${url('ballots')}")
+
+# Close votes: decided by two votes or fewer
+close = votes[(votes.jaa - votes.ei).abs() <= 2]
+print(close[["date", "city", "jaa_label", "ei_label", "jaa", "ei"]])
+
+# How each council group voted
+print(ballots.merge(votes, left_on="vote_id", right_on="id")
+      .groupby(["city", "group", "choice"]).size())` },
+  { id: 'r', label: 'R', code: `library(arrow)
+library(dplyr)
+
+get <- function(name) {
+  f <- tempfile(fileext = ".parquet")
+  download.file(paste0("${absUrl('/data/files/')}", name, ".parquet"), f, mode = "wb")
+  read_parquet(f)
+}
+votes <- get("votes")
+ballots <- get("ballots")
+
+votes |> filter(abs(jaa - ei) <= 2) |> select(date, city, jaa_label, ei_label, jaa, ei)
+ballots |> inner_join(votes, by = c("vote_id" = "id")) |> count(city, group, choice)` },
+  { id: 'duckdb', label: 'DuckDB CLI', code: `INSTALL httpfs; LOAD httpfs;
+
+-- Close votes: decided by two votes or fewer
+SELECT date, city, jaa_label, ei_label, jaa, ei
+FROM '${url('votes')}'
+WHERE abs(jaa - ei) <= 2
+ORDER BY date DESC;
+
+-- How each council group voted
+SELECT v.city, b."group", b.choice, count(*) AS n
+FROM '${url('ballots')}' b
+JOIN '${url('votes')}' v ON v.id = b.vote_id
+GROUP BY ALL ORDER BY n DESC;` },
+];
+---
+<section class="snippets" data-snippets>
+  <h2>{t('data.snippets', {}, locale)}</h2>
+  <p>{t('data.snippetsLead', {}, locale)}</p>
+  <div class="snip-tabs" role="tablist" aria-label={t('data.snippets', {}, locale)} hidden>
+    {tabs.map((tb, i) => <button type="button" role="tab" id={`snip-tab-${tb.id}`} aria-controls={`snip-${tb.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{tb.label}</button>)}
+  </div>
+  {tabs.map((tb) => (
+    <div class="snip" id={`snip-${tb.id}`} role="tabpanel" aria-labelledby={`snip-tab-${tb.id}`}>
+      <p class="snip-h"><b>{tb.label}</b> <button type="button" class="linkish snip-copy" hidden data-copy={t('data.copy', {}, locale)} data-copied={t('data.copied', {}, locale)}>{t('data.copy', {}, locale)}</button></p>
+      <pre tabindex="0"><code>{tb.code}</code></pre>
+    </div>
+  ))}
+</section>
+<script is:inline>
+  (() => {
+    const box = document.querySelector('[data-snippets]');
+    if (!box) return;
+    const tabs = [...box.querySelectorAll('[role="tab"]')];
+    const panels = [...box.querySelectorAll('[role="tabpanel"]')];
+    box.querySelector('[role="tablist"]').hidden = false;
+    box.classList.add('tabbed');
+    const pick = (i, focus) => {
+      tabs.forEach((tb, j) => { tb.setAttribute('aria-selected', String(i === j)); tb.tabIndex = i === j ? 0 : -1; });
+      panels.forEach((p, j) => { p.hidden = i !== j; });
+      if (focus) tabs[i].focus();
+    };
+    tabs.forEach((tb, i) => {
+      tb.addEventListener('click', () => pick(i));
+      tb.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') pick((i + 1) % tabs.length, true);
+        if (e.key === 'ArrowLeft') pick((i + tabs.length - 1) % tabs.length, true);
+      });
+    });
+    pick(0);
+    if (navigator.clipboard) box.querySelectorAll('.snip-copy').forEach((b) => {
+      b.hidden = false;
+      b.addEventListener('click', async () => {
+        await navigator.clipboard.writeText(b.closest('.snip').querySelector('code').textContent);
+        b.textContent = b.dataset.copied;
+        setTimeout(() => { b.textContent = b.dataset.copy; }, 1800);
+      });
+    });
+  })();
+</script>
+<style>
+  .snippets { margin: 2.2rem 0; }
+  .snip-tabs { display: flex; gap: 0; border-bottom: 1px solid var(--c-border); }
+  .snip-tabs[hidden] { display: none; }
+  .snip-tabs button { padding: .55rem .9rem; background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px;
+    font: inherit; font-weight: 650; color: var(--c-muted); cursor: pointer; }
+  .snip-tabs button[aria-selected="true"] { color: var(--c-text); border-bottom-color: var(--c-link); }
+  .snip { margin: .8rem 0 1.2rem; }
+  .tabbed .snip-h b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .snip-h { display: flex; justify-content: space-between; margin: 0 0 .3rem; }
+  .snip pre { margin: 0; padding: .9rem 1rem; overflow-x: auto; background: var(--c-surface2); border: 1px solid var(--c-border); font-size: .85rem; line-height: 1.5; }
+</style>

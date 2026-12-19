@@ -12,6 +12,7 @@ import { assetPath, useI18n, type Locale } from '../i18n';
 import { cityName, type City } from '../lib/data';
 import { COLUMNS, budgetItems, isAmount, isTotal, lineLabel, population, value, type BudgetFile, type BudgetYear } from '../lib/budget';
 import { balance, change, costGroup, incomeGroup, investGroup, line, ownUse, peers, rank, trend, type Group, type Part } from '../lib/budgetBook';
+import BudgetCharts from './BudgetCharts.astro';
 import { EXPLAIN, FAQ, FIN_LABEL } from '../lib/budgetGlossary';
 import { groupAbout, groupName, groupPeers, grouped, serviceData, serviceName } from '../lib/services';
 interface Props { city: City; data: BudgetFile; y: BudgetYear; locale: Locale }
@@ -73,6 +74,11 @@ const svcRank = (id: string, v: number) => {
   const median = n % 2 ? peersList[(n - 1) / 2] : (peersList[n / 2 - 1] + peersList[n / 2]) / 2;
   return { r: peersList.filter((x) => x > v / pop + 1e-9).length + 1, n, m: median };
 };
+// The calculator's split: net cost by service when the financial statements have it, else running costs by type.
+const tmItems = svc ? svc.rows.filter((r) => r.net > 0).map((r) => ({ name: groupName(r.id, locale), v: r.net, d: change(r.net, svcPrevNet.get(r.id)) }))
+  : costs?.parts.map((p) => ({ name: label(p), v: p.v, d: change(p.v, p.prev) })) ?? [];
+// "Where do my 1 000 € go": the same split as the treemap, scaled to a sum the reader types.
+const calc = tmItems.length ? tmItems.map((x) => ({ n: x.name, s: x.v / tmItems.reduce((a, b) => a + b.v, 0) })) : undefined;
 const sections = [
   ['overview', 'book.s.overview'], ['income', 'book.s.income'], ['costs', 'book.s.costs'], ...(svc ? [['services', 'book.s.services']] as const : []), ['invest', 'book.s.invest'],
   ['debt', 'book.s.debt'], ['trend', 'book.s.trend'], ['all', 'book.s.all'], ['faq', 'book.s.faq'], ['data', 'book.s.data'],
@@ -114,6 +120,18 @@ const sections = [
         </dl>
       )}
       {own > 0 && <p class="small muted">{t('book.flow.ownUse', { v: mil(own) })}</p>}
+
+      <BudgetCharts city={city} y={y} locale={locale} actions />
+
+      {calc && (
+        <form class="tax-calc" data-calc={JSON.stringify(calc)} data-intl={intl} onsubmit="return false">
+          <label><b>{t('book.calc.title')}</b> <span class="small muted tc-lead">{t(svc ? 'book.calc.leadSvc' : 'book.calc.lead')}</span>
+            <span class="tc-in"><input type="number" min="0" step="10" value="1000" inputmode="numeric" name="eur" /> €</span></label>
+          <ol class="hundred" aria-live="polite">
+            {calc.map((c) => <li><span class="hundred-v" data-v>{num(Math.round(c.s * 1000))} €</span><span class="hundred-bar" style={`width:${Math.max(c.s * 100, 0.6)}%`}></span><span class="hundred-l">{c.n}</span></li>)}
+          </ol>
+        </form>
+      )}
 
       <div class="per100">
         {[[income, 'book.incomeTitle', 'income'], [costs, 'book.costsTitle', 'costs']].map(([g, k, id]) => g && (
@@ -320,6 +338,16 @@ const sections = [
     </section>
   </div>
   <script is:inline>
+    (() => {
+      const f = document.querySelector('[data-calc]');
+      if (!f) return;
+      const shares = JSON.parse(f.dataset.calc), nf = new Intl.NumberFormat(f.dataset.intl);
+      const out = f.querySelectorAll('[data-v]');
+      f.eur.addEventListener('input', () => {
+        const v = Math.max(0, Number(f.eur.value) || 0);
+        shares.forEach((x, i) => { out[i].textContent = `${nf.format(Math.round(x.s * v))} €`; });
+      });
+    })();
     (() => {
       const b = document.querySelector('[data-print]');
       if (!b) return;

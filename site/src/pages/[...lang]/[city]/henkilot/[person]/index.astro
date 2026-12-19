@@ -10,7 +10,7 @@ import Breadcrumb from '../../../../../components/Breadcrumb.astro';
 import PartyChip from '../../../../../components/PartyChip.astro';
 import T from '../../../../../components/T.astro';
 import { formatDate, formatNumber, localePath, sharedPath, t, type Locale } from '../../../../../i18n';
-import { bodyName, bodySlug, cities, councilBody, feature, itemUrl, speechExcerpt, meetingUrl, peopleFile, type City, type Person } from '../../../../../lib/data';
+import { bodyName, bodySlug, cities, councilBody, feature, itemUrl, speechExcerpt, speeches, meetingUrl, peopleFile, type City, type Person } from '../../../../../lib/data';
 import { councilRoster, personGroup, personRecords, personSlug, personUrl } from '../../../../../lib/people';
 import { PARTY_COLOURS, partyKey, partyOf } from '../../../../../lib/parties';
 import { absUrl, cityLd } from '../../../../../lib/seo';
@@ -40,11 +40,14 @@ const totals = { jaa: 0, ei: 0, tyhja: 0, poissa: 0 };
 for (const v of votes) totals[v.choice] += 1;
 const against = votes.filter((v) => v.against).length;
 const motions = [...rec.motions].sort((a, b) => b.meeting.date.localeCompare(a.meeting.date));
+// Speeches only where the municipality publishes transcripts (so far Helsinki); elsewhere one
+// line says so instead of an empty section.
+const transcripts = speeches(city.id).length > 0;
+const showSpeeches = feature('SPEECHES_BY_PERSON') && transcripts;
 const ci = initiativesByPerson(city.id).get(person.id) ?? { made: [], signed: [] };
 const ciRows = [...ci.made.map((x) => ({ x, role: 'person.ciMade' as const })), ...ci.signed.map((x) => ({ x, role: 'person.ciSigned' as const }))]
   .sort((a, b) => (b.x.filed ?? b.x.first_seen).localeCompare(a.x.filed ?? a.x.first_seen));
 const ciHref = (x: CouncilInitiative) => `${localePath(councilInitiativesUrl(city.id))}#${initiativeAnchor(x)}`;
-const showSpeeches = feature('SPEECHES_BY_PERSON');
 const talk = [...rec.speeches].sort((a, b) => b.speech.meeting_id.localeCompare(a.speech.meeting_id) || a.speech.ordinal - b.speech.ordinal);
 const figures = activityFigures(city.id, rec);
 const closeness = voteCloseness(person);
@@ -52,6 +55,9 @@ const partners = initiativePartners(person);
 const partnerHref = (id: string) => { const p = peopleFile(city.id).persons.find((x) => x.id === id); return p ? localePath(personUrl(p)) : undefined; };
 const words = showSpeeches ? distinctiveWords(person) : [];
 const pct = (a: number, b: number) => `${formatNumber(Math.round((100 * a) / b))} %`;
+// Their closest votes: the ballots they cast where the result was decided by the fewest votes.
+const closest = votes.filter((v) => v.choice !== 'poissa').map((v) => ({ v, gap: Math.abs(v.row.vote.counts.jaa - v.row.vote.counts.ei) }))
+  .sort((a, b) => a.gap - b.gap || b.v.row.meeting.date.localeCompare(a.v.row.meeting.date)).slice(0, 5);
 const d = (iso?: string) => (iso ? formatDate(iso) : '');
 const bodyPath = (id: string) => localePath(`/${city.id}/${bodySlug(id)}/`);
 const itemHref = (i: Parameters<typeof itemUrl>[0]) => sharedPath(itemUrl(i));
@@ -86,6 +92,15 @@ const jsonld = {
     </div>
   </section>
   <div class="wrap">
+    {closest.length >= 3 && (
+      <section class="fp" aria-labelledby="fp-h">
+        <h2 id="fp-h"><T k="fp.close" locale={locale} /></h2>
+        <ul class="list">{closest.map(({ v }) => (
+          <li><span class="date">{d(v.row.meeting.date)}</span><span><a href={itemHref(v.row.item)} data-shared lang="fi">{v.row.item.title}</a>
+            <span class="small muted"> · {v.row.vote.counts.jaa}–{v.row.vote.counts.ei} · </span><span class="small"><span class="dot" style={`background:var(--c-${v.choice})`} /><T k={`vote.${v.choice}`} locale={locale} /></span></span></li>
+        ))}</ul>
+      </section>
+    )}
     <div class="two-col">
       <section>
         <h2><T k="person.info" locale={locale} /></h2>
@@ -204,6 +219,7 @@ const jsonld = {
           </>}
           <p class="small muted"><T k="person.speechesNote" locale={locale} /></p>
         </>}
+        {feature('SPEECHES_BY_PERSON') && !transcripts && <p class="small muted data-note"><T k="person.noTranscripts" locale={locale} /></p>}
       </section>
 
       <aside>

@@ -5,11 +5,12 @@ import VoteCard from '../../components/VoteCard.astro';
 import MunicipalityMap from '../../components/MunicipalityMap.astro';
 import Noticeboard from '../../components/Noticeboard.astro';
 import { nationalBoard } from '../../lib/notices';
-import { assetPath, localeParams, useI18n, type Key, type Locale } from '../../i18n';
+import { assetPath, sharedPath, localeParams, useI18n, type Key, type Locale } from '../../i18n';
 import { cityImages } from '../../lib/images';
 import { TOPICS, topicRows } from '../../lib/topics';
 import { cities, majorCities, otherMunicipalities, cityName, cityStats, disabledKey, recentVotes } from '../../lib/data';
 import { absUrl, ORG_ID, SITE_ID } from '../../lib/seo';
+import { monthly, pulse } from '../../lib/pulse';
 
 export function getStaticPaths() {
   return localeParams().map(({ lang, locale }) => ({ params: { lang }, props: { locale } }));
@@ -33,6 +34,17 @@ const totals = enabled.map((c) => cityStats(c.id)).reduce((s, x) => ({
 // A strip of the noticeboard: the newest notices other than single votes, up to six, without their points.
 const notices = nationalBoard(locale, 3).filter((n) => n.kind !== 'vote').slice(0, 6);
 const byTopic = topicRows();
+// Sparklines under the headline numbers: the last 12 months, and the three pulse feeds.
+const mon = monthly(12);
+const spark = (vals: number[]) => {
+  const max = Math.max(1, ...vals), W = 96, H = 22;
+  return vals.map((v, i) => `${((i / Math.max(1, vals.length - 1)) * W).toFixed(1)},${(H - (v / max) * (H - 2) - 1).toFixed(1)}`).join(' ');
+};
+const monthLabel = (k: string) => k ? `${Number(k.slice(5))}/${k.slice(0, 4)}` : '';
+const sparkLabel = (vals: number[]) => t('home.sparkLabel', { from: monthLabel(mon.months[0]), to: monthLabel(mon.months.at(-1) ?? ''), list: vals.map((v) => num(v)).join(', ') });
+const feeds = pulse();
+const cityNameOf = (id: string) => { const c = cities().find((x) => x.id === id); return c ? cityName(c, locale) : id; };
+const { date } = useI18n(locale);
 const topics = TOPICS.map((tp) => ({ id: tp.id, n: byTopic.get(tp.id)?.length ?? 0 }))
   .filter((x) => x.n && x.id !== 'ilmoitusasiat').sort((a, b) => b.n - a.n);
 // Who publishes the site and what it is, for search engines and answer engines (schema.org).
@@ -61,15 +73,43 @@ const jsonld = [
       <p class="eyebrow">{t('site.name')}</p>
       <h1>{t('home.title')}</h1>
       <p class="lead">{t('home.lead')}</p>
+      <form class="hero-search" action={path('/haku/')} method="get" role="search">
+        <label for="hero-q" class="visually-hidden">{t('search.placeholder')}</label>
+        <input id="hero-q" name="q" type="search" placeholder={t('home.searchPlaceholder')} autocomplete="off" />
+        <button type="submit">{t('home.searchButton')}</button>
+      </form>
       <ul class="stats">
         <li><b>{num(enabled.length)}</b> {t('home.stats.munis')}</li>
-        <li><b>{num(totals.meetings)}</b> {t('home.stats.meetings')}</li>
-        <li><b>{num(totals.items)}</b> {t('home.stats.items')}</li>
-        <li><b><a href={path('/aanestykset/')}>{num(totals.votes)}</a></b> {t('home.stats.votes')}</li>
+        {([['meetings', totals.meetings, mon.meetings], ['items', totals.items, mon.items], ['votes', totals.votes, mon.votes]] as const).map(([k, total, series]) => (
+          <li><b>{k === 'votes' ? <a href={path('/aanestykset/')}>{num(total)}</a> : num(total)}</b> {t(`home.stats.${k}`)}
+            {series.some((v) => v > 0) && <svg class="spark" viewBox="0 0 96 22" role="img" aria-label={sparkLabel(series)}><polyline points={spark(series)} /></svg>}</li>
+        ))}
       </ul>
+      {mon.months.length > 0 && <p class="small spark-note">{t('home.sparkNote')}</p>}
     </div>
   </section>
   <div class="wrap">
+    <section class="pulse" aria-labelledby="pulse-h">
+      <h2 id="pulse-h">{t('home.pulse')}</h2>
+      <div class="pulse-grid">
+        {feeds.closest.length > 0 && <div>
+          <h3>{t('home.pulse.closest')}</h3>
+          <ol class="pulse-list">{feeds.closest.map((r) => <li><a href={sharedPath(r.u, locale)}>{r.t}</a><span class="small muted">{cityNameOf(r.c)} · {date(r.d)} · <b class="pl-score">{t('vote.jaa')} {r.j} – {r.e} {t('vote.ei')}</b></span></li>)}</ol>
+          <p class="small"><a href={path('/aanestykset/?jarjestys=close')}>{t('home.pulse.more')}</a></p>
+        </div>}
+        {feeds.split.length > 0 && <div>
+          <h3>{t('home.pulse.split')}</h3>
+          <ol class="pulse-list">{feeds.split.map((r) => <li><a href={sharedPath(r.u, locale)}>{r.t}</a><span class="small muted">{cityNameOf(r.c)} · {r.b} · {date(r.d)}</span></li>)}</ol>
+          <p class="small"><a href={path('/aanestykset/?rajaus=hajallaan')}>{t('home.pulse.more')}</a></p>
+        </div>}
+        {feeds.initiatives.length > 0 && <div>
+          <h3>{t('home.pulse.initiatives')}</h3>
+          <ol class="pulse-list">{feeds.initiatives.map((r) => <li><a href={locale === 'sv' ? `https://www.kuntalaisaloite.fi/sv/initiativ/${r.i}` : `https://www.kuntalaisaloite.fi/fi/aloite/${r.i}`} rel="external noopener">{r.n}</a><span class="small muted">{cityNameOf(r.c)} · {r.d ? date(r.d) : ''}</span></li>)}</ol>
+          <p class="small"><a href={path('/aloitteet/')}>{t('home.pulse.more')}</a></p>
+        </div>}
+      </div>
+    </section>
+
     <HomeLedger cities={majorCities().filter((c) => c.enabled)} locale={locale} />
 
     {notices.length > 0 && (

@@ -5,6 +5,7 @@
 import Base from '../../../../../../layouts/Base.astro';
 import Breadcrumb from '../../../../../../components/Breadcrumb.astro';
 import SourceLink from '../../../../../../components/SourceLink.astro';
+import GlossaryTerm from '../../../../../../components/GlossaryTerm.astro';
 import VoteDetail from '../../../../../../components/VoteDetail.astro';
 import Prose from '../../../../../../components/Prose.astro';
 import AiBrief from '../../../../../../components/AiBrief.astro';
@@ -14,6 +15,7 @@ import { formatDate, sharedPath, type Key, type Locale } from '../../../../../..
 import { cities, meetingFiles, bodyName, bodySlug, meetingSegment, decisionText, speechExcerpt, speechesByItem, type AgendaItem, type City, type Meeting } from '../../../../../../lib/data';
 import { displayName, findPerson, personUrl, speaker } from '../../../../../../lib/people';
 import { decisionOutcome, excerpt, leadText, wordCount } from '../../../../../../lib/structure';
+import { caseChain, largestEuro } from '../../../../../../lib/cases';
 import { absUrl, bodyLd, metaText, publisherRef } from '../../../../../../lib/seo';
 import PartyChip from '../../../../../../components/PartyChip.astro';
 import { councilInitiativesUrl, eventItemPath, initiativeAnchor, initiativeByItem } from '../../../../../../lib/councilInitiatives';
@@ -32,6 +34,12 @@ const body = bodyName(meeting.body_id);
 const date = formatDate(meeting.date);
 const decision = decisionText(item);
 const outcome = decisionOutcome(decision);
+// "Asian kulku": the other items with the same case number, oldest first (only when there are 2+).
+const chain = caseChain(city.id, item);
+const here = chain?.findIndex((s) => s.id === item.id) ?? -1;
+// At a glance: the largest euro sum the decision (or else the proposal) mentions.
+const euros = largestEuro(decision ?? item.sections.find((s) => s.type === 'proposal')?.text);
+const eur = (n: number) => n >= 1e6 ? `${(n / 1e6).toLocaleString('fi-FI', { maximumFractionDigits: 1 })} milj. €` : `${Math.round(n).toLocaleString('fi-FI')} €`;
 // The proposal leads the paperwork; long reasoning is folded behind "read the rest".
 const order: Record<string, number> = { proposal: 0, deliberation: 1, statement: 2, dissent: 3, background: 4, other: 5 };
 const main = item.sections.filter((s) => s.type !== 'history' && s.type !== 'decision')
@@ -107,8 +115,9 @@ const jsonld = {
       <h1 data-pagefind-meta="title" lang="fi">{item.title}</h1>
       <ul class="meta">
         {outcome && <li><span class={`badge dec dec-${outcome}`}><T k={`dec.${outcome}` as Key} locale={locale} /></span></li>}
-        {item.case_number && <li><T k="item.caseNumber" locale={locale} />: {item.case_number}</li>}
-        {item.presenter && <li><T k="item.presenter" locale={locale} />: {item.presenter}</li>}
+        {item.case_number && <li><GlossaryTerm id="diaarinumero" locale={locale}><T k="item.caseNumber" locale={locale} /></GlossaryTerm>: {item.case_number}</li>}
+        {item.presenter && <li><GlossaryTerm id="esittelija" locale={locale}><T k="item.presenter" locale={locale} /></GlossaryTerm>: {item.presenter}</li>}
+        {euros !== undefined && <li class="glance-eur"><T k="item.largestSum" locale={locale} />: <b>{eur(euros)}</b></li>}
         {words > 400 && <li><T k="item.readTime" vars={{ n: minutes }} locale={locale} /></li>}
       </ul>
       <p class="small muted" hidden data-locale-only><T k="lang.docsNote" locale={locale} /></p>
@@ -118,6 +127,26 @@ const jsonld = {
     <span hidden data-pagefind-filter="city">{city.name_fi}</span>
     <span hidden data-pagefind-filter="body">{body}</span>
     <span hidden data-pagefind-filter="year">{meeting.date.slice(0, 4)}</span>
+
+    {chain && here >= 0 && (
+      <nav class="case-path" aria-labelledby="case-h" data-pagefind-ignore>
+        <h2 id="case-h" class="case-h"><T k="item.casePath" locale={locale} /> <span class="small muted"><T k="item.casePathN" vars={{ n: chain.length, i: here + 1 }} locale={locale} /></span></h2>
+        <ol class="case-steps">
+          {chain.map((st, i) => {
+            const inner = <>
+              <span class="cs-date">{formatDate(st.date)}</span>
+              <span class="cs-body">{st.body}</span>
+              {st.outcome && <span class={`badge dec dec-${st.outcome}`}><T k={`dec.${st.outcome}` as Key} locale={locale} /></span>}
+              {!st.outcome && st.stage === 'agenda' && <span class="badge"><T k="meeting.stage.agenda" locale={locale} /></span>}
+              {st.vote && <span class="cs-vote small"><T k="vote.jaa" locale={locale} /> {st.vote.jaa} – {st.vote.ei} <T k="vote.ei" locale={locale} /></span>}
+            </>;
+            return <li class:list={['cs', { now: i === here }]} aria-current={i === here ? 'step' : undefined}>
+              {i === here ? <div class="cs-card">{inner}</div> : <a class="cs-card" href={sharedPath(st.url)} data-shared>{inner}</a>}
+            </li>;
+          })}
+        </ol>
+      </nav>
+    )}
 
     {toc.length > 2 && (
       <nav class="toc" aria-labelledby="toc-h" data-pagefind-ignore>

@@ -4,6 +4,7 @@
 // listed; the script loads the rest from /kokoukset.json.
 import Pager from '../../components/Pager.astro';
 import Base from '../../layouts/Base.astro';
+import PinNote from '../../components/PinNote.astro';
 import { assetPath, localeParams, localePath, useI18n, type Key, type Locale } from '../../i18n';
 import { city as cityRec, cityName } from '../../lib/data';
 import { allMeetingRows } from '../../lib/national';
@@ -53,6 +54,7 @@ const prefix = localePath('/').replace(/\/$/, '');
     ) : <p class="muted">{t('meetings.noUpcoming')}</p>}
 
     <h2>{t('meetings.all')}</h2>
+    <PinNote locale={locale} />
     <form class="vote-filters" aria-label={t('votes.filters')} hidden data-filters>
       <label>{t('allVotes.muni')}
         <select name="kunta">

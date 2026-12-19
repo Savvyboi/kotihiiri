@@ -4,6 +4,7 @@
 // rest from /valtuutetut.json.
 import Pager from '../../components/Pager.astro';
 import Base from '../../layouts/Base.astro';
+import PinNote from '../../components/PinNote.astro';
 import PartyChip from '../../components/PartyChip.astro';
 import { assetPath, localeParams, localePath, sharedPath, useI18n, type Locale } from '../../i18n';
 import { city as cityRec, cityName } from '../../lib/data';
@@ -39,6 +40,7 @@ const pct = (n: number | null) => (n === null ? '' : `${n} %`);
     </div>
   </section>
   <div class="wrap">
+    <PinNote locale={locale} />
     <form class="vote-filters" aria-label={t('votes.filters')} hidden data-filters>
       <label>{t('allVotes.muni')}
         <select name="kunta">
