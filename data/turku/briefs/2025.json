@@ -1,4 +1,66 @@
 {
+  "turku/hyvinvoinnin-ja-terveyden-edistamisen-lautakunta/2025-01-29": {
+    "highlights": {
+      "en": [
+        "Operating grants for 2025 granted and rejected according to appendix 1.",
+        "Eläkkeensaajat VES-Turku ry and Turun Kuuloyhdistys ry receive EUR 500.",
+        "Officials' decision minutes approved, not considered."
+      ],
+      "fi": [
+        "Toiminta-avustukset 2025 myönnetty ja hylätty liitteen 1 mukaisesti.",
+        "Eläkkeensaajat VES-Turku ry ja Turun Kuuloyhdistys ry saavat 500 euroa.",
+        "Viranhaltijoiden päätöspöytäkirjat hyväksytty, niitä ei käsitellä."
+      ],
+      "sv": [
+        "Verksamhetsbidrag 2025 beviljade och avslagna enligt bilaga 1.",
+        "Eläkkeensaajat VES-Turku ry och Turun Kuuloyhdistys ry får 500 euro.",
+        "Tjänstemännens beslutsprotokoll godkända, inte behandlade."
+      ]
+    },
+    "input_sha256": "1abda244ecfad9c4beaff45936442286e873ff21e60496ab6fa6e9723b384a73",
+    "items": {
+      "3": {
+        "brief": {
+          "en": "The committee decided to grant and reject operating grants to public benefit associations for 2025 according to attachment 1.",
+          "fi": "Lautakunta päätti myöntää ja hylätä yleishyödyllisille yhdistyksille toiminta-avustukset vuodelle 2025 liitteen 1 mukaisesti.",
+          "sv": "Nämnden beslutade att bevilja och avslå driftsbidrag till allmännyttiga föreningar för 2025 enligt bilaga 1."
+        },
+        "sha": "e6525ca0b57ecde8316848856654169b4b8c57c442fc899010f8e2f4d30d16dc",
+        "votes": {
+          "1": {
+            "en": "The committee voted on the proposal and an amendment to remove certain associations' grants; the proposal won by 10–2 votes.",
+            "fi": "Lautakunta äänesti ehdotuksesta ja muutosehdotuksesta, jossa tiettyjen yhdistysten tukisummat olisi poistettu; ehdotus voitti äänin 10–2.",
+            "sv": "Nämnden röstade om förslaget och ett ändringsförslag att stryka vissa förenings stöd; förslaget vann med 10–2 röster."
+          }
+        }
+      },
+      "4": {
+        "brief": {
+          "en": "The Committee approved the proposal. Eläkkeensaajat VES-Turku ry receives EUR 500 for weekly Boccia and Turun Kuuloyhdistys ry EUR 500 for hearing services in Lehmusvalkama.",
+          "fi": "Lautakunta hyväksyi ehdotuksen. Eläkkeensaajat VES-Turku ry saa 500 euroa viikoittaiseen Boccia-pelaamiseen ja Turun Kuuloyhdistys ry 500 euroa säännölliseen lähikuulopalveluun Lehmusvalkamassa.",
+          "sv": "Nämnden godkände förslaget. Eläkkeensaajat VES-Turku ry får 500 euro till veckovis Boccia-spel och Turun Kuuloyhdistys ry 500 euro till regelbunden hörselservice i Lehmusvalkama."
+        },
+        "sha": "379535c4f68e3ffe227db6c3afe998e31d19ad5624a0639eafaf6d3bd0e5bc01"
+      },
+      "5": {
+        "brief": {
+          "en": "The Committee approved the proposal and will not consider the officials' decision minutes.",
+          "fi": "Lautakunta hyväksyi ehdotuksen eikä ota viranhaltijoiden päätöspöytäkirjoja käsiteltäväkseen.",
+          "sv": "Nämnden godkände förslaget och tar inte upp tjänstemännens beslutsprotokoll till behandling."
+        },
+        "sha": "f277fa0b5992585be0e6c24b3fb204a33190f802f360d5e34eff4005cfdb84be"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 6,
+    "stage": "minutes",
+    "summary": {
+      "en": "The Welfare and Health Promotion Committee decided to grant and reject operating grants to public-benefit associations for 2025 according to appendix 1. The decision was based on appendix 1. The decision concerned operating grants for 2025.\n\nThe Committee approved the proposal on distributing the 2023 profit from the estates' savings fund and social fund to organisations. Eläkkeensaajat VES-Turku ry receives EUR 500 for weekly Boccia playing. Turun Kuuloyhdistys ry receives EUR 500 for regular hearing services in Lehmusvalkama.\n\nThe Committee approved the proposal and will not consider the officials' decision minutes. The minutes will not be considered by the Committee.",
+      "fi": "Lautakunta päätti myöntää ja hylätä yleishyödyllisille yhdistyksille toiminta-avustukset vuodelle 2025 liitteen 1 mukaisesti. Päätös tehtiin liitteen 1 perusteella. Päätös koski toiminta-avustuksia vuodelle 2025.\n\nLautakunta hyväksyi ehdotuksen kuolinpesien säästörahaston ja sosiaalirahaston 2023 jakokelpoisen tuoton jaosta toimintaa toteuttaville järjestöille. Tuotto on vuodelta 2023. Eläkkeensaajat VES-Turku ry saa 500 euroa viikoittaiseen Boccia-pelaamiseen ja Turun Kuuloyhdistys ry 500 euroa säännölliseen lähikuulopalveluun Lehmusvalkamassa.\n\nLautakunta hyväksyi ehdotuksen eikä ota viranhaltijoiden päätöspöytäkirjoja käsiteltäväkseen. Pöytäkirjat eivät tule lautakunnan käsittelyyn.",
+      "sv": "Välfärds- och hälsofrämjande nämnden beslutade bevilja och avslå verksamhetsbidrag till allmännyttiga föreningar för år 2025 enligt bilaga 1. Beslutet fattades utifrån bilaga 1. Beslutet gällde verksamhetsbidrag för år 2025.\n\nNämnden godkände förslaget om fördelning av den utdelningsbara vinsten från dödsbonas sparkassa och socialfond för 2023 till organisationer. Vinsten är från år 2023. Eläkkeensaajat VES-Turku ry får 500 euro till veckovis Boccia-spelande och Turun Kuuloyhdistys ry 500 euro till regelbunden hörselservice i Lehmusvalkama.\n\nNämnden godkände förslaget och tar inte upp tjänstemännens beslutsprotokoll till behandling. Protokollen kommer inte att behandlas av nämnden."
+    }
+  },
   "turku/hyvinvoinnin-ja-terveyden-edistamisen-lautakunta/2025-03-12": {
     "highlights": {
       "en": [
@@ -1612,6 +1674,53 @@
       "sv": "Kasvatus- och utbildningsnämnden sammanträdde 27.5.2025. Nämnden godkände ordnandet av engelskspråkig gymnasieutbildning. Åbo kan ordna utbildningen själv eller köpa den från Åbo universitet efter att ha fått tillstånd. Nämnden godkände administrativa arrangementen för Piiparinpolun päiväkoti och Moision päiväkoti från och med 1.8.2025. Uppdateringen av småbarnspedagogikens regelbok återremitterades enhälligt för ny beredning. Servicevoucherns värde justerades från och med 1.8.2025. Ersättningen för förskoleutbildning i augusti 2025 betalas enligt faktiska verksamma dagar. Nämnden gav stadsstyrelsen ett utlåtande om byggnadsplanen för Arkeologinkadun päiväkoti; grundreparationen är planerad för åren 2027–2028. Nämnden upphävde utbildnings- och undervisningsdirektörens beslut 16.4.2025 § 51 om ledningen av skolorna i Linnakaupunki och Karhunaukio. Resultaten av Oppimisen FUNA-utvärderingen 2024 antecknades till kännedom. Extra lokaler hyrs ut till Åbo yrkesinstitut från Lemminkäisenkatu 14 från och med 1.8.2025. Nämnden godkände upphandlingarna och dimensioneringen av grundutbildningen för läsåret 2025–2026."
     }
   },
+  "turku/kaupunginhallituksen-konsernijaosto/2025-01-27": {
+    "highlights": {
+      "en": [
+        "Change negotiations will start at Forum Marinum Foundation.",
+        "Kaarea Oy may reduce production kitchens from 34 to 10.",
+        "The Group Division approved both requests."
+      ],
+      "fi": [
+        "Muutosneuvottelut alkavat Forum Marinum säätiössä.",
+        "Kaarea Oy voi vähentää tuotantokeittiöitä 34:stä 10:een.",
+        "Konsernijaosto hyväksyi molemmat ennakkonäkemyspyynnöt."
+      ],
+      "sv": [
+        "Omförhandlingar inleds vid Forum Marinum säätiö.",
+        "Kaarea Oy kan minska produktionsköken från 34 till 10.",
+        "Koncernutskottet godkände båda begärandena."
+      ]
+    },
+    "input_sha256": "249787e6b2557846a3e47d17fa6ccafe119518a296aea7699d9b27f8ff322eb3",
+    "items": {
+      "3": {
+        "brief": {
+          "en": "The Group Division approved the advance view request concerning Forum Marinum Foundation. The foundation may start change negotiations.",
+          "fi": "Konsernijaosto hyväksyi Forum Marinum säätiön ennakkonäkemyspyynnön. Säätiö saa aloittaa muutosneuvottelut.",
+          "sv": "Koncernutskottet godkände förhandsutlåtandebegäran för Forum Marinum säätiö. Stiftelsen får inleda omförhandlingar."
+        },
+        "sha": "ea750b001037b35c273ecdec17a3ed9b5025487d5bf954ed749e106e8b2aa9eb"
+      },
+      "4": {
+        "brief": {
+          "en": "The Group Division approved the advance view request concerning Kaarea Oy. The company may start change negotiations.",
+          "fi": "Konsernijaosto hyväksyi Kaarea Oy:n ennakkonäkemyspyynnön. Yhtiö saa aloittaa muutosneuvottelut.",
+          "sv": "Koncernutskottet godkände förhandsutlåtandebegäran för Kaarea Oy. Bolaget får inleda omförhandlingar."
+        },
+        "sha": "7b35bf70e5f3315b5058d876463ab1ca16d80b4f2abe0ea61faa25447c8c139c"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 6,
+    "stage": "minutes",
+    "summary": {
+      "en": "The Group Division approved the advance view request concerning Forum Marinum Foundation. The foundation may start change negotiations. They concern economic and production-related reasons.\n\nForum Marinum's cooperation with Rikosseuraamuslaitos ends. The service agreement was worth over EUR 180,000 in 2024. The foundation must reassess the maintenance of museum vessels and Merikeskus. The adjustment need concerns operating and personnel costs.\n\nKaarea Oy also received the owner's advance view on change negotiations. The company's ownership is 45.99 percent. Within the Varha customer relationship, the number of production kitchens may decrease from 34 to 10. Reduction of workforce use may be considered during 2025.",
+      "fi": "Kaupunginhallituksen konsernijaosto hyväksyi Forum Marinum säätiön ennakkonäkemyspyynnön. Säätiö saa aloittaa muutosneuvottelut. Ne koskevat taloudellisia ja tuotannollisia syitä.\n\nForum Marinumin yhteistyö Rikosseuraamuslaitoksen kanssa päättyy. Palvelusopimuksen arvo oli yli 180 000 euroa vuonna 2024. Säätiön on arvioitava uudelleen museoalusten ja Merikeskuksen ylläpitoa. Sopeuttamistarve koskee toiminta- ja henkilöstökuluja.\n\nKaarea Oy sai myös omistajan ennakkonäkemyksen muutosneuvotteluihin. Yhtiön omistus on 45,99 prosenttia. Varha-asiakkuudessa tuotantokeittiöiden määrä voi vähentyä 34:stä 10:een. Työvoiman käytön vähentämistä voi tulla harkittavaksi vuonna 2025.",
+      "sv": "Stadsstyrelsens koncernutskott godkände förhandsutlåtandebegäran för Forum Marinum säätiö. Stiftelsen får inleda omförhandlingar. De gäller ekonomiska och produktionsrelaterade skäl.\n\nForum Marinums samarbete med Rikosseuraamuslaitos upphör. Tjänsteavtalets värde var över 180 000 euro år 2024. Stiftelsen måste utvärdera underhållet av museifartyg och Merikeskus på nytt. Anpassningsbehovet gäller drift- och personalkostnader.\n\nKaarea Oy fick också ägarens förhandsutlåtande om omförhandlingar. Bolagets ägande är 45,99 procent. Inom Varha-kundrelationen kan antalet produktionskök minska från 34 till 10. Minskning av arbetskraftens användning kan komma att övervägas under 2025."
+    }
+  },
   "turku/kaupunginhallituksen-konsernijaosto/2025-02-24": {
     "highlights": {
       "en": [
@@ -2985,6 +3094,112 @@
       "en": "The City Board's Construction and Property Committee met on 15.12.2025. The Committee approved the proposals and noted the presentation of implementation forms of construction projects for information. It approved in its part the action plan for 2026 of the City Construction and Property service entity and sent attachments 1–3 to the City Board. The action plan is based on the budget approved by the City Council on 17.11.2025. The Committee also noted the service entity's 2025 decision minutes for information. In addition, it selected contractors for the construction of Paavo Nurmen puistotie and Kulttuurikuja (KSM-Palvelu Oy, EUR 3,053,080.00) and for the Pihlajaniemi detailed plan area construction MRU_3 (Resolum Oy, EUR 3,272,000.00). The Infrastructure Services Director will sign the contracts.",
       "fi": "Kaupunginhallituksen rakentamis- ja tilajaosto kokoontui 15.12.2025. Jaosto hyväksyi esitykset ja merkitsi tiedoksi rakennushankkeiden toteuttamismuotojen esittelyn. Se hyväksyi osaltaan kaupunkirakentaminen ja tilat -palvelukokonaisuuden toimintasuunnitelman vuodelle 2026 ja lähetti liitteet 1–3 kaupunginhallitukselle. Toimintasuunnitelma pohjautuu kaupunginvaltuuston 17.11.2025 hyväksymään talousarvioon. Jaosto merkitsi myös palvelukokonaisuuden vuoden 2025 päätöspöytäkirjat tiedoksi. Lisäksi se valitsi urakoitsijat Paavo Nurmen puistotien ja Kulttuurikujan rakentamiseen (KSM-Palvelu Oy, 3 053 080,00 euroa) sekä Pihlajaniemen asemakaava-alueen MRU_3 -urakkaan (Resolum Oy, 3 272 000,00 euroa). Infrapalvelujohtaja allekirjoittaa sopimukset.",
       "sv": "Stadsstyrelsens byggnads- och fastighetsutskott sammanträdde 15.12.2025. Utskottet godkände förslagen och antecknade presentationen av byggprojektens genomförandeformer för kännedom. Det godkände i sin del funktionshelheten Kaupunkirakentaminen ja tilat -palvelukokonaisuudens verksamhetsplan för 2026 och sände bilagorna 1–3 till stadsstyrelsen. Verksamhetsplanen grundar sig på stadsfullmäktiges den 17.11.2025 godkända budget. Utskottet antecknade också funktionshelhetens beslutsprotokoll för 2025 för kännedom. Dessutom valde det entreprenörer för byggnationen av Paavo Nurmen puistotie och Kulttuurikuja (KSM-Palvelu Oy, 3 053 080,00 euro) samt för Pihlajaniemens detaljplanområdes MRU_3-entreprenad (Resolum Oy, 3 272 000,00 euro). Infrapalvelujohtaja undertecknar avtalen."
+    }
+  },
+  "turku/kaupunginhallitus/2025-02-03": {
+    "highlights": {
+      "en": [
+        "Statement on Water Services Act section 4 c sent to ministry.",
+        "City will not use right of first refusal for two Oriketo parcels.",
+        "Three new members or deputies appointed to committees.",
+        "City Council decisions implemented; Outshine Oy request rejected."
+      ],
+      "fi": [
+        "Lausunto vesihuoltolain 4 c §:stä lähetetään ministeriöön.",
+        "Turku ei käytä etuosto-oikeutta kahdessa Orikedon tonttikaupassa.",
+        "Kolme uutta jäsentä tai varajäsentä valittiin toimielimiin.",
+        "Valtuuston päätökset pannaan täytäntöön; Outshine Oy:n vaatimus hylättiin."
+      ],
+      "sv": [
+        "Yttrande om vattentjänstlagens 4 c § skickas till ministeriet.",
+        "Åbo stad utnyttjar inte förköpsrätt för två tomter i Oriketo.",
+        "Tre nya medlemmar eller suppleanter valdes till nämnder.",
+        "Stadsfullmäktiges beslut verkställs; Outshine Oys begäran avslås."
+      ]
+    },
+    "input_sha256": "aaf0bd45e68b3df6c70c2a3919489926e696e645c889cd2cdc03efeb1819a58c",
+    "items": {
+      "10": {
+        "brief": {
+          "en": "Turku City Board accepted the proposal and decided not to consider the mentioned minutes and decision minutes.",
+          "fi": "Kaupunginhallitus hyväksyi ehdotuksen ja päätti olla ottamatta edellä mainittuja pöytä- ja päätöspöytäkirjoja käsiteltäväkseen.",
+          "sv": "Åbo stadsstyrelse godkände förslaget och beslutade inte ta upp de ovan nämnda protokollen och beslutsprotokollen till behandling."
+        },
+        "sha": "abca5ecc23fd5bd18fa3b91b24112e12348aae248f4eca5d20b0c0bc9f682ad4"
+      },
+      "12": {
+        "brief": {
+          "en": "Turku City Board accepted the proposal and decided that Outshine Oy's procurement rectification request is left unexamined.",
+          "fi": "Kaupunginhallitus hyväksyi ehdotuksen ja päätti, että Outshine Oy:n hankintaoikaisuvaatimus jätetään tutkimatta.",
+          "sv": "Åbo stadsstyrelse godkände förslaget och beslutade att Outshine Oy:s begäran om rättelse av upphandlingen lämnas utan utredning."
+        },
+        "sha": "2ec4eed4295804080b17861061b3cd95020920d89795ac78708a9bb5b9727849"
+      },
+      "3": {
+        "brief": {
+          "en": "The City Board approved the proposal. It will give a statement to the Ministry of Agriculture and Forestry on section 4 c of the Water Services Act. The minutes will be reviewed immediately.",
+          "fi": "Kaupunginhallitus hyväksyi ehdotuksen. Se antaa lausunnon maa- ja metsätalousministeriölle vesihuoltolain uudesta 4 c §:stä. Pöytäkirja tarkastetaan heti.",
+          "sv": "Stadsstyrelsen godkände förslaget. Det lämnar ett utlåtande till jord- och skogsbruksministeriet om den nya 4 c § i vattenvårdslagen. Protokollet granskas omedelbart."
+        },
+        "sha": "da9170c4af14f4703e1e27faaa58e2602abb10e057e21cf655db81ad6351a536"
+      },
+      "4": {
+        "brief": {
+          "en": "The City Board decided that the City of Turku will not use its right of first refusal. The sale concerns plots 853-92-39-14 and 853-92-39-16 in the Oriketo district. The deed of sale was made on 8 January 2025.",
+          "fi": "Kaupunginhallitus päätti, ettei Turun kaupunki käytä etuosto-oikeutta tonttien 853-92-39-14 ja 853-92-39-16 kaupassa Orikedon kaupunginosassa. Kauppakirja on tehty 8.1.2025.",
+          "sv": "Stadsstyrelsen beslutade att Åbo stad inte utnyttjar förköpsrätten vid försäljningen av tomterna 853-92-39-14 och 853-92-39-16 i stadsdelen Oriketo. Köpebrevet är upprättat 8.1.2025."
+        },
+        "sha": "1b692c1822e8797385682a52ec69a434433f121a584d0c96f6695d88a7bec7ae"
+      },
+      "5": {
+        "brief": {
+          "en": "The City Board granted Alvar Euro leave from membership in laajennettu pormestaristo -toimikunta and appointed Sini Ruohonen as a member.",
+          "fi": "Kaupunginhallitus myönsi Alvar Eurolle eron laajennettu pormestaristo -toimikunnan jäsenyydestä ja nimesi Sini Ruohosen jäseneksi.",
+          "sv": "Stadsstyrelsen beviljade Alvar Euro avsked från medlemskap i laajennettu pormestaristo -toimikunta och utsåg Sini Ruohonen till medlem."
+        },
+        "sha": "3623d26a36b1f22773cf23ab278f16d7b39ac04266fe23d38f0591329894f143"
+      },
+      "6": {
+        "brief": {
+          "en": "The City Board noted for information that the Central Election Board has appointed Juho Pylvänäinen as substitute. He represents the Left Alliance r.p. council group.",
+          "fi": "Kaupunginhallitus merkitsi tiedoksi, että keskusvaalilautakunta on määrännyt Juho Pylvänäisen Vasemmistoliitto r.p.:n valtuustoryhmän varavaltuutetuksi.",
+          "sv": "Stadsstyrelsen antecknade till kännedom att centralvalnämnden har utsett Juho Pylvänäinen till suppleant för Vänsterförbundet r.p.:s fullmäktigegrupp."
+        },
+        "sha": "385642bf923ef6b45576b35ac9a8b074e0db316b501dee5b74cab6804aec6264"
+      },
+      "7": {
+        "brief": {
+          "en": "The City Board granted Santeri Salonen leave as deputy member of the Building and Permit Committee. It selected Kalervo Tuomi as Hans Ekroth's personal deputy member.",
+          "fi": "Kaupunginhallitus myönsi Santeri Saloselle eron rakennus- ja lupalautakunnan varajäsenen tehtävästä ja valitsi Kalervo Tuomen Hans Ekrothin henkilökohtaiseksi varajäseneksi.",
+          "sv": "Stadsstyrelsen beviljade Santeri Salonen avsked som suppleant i byggnads- och tillståndsnämnden och valde Kalervo Tuomi till Hans Ekroths personliga suppleant."
+        },
+        "sha": "a510b191c0bb434ff6d0ddeb1956b8463ede3f221674ad56a23515d3192b57e7"
+      },
+      "8": {
+        "brief": {
+          "en": "Turku City Board accepted the proposal. Selmi Holopainen is granted leave, and Jukka Kärkkäinen replaces her as Li Andersson's deputy for the rest of the term.",
+          "fi": "Kaupunginhallitus hyväksyi ehdotuksen. Selmi Holopainen saa eron, ja Jukka Kärkkäinen valitaan hänen tilalleen Li Anderssonin henkilökohtaiseksi varajäseneksi jäljellä olevaksi toimikaudeksi.",
+          "sv": "Åbo stadsstyrelse godkände förslaget. Selmi Holopainen beviljas avsked, och Jukka Kärkkäinen väljs i hennes ställe som Li Anderssons personliga suppleant för återstående mandatperiod."
+        },
+        "sha": "53605fdd73a5065c55eb3ca29a24c4b97319abc56c5227de62fa5f5b19adc79f"
+      },
+      "9": {
+        "brief": {
+          "en": "Turku City Board accepted the proposal and decided to implement the City Council's decisions of 27 January 2025 as proposed.",
+          "fi": "Kaupunginhallitus hyväksyi ehdotuksen ja päätti panna täytäntöön kaupunginvaltuuston 27.1.2025 tekemät päätökset esitetyin tavoin.",
+          "sv": "Åbo stadsstyrelse godkände förslaget och beslutade verkställa stadsfullmäktiges beslut från 27.1.2025 på föreslaget sätt."
+        },
+        "sha": "ce92a85dd2b95593cf1687a96073c6a1a6f31d18a280f371b8e1efa61b9fc873"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 6,
+    "stage": "minutes",
+    "summary": {
+      "en": "City Board decided to issue a statement to the Ministry of Agriculture and Forestry on the new section 4 c of the Water Services Act. The proposal was accepted and concerns the draft law.\n\nCity Board decided that the City of Turku will not exercise the right of first refusal in the sale of parcels 853-92-39-14 and 853-92-39-16 in the Oriketo district. The deed was made on 8.1.2025.\n\nSini Ruohonen was appointed as a member of the extended mayoral board committee. Kalervo Tuomi was chosen as a personal deputy in the Building and Permit Committee. Jukka Kärkkäinen was chosen as a personal deputy in the Regional Council of Southwest Finland for the remaining term.\n\nCity Board decided to implement the City Council's decisions of 27.1.2025 as proposed. It also decided not to consider the minutes and decision minutes of committees and officials. Outshine Oy's procurement rectification request regarding bus shelter procurement was left unexamined.",
+      "fi": "Kaupunginhallitus päätti antaa lausunnon maa- ja metsätalousministeriölle vesihuoltolain uudesta 4 c §:stä. Hyväksytty ehdotus koskee lain luonnosta.\n\nKaupunginhallitus päätti, ettei Turun kaupunki käytä etuosto-oikeutta tonttien 853-92-39-14 ja 853-92-39-16 kaupassa Orikedon kaupunginosassa. Kauppakirja on tehty 8.1.2025.\n\nSini Ruohonen nimitettiin laajennetun pormestariston toimikunnan jäseneksi. Kalervo Tuomi valittiin rakennus- ja lupalautakunnan henkilökohtaiseksi varajäseneksi. Jukka Kärkkäinen valittiin Varsinais-Suomen maakuntavaltuuston henkilökohtaiseksi varajäseneksi jäljellä olevaksi toimikaudeksi.\n\nKaupunginhallitus päätti panna täytäntöön kaupunginvaltuuston 27.1.2025 tekemät päätökset esitetyin tavoin. Se päätti myös olla ottamatta käsiteltäväkseen lautakuntien ja viranhaltijoiden pöytäkirjoja. Outshine Oy:n hankintaoikaisuvaatimus pysäkkikatoksien hankinnasta jätettiin tutkimatta.",
+      "sv": "Stadsstyrelsen beslutade att lämna ett yttrande till jord- och skogsbruksministeriet om den nya 4 c § i vattentjänstlagen. Förslaget godkändes och gäller lagutkastet.\n\nStadsstyrelsen beslutade att Åbo stad inte utnyttjar förköpsrätten vid försäljning av tomterna 853-92-39-14 och 853-92-39-16 i stadsdelen Oriketo. Köpebrevet är upprättat 8.1.2025.\n\nSini Ruohonen utsågs till medlem i det utökade borgmästarrådets kommitté. Kalervo Tuomi valdes till personlig suppleant i byggnads- och tillståndsnämnden. Jukka Kärkkäinen valdes till personlig suppleant i Egentliga Finlands regionfullmäktige för återstående mandatperiod.\n\nStadsstyrelsen beslutade att verkställa stadsfullmäktiges beslut från 27.1.2025 på föreslaget sätt. Den beslutade också att inte ta upp nämndernas och tjänstemännens protokoll till behandling. Outshine Oys begäran om omprövning av upphandlingen av hållplatsskydd lämnades utan utredning."
     }
   },
   "turku/kaupunginhallitus/2025-02-10": {
@@ -12151,6 +12366,136 @@
       "sv": "Åbo stadsmiljönämnd sammanträdde 16.12.2025. Nämnden godkände förslaget till Maaria–Ilmaristen osayleiskaava- ja ulkoilureittisuunnitelmaehdotukset (14/2007). Om Maaria–Ilmaristen förslag röstades: 9 röster för och 4 emot, så godkändes förslaget. Nämnden godkände avvikelselovet för fritidsbostad i Satava (P 2024-1300). Om avvikelselovet röstades: 8 röster för och 5 emot, så godkändes förslaget. Nämnden godkände målen för detaljplanändringen Halisten pelastus- ja ensihoitoasema (26/2025) och Juhana Herttuan puistokatu 18 och 20 (29/2025) och antecknade deltagande- och utvärderingsplanerna till kännedom. I Hirvensalo (2025-639) får man bygga ett småhus och en ekonomibyggnad med bruten färg som passar miljön; avgiften är 1 300 euro. Vaasanpuistons gatu-, park- och trafikstyrningsplaner godkändes enligt bilagorna 1–8; på området planeras cirka 0,8 hektar Poukamapuisto Kirstinkaduns västra sida. I Itäharju, Paljetie 2 / Vanha Littoistentie 20, beviljas avvikelselov för bostadshus (P 2025-733); avgiften 1 150 euro. Tomttävlingens vinnare var K-Rakenne Oy och Hirvensalon Talonrakennus Oy. Nämnden antecknade tjänstemännens beslutsprotokoll till kännedom och beslutade att inte ta upp dem till behandling."
     }
   },
+  "turku/kulttuuri-ja-nuorisolautakunta/2025-01-28": {
+    "highlights": {
+      "en": [
+        "EUR 350,615 in grants for youth organizations and groups",
+        "EUR 6,423,000 operating grant for Turun Kaupunginteatteri Oy",
+        "Procurement authorizations in force from 1.2.2025",
+        "Rectification request by Turun Taiteilijaseura ry rejected"
+      ],
+      "fi": [
+        "350 615 euroa avustuksia nuorisojärjestöille ja toimintaryhmille",
+        "Kaupunginteatterille 6 423 000 euron avustus",
+        "Hankintavaltuudet voimaan 1.2.2025",
+        "Taiteilijaseuran oikaisuvaatimus hylätty"
+      ],
+      "sv": [
+        "350 615 euro i anslag till ungdomsorganisationer",
+        "6 423 000 euro till Turun Kaupunginteatteri Oy",
+        "Förvärvsbefogenheter gäller från 1.2.2025",
+        "Rättelseyrkande från Turun Taiteilijaseura ry avslogs"
+      ]
+    },
+    "input_sha256": "e7fdb3fdcb5a6dc0e57a61f3137cdb6ac3cc1dbb253295fff1e6e54486eb5800",
+    "items": {
+      "10": {
+        "brief": {
+          "en": "Kulttuuri- ja nuorisolautakunta approved procurement authorizations for cultural services officials. The authorizations enter into force on 1.2.2025. The previous decision of 21.9.2023 § 108 was repealed.",
+          "fi": "Kulttuuri- ja nuorisolautakunta hyväksyi kulttuuripalveluiden viranhaltijoiden hankintavaltuudet. Valtuudet tulevat voimaan 1.2.2025. Aikaisempi päätös 21.9.2023 § 108 kumottiin.",
+          "sv": "Kulttuuri- ja nuorisolautakunta godkände kulturtjänsternas tjänstemäns inköpsbefogenheter. Befogenheterna träder i kraft 1.2.2025. Tidigare beslut 21.9.2023 § 108 upphävdes."
+        },
+        "sha": "c86d3b57257d6b3f22596976529d5b4618eab65634fc2fc8a73d154b2d7457f4"
+      },
+      "11": {
+        "brief": {
+          "en": "Kulttuuri- ja nuorisolautakunta approved procurement authorizations for youth services officials. The authorizations enter into force on 1.2.2025. The previous decision of 25.1.2024 § 14 was repealed.",
+          "fi": "Kulttuuri- ja nuorisolautakunta hyväksyi nuorisopalveluiden viranhaltijoiden hankintavaltuudet. Valtuudet tulevat voimaan 1.2.2025. Aikaisempi päätös 25.1.2024 § 14 kumottiin.",
+          "sv": "Kulttuuri- ja nuorisolautakunta godkände ungdomstjänsternas tjänstemäns inköpsbefogenheter. Befogenheterna träder i kraft 1.2.2025. Tidigare beslut 25.1.2024 § 14 upphävdes."
+        },
+        "sha": "bbfae0ba129b59df7ad293de43ce52c0fc77ba877bb630991dd0f44ca46c1fae"
+      },
+      "12": {
+        "brief": {
+          "en": "Kulttuuri- ja nuorisolautakunta noted the internal control and risk management report for cultural services for 2024.",
+          "fi": "Kulttuuri- ja nuorisolautakunta merkitsi kulttuurin palvelukokonaisuuden sisäisen valvonnan ja riskienhallinnan vuoden 2024 selonteon tiedoksi.",
+          "sv": "Kulttuuri- ja nuorisolautakunta antecknade kulturtjänsternas interna kontroll och riskhantering för 2024 till kännedom."
+        },
+        "sha": "f1200e961d896bf68abf1b6860c6933019ec9b6fbcf86f85e60f2e717c1cf20a"
+      },
+      "13": {
+        "brief": {
+          "en": "Kulttuuri- ja nuorisolautakunta noted the internal control and risk management report for youth services for 2024.",
+          "fi": "Kulttuuri- ja nuorisolautakunta merkitsi nuorisopalveluiden sisäisen valvonnan ja riskienhallinnan vuoden 2024 selonteon tiedoksi.",
+          "sv": "Kulttuuri- ja nuorisolautakunta antecknade ungdomstjänsternas interna kontroll och riskhantering för 2024 till kännedom."
+        },
+        "sha": "a7c764a76fbee5d886f085b674ecfb0b7a9465936b3ffb2f15223e14c5b4c234"
+      },
+      "14": {
+        "brief": {
+          "en": "The Culture and Youth Committee decided not to use its right of initiative on officials' decisions in the culture service entity.",
+          "fi": "Kulttuuri- ja nuorisolautakunta päätti olla käyttämättä otto-oikeutta kulttuurin palvelukokonaisuuden viranhaltijoiden päätöksiin.",
+          "sv": "Kultur- och ungdomsnämnden beslutade att inte använda sin initiativrätt till tjänstemännens beslut inom kulturtjänsthelheten."
+        },
+        "sha": "8cf4ca6b5ac96c0c76bf7544171701ef0c4674c349c50034c8000569352c1b8b"
+      },
+      "15": {
+        "brief": {
+          "en": "The Culture and Youth Committee notes eight matters for information.",
+          "fi": "Kulttuuri- ja nuorisolautakunta merkitsee kahdeksan asiaa tiedoksi.",
+          "sv": "Kultur- och ungdomsnämnden antecknar åtta ärenden till kännedom."
+        },
+        "sha": "5b598adf5022dea8ccf39618c48e0691d86929b159f648161512d6f8fa1e837f"
+      },
+      "3": {
+        "brief": {
+          "en": "Kulttuuri- ja nuorisolautakunta was briefed on the construction site of Music House Fuuga. The committee visited the site before the meeting.",
+          "fi": "Kulttuuri- ja nuorisolautakunta kuuli musiikkitalo Fuugan rakennustyömaan tilannetta. Lautakunta vieraili työmaalla ennen kokousta.",
+          "sv": "Kulttuuri- ja nuorisolautakunta fick information om musikhuset Fuugas byggarbetsplats. Nämnden besökte arbetsplatsen före mötet."
+        },
+        "sha": "dd8a11a3dad4965bd60a1b0edbab8128a045c7d10d3b5fd6f0fbd0e91a8ad1a6"
+      },
+      "5": {
+        "brief": {
+          "en": "Kulttuuri- ja nuorisolautakunta rejected Turun Taiteilijaseura ry's request for rectification.",
+          "fi": "Kulttuuri- ja nuorisolautakunta hylkäsi Turun Taiteilijaseura ry:n oikaisuvaatimuksen.",
+          "sv": "Kulttuuri- ja nuorisolautakunta avslog Turun Taiteilijaseura ry:s omprövningsbegäran."
+        },
+        "sha": "133bffc1191d863d5999ec9a186b72c582de449e1b3ac049e7f5115a01fc8eb2"
+      },
+      "6": {
+        "brief": {
+          "en": "Kulttuuri- ja nuorisolautakunta distributed EUR 350,615 in grants to youth organizations and youth groups. Operating grants were EUR 340,000 and targeted special grants EUR 10,615.",
+          "fi": "Kulttuuri- ja nuorisolautakunta jakoi 350 615 euron avustusmäärärahan nuorisojärjestöille ja nuorten toimintaryhmille. Toiminta-avustuksia oli 340 000 euroa ja kohdennettuja erityisavustuksia 10 615 euroa.",
+          "sv": "Kulttuuri- ja nuorisolautakunta delade ut 350 615 euro i bidrag till ungdomsorganisationer och ungdomsgrupper. Driftbidrag var 340 000 euro och riktade särskilda bidrag 10 615 euro."
+        },
+        "sha": "c3c06c565ab1f81042b302542bbb91222cd57824c20697961cec96f6e21f013f"
+      },
+      "7": {
+        "brief": {
+          "en": "Kulttuuri- ja nuorisolautakunta granted operating grants to youth organizations for 2025 according to appendix 1.",
+          "fi": "Kulttuuri- ja nuorisolautakunta myönsi nuorisojärjestöjen toiminta-avustukset vuodelle 2025 liitteen 1 mukaisesti.",
+          "sv": "Kulttuuri- ja nuorisolautakunta beviljade driftbidrag till ungdomsorganisationer för 2025 enligt bilaga 1."
+        },
+        "sha": "0c6bf4e367a44a54d430c201d277f66a84a80619b6bd08fa6fd0c2151deb7f10"
+      },
+      "8": {
+        "brief": {
+          "en": "Kulttuuri- ja nuorisolautakunta returned the matter of cultural grants and artist grants for new preparation.",
+          "fi": "Kulttuuri- ja nuorisolautakunta palautti kulttuuriavustusten ja taideapurahojen asian uudelleen valmisteltavaksi.",
+          "sv": "Kulttuuri- ja nuorisolautakunta återremitterade ärendet om kulturstöd och konstnärsstipendier för ny beredning."
+        },
+        "sha": "dddee004b32bd6256a04f743b62538effe145007fa931a9ec9a2b167543cf2e0"
+      },
+      "9": {
+        "brief": {
+          "en": "Kulttuuri- ja nuorisolautakunta approved Turun Kaupunginteatteri Oy's operating grant of EUR 6,423,000 for 2025 and the objectives in appendix 1. The decision will be implemented before it enters into force.",
+          "fi": "Kulttuuri- ja nuorisolautakunta hyväksyi Turun Kaupunginteatteri Oy:n 6 423 000 euron toiminta-avustuksen vuodelle 2025 ja tavoitteet liitteen 1 mukaisesti. Päätös pannaan täytäntöön odottamatta lainvoimaa.",
+          "sv": "Kulttuuri- ja nuorisolautakunta godkände Turun Kaupunginteatteri Oy:s driftbidrag på 6 423 000 euro för 2025 och målen enligt bilaga 1. Beslutet verkställs innan det vinner laga kraft."
+        },
+        "sha": "b3639e058354b07ce800024b93cf034354bfe13205c932d1133f2f0c3c02ea57"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 6,
+    "stage": "minutes",
+    "summary": {
+      "en": "The Culture and Leisure Committee distributed EUR 350,615 in grant appropriations to youth organizations and youth action groups. Operating grants totaled EUR 340,000 and targeted special grants EUR 10,615. The Committee granted youth organizations' operating grants for 2025 according to appendix 1.\n\nThe Committee approved Turun Kaupunginteatteri Oy's EUR 6,423,000 operating grant for 2025 and objectives according to appendix 1. The Committee will implement the decision without waiting for legal force. The Committee returned the matter of culture grants and art grants for renewed preparation.\n\nThe Committee approved procurement authorizations for officials of culture and youth services. The authorizations enter into force on 1.2.2025, and the Committee repealed earlier decisions. The Committee rejected Turun Taiteilijaseura ry's rectification request, decided not to use its right of review over officials' decisions in the culture service entity, and heard a report on the Musiikkitalo Fuuga construction site and visited the site before the meeting.",
+      "fi": "Kulttuuri- ja nuorisolautakunta jakoi 350 615 euroa avustusmäärärahaa nuorisojärjestöille ja nuorten toimintaryhmille. Toiminta-avustuksia oli 340 000 euroa ja kohdennettuja erityisavustuksia 10 615 euroa. Lautakunta myönsi nuorisojärjestöjen toiminta-avustukset vuodelle 2025 liitteen 1 mukaisesti.\n\nLautakunta hyväksyi Turun Kaupunginteatteri Oy:n 6 423 000 euron toiminta-avustuksen vuodelle 2025 ja tavoitteet liitteen 1 mukaisesti. Lautakunta panee päätöksen täytäntöön odottamatta lainvoimaa. Lautakunta palautti kulttuuriavustusten ja taideapurahojen asian uudelleen valmisteltavaksi.\n\nLautakunta hyväksyi kulttuuri- ja nuorisopalveluiden viranhaltijoiden hankintavaltuudet. Valtuudet tulevat voimaan 1.2.2025, ja lautakunta kumosi aikaisemmat päätökset. Lautakunta hylkäsi Turun Taiteilijaseura ry:n oikaisuvaatimuksen, päätti olla käyttämättä otto-oikeutta kulttuurin palvelukokonaisuuden viranhaltijoiden päätöksiin ja kuuli musiikkitalo Fuugan työmaan tilanteen sekä vieraili työmaalla ennen kokousta.",
+      "sv": "Kultur- och fritidsnämnden delade ut 350 615 euro i anslag till ungdomsorganisationer och ungdomsaktionsgrupper. Driftsunderstöd uppgick till 340 000 euro och riktade särskilda understöd till 10 615 euro. Nämnden beviljade ungdomsorganisationernas driftsunderstöd för 2025 enligt bilaga 1.\n\nNämnden godkände Turun Kaupunginteatteri Oy:s 6 423 000 euro driftsunderstöd för 2025 och mål enligt bilaga 1. Nämnden verkställer beslutet utan att vänta på laga kraft. Nämnden återremitterade ärendet om kulturunderstöd och konststipendier för ny beredning.\n\nNämnden godkände tjänstemännens förvärvsbefogenheter inom kultur- och ungdomstjänster. Befogenheterna träder i kraft 1.2.2025, och nämnden upphävde tidigare beslut. Nämnden avslog Turun Taiteilijaseura ry:s rättelseyrkande, beslöt att inte använda sin granskningsrätt över tjänstemännens beslut inom kulturtjänsthelheten och hörde om Musiikkitalo Fuuga samt besökte platsen före mötet."
+    }
+  },
   "turku/kulttuuri-ja-nuorisolautakunta/2025-02-25": {
     "highlights": {
       "en": [
@@ -14607,6 +14952,56 @@
       "en": "The meeting of Lounais-Suomen jätehuoltolautakunta was held on 20 November 2025. The Board adopted the waste charges according to appendices 1-3. The charges enter into force on 1 January 2026 despite any appeal. The charge is divided into three documents: charges and fees for households, municipal administration and services, and the municipality's secondary waste management responsibility are presented in separate documents. The purpose of the change is to make the charge easier to read. The amount of mixed waste has decreased by about 9 percent, which reduces revenue. Costs are rising due to, for example, general wage increases in collective agreements and administrative costs. Fees may be increased or decreased. Comparison tables have been prepared for current and proposed fees. The Board has also received opinions on the charge.",
       "fi": "Lounais-Suomen jätehuoltolautakunta kokoontui 20.11.2025. Lautakunta hyväksyi jätetaksat liitteiden 1-3 mukaisesti. Taksat tulevat voimaan 1.1.2026 mahdollisesta muutoksenhausta huolimatta. Taksa on jaettu kolmeen asiakirjaan: kotitalouksien, kunnan hallinto- ja palvelutoimintojen sekä kunnan toissijaisen jätehuoltovastuun taksat ja maksut on esitetty omissa asiakirjoissaan. Muutosten tarkoituksena on helpottaa taksan lukemista. Sekajätteen määrä on laskenut noin 9 %, mikä vähentää tuloja. Kustannukset nousevat esimerkiksi työehtosopimusten yleiskorotusten ja hallinnon kulujen vuoksi. Maksut voivat nousta tai laskea. Vertailutaulukot on laadittu voimassa olevien ja ehdotettujen maksujen välille. Lautakunta sai myös mielipiteitä taksasta.",
       "sv": "Lounais-Suomen jätehuoltolautakunta sammanträddes 20.11.2025. Nämnden godkände avfallstaxorna enligt bilagorna 1-3. Taxorna träder i kraft 1.1.2026 trots eventuell ändringssökning. Taxan är uppdelad i tre dokument där taxor och avgifter för hushållen, kommunens förvaltning och service samt kommunens sekundära avfallshanteringsansvar finns var för sig. Syftet med ändringen är att underlätta läsningen av taxan. Mängden blandavfall har minskat med cirka 9 %, vilket minskar intäkterna. Kostnaderna stiger till exempel på grund av kollektivavtalens allmänna löneökningar samt förvaltningskostnader. Avgifterna kan höjas eller sänkas. Jämförelsetabeller har upprättats för gällande och föreslagna avgifter. Nämnden har också fått yttranden om taxan."
+    }
+  },
+  "turku/rakennus-ja-lupalautakunta/2025-01-30": {
+    "highlights": {
+      "en": [
+        "The Committee rejected Panda pizzeria's rectification request.",
+        "The sanction fee is EUR 600.",
+        "A summary on soil remediation is sent to the Ministry.",
+        "In 2024, 10 remediation decisions were made."
+      ],
+      "fi": [
+        "Lautakunta hylkäsi Panda pizzerian oikaisuvaatimuksen.",
+        "Seuraamusmaksu on 600 euroa.",
+        "Yhteenveto pilaantuneen maaperän puhdistamisesta lähetetään ministeriölle.",
+        "Vuonna 2024 tehtiin 10 puhdistamispäätöstä."
+      ],
+      "sv": [
+        "Nämnden avvisade Panda pizzerias rättelseyrkande.",
+        "Sanktionsavgiften är 600 euroa.",
+        "Sammanfattning om sanering skickas till miljöministeriet.",
+        "Under 2024 fattades 10 saneringsbeslut."
+      ]
+    },
+    "input_sha256": "430c70aeb504e97f38663d75eadefd10408420f97d5cd8d2890d046e9a11eafb",
+    "items": {
+      "3": {
+        "brief": {
+          "en": "The Building and Permit Committee rejected Puutarhakadun Panda pizzeria Oy's rectification request. The sanction fee is EUR 600.",
+          "fi": "Lautakunta hylkäsi Puutarhakadun Panda pizzeria Oy:n oikaisuvaatimuksen. Seuraamusmaksu on 600 euroa.",
+          "sv": "Byggnads- och tillståndsnämnden avvisade Puutarhakadun Panda pizzeria Oy:s rättelseyrkande. Sanktionsavgiften är 600 euroa."
+        },
+        "sha": "5f0510f7ad6d9f079df6491bbe870329266d71a00a5c67766c0e5bf883327065"
+      },
+      "4": {
+        "brief": {
+          "en": "The Committee decided to send a summary on the remediation of contaminated soil to the Ministry of the Environment. In 2024, 10 remediation decisions were made.",
+          "fi": "Lautakunta päätti toimittaa yhteenvedon pilaantuneen maaperän puhdistamisesta ympäristöministeriölle. Vuonna 2024 tehtiin 10 puhdistamispäätöstä.",
+          "sv": "Nämnden beslutade att skicka en sammanfattning om sanering av förorenad mark till miljöministeriet. Under 2024 fattades 10 saneringsbeslut."
+        },
+        "sha": "fd0d58dd8a611ba8cce688d50d8c428a30fd341dd963c721e7d712714c058eaa"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 6,
+    "stage": "minutes",
+    "summary": {
+      "en": "The Building and Permit Committee rejected Puutarhakadun Panda pizzeria Oy's rectification request. The sanction fee is EUR 600. The decision was made by the acting chief health inspector on 25.10.2024. The operator had not made the food-law notification about Kebab-Pizzeria Dalia and Panda Kebab Pizzeria despite several requests.\n\nThe Committee decided to send a summary on the remediation of contaminated soil to the Ministry of the Environment. In 2024, environmental protection made 10 remediation decisions. All sites are remediated using the soil replacement method. The average processing time was 30 days and the fee was EUR 1,370 per notification. Environmental protection also issued 6 statements on soil contamination.",
+      "fi": "Rakennus- ja lupalautakunta hylkäsi Puutarhakadun Panda pizzeria Oy:n oikaisuvaatimuksen. Seuraamusmaksu on 600 euroa. Päätöksen teki vs. johtava terveystarkastaja 25.10.2024. Toimija ei ollut tehnyt elintarvikelain mukaista ilmoitusta Kebab-Pizzeria Daliasta ja Panda Kebab Pizzeriasta useasta pyynnöstä huolimatta.\n\nLautakunta päätti toimittaa yhteenvedon pilaantuneen maaperän puhdistamisesta ympäristöministeriölle. Vuonna 2024 ympäristönsuojelu teki 10 puhdistamispäätöstä. Kaikki kohteet kunnostetaan massanvaihtomenetelmällä. Keskimääräinen käsittelyaika oli 30 päivää ja maksu 1370 euroa ilmoitukselta. Ympäristönsuojelu antoi lisäksi 6 lausuntoa maaperän pilaantuneisuudesta.",
+      "sv": "Byggnads- och tillståndsnämnden avvisade Puutarhakadun Panda pizzeria Oy:s rättelseyrkande. Sanktionsavgiften är 600 euroa. Beslutet fattades av tf. ledande hälsoskyddsinspektören den 25.10.2024. Verksamhetsutövaren hade inte gjort den livsmedelslagstadgade anmälan om Kebab-Pizzeria Dalia och Panda Kebab Pizzeria trots flera uppmaningar.\n\nNämnden beslutade att skicka en sammanfattning om sanering av förorenad mark till miljöministeriet. Under 2024 fattade miljöskyddet 10 saneringsbeslut. Alla platser saneras med jordbytesmetoden. Genomsnittlig handläggningstid var 30 dagar och avgiften 1370 euro per anmälan. Miljöskyddet gav dessutom 6 utlåtanden om markföroreningar."
     }
   },
   "turku/rakennus-ja-lupalautakunta/2025-02-27": {
@@ -17957,6 +18352,77 @@
       "en": "The Finnish-language Committee for Children and Youth Services met on 9 December 2025. The committee approved updates to the early childhood education rulebook entering into force on 1 January 2026. It also approved the renewal of the hospital school agreement between Turku and other municipalities and appointed eight vocational education advisory committees for the term 2026–2029. The committee supplemented its procurement authority decision so that area managers may decide on purchases under EUR 20,000 from 1 January 2026. It approved a joint study trip to Stockholm on 25–27 March 2026 with 36 participants. In addition, the committee noted for information the evening school matter, the November monthly report, and officials' decision minutes, which were not taken up for consideration. Operating grants for youth organisations were only discussed preliminarily.",
       "fi": "Suomenkielinen lasten ja nuorten palveluiden lautakunta kokoontui 9.12.2025. Lautakunta hyväksyi varhaiskasvatuksen sääntökirjan päivitykset, jotka tulevat voimaan 1.1.2026. Se hyväksyi myös sairaalakoulua koskevan sopimuksen uudistamisen Turun ja muiden kuntien välillä sekä asetti kahdeksan ammatillista neuvottelukuntaa kaudelle 2026–2029. Lautakunta täytti hankintavaltuuspäätöstään siten, että aluerehtori voi päättää alle 20 000 euron hankinnoista alkaen 1.1.2026. Se hyväksyi yhteisen opintomatkan Tukholmaan 25.3.–27.3.2026, jolle lähtee 36 henkilöä. Lisäksi lautakunta merkitsi tiedokseen iltakouluasian, marraskuisen kuukausiraportin ja viranhaltijoiden päätöspöytäkirjat, joita se ei ottanut käsiteltäväksi. Nuorisojärjestöjen toiminta-avustuksista käydiin vain lähetekeskustelu.",
       "sv": "Finska barn- och ungdomstjänsternas nämnd sammanträdde 9.12.2025. Nämnden godkände uppdateringar av småbarnspedagogikens regelbok som träder i kraft 1.1.2026. Den godkände också förnyelsen av avtalet om sjukhusundervisning mellan Åbo och andra kommuner samt tillsatte åtta yrkesutbildningsråd för perioden 2026–2029. Nämnden kompletterade sitt inköpsfullmäktigbeslut så att områdeschefer får besluta om inköp under 20 000 euro från och med 1.1.2026. Den godkände en gemensam studieresan till Stockholm 25.3.–27.3.2026, där 36 personer deltar. Dessutom antecknade nämnden till kännedom kvällsskoleärendet, månadsrapporten för november och tjänstemännens beslutsprotokoll, som inte togs upp till behandling. Driftsbidrag till ungdomsorganisationer diskuterades endast i en inledande diskussion."
+    }
+  },
+  "turku/tarkastuslautakunta/2025-01-30": {
+    "highlights": {
+      "en": [
+        "Further preparation instructions for work programme and evaluations",
+        "Discussion on spring 2025 topics and working methods",
+        "Discussion on other current matters noted"
+      ],
+      "fi": [
+        "Jatkovalmisteluohjeet työohjelmaan ja arviointeihin",
+        "Keskustelu kevään 2025 aihealueista ja työtavoista",
+        "Keskustelu muista ajankohtaisista asioista merkitty käydyksi"
+      ],
+      "sv": [
+        "Fortsatta beredningsanvisningar för arbetsprogram och utvärderingar",
+        "Diskussion om våren 2025:s tema och arbetsformer",
+        "Diskussion om andra aktuella ärenden antecknad"
+      ]
+    },
+    "input_sha256": "21ede64dd0a8c013e084485aad6d03a53cda9553fc5087e3c1990a5d43a680c8",
+    "items": {
+      "3": {
+        "brief": {
+          "en": "The Audit Committee accepted the proposal and noted the auditor's reporting for information.",
+          "fi": "Tarkastuslautakunta hyväksyi ehdotuksen ja merkitsi tilintarkastajan raportoinnin tiedokseen.",
+          "sv": "Revisionsnämnden godkände förslaget och antecknade revisorns rapportering till kännedom."
+        },
+        "sha": "71044d16e9c452e0ae432beb54b480f383feefeee9b34eec47f8b3847e02d950"
+      },
+      "4": {
+        "brief": {
+          "en": "The committee noted cost centre 10200 budget implementation report for information.",
+          "fi": "Lautakunta merkitsi kustannuspaikan 10200 talousarvion toteutumisraportin tiedokseen.",
+          "sv": "Nämnden antecknade kostnadsstället 10200 budgetuppföljningsrapporten till kännedom."
+        },
+        "sha": "e01be7084ea22e0b4ab3f5f35e71f457e5186a2ebd99b731de26744cc29a973e"
+      },
+      "6": {
+        "brief": {
+          "en": "The committee gave further preparation instructions for the work programme and evaluations.",
+          "fi": "Lautakunta antoi jatkovalmisteluohjeet työohjelman ja arviointien valmisteluun.",
+          "sv": "Nämnden gav fortsatta beredningsanvisningar för arbetsprogrammet och utvärderingarna."
+        },
+        "sha": "6077e482438282f28f78e844018b3298320c5ff1cb3b2ab23f2da6518489573b"
+      },
+      "7": {
+        "brief": {
+          "en": "The committee noted the discussion on other matters for information.",
+          "fi": "Lautakunta merkitsi muista asioista käydyn keskustelun tiedokseen.",
+          "sv": "Nämnden antecknade diskussionen om övriga ärenden till kännedom."
+        },
+        "sha": "4a84da5c480ba1a3d6c5e80e9ed812dbbb71e34e8d0ea3029ffc12cf2c82607f"
+      },
+      "8": {
+        "brief": {
+          "en": "The committee noted KPMG's special assignment notices 2/2025 and 3/2025 and independence notices for information.",
+          "fi": "Lautakunta merkitsi KPMG:n erityistoimeksiantoilmoitukset 2/2025 ja 3/2025 sekä riippumattomuusilmoitukset tiedoksi.",
+          "sv": "Nämnden antecknade KPMG:s särskilda uppdragsmeddelanden 2/2025 och 3/2025 samt oberoendemeddelanden till kännedom."
+        },
+        "sha": "b67fd5be950d016179889b2e55165845979b5de8e2cb449e3d3b580ca5ed1553"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 6,
+    "stage": "minutes",
+    "summary": {
+      "en": "The Audit Committee decided to give necessary further preparation instructions for the work programme and the preparation of evaluations. The Committee discussed the spring 2025 topics, preparation and working methods. The discussion also covered events supporting preparation.\n\nThe Committee is directly subordinate to the City Council and independent of the City Board. Its tasks include arranging the audit of administration and finance and objective, effectiveness and expediency evaluation. The Committee prepares matters for the City Council to decide on and follows the city group's administration and finance.\n\nThe Committee also follows that accountable persons have taken necessary measures as a result of recommendations and reminders.\n\nThe Audit Committee decided to note that the discussion on other current matters had been held.",
+      "fi": "Tarkastuslautakunta päätti antaa tarvittavat jatkovalmisteluohjeet työohjelman ja arviointien valmisteluun. Lautakunta kävi keskustelun kevään 2025 aihealueista, valmistelusta ja työtavoista. Keskustelussa käsiteltiin myös valmistelua tukevia tilaisuuksia.\n\nLautakunta on suoraan kaupunginvaltuuston alainen ja riippumaton kaupunginhallituksesta. Sen tehtäviin kuuluu hallinnon ja talouden tarkastuksen järjestäminen sekä tavoite-, tuloksellisuus- ja tarkoituksenmukaisuusarviointi. Lautakunta valmistelee kaupunginvaltuuston päätettävät tarkastusasiat ja seuraa kaupunkikonsernin hallintoa ja taloutta.\n\nLautakunta seuraa myös, että tilivelvolliset ovat ryhtyneet tarpeellisiin toimenpiteisiin suositusten ja muistutusten johdosta.\n\nTarkastuslautakunta päätti merkitä keskustelun muista ajankohtaisista asioista käydyksi.",
+      "sv": "Revisionsutskottet beslutade ge nödvändiga fortsatta beredningsanvisningar för arbetsprogrammet och utvärderingarnas beredning. Utskottet diskuterade våren 2025:s temaområden, beredning och arbetsformer. I diskussionen behandlades även beredningsstödjande tillfällen.\n\nUtskottet är direkt underställd stadsfullmäktige och oberoende av stadsstyrelsen. Dess uppgifter inkluderar att ordna granskningen av förvaltning och ekonomi samt mål-, effektivitets- och ändamålsenlighetsutvärdering. Utskottet bereder ärenden som stadsfullmäktige ska besluta om och följer stadskoncernens förvaltning och ekonomi.\n\nUtskottet följer också att redovisningsskyldiga har vidtagit nödvändiga åtgärder till följd av rekommendationer och påminnelser.\n\nRevisionsutskottet beslutade anteckna att diskussionen om andra aktuella ärenden hade förts."
     }
   },
   "turku/tarkastuslautakunta/2025-02-27": {
