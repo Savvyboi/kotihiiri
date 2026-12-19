@@ -1,19 +1,9 @@
-// Quizzes on local democracy (/visat/ and /{city}/visa/), after vahtikissa.fi's games.
-// Two kinds: a fixed civics quiz on how a municipality decides (each answer cites the Local
-// Government Act, kuntalaki 410/2015, or the glossary), and a quiz per city built at build time
-// from its own data: which party a councillor sits for, which side won a council vote, who gave
-// a speech, how the seats are split. Every question carries its answer, an explanation and a link
-// to the record, so the page works as a study list without JavaScript; public/quiz.js turns it
-// into a game (one question at a time, a random draw per section, a score).
-// Output is deterministic: the pools are picked by a hash of stable ids, never by date or chance.
-import { t, sharedPath, localePath, formatDate, formatNumber, type Key, type Locale } from '../i18n';
-import {
-  allVotes, bodyName, bodySlug, city as cityRec, councilBody, feature, itemUrl, meetingFiles,
-  speeches, speechExcerpt, voteOutcome, type AgendaItem, type Meeting,
-} from './data';
-import { councilRoster, personGroup, speaker } from './people';
-import { partyKey, type Party } from './parties';
-import { votePlain } from './votePlain';
+// Quizzes on local democracy (/visat/), after vahtikissa.fi's games: a civics quiz on how a
+// municipality decides, each answer citing the Local Government Act (kuntalaki 410/2015) or the
+// glossary. Every question carries its answer, an explanation and a source, so the page works as a
+// study list without JavaScript; public/quiz.js turns it into a game (one question at a time, a
+// random draw per section, a score).
+import { t, localePath, type Key, type Locale } from '../i18n';
 
 type Text = Record<Locale, string>;
 
@@ -21,22 +11,14 @@ export interface QuizOption { id: string; label: string; lang?: string }
 export interface QuizSource { href: string; label: string; external?: boolean }
 export interface QuizQuestion {
   id: string; section: string; prompt: string;
-  /** A line of context above the options: the item a vote or speech was on. */
+  /** A line of context above the options. */
   context?: { text: string; lang?: string };
-  /** A quoted passage (speech excerpt). */
+  /** A quoted passage. */
   quote?: { text: string; lang?: string };
   options: QuizOption[]; correct: string; explain: string; sources: QuizSource[];
 }
 export interface QuizSection { id: string; label: string }
 export interface Quiz { sections: QuizSection[]; questions: QuizQuestion[] }
-
-/** FNV-1a: a stable order for picking pools and decoys. */
-function hash(s: string): number {
-  let h = 0x811c9dc5;
-  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
-  return h;
-}
-const byHash = <T>(xs: T[], key: (x: T) => string) => [...xs].sort((a, b) => hash(key(a)) - hash(key(b)) || key(a).localeCompare(key(b)));
 
 // ---------------------------------------------------------------------------------------------
 // Civics: how a municipality decides. Facts checked against kuntalaki 410/2015 on Finlex
@@ -254,174 +236,3 @@ export function civicsQuiz(locale: Locale): Quiz {
     })),
   };
 }
-
-// ---------------------------------------------------------------------------------------------
-// A city's own quiz, from its data.
-
-const POOL = 8;
-const COUNCIL_SIZES = [13, 27, 43, 51, 59, 67, 75, 79, 85];
-const QUIZ_PARTIES = new Set<Party>(['vas', 'sdp', 'vihr', 'rkp', 'kesk', 'lib', 'kok', 'kd', 'liik', 'ps']);
-
-const itemSource = (item: AgendaItem, locale: Locale): QuizSource => ({ href: sharedPath(itemUrl(item), locale), label: t('quiz.src.item', {}, locale) });
-const cleanLabel = (s: string | undefined) => (s ?? '').replace(/^[\s\-–—•:]+/, '').replace(/[\s.,;:]+$/, '').trim();
-
-function councilQuestions(cityId: string, locale: Locale): QuizQuestion[] {
-  const roster = councilRoster(cityId);
-  const council = councilBody(cityId);
-  // Seat figures are only certain where a vote table lists every seat (not from attendance).
-  if (!roster || !council || roster.basis !== 'votes') return [];
-  const out: QuizQuestion[] = [];
-  const councilSrc: QuizSource = { href: localePath(`/${cityId}/${bodySlug(council.id)}/`, locale), label: t('quiz.src.council', {}, locale) };
-  const seats = roster.seats.filter((s) => QUIZ_PARTIES.has(s.party)).sort((a, b) => b.n - a.n || a.party.localeCompare(b.party));
-  if (seats.length >= 3 && seats[0].n > seats[1].n) {
-    const top = seats.slice(0, 4);
-    out.push({
-      id: `${cityId}-largest`, section: 'council', prompt: t('quiz.council.largest', {}, locale),
-      options: byHash(top, (s) => `${cityId}/${s.party}`).map((s) => ({ id: s.party, label: t(partyKey(s.party), {}, locale) })),
-      correct: seats[0].party,
-      explain: t('quiz.council.largest.explain', {
-        list: top.map((s) => `${t(partyKey(s.party), {}, locale)} ${s.n}`).join(', '), total: roster.total,
-      }, locale),
-      sources: [councilSrc],
-    });
-  }
-  if (COUNCIL_SIZES.includes(roster.total)) {
-    const i = COUNCIL_SIZES.indexOf(roster.total);
-    const near = COUNCIL_SIZES.filter((n) => n !== roster.total)
-      .sort((a, b) => Math.abs(COUNCIL_SIZES.indexOf(a) - i) - Math.abs(COUNCIL_SIZES.indexOf(b) - i) || a - b).slice(0, 3);
-    out.push({
-      id: `${cityId}-size`, section: 'council', prompt: t('quiz.council.size', {}, locale),
-      options: [...near, roster.total].sort((a, b) => a - b).map((n) => ({ id: String(n), label: formatNumber(n, locale) })),
-      correct: String(roster.total),
-      explain: t('quiz.council.size.explain', { n: roster.total }, locale),
-      sources: [councilSrc, sourceOf({ law: 16 }, locale)],
-    });
-  }
-  return out;
-}
-
-function partyQuestions(cityId: string, locale: Locale): QuizQuestion[] {
-  const roster = councilRoster(cityId);
-  if (!roster) return [];
-  const parties = [...new Set(roster.seats.map((s) => s.party).filter((p) => QUIZ_PARTIES.has(p)))];
-  if (parties.length < 3) return [];
-  const members = roster.members.filter((m) => m.party && QUIZ_PARTIES.has(m.party) && m.group);
-  return byHash(members, (m) => m.key).slice(0, POOL).map((m) => {
-    const party = m.party as Party;
-    const decoys = byHash(parties.filter((p) => p !== party), (p) => `${m.key}/${p}`).slice(0, 3);
-    return {
-      id: `${cityId}-party-${m.key}`, section: 'party', prompt: t('quiz.party.prompt', { name: m.name }, locale),
-      options: byHash([party, ...decoys], (p) => `${m.key}:${p}`).map((p) => ({ id: p, label: t(partyKey(p), {}, locale) })),
-      correct: party,
-      explain: t('quiz.party.explain', { name: m.name, party: t(partyKey(party), {}, locale) }, locale)
-        + (m.group && m.group.length > 6 ? ` (${m.group})` : ''),
-      sources: m.href ? [{ href: sharedPath(m.href, locale), label: t('quiz.src.person', {}, locale) }] : [],
-    };
-  });
-}
-
-function voteQuestions(cityId: string, locale: Locale): QuizQuestion[] {
-  const council = councilBody(cityId)?.id;
-  const lang = cityRec(cityId)?.lang ?? 'fi';
-  const seen = new Set<string>();
-  const usable = allVotes(cityId).filter(({ item, vote }) => {
-    const j = cleanLabel(vote.jaa_label), e = cleanLabel(vote.ei_label);
-    if (seen.has(item.id) || voteOutcome(vote) === 'tie' || vote.needs_review) return false;
-    if (!j || !e || j.toLowerCase() === e.toLowerCase() || /^(jaa|ei|ja|nej|vastaan|mot)$/i.test(j) || /^(jaa|ei|ja|nej|vastaan|mot)$/i.test(e)) return false;
-    if (j.length > 140 || e.length > 140) return false;
-    seen.add(item.id);
-    return true;
-  });
-  // The council's votes first (they decide the most), then the other bodies'; within each, the
-  // closest votes first (a 35–32 vote is a better question than 80–2), then the newest.
-  const closeness = (r: (typeof usable)[number]) => Math.min(r.vote.counts.jaa, r.vote.counts.ei) / Math.max(1, r.vote.counts.jaa + r.vote.counts.ei);
-  const rank = (rows: typeof usable) => [...rows].sort((a, b) => closeness(b) - closeness(a) || b.meeting.date.localeCompare(a.meeting.date) || a.item.id.localeCompare(b.item.id));
-  const rows = [...rank(usable.filter((r) => r.meeting.body_id === council)), ...rank(usable.filter((r) => r.meeting.body_id !== council))].slice(0, POOL);
-  return rows.map(({ item, meeting, vote }) => {
-    const plain = votePlain(vote);
-    const vars = plain && Object.fromEntries(Object.entries(plain.vars).map(([k, v]) => [k, v.startsWith('@') ? t(v.slice(1) as Key, {}, locale) : v]));
-    const c = vote.counts;
-    return {
-      id: `${cityId}-vote-${item.id}-${vote.ordinal}`, section: 'votes', prompt: t('quiz.vote.prompt', {}, locale),
-      context: { text: `${bodyName(meeting.body_id)} · ${formatDate(meeting.date, locale)}: ${item.title}`, lang },
-      options: [
-        { id: 'jaa', label: `${t('vote.jaa', {}, locale)}: ${cleanLabel(vote.jaa_label)}`, lang },
-        { id: 'ei', label: `${t('vote.ei', {}, locale)}: ${cleanLabel(vote.ei_label)}`, lang },
-      ],
-      correct: voteOutcome(vote),
-      explain: [t('quiz.vote.explain', { jaa: c.jaa, ei: c.ei, tyhja: c.tyhja, poissa: c.poissa }, locale),
-        plain && vars ? t(plain.key as Key, vars, locale) : ''].filter(Boolean).join(' '),
-      sources: [itemSource(item, locale), { href: vote.source_url, label: t('quiz.src.minutes', {}, locale), external: true }],
-    };
-  });
-}
-
-function speechQuestions(cityId: string, locale: Locale): QuizQuestion[] {
-  if (!feature('SPEECHES_BY_PERSON')) return [];
-  const all = speeches(cityId);
-  if (!all.length) return [];
-  const items = new Map<string, { item: AgendaItem; meeting: Meeting }>();
-  for (const mf of meetingFiles(cityId)) for (const item of mf.items) items.set(item.id, { item, meeting: mf.meeting });
-  const byItem = new Map<string, typeof all>();
-  for (const s of all) {
-    if (!s.item_id || s.kind !== 'speech' || /puheenjohtaja|ordförande|pormestari|borgmästare/i.test(s.speaker_title)) continue;
-    byItem.set(s.item_id, [...(byItem.get(s.item_id) ?? []), s]);
-  }
-  const out: QuizQuestion[] = [];
-  const itemIds = [...byItem.keys()].filter((id) => items.has(id))
-    .sort((a, b) => items.get(b)!.meeting.date.localeCompare(items.get(a)!.meeting.date) || a.localeCompare(b));
-  for (const itemId of itemIds) {
-    if (out.length >= POOL) break;
-    const { item, meeting } = items.get(itemId)!;
-    // One speaker per person; only people we know, so the options can name their group.
-    const people = new Map<string, { s: (typeof all)[number]; name: string; group?: string }>();
-    for (const s of byItem.get(itemId)!) {
-      const p = speaker(cityId, s.speaker_ref);
-      if (!p || people.has(p.id)) continue;
-      people.set(p.id, { s, name: p.name, group: personGroup(p) });
-    }
-    if (people.size < 4) continue;
-    const candidates = byHash([...people.values()].filter(({ s }) => s.text.length >= 300), (c) => c.s.id);
-    const pick = candidates[0];
-    if (!pick) continue;
-    const excerpt = speechExcerpt(pick.s.text, 240);
-    if (excerpt.includes(pick.name.split(' ').at(-1) ?? '\u0000')) continue;
-    const others = byHash([...people.values()].filter((c) => c !== pick), (c) => `${pick.s.id}/${c.name}`).slice(0, 3);
-    out.push({
-      id: `${cityId}-speech-${pick.s.id}`, section: 'speech', prompt: t('quiz.speech.prompt', {}, locale),
-      context: { text: `${formatDate(meeting.date, locale)}: ${item.title}`, lang: cityRec(cityId)?.lang ?? 'fi' },
-      quote: { text: excerpt, lang: pick.s.lang === 'sv' ? 'sv' : 'fi' },
-      options: byHash([pick, ...others], (c) => `${pick.s.id}:${c.name}`).map((c) => ({ id: c.name, label: c.group ? `${c.name} (${c.group})` : c.name })),
-      correct: pick.name,
-      explain: t('quiz.speech.explain', { name: pick.name }, locale),
-      sources: [itemSource(item, locale)],
-    });
-  }
-  return out;
-}
-
-const CITY_SECTIONS: { id: string; key: Key }[] = [
-  { id: 'council', key: 'quiz.city.council' }, { id: 'party', key: 'quiz.city.party' },
-  { id: 'votes', key: 'quiz.city.votes' }, { id: 'speech', key: 'quiz.city.speech' },
-];
-
-const cityCache = new Map<string, Quiz>();
-export function cityQuiz(cityId: string, locale: Locale): Quiz {
-  const key = `${cityId}:${locale}`;
-  if (!cityCache.has(key)) {
-    const questions = [...councilQuestions(cityId, locale), ...partyQuestions(cityId, locale),
-      ...voteQuestions(cityId, locale), ...speechQuestions(cityId, locale)];
-    const used = new Set(questions.map((q) => q.section));
-    cityCache.set(key, {
-      sections: CITY_SECTIONS.filter((s) => used.has(s.id)).map((s) => ({ id: s.id, label: t(s.key, {}, locale) })),
-      questions,
-    });
-  }
-  return cityCache.get(key)!;
-}
-
-/** A city gets a quiz page when its data gives at least six questions. */
-export function hasCityQuiz(cityId: string): boolean {
-  return cityQuiz(cityId, 'fi').questions.length >= 6;
-}
-

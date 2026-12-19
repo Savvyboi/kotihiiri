@@ -1,19 +1,17 @@
 ---
 // Quizzes (src/lib/quiz.ts, after vahtikissa.fi's games): the civics quiz on how a municipality
-// decides, and links to each city's own quiz built from its minutes.
+// decides.
 import Base from '../../layouts/Base.astro';
 import Quiz from '../../components/Quiz.astro';
 import { localeParams, useI18n, type Locale } from '../../i18n';
-import { cities, cityName } from '../../lib/data';
-import { civicsQuiz, cityQuiz, hasCityQuiz } from '../../lib/quiz';
+import { civicsQuiz } from '../../lib/quiz';
 
 export function getStaticPaths() {
   return localeParams().map(({ lang, locale }) => ({ params: { lang }, props: { locale } }));
 }
 interface Props { locale: Locale }
 const { locale } = Astro.props;
-const { t, path } = useI18n(locale);
-const withQuiz = cities().filter((c) => c.enabled && hasCityQuiz(c.id)).sort((a, b) => a.rank - b.rank);
+const { t } = useI18n(locale);
 ---
 <Base title={t('quiz.title')} description={t('quiz.lead')} locale={locale}>
   <section class="hero"><div class="wrap"><h1>{t('quiz.title')}</h1><p class="lead">{t('quiz.lead')}</p></div></section>
@@ -22,25 +20,5 @@ const withQuiz = cities().filter((c) => c.enabled && hasCityQuiz(c.id)).sort((a,
     <p class="lead">{t('quiz.civics.lead')}</p>
     <noscript><p class="small muted">{t('quiz.noscript')}</p></noscript>
     <Quiz quiz={civicsQuiz(locale)} locale={locale} pick={3} id="civics" />
-
-    {withQuiz.length > 0 && (
-      <section aria-labelledby="kaupungit">
-        <div class="section-head"><h2 id="kaupungit">{t('quiz.cities.title')}</h2></div>
-        <p>{t('quiz.cities.lead')}</p>
-        <ul class="quiz-cities">
-          {withQuiz.map((c) => (
-            <li><a href={path(`/${c.id}/visa/`)}><b>{cityName(c, locale)}</b><span>{t('quiz.city.questions', { n: cityQuiz(c.id, locale).questions.length })}</span></a></li>
-          ))}
-        </ul>
-      </section>
-    )}
   </div>
 </Base>
-<style>
-  .quiz-cities { list-style: none; padding: 0; margin: 1rem 0 2rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 0; }
-  .quiz-cities li { border: 1px solid var(--c-border); margin: 0 -1px -1px 0; }
-  .quiz-cities a { display: flex; flex-direction: column; gap: .15rem; padding: .8rem 1rem; text-decoration: none; color: inherit; min-height: 44px; }
-  .quiz-cities a:hover { background: var(--c-tint); }
-  .quiz-cities b { font-family: var(--font-head); font-weight: 800; font-size: 1.15rem; }
-  .quiz-cities span { color: var(--c-muted); font-size: .9rem; }
-</style>
