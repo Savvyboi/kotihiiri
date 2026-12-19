@@ -37,8 +37,8 @@ const description = metaText(Astro.props.description) ?? t('site.tagline', {}, l
 const cityRec = city ? cities().find((c) => c.id === city) : undefined;
 const fullTitle = title ? `${title} · ${t('site.name', {}, locale)}` : `${t('site.name', {}, locale)} · ${t('home.title', {}, locale)}`;
 const { rest: pageRest } = splitLocale(Astro.url.pathname);
-// The 404 page has no /sv/404/ or /en/404/ twin: its language links go to each home page.
-const rest = /\/404(?:\.html|\/)?$/.test(pageRest) ? '/' : pageRest;
+// The 404 and offline pages have no /sv/ or /en/ twin: their language links go to each home page.
+const rest = /\/(?:404(?:\.html|\/)?|ei-yhteytta\/)$/.test(pageRest) ? '/' : pageRest;
 const nav = [
   { href: '/kokoukset/', key: 'nav.meetings' },
   { href: '/aanestykset/', key: 'nav.votes' },
@@ -87,6 +87,9 @@ const ld = (Array.isArray(jsonld) ? jsonld : jsonld ? [jsonld] : []).map((o) => 
     <link rel="icon" type="image/svg+xml" href={assetPath('/favicon.svg')} />
     <link rel="apple-touch-icon" href={assetPath('/apple-touch-icon.png')} />
     <link rel="manifest" href={assetPath('/site.webmanifest')} />
+    {/* Browser and installed-app title bar: the header's own background (--c-bg), light or dark. */}
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#151010" media="(prefers-color-scheme: dark)" />
     <link rel="preload" href={sourceSansLatin} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={headLatin} as="font" type="font/woff2" crossorigin />
     {robots && <meta name="robots" content={robots} />}
@@ -163,6 +166,9 @@ const ld = (Array.isArray(jsonld) ? jsonld : jsonld ? [jsonld] : []).map((o) => 
     </footer>
     {shared && <SharedI18n />}
     <script is:inline defer src={assetPath('/enhance.js')}></script>
+    {/* Installable app and offline reading (public/sw.js). Production builds only, so the dev
+         server never serves pages from a stale cache. */}
+    {import.meta.env.PROD && <script is:inline define:vars={{ sw: assetPath('/sw.js') }}>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register(sw).catch(() => {}));</script>}
     <script is:inline>
       // Compact menu: if the main menu wraps below the site name, fold them behind the
       // menu button (global.css, .compact). Measured again when the window changes size.
