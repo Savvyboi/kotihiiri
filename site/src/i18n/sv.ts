@@ -556,7 +556,7 @@ export const sv: Dict = {
   'person.fig.initiatives': "fullmäktigemotioner",
   'person.fig.speeches': "anföranden",
   'person.figNote': "Närvaro och grupplinje räknas ur fullmäktiges protokoll. Grupplinjen räknar omröstningar där personen röstade och gruppens majoritet hade en entydig ståndpunkt.",
-  'person.closeness': "Vem röstar personen som",
+  'person.closeness': "Vem personen röstar likadant som",
   'person.closenessLead': "Av fullmäktiges {n} omröstningar: hur ofta personens röst var densamma som varje grupps majoritet.",
   'person.allies': "Närmaste ledamöter i andra grupper",
   'person.alliesLead': "Ledamöter i andra grupper som oftast röstade likadant (minst {min} gemensamma omröstningar).",
