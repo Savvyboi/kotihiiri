@@ -1,0 +1,24 @@
+---
+// Quizzes (src/lib/quiz.ts, after vahtikissa.fi's games): the civics quiz on how a municipality
+// decides.
+import Base from '../../layouts/Base.astro';
+import Quiz from '../../components/Quiz.astro';
+import { localeParams, useI18n, type Locale } from '../../i18n';
+import { civicsQuiz } from '../../lib/quiz';
+
+export function getStaticPaths() {
+  return localeParams().map(({ lang, locale }) => ({ params: { lang }, props: { locale } }));
+}
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const { t } = useI18n(locale);
+---
+<Base title={t('quiz.title')} description={t('quiz.lead')} locale={locale}>
+  <section class="hero"><div class="wrap"><h1>{t('quiz.title')}</h1><p class="lead">{t('quiz.lead')}</p></div></section>
+  <div class="wrap">
+    <h2 id="perusvisa">{t('quiz.civics.title')}</h2>
+    <p class="lead">{t('quiz.civics.lead')}</p>
+    <noscript><p class="small muted">{t('quiz.noscript')}</p></noscript>
+    <Quiz quiz={civicsQuiz(locale)} locale={locale} pick={3} id="civics" />
+  </div>
+</Base>

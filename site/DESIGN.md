@@ -71,3 +71,9 @@ chip per meeting (a 4 px rule in the body's group colour: council and board, com
 the month's meetings as a list under it; on phones the chips become dots and the list carries the
 detail. Today is ringed in gold. Neither page depends on the build date: the browser marks what is
 ahead.
+
+**Quizzes (added 2026-12-19).** `/visat/`, after vahtikissa.fi's games: a civics quiz on how a
+municipality decides (`src/lib/quiz.ts`), every answer citing a section of kuntalaki 410/2015 or
+the glossary. Without JavaScript it is a study list with each answer in a fold; `public/quiz.js`
+draws three questions per section at random, one at a time, and keeps nothing (no storage, no
+requests).
