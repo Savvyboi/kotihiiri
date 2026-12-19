@@ -2,18 +2,19 @@
   "items": [
     {
       "attachments": [],
-      "content_sha256": "1477886072c8caa1fcd3dbc19311ca99d57bbf9a90641726597f4dc1b1109db6",
+      "content_sha256": "4a13899758e193e6f1ea3d04dc0a88a85a480a75c656b13b0b7d942276daeaff",
       "disqualified": [],
       "id": "espoo/tarkastuslautakunta/2026-12-09/1",
       "meeting_id": "espoo/tarkastuslautakunta/2026-12-09",
       "motions": [],
       "ordinal": 1,
       "preparers": [],
+      "pykala": 102,
       "sections": [
         {
-          "heading": "Päätösehdotus",
-          "text": "Puheenjohtaja toteaa kokouksen laillisesti koolle kutsutuksi ja päätösvaltaiseksi.",
-          "type": "proposal"
+          "heading": "Päätös",
+          "text": "Puheenjohtaja totesi kokouksen laillisesti koolle kutsutuksi ja päätösvaltaiseksi.",
+          "type": "decision"
         },
         {
           "heading": "Selostus",
@@ -33,18 +34,19 @@
     },
     {
       "attachments": [],
-      "content_sha256": "31189f5b6a808809cc7cd9dd84b448bb9a8c3570ddd0b558983ea34b1e1553e9",
+      "content_sha256": "a23b43207160721eb65c8d04eb38f9cd0571e001b457aeb8b269c8466d6528cd",
       "disqualified": [],
       "id": "espoo/tarkastuslautakunta/2026-12-09/2",
       "meeting_id": "espoo/tarkastuslautakunta/2026-12-09",
       "motions": [],
       "ordinal": 2,
       "preparers": [],
+      "pykala": 103,
       "sections": [
         {
-          "heading": "Päätösehdotus",
-          "text": "Pöytäkirjan tarkastajaksi valitaan Hanna Markkanen.",
-          "type": "proposal"
+          "heading": "Päätös",
+          "text": "Pöytäkirjan tarkastajaksi valittiin Hanna Markkanen.",
+          "type": "decision"
         }
       ],
       "source_ids": {
@@ -60,7 +62,7 @@
     {
       "attachments": [],
       "case_number": "3402/00.03.00/2026",
-      "content_sha256": "168fe1a09363d56071d0f23fc80ff68d910c04cd4258c0a7def93a529b265f5e",
+      "content_sha256": "8c2c653a076d3ab857d4828fc2e2abf181fb53ee0e467587ee59d7ab21bb50c0",
       "disqualified": [],
       "id": "espoo/tarkastuslautakunta/2026-12-09/3",
       "meeting_id": "espoo/tarkastuslautakunta/2026-12-09",
@@ -71,11 +73,22 @@
         "Väyrynen Heidi Leivo Ville Hilden Julius Lepistö Jussi"
       ],
       "presenter": "Kaupunginreviisori Ala-Aho Virpi",
+      "pykala": 104,
       "sections": [
         {
           "heading": "Päätösehdotus",
           "text": "Tarkastuslautakunta merkitsee tiedoksi kokouksessa kuullut selvitykset.",
           "type": "proposal"
+        },
+        {
+          "heading": "Käsittely",
+          "text": "JHT-tilintarkastajan estyneenä ollessa ensimmäinen väliraportti jaettiin kokouksessa kirjallisena ja esitellään JHT-tilintarkastajan toimesta toisen väliraportin yhteydessä.",
+          "type": "deliberation"
+        },
+        {
+          "heading": "Päätös",
+          "text": "Tarkastuslautakunta hyväksyi esittelijän päätösehdotuksen yksimielisesti.",
+          "type": "decision"
         },
         {
           "heading": "Selostus",
@@ -102,7 +115,7 @@
         }
       ],
       "case_number": "4522/02.02.02/2025",
-      "content_sha256": "e7357b8b53c895212a903b4b49d9d8218a5485c7be2f26f879ae7245a7b21558",
+      "content_sha256": "c25810cbb42c09596bacff668e61cb5abda48118d75264ea26eee87e8961f414",
       "disqualified": [],
       "id": "espoo/tarkastuslautakunta/2026-12-09/4",
       "meeting_id": "espoo/tarkastuslautakunta/2026-12-09",
@@ -113,11 +126,17 @@
         "Väyrynen Heidi"
       ],
       "presenter": "Kaupunginreviisori Ala-Aho Virpi",
+      "pykala": 105,
       "sections": [
         {
           "heading": "Päätösehdotus",
           "text": "Tarkastuslautakunta\n\nmerkitsee tiedoksi tarkastuslautakunnan ja tilintarkastuksen vuoden 2026 kolmannen osavuosikatsauksen ajalta tammikuu-lokakuu sekä arvion talousarvion toteutumisesta vuonna 2026.\n\npäättää esittää valtuustolle hyväksyttäväksi ennusteen ulkoisten toimintakulujen määrärahan alituksesta 82 000 euroa.",
           "type": "proposal"
+        },
+        {
+          "heading": "Päätös",
+          "text": "Tarkastuslautakunta hyväksyi esittelijän päätösehdotuksen yksimielisesti.",
+          "type": "decision"
         },
         {
           "heading": "Selostus",
@@ -136,9 +155,15 @@
       "votes": []
     },
     {
-      "attachments": [],
+      "attachments": [
+        {
+          "kind": "attachment",
+          "title": "Liite 1 Tarkastuslautakunnan lausunto vuoden 2026 kolmannesta osavuosikatsauksesta",
+          "url": "https://espoo.oncloudos.com/kokous/20261794-5-390928.PDF"
+        }
+      ],
       "case_number": "4522/02.02.02/2025",
-      "content_sha256": "02850cfeba5dbbb66885461ec4ba172faa6ed533bd1b6d6d0076a6995552e5ae",
+      "content_sha256": "be28b5a1172dbd551fcadb100385c7720c1d7f61ca947d1ee83494494cee2501",
       "disqualified": [],
       "id": "espoo/tarkastuslautakunta/2026-12-09/5",
       "meeting_id": "espoo/tarkastuslautakunta/2026-12-09",
@@ -149,11 +174,17 @@
         "Hilden Julius Leivo Ville Lepistö Jussi Väyrynen Heidi"
       ],
       "presenter": "Kaupunginreviisori Ala-Aho Virpi",
+      "pykala": 106,
       "sections": [
         {
           "heading": "Päätösehdotus",
           "text": "Tarkastuslautakunta antaa valtuustolle lausunnon vuoden 2026 talousarvion kolmannesta osavuosikatsauksesta ja esittää, että valtuusto merkitsee tarkastuslautakunnan lausunnon tiedoksi.",
           "type": "proposal"
+        },
+        {
+          "heading": "Päätös",
+          "text": "Tarkastuslautakunta hyväksyi esittelijän päätösehdotuksen yksimielisesti.",
+          "type": "decision"
         },
         {
           "heading": "Selostus",
@@ -174,7 +205,7 @@
     {
       "attachments": [],
       "case_number": "3400/00.03.00/2026",
-      "content_sha256": "a618df61457d6ac2a813e6dd0e877dd158d3140e381d02e72b1cfeb8197a9698",
+      "content_sha256": "ca370e0cc96992ed91d88bcc488e2d088caa912c3e067c23d20ea875fee5661a",
       "disqualified": [],
       "id": "espoo/tarkastuslautakunta/2026-12-09/6",
       "meeting_id": "espoo/tarkastuslautakunta/2026-12-09",
@@ -184,11 +215,17 @@
         "Hilden Julius"
       ],
       "presenter": "Kaupunginreviisori Ala-Aho Virpi",
+      "pykala": 107,
       "sections": [
         {
           "heading": "Päätösehdotus",
           "text": "Tarkastuslautakunta keskustelee valmistelun pohjalta seuraavan kokouksen aiheesta.",
           "type": "proposal"
+        },
+        {
+          "heading": "Päätös",
+          "text": "Tarkastuslautakunta hyväksyi esittelijän päätösehdotuksen yksimielisesti.",
+          "type": "decision"
         },
         {
           "heading": "Selostus",
@@ -215,6 +252,7 @@
       "motions": [],
       "ordinal": 7,
       "preparers": [],
+      "pykala": 108,
       "sections": [],
       "source_ids": {
         "item_id": "20261794-7",
@@ -228,9 +266,137 @@
     }
   ],
   "meeting": {
-    "attendance": [],
+    "attendance": [
+      {
+        "person_ref": {
+          "raw": "Särkijärvi Jouni J."
+        },
+        "present": true,
+        "role_text": "puheenjohtaja"
+      },
+      {
+        "person_ref": {
+          "raw": "Nurminen Minna"
+        },
+        "present": true,
+        "role_text": "jäsen"
+      },
+      {
+        "person_ref": {
+          "raw": "Backman Marita"
+        },
+        "present": true,
+        "role_text": "jäsen"
+      },
+      {
+        "person_ref": {
+          "raw": "Hertell Sirpa"
+        },
+        "present": true,
+        "role_text": "jäsen"
+      },
+      {
+        "person_ref": {
+          "raw": "Hinkkala Marjo"
+        },
+        "present": true,
+        "role_text": "jäsen"
+      },
+      {
+        "person_ref": {
+          "raw": "Jäänvirta Antti"
+        },
+        "present": true,
+        "role_text": "jäsen"
+      },
+      {
+        "person_ref": {
+          "raw": "Kumpulainen Anton"
+        },
+        "present": true,
+        "role_text": "jäsen"
+      },
+      {
+        "person_ref": {
+          "raw": "Lahtinen Teemu"
+        },
+        "present": true,
+        "role_text": "jäsen"
+      },
+      {
+        "person_ref": {
+          "raw": "Leinonen Jussi"
+        },
+        "present": true,
+        "role_text": "jäsen"
+      },
+      {
+        "person_ref": {
+          "raw": "Markkanen Hanna"
+        },
+        "present": true,
+        "role_text": "jäsen"
+      },
+      {
+        "person_ref": {
+          "raw": "Stenborg Markku"
+        },
+        "present": true,
+        "role_text": "jäsen"
+      },
+      {
+        "person_ref": {
+          "raw": "Viljakainen Paula"
+        },
+        "present": true,
+        "role_text": "jäsen"
+      },
+      {
+        "person_ref": {
+          "raw": "Vilske Jukka"
+        },
+        "present": true,
+        "role_text": "jäsen"
+      },
+      {
+        "person_ref": {
+          "raw": "Leivo Ville"
+        },
+        "present": true,
+        "role_text": "tarkastusassistentti"
+      },
+      {
+        "person_ref": {
+          "raw": "Hilden Julius"
+        },
+        "present": true,
+        "role_text": "tarkastaja"
+      },
+      {
+        "person_ref": {
+          "raw": "Väyrynen Heidi"
+        },
+        "present": true,
+        "role_text": "kaupunkitarkastaja"
+      },
+      {
+        "person_ref": {
+          "raw": "Ala-Aho Virpi"
+        },
+        "present": true,
+        "role_text": "kaupunginreviisori"
+      },
+      {
+        "person_ref": {
+          "raw": "Lepistö Jussi"
+        },
+        "present": true,
+        "role_text": "sihteeri"
+      }
+    ],
     "body_id": "espoo/tarkastuslautakunta",
     "date": "2026-12-09",
+    "end_time": "18:32",
     "id": "espoo/tarkastuslautakunta/2026-12-09",
     "items": [
       "espoo/tarkastuslautakunta/2026-12-09/1",
@@ -242,12 +408,13 @@
       "espoo/tarkastuslautakunta/2026-12-09/7"
     ],
     "location": "Valtuustotalo, Kokoomuksen ryhmähuone, Espoonkatu 5",
+    "minutes_pdf_url": "https://espoo.oncloudos.com/kokous/20261794.PDF",
     "source_ids": {
       "meeting_id": "20261794",
       "pdf": "https://espoo.oncloudos.com/kokous/20261794.PDF"
     },
     "source_url": "https://espoo.oncloudos.com/cgi/DREQUEST.PHP?page=meeting&id=20261794",
-    "stage": "agenda",
+    "stage": "minutes",
     "start_time": "17:00"
   }
 }
