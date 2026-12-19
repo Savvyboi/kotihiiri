@@ -7,8 +7,8 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/sitemaps.mjs && pagefind --site dist",
-    "build:demo": "KUNTA_DATA_DIR=demo-data astro build && node scripts/sitemaps.mjs && pagefind --site dist",
+    "build": "astro build && node scripts/sitemaps.mjs && node scripts/sw.mjs && pagefind --site dist",
+    "build:demo": "KUNTA_DATA_DIR=demo-data astro build && node scripts/sitemaps.mjs && node scripts/sw.mjs && pagefind --site dist",
     "preview": "astro preview",
     "check": "astro check",
     "check:koti": "node scripts/check-koti-contrast.mjs"

@@ -312,6 +312,17 @@ def test_digest_needs_two_meetings_and_keeps_budget_for_it(tmp_path):
     assert report.written == 3 and report.digests == 1 and report.pending == 1
 
 
+def test_digest_keeps_its_requests_when_retries_overrun(tmp_path):
+    _meeting(tmp_path, [_item(3, "A")], date="2026-11-11")
+    assert b.run(["helsinki"], _client(FakeAPI([ANSWER])), data_dir=tmp_path).written == 1
+    # Planned as one request, this meeting takes four (a cut answer, two halves, the summary): the
+    # whole budget. The digest is still written.
+    _meeting(tmp_path, [_item(3, "B"), _item(4, "C")], date="2026-11-18")
+    api = FakeAPI(['{"summary": {"fi": "kesken', ANSWER, ANSWER, ANSWER, _digest_answer()])
+    report = b.run(["helsinki"], _client(api), data_dir=tmp_path, max_requests=4, workers=1)
+    assert report.written == 1 and report.digests == 1 and report.requests == 5
+
+
 def test_only_free_models_are_accepted():
     with pytest.raises(b.ModelError):
         b.OpenRouter("key", models=("nvidia/nemotron-3.5-super-vl",))

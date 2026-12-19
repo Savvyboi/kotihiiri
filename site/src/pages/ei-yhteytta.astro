@@ -1,0 +1,57 @@
+---
+// Offline page: the service worker (public/sw.js) keeps a copy and shows it when a page is opened
+// without a connection and is not among the pages the reader has opened before. In three languages,
+// like the 404 page, since one copy serves every page. Below it, the pages this browser has kept
+// (the worker's "kotihiiri-pages" cache), by title, so the reader can go on reading.
+import Base from '../layouts/Base.astro';
+import { t, localePath } from '../i18n';
+---
+<Base title={t('offline.title')} locale="fi" noindex>
+  <section class="hero"><div class="wrap">
+    <h1>{t('offline.title')}</h1>
+    <p class="lead">{t('offline.lead')}</p>
+    <p class="lead" lang="sv">{t('offline.title', {}, 'sv')}. {t('offline.lead', {}, 'sv')}</p>
+    <p class="lead" lang="en">{t('offline.title', {}, 'en')}. {t('offline.lead', {}, 'en')}</p>
+    <p><button type="button" class="btn-link" data-retry>{t('offline.retry')}</button> · <a href={localePath('/')}>{t('notFound.home')}</a></p>
+  </div></section>
+  <section class="wrap offline-saved" data-saved hidden>
+    <h2>{t('offline.saved')}</h2>
+    <p data-none hidden>{t('offline.none')}</p>
+    <ul data-list></ul>
+  </section>
+  <script is:inline>
+    (() => {
+      document.querySelector('[data-retry]').addEventListener('click', () => location.reload());
+      // Back online: load the page the reader asked for (the address bar still shows it).
+      addEventListener('online', () => location.reload());
+      if (!('caches' in self)) return;
+      const box = document.querySelector('[data-saved]');
+      const list = box.querySelector('[data-list]');
+      (async () => {
+        const cache = await caches.open('kotihiiri-pages');
+        const keys = (await cache.keys()).reverse(); // newest first
+        const here = location.href.split('#')[0];
+        const items = [];
+        for (const req of keys) {
+          if (req.url === here) continue;
+          const res = await cache.match(req);
+          const html = res ? await res.text() : '';
+          const m = html.match(/<title>([^<]*)<\/title>/);
+          const tmp = document.createElement('textarea');
+          tmp.innerHTML = m ? m[1] : '';
+          items.push({ url: req.url, title: tmp.value.replace(/ · Kotihiiri$/, '').trim() || new URL(req.url).pathname });
+        }
+        for (const it of items) {
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = it.url;
+          a.textContent = it.title;
+          li.appendChild(a);
+          list.appendChild(li);
+        }
+        box.querySelector('[data-none]').hidden = items.length > 0;
+        box.hidden = false;
+      })().catch(() => {});
+    })();
+  </script>
+</Base>

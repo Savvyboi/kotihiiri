@@ -802,4 +802,9 @@ export const sv: Dict = {
   'cal.subscribeLead': "Lägg till adressen som prenumeration i telefonens eller e-postens kalender, så kommer nya möten dit av sig själva.",
   'cal.meetings': "{n} möten",
   'cal.oneMeeting': "1 möte",
+  'offline.title': 'Ingen nätanslutning',
+  'offline.lead': 'Den här sidan är inte sparad på din enhet och kan inte hämtas nu. Försök igen när anslutningen är tillbaka.',
+  'offline.retry': 'Försök igen',
+  'offline.saved': 'Sidor du kan läsa utan anslutning',
+  'offline.none': 'Inga sidor är sparade på din enhet ännu. Sidor du öppnar sparas, så att du kan läsa dem senare utan anslutning.',
 };
