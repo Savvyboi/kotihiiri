@@ -1,0 +1,34 @@
+---
+// One municipality's noticeboard (src/lib/notices.ts): six weeks of agendas, decisions, votes,
+// council motions and residents' initiatives, day by day.
+import Base from '../../../../layouts/Base.astro';
+import CityHero from '../../../../components/CityHero.astro';
+import CityTabs from '../../../../components/CityTabs.astro';
+import Noticeboard from '../../../../components/Noticeboard.astro';
+import { localized, useI18n, type Locale } from '../../../../i18n';
+import { cities, cityName, meetingFiles, type City } from '../../../../lib/data';
+import { cityBoard } from '../../../../lib/notices';
+
+export function getStaticPaths() {
+  return localized(cities().filter((c) => meetingFiles(c.id).length).map((city) => ({ params: { city: city.id }, props: { city } })));
+}
+interface Props { city: City; locale: Locale }
+const { city, locale } = Astro.props;
+const { t, path, num } = useI18n(locale);
+const name = cityName(city, locale);
+const DAYS = 42;
+const notices = cityBoard(city.id, locale, DAYS);
+---
+<Base title={`${t('notice.title')}: ${name}`} city={city.id} locale={locale} feed={`/${city.id}/syote.xml`} description={t('notice.cityLead', { city: name })}>
+  <CityHero city={city} locale={locale}>
+    <p class="lead">{t('notice.cityLead', { city: name })}</p>
+  </CityHero>
+  <div class="wrap">
+    <CityTabs city={city} locale={locale} current="noticeboard" />
+    <div class="section-head nb-head">
+      <p class="muted">{t('notice.range', { n: num(DAYS) })}</p>
+      <a href={path(`/${city.id}/kalenteri/`)}>{t('notice.calendar')}</a>
+    </div>
+    <Noticeboard notices={notices} locale={locale} />
+  </div>
+</Base>

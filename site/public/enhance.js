@@ -162,6 +162,12 @@
         d.hidden = !any;
         if (filtered && any) d.open = true;
       }
+      // Other groups of rows ([data-row-group], a noticeboard's day) hide when left empty.
+      for (const g of $$('[data-row-group]', form.parentElement || document)) {
+        g.hidden = !$$(form.dataset.rowFilter, g).some((r) => !r.hidden);
+      }
+      const none = form.parentElement && form.parentElement.querySelector(':scope > [data-nomatch]');
+      if (none) none.hidden = n > 0;
       if (status) status.textContent = filtered ? status.dataset.tpl.replace('{n}', n) : '';
     };
     form.hidden = false;

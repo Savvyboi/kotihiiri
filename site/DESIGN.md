@@ -61,3 +61,13 @@ along the foot of the page header and the pattern of section rules follow the mu
 read, from its architecture, cityscape and nature. The six cities are drawn by hand; the other
 municipalities get a palette from their coat of arms' colour and one of six landscapes. Light or
 dark follows the system. Details, palettes and sources: [KOTI.md](KOTI.md).
+
+**Calendar and noticeboard (added 2026-12-19).** The noticeboard (`Noticeboard.astro`) heads each
+day like a ledger (the day in large figures over a 4 px ink rule) and lays its notices out as cards
+in a grid; each card has a 6 px zip on its left in the colour of its kind: gold for an agenda (still
+to come), the page colour for decisions, green or red for a vote by its result, a broken stripe for a
+council initiative, grey for a municipal initiative. The calendar is a grid of square days with one
+chip per meeting (a 4 px rule in the body's group colour: council and board, committees, others) and
+the month's meetings as a list under it; on phones the chips become dots and the list carries the
+detail. Today is ringed in gold. Neither page depends on the build date: the browser marks what is
+ahead.
