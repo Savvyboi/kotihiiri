@@ -3,6 +3,8 @@ import Base from '../../layouts/Base.astro';
 import HomeLedger from '../../components/HomeLedger.astro';
 import VoteCard from '../../components/VoteCard.astro';
 import MunicipalityMap from '../../components/MunicipalityMap.astro';
+import Noticeboard from '../../components/Noticeboard.astro';
+import { nationalBoard } from '../../lib/notices';
 import { assetPath, sharedPath, localeParams, useI18n, type Key, type Locale } from '../../i18n';
 import { cityImages } from '../../lib/images';
 import { TOPICS, topicRows } from '../../lib/topics';
@@ -29,6 +31,8 @@ const votes = enabled.flatMap((c) => recentVotes(c.id, 3).map((row) => ({ row, c
 const totals = enabled.map((c) => cityStats(c.id)).reduce((s, x) => ({
   meetings: s.meetings + x.meetings, items: s.items + x.items, votes: s.votes + x.votes,
 }), { meetings: 0, items: 0, votes: 0 });
+// A strip of the noticeboard: the newest notices other than single votes, up to six, without their points.
+const notices = nationalBoard(locale, 3).filter((n) => n.kind !== 'vote').slice(0, 6);
 const byTopic = topicRows();
 // Sparklines under the headline numbers: the last 12 months, and the three pulse feeds.
 const mon = monthly(12);
@@ -107,6 +111,16 @@ const jsonld = [
     </section>
 
     <HomeLedger cities={majorCities().filter((c) => c.enabled)} locale={locale} />
+
+    {notices.length > 0 && (
+      <section class="home-notices" aria-labelledby="home-nb-h">
+        <div class="ledger-head">
+          <h2 id="home-nb-h">{t('notice.homeTitle')}</h2>
+          <a href={path('/ilmoitustaulu/')}>{t('notice.homeAll')}</a>
+        </div>
+        <Noticeboard notices={notices} locale={locale} showCity filter={false} level={3} compact />
+      </section>
+    )}
 
     <section id="kunnat" class="municipalities">
       <h2>{t('home.municipalities')}</h2>

@@ -85,6 +85,16 @@ or tap, and a plain link to `/sanasto/` without JavaScript. Votes show one bar p
 council group in party colours (`PartyVoteBar.astro`) against the whole body, and say which side
 won and which lost in words; the bars stay `aria-hidden` beside written numbers.
 
+**Calendar and noticeboard (added 2026-12-19).** The noticeboard (`Noticeboard.astro`) heads each
+day like a ledger (the day in large figures over a 4 px ink rule) and lays its notices out as cards
+in a grid; each card has a 6 px zip on its left in the colour of its kind: gold for an agenda (still
+to come), the page colour for decisions, green or red for a vote by its result, a broken stripe for a
+council initiative, grey for a municipal initiative. The calendar is a grid of square days with one
+chip per meeting (a 4 px rule in the body's group colour: council and board, committees, others) and
+the month's meetings as a list under it; on phones the chips become dots and the list carries the
+detail. Today is ringed in gold. Neither page depends on the build date: the browser marks what is
+ahead.
+
 **Quizzes (added 2026-12-19).** `/visat/`, after vahtikissa.fi's games: a civics quiz on how a
 municipality decides (`src/lib/quiz.ts`), every answer citing a section of kuntalaki 410/2015 or
 the glossary. Without JavaScript it is a study list with each answer in a fold; `public/quiz.js`

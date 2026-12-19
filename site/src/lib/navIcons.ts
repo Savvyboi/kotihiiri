@@ -1,6 +1,7 @@
 // Line icons of the sidebar menu (SiteNav.astro): one path each on a 20 × 20 grid, drawn with
 // currentColor at 1.6 px so they follow the theme. Hand-drawn for this site, no icon font.
 export const NAV_ICONS = {
+  board: 'M3 4.5h14v11H3zM6 8h5M6 11h8M6 13.5h3M14 7.5v.2',
   quiz: 'M10 2.8a7.2 7.2 0 1 1 0 14.4 7.2 7.2 0 0 1 0-14.4zM7.8 8a2.2 2.2 0 1 1 3.2 2c-.7.4-1 .9-1 1.6v.4M10 14.2v.2',
   home: 'M3 9.2 10 3l7 6.2V17h-4.6v-4.8H7.6V17H3z',
   search: 'M8.6 3.2a5.4 5.4 0 1 1 0 10.8 5.4 5.4 0 0 1 0-10.8zM12.6 12.6l4.6 4.6',

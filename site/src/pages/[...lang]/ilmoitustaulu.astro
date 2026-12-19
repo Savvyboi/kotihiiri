@@ -1,0 +1,33 @@
+---
+// The noticeboard of every followed municipality (src/lib/notices.ts): the last two weeks of
+// agendas, decisions, votes, council motions and residents' initiatives, day by day.
+import Base from '../../layouts/Base.astro';
+import Noticeboard from '../../components/Noticeboard.astro';
+import { assetPath, localeParams, useI18n, type Locale } from '../../i18n';
+import { nationalBoard } from '../../lib/notices';
+
+export function getStaticPaths() {
+  return localeParams().map(({ lang, locale }) => ({ params: { lang }, props: { locale } }));
+}
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const { t, num } = useI18n(locale);
+const DAYS = 14;
+const notices = nationalBoard(locale, DAYS);
+---
+<Base title={t('notice.title')} locale={locale} feed="/syote.xml" description={t('notice.lead')}>
+  <section class="hero">
+    <div class="wrap">
+      <h1>{t('notice.title')}</h1>
+      <p class="lead">{t('notice.lead')}</p>
+      <p class="feed-link small"><a href={assetPath('/syote.xml')}><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="3" cy="13" r="2" fill="currentColor"/><path d="M1 7a8 8 0 0 1 8 8M1 2a13 13 0 0 1 13 13" stroke="currentColor" stroke-width="2.2" fill="none"/></svg>{t('feed.link')}</a> <span class="muted">{t('feed.lead')}</span></p>
+    </div>
+  </section>
+  <div class="wrap">
+    <div class="section-head nb-head">
+      <p class="muted">{t('notice.range', { n: num(DAYS) })}</p>
+      <span class="count">{t('notice.shown', { n: num(notices.length) })}</span>
+    </div>
+    <Noticeboard notices={notices} locale={locale} showCity />
+  </div>
+</Base>

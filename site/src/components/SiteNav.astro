@@ -16,6 +16,7 @@ type Row = { href: string; key: Key; sub?: Key; icon?: NavIcon; arms?: string; l
 const sprite = assetPath('/nav-icons.svg');
 const groups: { id: string; key: Key; icon: NavIcon; rows: Row[] }[] = [
   { id: 'paatokset', key: 'nav.g.decisions', icon: 'landmark', rows: [
+    { href: '/ilmoitustaulu/', key: 'nav.noticeboard', sub: 'nav.sub.noticeboard', icon: 'board' },
     { href: '/kokoukset/', key: 'nav.meetings', sub: 'nav.sub.meetings', icon: 'calendar' },
     { href: '/aanestykset/', key: 'nav.votes', sub: 'nav.sub.votes', icon: 'ballot' },
     { href: '/aloitteet/', key: 'nav.initiatives', sub: 'nav.sub.initiatives', icon: 'bulb' },

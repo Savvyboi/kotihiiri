@@ -1,0 +1,112 @@
+---
+// The noticeboard (ilmoitustaulu): notices grouped by day, newest day first, as cards in a grid.
+// Each card carries a narrow vertical stripe, the zip, in the colour of its kind (site/DESIGN.md).
+// A filter (public/enhance.js, form[data-row-filter]) narrows the cards by kind and municipality
+// and hides days left empty. Without JavaScript every card shows; with it the days still ahead
+// are marked "today", "tomorrow" or "coming up" by the reader's own clock, so the built page
+// never depends on the build time.
+import { useI18n, type Key, type Locale } from '../i18n';
+import { city as cityRec, cityName } from '../lib/data';
+import { byDay, NOTICE_GROUP, type Notice, type NoticeGroup } from '../lib/notices';
+/** `level`: the heading level of a day; each notice's title is one below it. */
+interface Props { notices: Notice[]; locale: Locale; showCity?: boolean; filter?: boolean; level?: 2 | 3; compact?: boolean }
+const { notices, locale, showCity = false, filter = true, level = 2, compact = false } = Astro.props;
+const DayH = level === 3 ? 'h3' : 'h2';
+const CardH = level === 3 ? 'h4' : 'h3';
+const { t, path, shared, num } = useI18n(locale);
+const days = byDay(notices);
+const tag = locale === 'fi' ? 'fi-FI' : locale === 'sv' ? 'sv-FI' : 'en-GB';
+const weekday = new Intl.DateTimeFormat(tag, { weekday: 'long', timeZone: 'UTC' });
+const month = new Intl.DateTimeFormat(tag, { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const noon = (d: string) => new Date(`${d}T12:00:00Z`);
+const groups = (['meetings', 'votes', 'council', 'citizens'] as NoticeGroup[]).filter((g) => notices.some((n) => NOTICE_GROUP[n.kind] === g));
+const munis = showCity
+  ? [...new Set(notices.map((n) => n.city))].map((id) => ({ id, name: cityName(cityRec(id)!, locale) })).sort((a, b) => a.name.localeCompare(b.name, locale))
+  : [];
+const names = Object.fromEntries(munis.map((m) => [m.id, m.name]));
+const href = (n: Notice) => (n.external ? n.href : n.shared ? shared(n.href) : path(n.href));
+function meta(n: Notice): string[] {
+  const out: string[] = [];
+  if (n.kind === 'agenda' || n.kind === 'minutes') {
+    if (n.time) out.push(n.time);
+    out.push(t(`meeting.stage.${n.stage}` as Key));
+    out.push(`${num(n.items ?? 0)} ${t('city.stats.items')}`);
+    if (n.votes) out.push(`${num(n.votes)} ${t('city.stats.votes')}`);
+  } else if (n.kind === 'vote') {
+    if (n.body) out.push(n.body);
+  } else if (n.kind === 'ciFiled' || n.kind === 'ciAnswered') {
+    if (n.body) out.push(n.body);
+    if (n.people) out.push(t('notice.signers', { n: num(n.people) }));
+  } else {
+    if (n.people) out.push(t('notice.supporters', { n: num(n.people) }));
+    out.push(t('notice.external'));
+  }
+  return out;
+}
+---
+{notices.length === 0 ? <p class="empty">{t('notice.empty')}</p> : (
+  <div class="noticeboard">
+    {filter && (groups.length > 1 || munis.length > 1) && (
+      <form class="row-filter" data-row-filter="[data-notices] .notice" hidden>
+        {groups.length > 1 && (
+          <label>{t('notice.filter')}
+            <select name="group"><option value="">{t('votes.all')}</option>{groups.map((g) => <option value={g}>{t(`notice.group.${g}` as Key)}</option>)}</select>
+          </label>
+        )}
+        {munis.length > 1 && (
+          <label>{t('allVotes.muni')}
+            <select name="kunta"><option value="">{t('votes.all')}</option>{munis.map((m) => <option value={m.id}>{m.name}</option>)}</select>
+          </label>
+        )}
+        <label class="grow">{t('notice.q')}<input type="search" name="q" autocomplete="off" /></label>
+        <p class="small muted" role="status" data-status data-tpl={t('notice.shown', { n: '{n}' })}></p>
+      </form>
+    )}
+    <div data-notices>
+      {days.map(({ date, notices: list }) => (
+        <section class="nb-day" data-row-group data-date={date} aria-labelledby={`nb-${date}`}>
+          <DayH class="nb-date" id={`nb-${date}`}>
+            <time datetime={date}><b>{`${Number(date.slice(8, 10))}.`}</b> <span>{weekday.format(noon(date))}</span> <span class="muted">{month.format(noon(date))}</span></time>
+            <span class="badge nb-when" data-when hidden></span>
+          </DayH>
+          <div class="nb-grid">
+            {list.map((n) => (
+              <article class={`notice k-${n.kind}${n.score ? ` o-${n.score.outcome}` : ''}`} data-group={NOTICE_GROUP[n.kind]} data-kunta={n.city}>
+                <p class="notice-kind">
+                  <span>{t(`notice.kind.${n.kind}` as Key)}</span>
+                  {showCity && <span class="notice-city">{names[n.city]}</span>}
+                </p>
+                <CardH class="notice-title" lang={n.titleLang}><a href={href(n)} data-shared={n.shared ? '' : undefined} rel={n.external ? 'external' : undefined}>{n.title}</a></CardH>
+                <p class="notice-meta small muted">{meta(n).join(' · ')}</p>
+                {!compact && n.points && n.points.length > 0 && <ul class="notice-points">{n.points.map((p) => <li lang={p.lang}>{p.text}</li>)}</ul>}
+                {n.score && (
+                  <p class="notice-score">
+                    <span aria-hidden="true"><b class="jaa">{n.score.jaa}</b>–<b class="ei">{n.score.ei}</b></span>
+                    <span class="visually-hidden">{t('vote.summary', n.score)}.</span>
+                    <span class="lv-won">{t(`vote.won.${n.score.outcome}` as Key)}</span>
+                    {n.score.more > 0 && <span class="small muted">{t('notice.moreVotes', { n: num(n.score.more) })}</span>}
+                  </p>
+                )}
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+    <p class="empty" hidden data-nomatch>{t('notice.none')}</p>
+  </div>
+)}
+<script is:inline define:vars={{ when: { today: t('notice.today'), tomorrow: t('notice.tomorrow'), upcoming: t('notice.upcoming') } }}>
+  (() => {
+    // The reader's date in Finland, so "today" turns at Finnish midnight wherever they read.
+    const iso = (d) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Helsinki' }).format(d);
+    const today = iso(new Date());
+    const tomorrow = iso(new Date(Date.now() + 864e5));
+    for (const day of document.querySelectorAll('.nb-day[data-date]')) {
+      const d = day.dataset.date;
+      const label = d === today ? when.today : d === tomorrow ? when.tomorrow : d > today ? when.upcoming : '';
+      const badge = day.querySelector('[data-when]');
+      if (label && badge) { badge.textContent = label; badge.hidden = false; day.classList.add(d === today ? 'is-today' : 'is-ahead'); }
+    }
+  })();
+</script>
