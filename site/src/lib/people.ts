@@ -329,38 +329,3 @@ export function personRecords(cityId: string): Map<string, PersonRecord> {
   records.set(cityId, out);
   return out;
 }
-
-const twinCache = new Map<string, Map<string, { id: string; both: number; same: number }[]>>();
-/** For each person, everyone they voted alongside (both cast Jaa or Ei in the same vote) at least
- * 10 times, with how often the same way: the "voting twins" on person pages. */
-export function votingTwins(cityId: string): Map<string, { id: string; both: number; same: number }[]> {
-  let out = twinCache.get(cityId);
-  if (out) return out;
-  const pairs = new Map<string, Map<string, { both: number; same: number }>>();
-  for (const row of allVotes(cityId)) {
-    const cast: [string, 'jaa' | 'ei'][] = [];
-    const seen = new Set<string>();
-    for (const b of row.vote.ballots) {
-      if (b.choice !== 'jaa' && b.choice !== 'ei') continue;
-      const p = findPerson(cityId, b.person_ref.raw);
-      if (!p || seen.has(p.id)) continue;
-      seen.add(p.id);
-      cast.push([p.id, b.choice]);
-    }
-    for (const [a, ca] of cast) {
-      let m = pairs.get(a);
-      if (!m) pairs.set(a, m = new Map());
-      for (const [b, cb] of cast) {
-        if (a === b) continue;
-        const x = m.get(b) ?? { both: 0, same: 0 };
-        x.both += 1;
-        if (ca === cb) x.same += 1;
-        m.set(b, x);
-      }
-    }
-  }
-  out = new Map([...pairs].map(([id, m]) => [id, [...m].filter(([, x]) => x.both >= 10).map(([o, x]) => ({ id: o, ...x }))
-    .sort((a, b) => b.same / b.both - a.same / a.both || b.both - a.both || a.id.localeCompare(b.id))]));
-  twinCache.set(cityId, out);
-  return out;
-}

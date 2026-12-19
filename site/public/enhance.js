@@ -115,6 +115,27 @@
     });
   }
 
+  // button[data-csv-for="<table id>"]: downloads the table's visible rows as CSV, file name from
+  // the table's data-csv. A cell's data-csv, when set, is written instead of its text.
+  for (const btn of $$('button[data-csv-for]')) {
+    const table = document.getElementById(btn.dataset.csvFor);
+    if (!table) continue;
+    const cell = (c) => `"${(c.dataset.csv ?? c.textContent).replace(/\s+/g, ' ').trim().replace(/"/g, '""')}"`;
+    btn.addEventListener('click', () => {
+      const rows = [...table.rows].filter((r) => !r.hidden);
+      const csv = rows.map((r) => [...r.cells].map(cell).join(',')).join('\r\n');
+      const url = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' }));
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = table.dataset.csv || 'taulukko.csv';
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+    btn.closest('[hidden]')?.removeAttribute('hidden');
+  }
+
   // form[data-row-filter="<row selector>"]: selects match the row's data-<name>, a checkbox keeps
   // rows whose data-<name> is set, a search box matches the row's text. Groups with no visible
   // rows (a year's <details>) are hidden too.
