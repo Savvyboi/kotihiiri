@@ -23,6 +23,15 @@ robots_exceptions:
     reason: >-
       The Ministry of Justice publishes /api/v1/ as the service's Open Data API; robots.txt ends in
       "User-agent: * / Disallow: /" with no Allow for it. Only the API is read, at 1 request/second.
+  - host: download.geofabrik.de
+    paths: ["/europe/finland-latest.osm.pbf"]
+    approved_by: Savvas
+    approved_on: "2026-12-16"
+    reason: >-
+      OpenStreetMap data for the overworld maps (docs/overworld-architecture.md). Geofabrik's
+      robots.txt disallows .osm.pbf files for all bots, and Overpass disallows /api/. The extract is
+      published for download; .github/workflows/overworld.yml fetches this one file at most once a
+      month (cached between runs).
 # Municipalities crawled although their robots.txt disallows us (PLAN.md §2.1 rule 1b). Switched on
 # by Savvas on 2026-11-15. Only Disallow rules in a robots.txt the host served are set aside: a host
 # that answers robots.txt with 401/403/5xx, or not at all, stays blocked, and a 401/403 (or a 429

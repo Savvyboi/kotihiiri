@@ -1,0 +1,162 @@
+---
+// The illustrated overworld map of a municipality (docs/overworld-architecture.md).
+//
+// Without JavaScript: the map SVG as an <img> (it carries its own styles and idle animations) and,
+// below it, every place as a list with its decisions. With JavaScript: when the section comes near
+// the viewport the same SVG is fetched and inlined, and becomes a map you can pan and zoom, with
+// filter chips, a town-centre / whole-municipality switch, a winter map, a pause button and a
+// popover per landmark. The popover shows the place's entry from the list, so both say the same.
+import { useI18n, assetPath, type Locale } from '../i18n';
+import { bodyName, cityName, itemUrl, meetingUrl, type City } from '../lib/data';
+import { overworld, GROUP_ORDER, type OwPoi, type OwZone } from '../lib/overworld/map';
+import { civicLinks, type CivicLinks } from '../lib/overworld/civic';
+interface Props { city: City; locale: Locale }
+const { city, locale } = Astro.props;
+const { t, path, shared, date, num } = useI18n(locale);
+const m = overworld(city.id);
+const name = cityName(city, locale);
+const L = (n: { fi: string; sv: string; en: string }) => n[locale] || n.fi;
+const ATTR: Record<string, string> = {
+  osm: '© OpenStreetMap contributors (ODbL)',
+  lipas: 'LIPAS, Jyväskylän yliopisto (CC BY 4.0)',
+  'kirjastot.fi': 'Kirjastot.fi / Kirkanta (CC0)',
+  wikidata: 'Wikidata (CC0)',
+};
+type Entry = { id: string; group: string; tier: number; name: string; cat: string; civic: CivicLinks; poi?: OwPoi; zone?: OwZone; q: string };
+const entries: Entry[] = m ? [
+  ...m.pois.map((p) => ({ id: p.id, group: p.group, tier: p.tier, name: L(p.name), cat: t(`ow.cat.${p.category}` as never), civic: civicLinks(city.id, p.civicQuery), poi: p, q: p.keywords[0] ?? '' })),
+  ...m.zones.map((z) => ({ id: z.id, group: 'dining', tier: z.tier, name: L(z.name) || t(`ow.cat.${z.kind}` as never), cat: t(`ow.cat.${z.kind}` as never), civic: civicLinks(city.id, z.civicQuery), zone: z, q: z.street })),
+] : [];
+const byGroup = GROUP_ORDER.map((g) => ({ g, items: entries.filter((e) => e.group === g).sort((a, b) => a.tier - b.tier || a.name.localeCompare(b.name, locale)) })).filter((x) => x.items.length);
+const domId = (id: string) => 'owp-' + id.replace(/[^a-zA-Z0-9_-]/g, '-');
+const src = m ? assetPath(`/overworld/${city.id}/${locale}.svg`) : '';
+const extractDate = m?.generatedAt ? m.generatedAt.slice(0, 10) : '';
+---
+{m && (
+  <section class="ow-section" aria-labelledby="ow-h" data-ow data-src={src}>
+    <div class="section-head"><h2 id="ow-h">{t('ow.title')}</h2><a href="#ow-dir">{t('ow.directory')} ({num(entries.length)})</a></div>
+    <p class="small muted ow-lead">{t('ow.lead')}</p>
+    <div class="ow-bar" data-ow-bar hidden>
+      <div class="ow-chips" role="group" aria-label={t('ow.filter')}>
+        <button type="button" data-ow-filter="all" aria-pressed="true">{t('ow.group.all')}</button>
+        {byGroup.map(({ g }) => <button type="button" data-ow-filter={g} aria-pressed="false"><span class={`ow-chip-dot ow-dot-${g}`} aria-hidden="true"></span>{t(`ow.group.${g}` as never)}</button>)}
+      </div>
+      <div class="ow-tools">
+        <button type="button" data-ow-view="core" aria-pressed="true">{t('ow.view.center')}</button>
+        <button type="button" data-ow-view="frame" aria-pressed="false">{t('ow.view.whole')}</button>
+        <button type="button" data-ow-winter aria-pressed="false">❄ {t('ow.winter')}</button>
+        <button type="button" data-ow-pause aria-pressed="false">{t('ow.pause')}</button>
+      </div>
+    </div>
+    <div class="ow-stage" data-ow-stage>
+      <img class="ow-static" src={src} alt={t('ow.mapLabel', { city: name })} loading="lazy" decoding="async" />
+      <div class="ow-zoom" data-ow-zoom hidden>
+        <button type="button" data-ow-zoomin aria-label={t('ow.zoomIn')}>+</button>
+        <button type="button" data-ow-zoomout aria-label={t('ow.zoomOut')}>−</button>
+      </div>
+      <p class="ow-hint" data-ow-hint hidden>{t('ow.wheelHint')}</p>
+      <div class="ow-snow" aria-hidden="true"></div>
+      <div class="ow-pop" data-ow-pop role="dialog" aria-modal="false" aria-labelledby="ow-pop-h" hidden>
+        <button type="button" class="ow-pop-close" data-ow-close aria-label={t('ow.close')}>×</button>
+        <div data-ow-pop-body></div>
+      </div>
+    </div>
+    <noscript><p class="small muted">{t('ow.noscript')}</p></noscript>
+    <p class="ow-attr small muted">{t('ow.attr')}: {m.attribution.map((a) => ATTR[a] ?? a).join(' · ')}{extractDate && <> · {t('ow.attr.date', { date: date(extractDate) })}</>}</p>
+    <details class="fold ow-dir-wrap" id="ow-dir">
+      <summary>{t('ow.directory')} <span class="muted">({num(entries.length)})</span></summary>
+      {byGroup.map(({ g, items }) => (
+        <div class="ow-dir-group">
+          <h3>{t(`ow.group.${g}` as never)}</h3>
+          <ul class="ow-dir">
+            {items.map((e) => (
+              <li id={domId(e.id)} data-ow-entry={e.id} data-group={e.group} data-tier={e.tier}>
+                <div class="ow-entry">
+                  <p class="ow-cat small">{e.cat}</p>
+                  <h4 class="ow-name">{e.name}</h4>
+                  {e.zone && <p class="small">{t('ow.dining.stats', { restaurants: e.zone.stats.restaurants, bars: e.zone.stats.bars, cafes: e.zone.stats.cafes })}{e.zone.highlights.length > 0 && <>. {t('ow.dining.highlights')}: {e.zone.highlights.slice(0, 4).join(', ')}.</>}</p>}
+                  <div class="ow-civic">
+                    <p class="ow-civic-h">{t('ow.civic.title')}</p>
+                    {e.civic.match === 'body' && <p class="small">{t('ow.civic.body', { n: num(e.civic.count) })}</p>}
+                    {e.civic.match === 'name' && <p class="small">{t('ow.civic.name', { n: num(e.civic.count) })}</p>}
+                    {e.civic.match === 'topic' && <p class="small">{t('ow.civic.topic', { n: num(e.civic.count) })}</p>}
+                    {e.civic.match === 'none' && <p class="small muted">{t('ow.civic.none')}</p>}
+                    {e.civic.hits.length > 0 && (
+                      <ul class="ow-hits">
+                        {e.civic.hits.map((h) => h.item
+                          ? <li><a href={shared(itemUrl(h.item))}>{h.title}</a>{" "}<span class="muted">· {bodyName(h.meeting.body_id)}, {date(h.meeting.date)}</span></li>
+                          : <li><a href={path(meetingUrl(h.meeting))}>{bodyName(h.meeting.body_id)}</a>{" "}<span class="muted">· {date(h.meeting.date)}</span></li>)}
+                      </ul>
+                    )}
+                    {e.q && e.civic.match !== 'body' && <p class="small"><a href={path(`/haku/?q=${encodeURIComponent(e.q)}`)}>{t('ow.civic.search', { q: e.q })} →</a></p>}
+                  </div>
+                  {e.poi?.website && <p class="small"><a href={e.poi.website} rel="noopener">{t('ow.website')} ↗</a></p>}
+                </div>
+                {e.tier > 0 && <button type="button" class="ow-show small" data-ow-show={e.id} hidden>{t('ow.showOnMap')}</button>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </details>
+  </section>
+)}
+
+<script>
+  import { initOverworld } from '../lib/overworld/client';
+  document.querySelectorAll<HTMLElement>('[data-ow]').forEach((el) => initOverworld(el));
+</script>
+
+<style is:global>
+  .ow-section { margin-top: 2.5rem; }
+  .ow-lead { margin: .25rem 0 .75rem; max-width: 60ch; }
+  .ow-bar { display: flex; flex-wrap: wrap; gap: .5rem 1rem; justify-content: space-between; align-items: center;
+    border-top: 1px solid var(--c-border); border-bottom: 1px solid var(--c-border); padding: .5rem 0; margin-bottom: .5rem; }
+  .ow-chips, .ow-tools { display: flex; flex-wrap: wrap; gap: .375rem; }
+  .ow-bar button, .ow-zoom button, .ow-show { font: inherit; font-size: .875rem; min-height: 2rem; padding: .25rem .7rem; cursor: pointer;
+    background: var(--c-bg); color: inherit; border: 1px solid var(--c-muted); border-radius: 999px; display: inline-flex; align-items: center; gap: .35rem; }
+  .ow-bar button[aria-pressed="true"] { background: var(--c-text); color: var(--c-bg); border-color: var(--c-text); }
+  .ow-bar button:focus-visible, .ow-zoom button:focus-visible, .ow-show:focus-visible, .ow-stage:focus-visible { outline: 3px solid var(--c-link); outline-offset: 2px; }
+  @media (max-width: 40rem) {
+    .ow-chips, .ow-tools { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: .15rem; scrollbar-width: thin; }
+    .ow-bar button { white-space: nowrap; flex: none; }
+  }
+  .ow-chip-dot { width: .6rem; height: .6rem; border-radius: 50%; border: 1px solid currentColor; }
+  .ow-dot-civic { background: #D9A441; } .ow-dot-library { background: #C9A273; } .ow-dot-pool { background: #4A6FA5; }
+  .ow-dot-heritage { background: #5B9A8B; } .ow-dot-dining { background: #C86D51; }
+  .ow-stage { position: relative; aspect-ratio: 16 / 10; background: #F5F1E6; overflow: hidden; border: 1px solid var(--c-border);
+    touch-action: pan-y; cursor: grab; }
+  .ow-stage.dragging { cursor: grabbing; }
+  .ow-stage.ow-live { touch-action: none; }
+  @media (max-width: 40rem) { .ow-stage { aspect-ratio: 4 / 5; } }
+  .ow-stage > img, .ow-stage > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
+  .ow-zoom { position: absolute; right: .5rem; top: .5rem; display: flex; flex-direction: column; gap: .25rem; z-index: 2; }
+  .ow-zoom button { width: 2.25rem; height: 2.25rem; justify-content: center; padding: 0; font-size: 1.15rem; font-weight: 700; box-shadow: 0 1px 0 rgba(0,0,0,.15); }
+  .ow-hint { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); margin: 0; background: rgba(28, 33, 40, .82); color: #fff;
+    padding: .5rem .9rem; border-radius: 999px; font-size: .9rem; pointer-events: none; z-index: 3; }
+  .ow-pop { position: absolute; z-index: 4; width: min(22rem, calc(100% - 1rem)); max-height: calc(100% - 1rem); overflow: auto; background: var(--c-bg);
+    color: var(--c-text); border: 1px solid var(--c-text); box-shadow: 4px 4px 0 rgba(36, 48, 60, .25); padding: .85rem 1rem .9rem; }
+  .ow-pop-close { position: absolute; right: .25rem; top: .25rem; width: 2rem; height: 2rem; border: 0; background: none; font-size: 1.4rem; cursor: pointer; color: inherit; }
+  .ow-pop .ow-name { margin: .1rem 2rem .5rem 0; font-size: 1.15rem; }
+  .ow-pop .ow-show { display: none; }
+  @media (max-width: 40rem) { .ow-pop { left: .5rem !important; right: .5rem; top: auto !important; bottom: .5rem; width: auto; max-height: 60%; } }
+  .ow-cat { margin: 0; text-transform: none; font-weight: 700; letter-spacing: .02em; color: var(--c-muted); }
+  .ow-civic-h { font-weight: 800; margin: .6rem 0 .15rem; font-size: .9rem; }
+  .ow-civic p { margin: .15rem 0; }
+  .ow-hits { margin: .3rem 0; padding-left: 1.1rem; font-size: .9rem; }
+  .ow-hits li { margin: .2rem 0; }
+  .ow-attr { margin: .35rem 0 0; }
+  .ow-dir-wrap { margin-top: 1rem; }
+  .ow-dir-group h3 { font-size: 1rem; margin: 1rem 0 .35rem; }
+  .ow-dir { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: .75rem; }
+  .ow-dir > li { border-top: 1px solid var(--c-border); padding-top: .5rem; }
+  .ow-dir .ow-name { margin: .1rem 0 .25rem; font-size: 1rem; }
+  .ow-show { margin-top: .35rem; }
+  .ow-snow { position: absolute; inset: 0; pointer-events: none; display: none; z-index: 1;
+    background-image: radial-gradient(circle, #fff 0 1.6px, transparent 2px), radial-gradient(circle, #fff 0 1.1px, transparent 1.5px);
+    background-size: 90px 90px, 55px 55px; background-position: 0 0, 20px 30px; opacity: .9; animation: ow-snow 6s steps(12) infinite; }
+  .ow-stage.ow-winter-on .ow-snow { display: block; }
+  @keyframes ow-snow { to { background-position: 30px 90px, 40px 85px; } }
+  .ow-stage.ow-paused-on .ow-snow { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) { .ow-snow { animation: none; } }
+</style>
