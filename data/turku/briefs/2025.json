@@ -979,6 +979,88 @@
       "sv": "Utbildningsnämndens finskspråkiga sektion sammanträdde 22.5.2025. Sektionen godkände utvärderingsrapporten om behärskning av grundläggande färdigheter i matematik och läsning i Åbo stads grundläggande utbildning. Den godkände också Åbo stads finskspråkiga läroplan för grundläggande utbildning, förskoleutbildningsplanen, verksamhetsplanen för morgon- och eftermiddagsverksamhet inom grundläggande utbildning och läroplanen för finskspråkig gymnasieutbildning. De träder i kraft eller tas i bruk 1.8.2025. Gymnasiets läroplan stärker elevernas rätt till stöd för lärande och särskilt stöd. Sektionen antecknade yrkesutskottens protokoll och aktuella ärenden till kännedom. Bilbranschens yrkesutskotts protokoll är daterat 26.2.2025. Källan anger inget beslut om de två omprövningsbegäran gällande beslut om småbarnspedagogikplats."
     }
   },
+  "turku/kasvatus-ja-opetuslautakunta/2025-02-11": {
+    "highlights": {
+      "en": [
+        "Working hours for 2026–2027 decided",
+        "2024 financial statements approved",
+        "Citizens' initiatives handled and approved",
+        "Minutes left unconsidered"
+      ],
+      "fi": [
+        "Lukuvuoden 2026–2027 työajat päätettiin",
+        "Tilinpäätös 2024 hyväksyttiin",
+        "Kuntalaisaloitteet käsiteltiin hyväksyttyinä",
+        "Pöytäkirjat jätetty käsittelemättä"
+      ],
+      "sv": [
+        "Läsårets 2026–2027 arbetstider beslutades",
+        "Årsbokslutet 2024 godkändes",
+        "Medborgarförslagen behandlades och godkändes",
+        "Protokollen lämnades utan behandling"
+      ]
+    },
+    "input_sha256": "6683f89ecdfcc15f9550a681cca31041acdb2121a3434cba3369b9048dcfdbbd",
+    "items": {
+      "3": {
+        "brief": {
+          "en": "The evening school matter was noted for information. The FUNA project develops an electronic assessment tool for mathematics learning.",
+          "fi": "Ilta­kouluasia merkittiin tiedokseen. FUNA-hanke kehittää sähköistä arviointivälinettä matematiikan oppimiseen.",
+          "sv": "Kvällskoleärendet antecknades till kännedom. FUNA-projektet utvecklar ett elektroniskt bedömningsverktyg för matematikinlärning."
+        },
+        "sha": "9b0078c8c703d120c7170255e88729faf031534150b272c1172ba2996a5f344a"
+      },
+      "4": {
+        "brief": {
+          "en": "The monitoring reports on operations and finance and the 2024 financial statements were approved.",
+          "fi": "Toiminnan ja talouden seurantaraportit sekä tilinpäätös 2024 hyväksyttiin.",
+          "sv": "Rapporterna om verksamhet och ekonomi samt årsbokslutet för 2024 godkändes."
+        },
+        "sha": "8f57891e19ee71a5831e7a0f8d278af7182d0a4ab2646c43f4962b51fd0b86d0"
+      },
+      "5": {
+        "brief": {
+          "en": "The 2024 citizens' initiatives and council members' initiatives were handled and approved.",
+          "fi": "Vuoden 2024 kuntalaisaloitteet ja luottamushenkilöiden aloitteet käsiteltiin ja hyväksyttiin.",
+          "sv": "Medborgarförslagen och förtroendevaldas förslag från 2024 behandlades och godkändes."
+        },
+        "sha": "43ca501a7f5d34f1529cd73811474ef3e6b385cde7f277ffadf7d3ae678acd4a"
+      },
+      "6": {
+        "brief": {
+          "en": "Working hours for the 2026–2027 school year were decided. Option A was selected, with a full-week autumn break.",
+          "fi": "Lukuvuoden 2026–2027 työajat päätettiin. Valittu vaihtoehto A, jossa syysloma on koko viikko.",
+          "sv": "Arbetstiderna för läsåret 2026–2027 beslutades. Alternativ A valdes, där höstlovet är en hel vecka."
+        },
+        "sha": "b33733c625a76e8179e0c09838659c86eae2ea8ba583a4dc672918dd85032514"
+      },
+      "7": {
+        "brief": {
+          "en": "The reports on operations and finance within the education and teaching service entity were noted for information.",
+          "fi": "Kasvatuksen ja opetuksen palvelukokonaisuuden toimintaa ja taloutta koskevat selvitykset merkittiin tiedokseen.",
+          "sv": "Utredningarna om verksamhet och ekonomi inom fostrings- och undervisningsområdet antecknades till kännedom."
+        },
+        "sha": "72676ba68010a4111dbfa34043efe02e3645eaeea5f313b6a30e6c92759acf9b"
+      },
+      "9": {
+        "brief": {
+          "en": "The minutes of the sub-committees and officers were not considered.",
+          "fi": "Jaostojen ja viranhaltijoiden pöytäkirjoja ei otettu käsiteltäväksi.",
+          "sv": "Nämndernas och tjänstemännens protokoll togs inte upp till behandling."
+        },
+        "sha": "acb0384cce882b6338cea51f2281f68993ce605ec7b9c5e2b56d80fcd3ea22de"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 6,
+    "stage": "minutes",
+    "summary": {
+      "en": "The Education and Teaching Committee decided on working hours for the 2026–2027 school year. Option A was selected, with a full-week autumn break. The working hours apply to comprehensive schools, upper secondary schools, and pre-primary education. The pre-primary spring term ends on Monday 31.5.2027.\n\nThe Committee approved the monitoring reports on operations and finance and the 2024 financial statements. The reports address the city council's set objectives and their fulfilment. It also approved the handling of citizens' initiatives and council members' initiatives for 2024.\n\nThe Committee noted the reports on operations and finance within the education and teaching service entity. The reports included the monthly report for February 2025. It additionally decided not to consider the minutes of the sub-committees and officers.",
+      "fi": "Kasvatus- ja opetuslautakunta päätti lukuvuoden 2026–2027 työajoista. Valittu vaihtoehto A, jossa syysloma on koko viikko. Työaikoja noudatetaan peruskouluissa, päivälukioissa ja esiopetuksessa. Esiopetuksen kevätlukukausi päättyy maanantaina 31.5.2027.\n\nLautakunta hyväksyi toiminnan ja talouden seurantaraportit sekä tilinpäätöksen vuodelta 2024. Raportit käsittelevät valtuuston asettamien tavoitteiden toteutumista. Se hyväksyi myös kuntalaisaloitteiden ja luottamushenkilöiden aloitteiden käsittelyn vuoden 2024 osalta.\n\nLautakunta merkitsi tiedokseen selvitykset kasvatuksen ja opetuksen palvelukokonaisuuden toiminnasta ja taloudesta. Selvitykset sisälsivät kuukausiraportin helmikuulta 2025. Se päätti, ettei se ota käsiteltäväkseen jaostojen ja viranhaltijoiden pöytäkirjoja.",
+      "sv": "Nämnden för fostran och undervisning beslutade om arbetstiderna för läsåret 2026–2027. Alternativ A valdes, där höstlovet är en hel vecka. Arbetstiderna tillämpas i grundskolor, gymnasier och förskoleundervisning. Förskoleundervisningens vårtermin slutar måndagen den 31.5.2027.\n\nNämnden godkände rapporterna om verksamhet och ekonomi samt årsbokslutet för 2024. Rapporterna behandlar fullmäktiges fastställda mål och deras uppfyllelse. Nämnden godkände också behandlingen av medborgarförslag och förtroendevaldas förslag under 2024.\n\nNämnden antecknade utredningarna om verksamhet och ekonomi inom fostrings- och undervisningsområdet till kännedom. Utredningarna innehöll månadsrapporten för februari 2025. Nämnden beslutade dessutom att inte ta upp nämndernas och tjänstemännens protokoll till behandling."
+    }
+  },
   "turku/kasvatus-ja-opetuslautakunta/2025-03-04": {
     "highlights": {
       "en": [
@@ -2903,6 +2985,111 @@
       "en": "The City Board's Construction and Property Committee met on 15.12.2025. The Committee approved the proposals and noted the presentation of implementation forms of construction projects for information. It approved in its part the action plan for 2026 of the City Construction and Property service entity and sent attachments 1–3 to the City Board. The action plan is based on the budget approved by the City Council on 17.11.2025. The Committee also noted the service entity's 2025 decision minutes for information. In addition, it selected contractors for the construction of Paavo Nurmen puistotie and Kulttuurikuja (KSM-Palvelu Oy, EUR 3,053,080.00) and for the Pihlajaniemi detailed plan area construction MRU_3 (Resolum Oy, EUR 3,272,000.00). The Infrastructure Services Director will sign the contracts.",
       "fi": "Kaupunginhallituksen rakentamis- ja tilajaosto kokoontui 15.12.2025. Jaosto hyväksyi esitykset ja merkitsi tiedoksi rakennushankkeiden toteuttamismuotojen esittelyn. Se hyväksyi osaltaan kaupunkirakentaminen ja tilat -palvelukokonaisuuden toimintasuunnitelman vuodelle 2026 ja lähetti liitteet 1–3 kaupunginhallitukselle. Toimintasuunnitelma pohjautuu kaupunginvaltuuston 17.11.2025 hyväksymään talousarvioon. Jaosto merkitsi myös palvelukokonaisuuden vuoden 2025 päätöspöytäkirjat tiedoksi. Lisäksi se valitsi urakoitsijat Paavo Nurmen puistotien ja Kulttuurikujan rakentamiseen (KSM-Palvelu Oy, 3 053 080,00 euroa) sekä Pihlajaniemen asemakaava-alueen MRU_3 -urakkaan (Resolum Oy, 3 272 000,00 euroa). Infrapalvelujohtaja allekirjoittaa sopimukset.",
       "sv": "Stadsstyrelsens byggnads- och fastighetsutskott sammanträdde 15.12.2025. Utskottet godkände förslagen och antecknade presentationen av byggprojektens genomförandeformer för kännedom. Det godkände i sin del funktionshelheten Kaupunkirakentaminen ja tilat -palvelukokonaisuudens verksamhetsplan för 2026 och sände bilagorna 1–3 till stadsstyrelsen. Verksamhetsplanen grundar sig på stadsfullmäktiges den 17.11.2025 godkända budget. Utskottet antecknade också funktionshelhetens beslutsprotokoll för 2025 för kännedom. Dessutom valde det entreprenörer för byggnationen av Paavo Nurmen puistotie och Kulttuurikuja (KSM-Palvelu Oy, 3 053 080,00 euro) samt för Pihlajaniemens detaljplanområdes MRU_3-entreprenad (Resolum Oy, 3 272 000,00 euro). Infrapalvelujohtaja undertecknar avtalen."
+    }
+  },
+  "turku/kaupunginhallitus/2025-02-10": {
+    "highlights": {
+      "en": [
+        "Service strategy principles and promises move to the City Council.",
+        "Two area managers become chief intendents.",
+        "Infrastructure planning for Kupittaan kärki costs EUR 2.1 million.",
+        "Working group to examine education arrangements by 30.4.2025."
+      ],
+      "fi": [
+        "Palvelustrategian periaatteet ja lupaukset etenevät valtuustoon.",
+        "Vastuualuepäälliköiden nimikkeet muuttuvat yli-intendentiksi.",
+        "Kupittaan kärjen infran suunnittelu maksaa 2,1 miljoonaa euroa.",
+        "Työryhmä selvittää koulutuksen järjestelyjä 30.4.2025 mennessä."
+      ],
+      "sv": [
+        "Servicestrategins principer och löften går vidare till fullmäktige.",
+        "Ansvarsområdeschefernas titlar blir överintendentti.",
+        "Infraprojektering för Kupittaan kärki kostar 2,1 miljoner euro.",
+        "Arbetsgrupp utreder utbildningsarrangemangen senast 30.4.2025."
+      ]
+    },
+    "input_sha256": "9d46e72b8cbf18bbf5ae67804ec1fbf7f2c867d1c837e26b6b090efaacfa125f",
+    "items": {
+      "10": {
+        "brief": {
+          "en": "The City Board decided not to take the committees' and officials' minutes for consideration. It noted the requested statements for information. The matter concerned the Urban Environment Committee and Lounais-Suomen jätehuoltolautakunta.",
+          "fi": "Kaupunginhallitus ei ottanut lautakuntien ja viranhaltijoiden pöytäkirjoja käsiteltäväksi. Se merkitsi pyydetyt lausunnot tiedoksi. Asia koski Kaupunkiympäristölautakuntaa ja Lounais-Suomen jätehuoltolautakuntaa.",
+          "sv": "Stadsstyrelsen beslutade inte att ta upp nämndernas och tjänstemännens protokoll till behandling. Den antecknade de begärda utlåtandena för kännedom. Ärendet gällde Stadsmiljönämnden och Lounais-Suomen jätehuoltolautakunta."
+        },
+        "sha": "fd127744744375df104cce192b0483c74d06e0b71cffc94ffe46a124756b06de"
+      },
+      "3": {
+        "brief": {
+          "en": "City Board decided to change the title of two positions (vac.nos 403599 and 403718) to senior intendent 1 March 2025.",
+          "fi": "Kaupunginhallitus päätti muuttaa kahden vastuualuepäällikön viran (vak.nrot 403599 ja 403718) tehtävänimikkeeksi yli-intendentti 1.3.2025 alkaen.",
+          "sv": "Stadsstyrelsen beslutade att ändra tjänstebeteckningen för två ansvarsområdeschefer (tjänstenummer 403599 och 403718) till överintendent från 1.3.2025."
+        },
+        "sha": "24c99b64962153f72347753385dab92cf11ceda07244decc0c01c47d53ee10b5"
+      },
+      "4": {
+        "brief": {
+          "en": "City Board accepted the proposal, according to which the City Council approves the principles and promises of the service strategy. The principles and promises will be taken into account in the operations of the service entities and in the preparation of documents for the new council term.",
+          "fi": "Kaupunginhallitus hyväksyi ehdotuksen, jonka mukaan kaupunginvaltuusto hyväksyy palvelustrategian periaatteet ja lupaukset. Periaatteet ja lupaukset otetaan huomioon palvelukokonaisuuksien toiminnassa ja uuden valtuustokauden asiakirjojen valmistelussa.",
+          "sv": "Stadsstyrelsen godkände förslaget, enligt vilket stadsfullmäktige godkänner servicestrategins principer och löften. Principerna och löftena ska beaktas i tjänsteområdenas verksamhet och i beredningen av handlingar för den nya valperioden."
+        },
+        "sha": "4d046f6ba920ba983527e264b57c09010a18b7801e3a7d9c471010b4c84a3b5d"
+      },
+      "5": {
+        "brief": {
+          "en": "City Board accepted the planning area change for Kupittaan kärki, ITÄHARJU 012 as per attachment 1. The cooperation agreement must be approved and signed before the first phase is sent for approval. The changed participation and assessment plan dated 31 January 2025 was noted for information.",
+          "fi": "Kaupunginhallitus hyväksyi Kupittaan kärjen, ITÄHARJU 012, asemakaavanmuutoksen suunnittelualueen muutoksen liitteen 1 mukaisesti. Yhteistyösopimus on hyväksyttävä ja allekirjoitettava ennen ensimmäisen vaiheen hyväksymiskäsittelyä. Osallistumis- ja arviointisuunnitelma merkittiin tiedoksi 31.1.2025.",
+          "sv": "Stadsstyrelsen godkände planområdesändringen för Kupittaan kärki, ITÄHARJU 012 enligt bilaga 1. Samarbetsavtalet måste godkännas och undertecknas innan första etappen skickas till godkännande. Den ändrade deltagande- och utvärderingsplanen från 31.1.2025 antecknades för kännedom."
+        },
+        "sha": "2c2d4c2393213c5d30f70161794bf4b5934a880bb43df94fee3c6bfa9cc9cbe5"
+      },
+      "6": {
+        "brief": {
+          "en": "City Board accepted infrastructure planning and soil investigations from Kupittaan kärki partnership project for EUR 2.1 million (VAT 0%). The land use director is authorized to sign the order.",
+          "fi": "Kaupunginhallitus hyväksyi infran toteutussuunnittelun ja pohjatutkimusten tilaamisen Kupittaan kärjen kumppanuushankkeelta hintaan 2,1 miljoonaa euroa (alv 0 %). Maankäyttöjohtaja on valtuutettu allekirjoittamaan tilauksen.",
+          "sv": "Stadsstyrelsen godkände infrastrukturplanering och markundersökningar från Kupittaan kärki partnerskapsprojekt för 2,1 miljoner euro (moms 0 %). Markanvändningsdirektören är behörig att underteckna beställningen."
+        },
+        "sha": "73d5e56d7cb56ff278bb4670b13380c12f475f36cfba48b643660af89ab01065"
+      },
+      "7": {
+        "brief": {
+          "en": "The City Board accepted the programme objectives and evaluation criteria for the Europan 18 planning competition in Vähäheikkilä. The competition is arranged 3.3.–29.6.2025. The competition area is delimited by Vähäheikkiläntie, Puistomäenkatu, Rykmentintie and Ispoisten puistotie. The target date for the competition solution is November 2025.",
+          "fi": "Kaupunginhallitus hyväksyi Europan 18 -suunnittelukilpailun ohjelmatavoitteet ja arviointikriteerit Vähäheikkilässä. Kilpailu järjestetään 3.3.–29.6.2025. Kilpailualue rajoittuu Vähäheikkiläntiehen, Puistomäenkatuun, Rykmentintiehen ja Ispoisten puistotiehen. Kilpailun ratkaisun tavoiteajankohta on marraskuu 2025.",
+          "sv": "Stadsstyrelsen godkände programmålen och utvärderingskriterierna för Europan 18-planeringstävlingen i Vähäheikkilä. Tävlingen ordnas 3.3.–29.6.2025. Tävlingsområdet avgränsas av Vähäheikkiläntie, Puistomäenkatu, Rykmentintie och Ispoisten puistotie. Måltidpunkten för tävlingens lösning är november 2025."
+        },
+        "sha": "bae258e608c2c6ab5c5e77261a775bec64a8652efdc6016601ed21ac4806dbab"
+      },
+      "8": {
+        "brief": {
+          "en": "The City Board accepted the Daycare Premises Design Handbook. The city companies that build daycare premises must follow the handbook in design. The handbook is updated as needed based on user feedback. A member declared themselves disqualified and left the meeting during consideration.",
+          "fi": "Kaupunginhallitus hyväksyi Päiväkotitilojen suunnittelun käsikirjan. Päiväkotitiloja toteuttavat kaupungin yhtiöt noudattavat käsikirjaa suunnittelussa. Käsikirjaa päivitetään tarvittaessa käyttäjäpalautteen perusteella. Jäsen ilmoitti olevansa esteellinen ja poistui kokouksesta.",
+          "sv": "Stadsstyrelsen godkände handboken för planering av daghemsutrymmen. Stadens bolag som bygger daghemsutrymmen ska följa handboken vid planeringen. Handboken uppdateras vid behov utifrån användarfeedback. En medlem förklarade sig jävig och lämnade mötet under behandlingen."
+        },
+        "sha": "e94bd10b4795dd18bdafc2f8de03d424d1f091e55a4c2c972ccc34f715a5c95f"
+      },
+      "9": {
+        "brief": {
+          "en": "The City Board decided to establish a working group to investigate the arrangements of vocational and general education. The investigation must be completed by 30.4.2025. The Board made the decision by votes 12–2.",
+          "fi": "Kaupunginhallitus päätti perustaa työryhmän selvittämään ammatillisen ja yleissivistävän koulutuksen järjestelyjä. Selvitystyön tulee olla valmiina 30.4.2025 mennessä. Kaupunginhallitus teki päätöksen äänin 12–2.",
+          "sv": "Stadsstyrelsen beslutade att tillsätta en arbetsgrupp för att utreda ordnandet av yrkesutbildning och allmänbildande utbildning. Utredningsarbetet ska vara klart senast 30.4.2025. Styrelsen fattade beslutet med rösterna 12–2."
+        },
+        "sha": "8c8ffa65b60d96630100af49118ec0b195ee1990f5e578577442fb2c203e10ee",
+        "votes": {
+          "1": {
+            "en": "The City Board voted on two proposals, and the original proposal won the amendment by votes 12–2.",
+            "fi": "Kaupunginhallitus äänesti kahdesta ehdotuksesta, ja alkuperäinen ehdotus voitti muutosehdotuksen äänin 12–2.",
+            "sv": "Stadsstyrelsen röstade om två förslag, och det ursprungliga förslaget vann ändringsförslaget med rösterna 12–2."
+          }
+        }
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 6,
+    "stage": "minutes",
+    "summary": {
+      "en": "The City Board approved the proposal that the City Council approves the principles and promises of the service strategy. They will be taken into account in the operations of service entities and in the preparation of documents for the new council term. The Board also decided to change the job title of two area managers (vacancy numbers 403599 and 403718) to chief intendent from 1.3.2025.\n\nThe City Board approved the change to the planning area of the detailed plan Kupittaan kärki, ITÄHARJU 012, according to appendix 1. The cooperation agreement must be approved and signed before the first phase is processed. The Board approved ordering infrastructure implementation planning and ground investigations from the Kupittaan kärki partnership project for EUR 2.1 million (VAT 0%), and the Director of Land Use is authorized to sign the order.\n\nThe City Board approved the program objectives and evaluation criteria for the Europan 18 planning competition in Vähäheikkilä. The competition will be held from 3.3. to 29.6.2025, and the decision is targeted for November 2025. The Board also approved the handbook for planning daycare premises, which the city's companies must follow in planning.\n\nThe City Board decided to establish a working group to examine the arrangements for vocational and general education. The study must be completed by 30.4.2025. The decision was made by a vote of 12–2.",
+      "fi": "Kaupunginhallitus hyväksyi ehdotuksen, jonka mukaan kaupunginvaltuusto hyväksyy palvelustrategian periaatteet ja lupaukset. Ne otetaan huomioon palvelukokonaisuuksien toiminnassa ja uuden valtuustokauden asiakirjojen valmistelussa. Hallitus päätti myös muuttaa kahden vastuualuepäällikön viran (vak.nrot 403599 ja 403718) tehtävänimikkeeksi yli-intendentti 1.3.2025 alkaen.\n\nKaupunginhallitus hyväksyi Kupittaan kärjen, ITÄHARJU 012, asemakaavanmuutoksen suunnittelualueen muutoksen liitteen 1 mukaisesti. Yhteistyösopimus on hyväksyttävä ja allekirjoitettava ennen ensimmäisen vaiheen hyväksymiskäsittelyä. Hallitus hyväksyi infran toteutussuunnittelun ja pohjatutkimusten tilaamisen Kupittaan kärjen kumppanuushankkeelta hintaan 2,1 miljoonaa euroa (alv 0 %), ja maankäyttöjohtaja on valtuutettu allekirjoittamaan tilauksen.\n\nKaupunginhallitus hyväksyi Europan 18 -suunnittelukilpailun ohjelmatavoitteet ja arviointikriteerit Vähäheikkilässä. Kilpailu järjestetään 3.3.–29.6.2025, ja sen ratkaisun tavoiteajankohta on marraskuu 2025. Hallitus hyväksyi myös Päiväkotitilojen suunnittelun käsikirjan, jota kaupungin yhtiöt noudattavat suunnittelussa.\n\nKaupunginhallitus päätti perustaa työryhmän selvittämään ammatillisen ja yleissivistävän koulutuksen järjestelyjä. Selvitystyön tulee olla valmiina 30.4.2025 mennessä. Päätös tehtiin äänin 12–2.",
+      "sv": "Stadsstyrelsen godkände förslaget att stadsfullmäktige godkänner servicestrategins principer och löften. De ska beaktas i tjänstehelheternas verksamhet och i beredningen av nya fullmäktigeperiodens handlingar. Styrelsen beslutade också att ändra tjänstiteln för två ansvarsområdeschefer (tjänstenummer 403599 och 403718) till överintendentti från och med 1.3.2025.\n\nStadsstyrelsen godkände ändringen av planeringsområdet för detaljplanen Kupittaan kärki, ITÄHARJU 012, enligt bilaga 1. Samarbetsavtalet måste godkännas och undertecknas före första skedets godkännandehandläggning. Styrelsen godkände beställning av infraprojektering och markundersökningar för Kupittaan kärki till priset 2,1 miljoner euro (moms 0 %), och markanvändningsdirektören är bemyndigad att underteckna beställningen.\n\nStadsstyrelsen godkände programomålen och utvärderingskriterierna för Europan 18-planeringstävlingen i Vähäheikkilä. Tävlingen ordnas 3.3.–29.6.2025, och målet är att avgöra vinnaren i november 2025. Styrelsen godkände också handboken för planering av daghemsutrymmen, som stadens bolag ska följa i planeringen.\n\nStadsstyrelsen beslutade att tillsätta en arbetsgrupp som utreder arrangemangen för yrkes- och allmänbildande utbildning. Utredningen ska vara klar senast 30.4.2025. Beslutet fattades med rösterna 12–2."
     }
   },
   "turku/kaupunginhallitus/2025-03-03": {
@@ -8443,6 +8630,257 @@
       "sv": "Stadsfullmäktige i Åbo sammanträdde 15.12.2025. Det godkände planen för samlingscentrum och slutarkiv. Projektet placeras på Aerotie 14 och kostnadsberäkningen är 40,5–44,5 miljoner euro. Projektet genomförs i Kiinteistö Oy Turun Monitoimitilat. Stadsfullmäktige godkände hyresavtal med Varsinais-Suomen hyvinvointialue och beslutade att överföra 11 fastighetshelheter till Turun Vuokrakiinteistöt Oy. Objekten är brandstationerna i Jaani och Kärsämäki samt barnhemmen i Moikoinen och Puolukkatie. Det godkände också ändringsavtalet för köavtalet mellan Åbo stad och Koy Ebbankulm i Satama på Juhana Herttuan puistokatu 4. Karrinkatu daghem hyrs från Parmaco Oy för 407 592 euro per år (moms 0 %). Harkkionmäki detaljplan- och tomtindelns förslag återremitterades. Byggnadstillsynstaxan godkändes och träder i kraft 1.1.2026. Fem initiativ skickades till beredning. Ordförande tackade ledamöterna och tjänstemännen."
     }
   },
+  "turku/kaupunkiymparistolautakunta/2025-02-04": {
+    "highlights": {
+      "en": [
+        "Sorvarinkatu and Verstaskatu plan approved, continuation won 9–4.",
+        "Papinsaari plan approved, owner invoiced EUR 6,060.",
+        "Street and park plans in Satama, Pahaniemi and Runosmäki approved.",
+        "Two Trunk Line Reform contracts started with open procurement."
+      ],
+      "fi": [
+        "Sorvarinkadun ja Verstaskadun kaava hyväksyttiin, jatkaminen voitti 9–4.",
+        "Papinsaaren kaava ja tonttijako hyväksyttiin, lasku 6 060 euroa.",
+        "Sataman, Pahaniemen ja Runosmäen katu- ja puistosuunnitelmat hyväksyttiin.",
+        "Runkolinjauudistuksen kaksi urakkaa käynnistettiin avoimella hankinnalla."
+      ],
+      "sv": [
+        "Sorvarinkatu och Verstaskatu godkändes, fortsättning vann 9–4.",
+        "Papinsaari godkändes, fastighetsägaren faktureras 6 060 euro.",
+        "Gatu- och parkeringsplaner i Satama, Pahaniemi och Runosmäki godkändes.",
+        "Två Runkolinjauudistus-upphandlingar startades med öppet förfarande."
+      ]
+    },
+    "input_sha256": "2361d31b2618573fb2895f3c4459b3954a4a13600baa98dbe005bb2e2c3c97d4",
+    "items": {
+      "10": {
+        "brief": {
+          "en": "The Urban Environment Committee decided to approve the park plan for the playground in Papinsaarenpuisto according to appendix 1. The planning area is Papinsaari.",
+          "fi": "Kaupunkiympäristölautakunta päätti hyväksyä Papinsaarenpuiston leikkipaikan puistosuunnitelman liitteen 1 mukaisesti. Suunnittelualue on Papinsaari.",
+          "sv": "Stadsmiljönämnden beslutade att godkänna parkplanen för lekplatsen i Papinsaarenpuisto enligt bilaga 1. Planeringsområdet är Papinsaari."
+        },
+        "sha": "0f1646cf69bd47a8bc86bbc74ff4d3dadc8e3b7c6fbb51ff77083d83ffaf272a"
+      },
+      "11": {
+        "brief": {
+          "en": "The Urban Environment Committee decided to approve the street and park plan for Pernontie and Saalinkipuisto according to appendix 1. The planning areas are Perno and Pansio.",
+          "fi": "Kaupunkiympäristölautakunta päätti hyväksyä Pernontien ja Saalinkipuiston katu- ja puistosuunnitelman liitteen 1 mukaisesti. Suunnittelualueet ovat Perno ja Pansio.",
+          "sv": "Stadsmiljönämnden beslutade att godkänna gatu- och parkplanen för Pernontie och Saalinkipuisto enligt bilaga 1. Planeringsområdena är Perno och Pansio."
+        },
+        "sha": "5ea28c34447d4596d86959e4b7ab2c11265d7e934c5540e96ae784848c421ba1"
+      },
+      "12": {
+        "brief": {
+          "en": "The Urban Environment Committee noted the officials' decision minutes for information and decided not to take them up for consideration.",
+          "fi": "Kaupunkiympäristölautakunta merkitsi viranhaltijoiden päätöspöytäkirjat tiedoksi ja päätti olla ottamatta niitä käsiteltäväkseen.",
+          "sv": "Stadsmiljönämnden förde tjänstemännens beslutsprotokoll till kännedom och beslutade att inte ta upp dem till behandling."
+        },
+        "sha": "19c8748d0d1178a2b6378782a428fa363e5441cb93e9c9e53c377c605d301358"
+      },
+      "13": {
+        "brief": {
+          "en": "The Urban Environment Committee approved the proposal to note the officials' decision minutes for information.",
+          "fi": "Kaupunkiympäristölautakunta hyväksyi ehdotuksen merkitä viranhaltijoiden päätöspöytäkirjat tiedoksi.",
+          "sv": "Stadsmiljönämnden godkände förslaget att anteckna tjänstemännens beslutsprotokoll till kännedom."
+        },
+        "sha": "02a8f021469b47f6b6ef6baa5f93d1348dba4b5bc4f581ff4d1673e632bbad17"
+      },
+      "16": {
+        "brief": {
+          "en": "The Urban Environment Committee approved the proposal to start the procurement of Runkolinjauudistus: Kuninkojankaari & Akumentinpuisto -urakka. The procurement uses open procedure and the lowest compared price as the selection criterion. The city construction director may make technical changes to the tender documents and sign the tender request. The minutes are checked immediately.",
+          "fi": "Kaupunkiympäristölautakunta hyväksyi ehdotuksen käynnistää Runkolinjauudistus: Kuninkojankaari & Akumentinpuisto -urakan hankinta. Hankinta käyttää avointa menettelyä ja halvinta vertailuhintaa. Kaupunkirakentamisjohtaja voi tehdä teknisiä muutoksia tarjouspyyntöasiakirjoihin ja allekirjoittaa tarjouspyynnön. Pöytäkirja tarkastetaan heti.",
+          "sv": "Stadsmiljönämnden godkände förslaget att inleda upphandlingen av Runkolinjauudistus: Kuninkojankaari & Akumentinpuisto -urakka. Upphandlingen använder öppet förfarande och lägsta jämförda pris som urvalskriterium. Stadsbyggnadschefen får göra tekniska ändringar i anbudsförfrågningshandlingarna och underteckna anbudsförfrågan. Protokollet granskas omedelbart."
+        },
+        "sha": "dbef8154a388941bab80d51a8011a347eac34d62f9d3eed144b2bc964f0f7d0c"
+      },
+      "17": {
+        "brief": {
+          "en": "The Urban Environment Committee approved the proposal to start the procurement of Runkolinjauudistus: Tykistökatu -urakka. The city construction director may make technical changes to the tender documents and sign the tender request. The minutes are checked immediately.",
+          "fi": "Kaupunkiympäristölautakunta hyväksyi ehdotuksen käynnistää Runkolinjauudistus: Tykistökatu -urakan hankinta. Kaupunkirakentamisjohtaja voi tehdä teknisiä muutoksia tarjouspyyntöasiakirjoihin ja allekirjoittaa tarjouspyynnön. Pöytäkirja tarkastetaan heti.",
+          "sv": "Stadsmiljönämnden godkände förslaget att inleda upphandlingen av Runkolinjauudistus: Tykistökatu -urakka. Stadsbyggnadschefen får göra tekniska ändringar i anbudsförfrågningshandlingarna och underteckna anbudsförfrågan. Protokollet granskas omedelbart."
+        },
+        "sha": "a5b4fbb216eab36b4af1c0effac8dae6703aa275270462742e07844a9c59b68e"
+      },
+      "3": {
+        "brief": {
+          "en": "The City Environment Committee noted the presentation for information. The presentation covered the city's current and pending reserves in the zoning plan.",
+          "fi": "Kaupunkiympäristölautakunta merkitsi esittelyn tiedoksi. Esittelyssä käsiteltiin kaupungin voimassa olevia ja vireillä olevia asemakaavavarantoja.",
+          "sv": "Stadsmiljönämnden antecknade föredragningen till kännedom. Föredragningen behandlade stadens gällande och pågående reserver i detaljplanen."
+        },
+        "sha": "7e9b0e6f1adac8541ef6404c68dd97dbd86a3d606b9dd709f712e830f986842e"
+      },
+      "4": {
+        "brief": {
+          "en": "The City Environment Committee accepted the zoning plan and property division proposal for Sorvarinkatu and Verstaskatu 6-7 in Runosmäki (22/2023). Before the decision, the committee voted on whether to continue processing or return the proposal to preparation. Continuation won 9–4.",
+          "fi": "Kaupunkiympäristölautakunta hyväksyi asemakaavanmuutos- ja tonttijaonmuutosehdotuksen Sorvarinkatu ja Verstaskatu 6-7, Runosmäki (22/2023). Ennen päätöstä lautakunta äänesti, jatketaanko käsittelyä vai palautetaanko ehdotus valmisteluun. Käsittelyn jatkaminen voitti äänin 9–4.",
+          "sv": "Stadsmiljönämnden godkände förslaget till ändring av detaljplanen och fastighetsindelningen för Sorvarinkatu och Verstaskatu 6-7 i Runosmäki (22/2023). Innan beslutet röstade nämnden om handläggningen skulle fortsätta eller om förslaget skulle återremitteras. Fortsatt handläggning vann med 9–4."
+        },
+        "sha": "548d090f387dd1b02a300d5514952989314c896838ec4d60bc3135223d179fb0",
+        "votes": {
+          "1": {
+            "en": "Vote on continuing processing or returning the proposal to preparation. Ja meant continuation, Ei meant return to preparation. Continuation won 9–4.",
+            "fi": "Äänestettiin asian käsittelyn jatkamisesta ja palautusehdotuksesta. Ja tarkoitti käsittelyn jatkamista, Ei palautusehdotusta. Käsittelyn jatkaminen voitti äänin 9–4.",
+            "sv": "Röstning om fortsatt handläggning eller återremiss. Ja betydde fortsatt handläggning, Ei återremiss. Fortsatt handläggning vann med 9–4."
+          }
+        }
+      },
+      "5": {
+        "brief": {
+          "en": "The City Environment Committee accepted the zoning plan and property division proposal for Papinsalmenkatu 6 in Papinsaari (29/2023). The committee accepted binding property division changes Papinsaari 5.-4 and 5. A private property owner will be invoiced a total of EUR 6,060.",
+          "fi": "Kaupunkiympäristölautakunta hyväksyi asemakaavanmuutos- ja tonttijaonmuutosehdotuksen Papinsalmenkatu 6, Papinsaari (29/2023). Lautakunta hyväksyi sitovat tonttijaonmuutokset Papinsaari 5.-4 ja 5. Yksityinen kiinteistönomistaja laskutetaan yhteensä 6 060 euroa.",
+          "sv": "Stadsmiljönämnden godkände förslaget till ändring av detaljplanen och fastighetsindelningen för Papinsalmenkatu 6 i Papinsaari (29/2023). Nämnden godkände bindande fastighetsindeländringar Papinsaari 5.-4 och 5. En privat fastighetsägare faktureras sammanlagt 6 060 euro."
+        },
+        "sha": "2033c35c7b1aff96c73f2439c2e53e146ba01063388db43a93b3b14c38edba47"
+      },
+      "6": {
+        "brief": {
+          "en": "The City Environment Committee accepted the objection response and zoning plan amendment for Vänrikinkatu 3 in City District I (10/2024).",
+          "fi": "Kaupunkiympäristölautakunta hyväksyi vastineen muistutukseen ja asemakaavanmuutosehdotuksen Vänrikinkatu 3, 1 (I) kaupunginosa (10/2024).",
+          "sv": "Stadsmiljönämnden godkände svaret på minnesanteckningen och förslaget till ändring av detaljplanen för Vänrikinkatu 3 i stadsdel I (10/2024)."
+        },
+        "sha": "bee1de32a617d554ca54d723ed9ee23290e906ecf9d456042a3bf4d4268c5dc2"
+      },
+      "7": {
+        "brief": {
+          "en": "The City Environment Committee accepted zoning plan change objectives and noted participation and assessment plan for Kalevantie 8 (27/2024).",
+          "fi": "Kaupunkiympäristölautakunta hyväksyi asemakaavanmuutoksen tavoitteet ja merkitsi osallistumis- ja arviointisuunnitelman tiedoksi kohteessa Kalevantie 8 (27/2024).",
+          "sv": "Stadsmiljönämnden godkände målen för ändringen av detaljplanen och antecknade deltagande- och utvärderingsplanen för Kalevantie 8 till kännedom (27/2024)."
+        },
+        "sha": "788b5241ed48eb5e3426992e34acafbe66d70ec2f970ab33b46455307a1e474e"
+      },
+      "8": {
+        "brief": {
+          "en": "The Urban Environment Committee decided to approve the street, public area and traffic control plans for the northern parts of the Ferry Terminal Turku local detailed plan area according to appendices 1–7. The planning areas are 061 Satama and 063 Pahaniemi.",
+          "fi": "Kaupunkiympäristölautakunta päätti hyväksyä Ferry Terminal Turun asemakaava-alueen pohjoisten alueiden katu-, yleisten alueiden ja liikenteenohjaussuunnitelmat liitteiden 1–7 mukaisesti. Suunnittelualueet ovat 061 Satama ja 063 Pahaniemi.",
+          "sv": "Stadsmiljönämnden beslutade att godkänna gatu-, allmänna områdenas och trafikstyrningsplanerna för Ferry Terminal Turku stadsplanområdets norra delar enligt bilagorna 1–7. Planeringsområdena är 061 Satama och 063 Pahaniemi."
+        },
+        "sha": "10cf8747af4daf1ffe9ae2091fc9fae07ab650f7d61ffed7232f69425d18cf4a"
+      },
+      "9": {
+        "brief": {
+          "en": "The Urban Environment Committee decided to approve the street and traffic control plans for Vahdontie and Lipunkantajankatu according to appendices 1–3. The plans improve the pair of stops for the trunk line in area 085 Runosmäki.",
+          "fi": "Kaupunkiympäristölautakunta päätti hyväksyä Vahdontien ja Lipunkantajankadun katu- ja liikenteenohjaussuunnitelmat liitteiden 1–3 mukaisesti. Suunnitelmat parantavat runkolinjan pysäkkiparia alueella 085 Runosmäki.",
+          "sv": "Stadsmiljönämnden beslutade att godkänna gatu- och trafikstyrningsplanerna för Vahdontie och Lipunkantajankatu enligt bilagorna 1–3. Planerna förbättrar hållplatsparen för runkolinjen i området 085 Runosmäki."
+        },
+        "sha": "9ad5f55999665bb4e9540286a6521e98842625987c3482421c8e8bae689632a7"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 6,
+    "stage": "minutes",
+    "summary": {
+      "en": "The City Environment Committee approved the detailed plan amendment and plot division proposal for Sorvarinkatu and Verstaskatu 6–7, Runosmäki (22/2023) and voted on whether the proposal should continue processing or be returned to preparation; Yes meant continuation, No meant return, and Yes won 9–4. It also approved the change for Papinsalmenkatu 6, Papinsaari (29/2023) and binding plot division changes for Papinsaari 5.–4 and 5, for which a private property owner will be invoiced a total of EUR 6,060. The change for Vänrikinkatu 3, 1 (I) city district (10/2024) and the response to the objection, and the objective of the detailed plan amendment for Kalevantie 8 (27/2024), were approved.\n\nThe Committee decided to approve the street, public area and traffic guidance plans for the northern areas of the Ferry Terminal Turku detailed plan area (061 Satama, 063 Pahaniemi). The street and traffic guidance plans for Vahdontie and Lipunkantajankatu (085 Runosmäki), the park plan for the playground in Papinsaarenpuisto, and the street and park plan for Pernontie and Saalinkipuisto (Perno and Pansio) were approved according to attachment 1.\n\nFinally, the Committee started the Trunk Line Reform procurements for Kuninkojankaari & Akumentinpuisto and Tykistökatu using open procedure and the lowest compared price. The Director of City Construction may make technical changes to the tender documents and sign the tenders.",
+      "fi": "Kaupunkiympäristölautakunta hyväksyi asemakaavanmuutos- ja tonttijaonmuutosehdotuksen Sorvarinkatu ja Verstaskatu 6–7, Runosmäki (22/2023) ja äänesti ehdotuksen käsittelyn jatkamisesta tai palauttamisesta valmisteluun; Jaa tarkoitti jatkamista, Ei palauttamista, ja Jaa voitti äänin 9–4. Se hyväksyi myös muutoksen Papinsalmenkatu 6, Papinsaari (29/2023) ja sitovat tonttijaonmuutokset Papinsaari 5.–4 ja 5, joista yksityinen kiinteistönomistaja laskutetaan yhteensä 6 060 euroa. Vänrikinkatu 3, 1 (I) kaupunginosan (10/2024) muutos ja vastine muistutukseen sekä Kalevantie 8 (27/2024) kaavamuutoksen tavoitteet hyväksyttiin.\n\nLautakunta päätti hyväksyä Ferry Terminal Turun asemakaava-alueen pohjoisten alueiden katu-, yleisten alueiden ja liikenteenohjaussuunnitelmat (061 Satama, 063 Pahaniemi). Hyväksyttiin myös Vahdontien ja Lipunkantajankadun (085 Runosmäki) katu- ja liikenteenohjaussuunnitelmat, Papinsaarenpuiston leikkipaikan puistosuunnitelma sekä Pernontien ja Saalinkipuiston katu- ja puistosuunnitelma (Perno ja Pansio) liitteen 1 mukaisesti.\n\nLopuksi lautakunta käynnisti Runkolinjauudistuksen Kuninkojankaari & Akumentinpuisto -urakan ja Tykistökatu -urakan hankinnat avoimella menettelyllä halvinta vertailuhintaa käyttäen. Kaupunkirakentamisjohtaja voi tehdä teknisiä muutoksia tarjouspyyntöasiakirjoihin ja allekirjoittaa tarjouspyynnöt.",
+      "sv": "Stadsmiljönämnden godkände förslaget till detaljplansändring och tomtindelning för Sorvarinkatu och Verstaskatu 6–7, Runosmäki (22/2023) och röstade om förslaget skulle fortsätta behandlas eller återremitteras till beredning; Ja betydde fortsättning, Nej återremiss, och Ja vann med 9–4. Nämnden godkände också ändringen för Papinsalmenkatu 6, Papinsaari (29/2023) och bindande tomtändringar för Papinsaari 5.–4 och 5, varav en privat fastighetsägare faktureras totalt 6 060 euro. Ändringen för Vänrikinkatu 3, 1 (I) stadsdel (10/2024) och svaret på minnesanteckningen samt målet för detaljplansändringen i Kalevantie 8 (27/2024) godkändes.\n\nNämnden beslutade godkänna Ferry Terminal Turkus detaljplansområdets norra områdes gatu-, allmänna områdes- och trafikstyrningsplaner (061 Satama, 063 Pahaniemi). Godkändes även Vahdontien och Lipunkantajankaduns (085 Runosmäki) gatu- och trafikstyrningsplaner, parksplanen för lekplatsen i Papinsaarenpuisto samt Pernontien och Saalinkipuistons gatu- och parksplan (Perno och Pansio) enligt bilaga 1.\n\nSlutligen startade nämnden Runkolinjauudistus-upphandlingarna för Kuninkojankaari & Akumentinpuisto och Tykistökatu med öppet förfarande och lägsta jämförda pris. Stadsbyggnadsdirektören kan göra tekniska ändringar i anbudshandlingarna och underteckna anbudsförfrågningarna."
+    }
+  },
+  "turku/kaupunkiymparistolautakunta/2025-02-11": {
+    "highlights": {
+      "en": [
+        "City bike charges rise from 1.4.2025.",
+        "Street and traffic plans for Illenkatu approved.",
+        "Aurajoki berth prices confirmed for 2025.",
+        "Ramboll hourly prices rise by 3.6 percent."
+      ],
+      "fi": [
+        "Kaupunkipyörien hinnat nousevat 1.4.2025.",
+        "Illenkadun katu- ja liikennesuunnitelmat hyväksyttiin.",
+        "Aurajoen laituripaikkojen hinnat vahvistettiin vuodelle 2025.",
+        "Rambollin tuntihinnat nousevat 3,6 prosenttia."
+      ],
+      "sv": [
+        "Stadscykelavgifterna höjs från 1.4.2025.",
+        "Gatu- och trafikplanerna för Illenkatu godkändes.",
+        "Aura å:s båtplatspriser fastställdes för 2025.",
+        "Rambolls timpriser höjs med 3,6 procent."
+      ]
+    },
+    "input_sha256": "59c83580bcf11a44bf175e00553009229837e7b7413d2d3aedec22d717489f9f",
+    "items": {
+      "10": {
+        "brief": {
+          "en": "The City Environment Committee noted the officials' decision minutes for information and decided not to consider them.",
+          "fi": "Kaupunkiympäristölautakunta merkitsi viranhaltijoiden päätöspöytäkirjat tiedoksi ja päätti olla ottamatta niitä käsiteltäväkseen.",
+          "sv": "Stadsmiljönämnden antecknade tjänstemännens beslutsprotokoll till kännedom och beslöt att inte behandla dem."
+        },
+        "sha": "a984141f1a48dce7eb03ae005cbf25c5ee7350f02dff71fbe1aa3f0a2569a1c7"
+      },
+      "11": {
+        "brief": {
+          "en": "The City Environment Committee noted the officials' decision minutes for information.",
+          "fi": "Kaupunkiympäristölautakunta merkitsi viranhaltijoiden päätöspöytäkirjat tiedoksi.",
+          "sv": "Stadsmiljönämnden antecknade tjänstemännens beslutsprotokoll till kännedom."
+        },
+        "sha": "816fbd933951f615970fa3ea9fe4338fe5279477fc1bd7a857ab34483d310fb0"
+      },
+      "3": {
+        "brief": {
+          "en": "The Urban Environment Committee noted the presentation of the detailed plan amendment proposal for Lemminkäisenkatu 1 for information, and Mann was elected chair for the consideration of the matter.",
+          "fi": "Lautakunta merkitsi Lemminkäisenkatu 1:n asemakaavanmuutosehdotuksen esittelyn tiedoksi, ja Mann valittiin puheenjohtajaksi asian käsittelyä varten.",
+          "sv": "Stadsmiljönämnden antecknade föredragningen om detaljplanändringsförslaget för Lemminkäisenkatu 1 till kännedom, och Mann valdes till ordförande för behandlingen av ärendet."
+        },
+        "sha": "5d5be3a1c2c8395c73c426e5fecb9926e2eb80d8a475ada6b73376731f1c27f0"
+      },
+      "4": {
+        "brief": {
+          "en": "The Urban Environment Committee approved new city bike fees from 1.4.2025. The VAT-free prices are EUR 1.59, EUR 7.57 and EUR 28.69, and customer prices including VAT are EUR 2, EUR 9.50 and EUR 36.",
+          "fi": "Lautakunta hyväksyi kaupunkipyörien uudet maksut alkaen 1.4.2025. Verottomat hinnat ovat 1,59, 7,57 ja 28,69 euroa, ja arvonlisäverolliset asiakashinnat 2, 9,50 ja 36 euroa.",
+          "sv": "Stadsmiljönämnden godkände nya avgifter för stadscyklar från och med 1.4.2025. De momsfria priserna är 1,59, 7,57 och 28,69 euro, och kundpriserna med moms är 2, 9,50 och 36 euro."
+        },
+        "sha": "4177b0e6c2ca1a7fa09376dcf3c2025fd75f0012d59152a3e4b598e5d0804957"
+      },
+      "5": {
+        "brief": {
+          "en": "The Urban Environment Committee gave the Administrative Court of Turku a statement on the deviation decision in Satava (P 2022-1688). The minutes will be checked immediately for this part.",
+          "fi": "Lautakunta antoi Turun hallinto-oikeudelle lausunnon Satavan poikkeamispäätöksestä (P 2022-1688). Pöytäkirja tarkastetaan tämän asian osalta heti.",
+          "sv": "Stadsmiljönämnden gav Åbo förvaltningsdomstol ett utlåtande om avvikelsebeslutet i Satava (P 2022-1688). Protokollet justeras omedelbart för denna del."
+        },
+        "sha": "a52826efcb74f03982caa0ebf9571cf041dbf3145e656114a1bb0f34177ec2ee"
+      },
+      "6": {
+        "brief": {
+          "en": "The Urban Environment Committee approved the street plan and traffic guidance plan for Illenkatu in district V.",
+          "fi": "Lautakunta hyväksyi Illenkadun katusuunnitelman ja liikenteenohjaussuunnitelman V kaupunginosassa.",
+          "sv": "Stadsmiljönämnden godkände gatuplanen och trafikregleringsplanen för Illenkatu i stadsdelen V."
+        },
+        "sha": "10eaf6e873b65a44776fd5ac996a17578477aa1566eedceaf36202578ebad5f9"
+      },
+      "7": {
+        "brief": {
+          "en": "The City Environment Committee approved Aurajoki berth prices and terms for 2025. It also approved boat and winter storage prices and terms for winter season 2025-2026.",
+          "fi": "Kaupunkiympäristölautakunta hyväksyi Aurajoen laituripaikkojen hinnat ja yleiset ehdot vuodelle 2025 sekä venepaikkojen ja talvisäilytyspaikkojen hinnat ja ehdot talvikaudelle 2025-2026.",
+          "sv": "Stadsmiljönämnden godkände Aurajoki-bryggplatsernas priser och villkor för 2025 samt båt- och vinterförvaringsplatsernas priser och villkor för vintersäsongen 2025-2026."
+        },
+        "sha": "e3351b5a22b0fdd6c565ba3cffc91776579f2264f8f752e4c462a4fc25aa1aa2"
+      },
+      "8": {
+        "brief": {
+          "en": "The City Environment Committee approved the price list for the outdoor recreation areas Vepsä, Maisaari and Pähkinäinen for 2025. Service providers may change cottage prices by up to 20 percent depending on rental time after agreeing with the city.",
+          "fi": "Kaupunkiympäristölautakunta hyväksyi Vepsän, Maisaaren ja Pähkinäisten ulkoilualueiden hinnaston vuodelle 2025. Palveluntuottajat voivat muuttaa mökkihintoja enintään 20 prosenttia vuokrausajankohdan mukaan kaupungin kanssa neuvoteltuaan.",
+          "sv": "Stadsmiljönämnden godkände prislistan för friluftsområdena Vepsä, Maisaari och Pähkinäinen för 2025. Tjänsteleverantörer får ändra stugpriserna med högst 20 procent beroende på uthyrningstillfället efter överenskommelse med staden."
+        },
+        "sha": "0444ac08118fcb51698a1d1f3a22a42c012c66f73e70305c14b484aaebbfdfa0"
+      },
+      "9": {
+        "brief": {
+          "en": "The City Environment Committee continued the planning expert services framework agreement for 1 April 2025–31 March 2027 under original terms. The client approved Ramboll Finland Oy's hourly price increase of 3.6 percent from 1 April 2025.",
+          "fi": "Kaupunkiympäristölautakunta jatkoi kaavoituksen asiantuntijapalveluiden puitejärjestelysopimusta optiokaudelle 1.4.2025-31.3.2027 alkuperäisin ehdoin. Tilaaja hyväksyi Ramboll Finland Oy:n tuntihintojen 3,6 prosentin korotuksen 1.4.2025 alkaen.",
+          "sv": "Stadsmiljönämnden fortsatte ramavtalet för planeringens expertjänster för optionstiden 1.4.2025-31.3.2027 enligt ursprungliga villkor. Beställaren godkände Ramboll Finland Oy:s timprishöjning med 3,6 procent från 1.4.2025."
+        },
+        "sha": "950656df2338c69d75137f7a2b60740f7cd19fe72c5fdf5f0335e2fbf98f33af"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 6,
+    "stage": "minutes",
+    "summary": {
+      "en": "The Urban Environment Committee approved new city bike charges from 1.4.2025. Prices excluding VAT are 1.59, 7.57 and 28.69 euros. Prices including VAT for customers are 2, 9.50 and 36 euros.\n\nThe Committee approved the street plan and traffic guidance plan for Illenkatu in district V. It gave a statement to the Turku Administrative Court on the exception decision for Satava P 2022-1688.\n\nThe Committee approved the prices and general terms for Aurajoki berths for 2025. It approved the prices and terms for boat and winter storage places for the winter season 2025-2026. The Committee approved the price list for the Vepsä, Maisaari and Pähkinäinen outdoor areas for 2025. Service providers can change cottage prices by at most 20 percent depending on the rental time after negotiating with the city.\n\nThe Committee continued the framework agreement for planning expert services for the option period 1.4.2025-31.3.2027 under the original terms. The client accepted Ramboll Finland Oy's hourly price increase of 3.6 percent from 1.4.2025. The Committee noted the Lemminkäisenkatu 1 detailed plan amendment proposal for information, and Mann was selected as chair for handling the matter.",
+      "fi": "Kaupunkiympäristölautakunta hyväksyi kaupunkipyörien uudet maksut alkaen 1.4.2025. Verottomat hinnat ovat 1,59, 7,57 ja 28,69 euroa. Arvonlisäverolliset asiakashinnat ovat 2, 9,50 ja 36 euroa.\n\nLautakunta hyväksyi Illenkadun katusuunnitelman ja liikenteenohjaussuunnitelman V kaupunginosassa. Se antoi Turun hallinto-oikeudelle lausunnon Satavan poikkeamispäätöksestä P 2022-1688.\n\nLautakunta hyväksyi Aurajoen laituripaikkojen hinnat ja yleiset ehdot vuodelle 2025. Se hyväksyi venepaikkojen ja talvisäilytyspaikkojen hinnat ja ehdot talvikaudelle 2025-2026. Lautakunta hyväksyi Vepsän, Maisaaren ja Pähkinäisten ulkoilualueiden hinnaston vuodelle 2025. Palveluntuottajat voivat muuttaa mökkihintoja enintään 20 prosenttia vuokrausajankohdan mukaan kaupungin kanssa neuvoteltuaan.\n\nLautakunta jatkoi kaavoituksen asiantuntijapalveluiden puitejärjestelysopimusta optiokaudelle 1.4.2025-31.3.2027 alkuperäisin ehdoin. Tilaaja hyväksyi Ramboll Finland Oy:n tuntihintojen 3,6 prosentin korotuksen 1.4.2025 alkaen. Lautakunta merkitsi Lemminkäisenkatu 1:n asemakaavanmuutosehdotuksen tiedoksi, ja Mann valittiin puheenjohtajaksi asian käsittelyä varten.",
+      "sv": "Stadsmiljönämnden godkände nya avgifter för stadscyklar från och med 1.4.2025. Priser exklusive moms är 1,59, 7,57 och 28,69 euro. Priser inklusive moms för kunder är 2, 9,50 och 36 euro.\n\nNämnden godkände gatuplanen och trafikregleringsplanen för Illenkatu i stadsdelen V. Den gav Åbo förvaltningsdomstol ett utlåtande om avvikelsebeslutet för Satava P 2022-1688.\n\nNämnden godkände priserna och allmänna villkoren för Aura å:s båtplatser för 2025. Den godkände priserna och villkoren för båtplatser och vinterförvaring för vintersäsongen 2025-2026. Nämnden godkände prislistan för friluftsområdena Vepsä, Maisaari och Pähkinäinen för 2025. Serviceleverantörer kan ändra stugepriserna med högst 20 procent beroende på hyrtidpunkt efter överenskommelse med staden.\n\nNämnden fortsatte ramavtalet för planeringsexperttjänster för optionstiden 1.4.2025-31.3.2027 på ursprungliga villkor. Beställaren godkände Ramboll Finland Oy:s timprishöjning med 3,6 procent från och med 1.4.2025. Nämnden antecknade ändringsförslaget för Lemminkäisenkatu 1 till kännedom, och Mann valdes till ordförande för behandlingen av ärendet."
+    }
+  },
   "turku/kaupunkiymparistolautakunta/2025-02-25": {
     "highlights": {
       "en": [
@@ -12909,6 +13347,72 @@
       "sv": "Kulturnämnden i Åbo sammanträdde 10.12.2025. Den hörde en presentation av Åbo filharmoniska orkesterns verksamhet och en presentation av årsplanen för 2026. Nämnden godkände verksamhetsplanen och serviceplanerna som verkställighet av budgeten för 2026 och finansplanen för 2026–2029 och sände dem till stadsstyrelsen. Den godkände uthyrning av extra förvaringsutrymme för konstsamlingen på adressen Länsi-Avantintie 8, Lieto, och sände beslutet till tilapalvelut. Beslutet verkställs utan att man väntar på laga kraft. Nämnden godkände driftsunderstöd för konst- och kulturinstitutioner, läroanstalter för grundläggande konstutbildning och strategiska driftsunderstöd för kulturen för 2026. Den beviljade Aboa-stipendiet på 26 269,46 euro till en cirkusartist och ett tilläggsunderstöd på 35 000 euro till Taiteen talo Oy för 2025. Nämnden godkände avtalsmallen och serviceproduktmallen för 2026–2028 och bemyndigade kulturtjänstchefen att underteckna avtal med understödstagare. Den godkände Åbo filharmoniska orkesterns biljettprissättning i Musikhuset Fuuga från hösten 2026. Forum Marinums tjänsteavtal bordlades enhälligt. Nämnden beslutade att inte använda sin rätt att ta över tjänstemännens beslut och antecknade till kännedom de anmälda besluten och anvisningarna."
     }
   },
+  "turku/liikuntalautakunta/2025-02-11": {
+    "highlights": {
+      "en": [
+        "Citizen initiatives noted for information and as handled.",
+        "Right of review not used on officials' decisions.",
+        "City Board and City Council decisions noted for information.",
+        "Subsidy and facility rent reform presented at information session."
+      ],
+      "fi": [
+        "Kuntalaisaloitteet merkittiin tiedoksi ja käsitellyiksi.",
+        "Otto-oikeutta ei käytetty viranhaltijoiden päätöksiin.",
+        "Kaupunginhallituksen ja valtuuston päätökset tiedoksi.",
+        "Avustus- ja tilahinnoittelu-uudistus esiteltiin iltakoulussa."
+      ],
+      "sv": [
+        "Medborgarförslagen antecknades till kännedom och som behandlade.",
+        "Rätten att ta upp beslut användes inte.",
+        "Stadsstyrelsens och fullmäktiges beslut antecknades till kännedom.",
+        "Reform av understöd och lokalhyror presenterades i informationssammanträde."
+      ]
+    },
+    "input_sha256": "e0c5668d4130b536ac1c026ed47fba9dc7dc7bd416ba30f0642ba288cecd5d6e",
+    "items": {
+      "3": {
+        "brief": {
+          "en": "The Recreation Committee decided to note the City Board and City Council decisions for information. They concerned, for example, the Paattinen area, workforce reduction, the administrative regulations, and budget amendments.",
+          "fi": "Liikuntalautakunta päätti merkitä kaupunginhallituksen ja valtuuston päätökset tiedoksi. Päätökset koskivat esimerkiksi Paattisten aluetta, työvoiman vähentämistä, hallintosääntöä ja talousarviomuutoksia.",
+          "sv": "Fritidsnämnden beslutade att anteckna stadsstyrelsens och fullmäktiges beslut till kännedom. Besluten gällde till exempel Paattisten område, minskning av arbetskraft, förvaltningsstadgan och budgetändringar."
+        },
+        "sha": "aa74b46230bd3826f8a95798498efff7e4c3d8a3d37d37c1699c1c4a87e8a205"
+      },
+      "4": {
+        "brief": {
+          "en": "The Recreation Committee decided not to use its right of review on officials' decisions. They concerned Paattinen sports hall, the exercise card, and filling the post of swimming hall manager.",
+          "fi": "Liikuntalautakunta päätti olla käyttämättä otto-oikeutta viranhaltijoiden päätöksiin. Päätökset koskivat Paattisten liikuntasalia, harrastekorttia ja uimalaitosten päällikön viran täyttämistä.",
+          "sv": "Fritidsnämnden beslutade att inte använda sin rätt att ta upp tjänstemannabeslut. Besluten gällde Paattisten idrottshall, motionskortet och tillsättningen av tjänsten som simhallschef."
+        },
+        "sha": "1bb938f5de8a707188b27c9ba70f0bf26312f4a0e2d9e7a6ddf489fc463410ac"
+      },
+      "5": {
+        "brief": {
+          "en": "The Recreation Committee heard a presentation on the reform of sports service subsidies and facility rents and discussed the matter.",
+          "fi": "Liikuntalautakunta kuuli esittelyn liikuntapalveluiden avustus- ja tilahinnoittelu-uudistuksesta ja kävi siitä keskustelun.",
+          "sv": "Fritidsnämnden hörde en presentation om reformen av idrottstjänsternas understöd och lokalhyror och diskuterade ärendet."
+        },
+        "sha": "4cc2b1beaeb1d52f3d625b69bc18cbc3a8c503351a0f61282f134d36b3c1b817"
+      },
+      "6": {
+        "brief": {
+          "en": "The Recreation Committee decided to note the 2024 citizen initiatives for information and as handled. They concerned a family sports park in Vienola and lighting on the Kuninkoja outdoor trail.",
+          "fi": "Liikuntalautakunta päätti merkitä vuoden 2024 kuntalaisaloitteet tiedoksi ja käsitellyiksi. Aloitteet koskivat liikuntapuistoa Vienolaan ja valaistusta Kuninkojan ulkoilureitille.",
+          "sv": "Fritidsnämnden beslutade att anteckna år 2024 medborgarförslagen till kännedom och som behandlade. Förslagen gällde en familjeidrottspark i Vienola och belysning på Kuninkoja friluftsled."
+        },
+        "sha": "3401112e5bf2b7a32f5b6cab9a0009f400fd2de7c7364f995078f8157f1a095b"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 6,
+    "stage": "minutes",
+    "summary": {
+      "en": "The Recreation Committee decided to note the 2024 citizen initiatives for information and as handled. The initiatives concerned a family sports park in Vienola and extended lighting on the Kuninkoja outdoor trail. Replies had been given to the initiatives.\n\nThe Committee decided not to use its right of review on officials' decisions. The decisions concerned Paattinen sports hall, the exercise card, and filling the post of swimming hall manager. The right of review concerned sports facilities and services.\n\nThe Committee noted decisions by the City Board and City Council for information. They concerned, for example, the Paattinen area, workforce reduction, the administrative regulations, and budget amendments. There were six decisions.\n\nThe information session dealt with the reform of sports service subsidies and facility rents.",
+      "fi": "Lautakunta päätti merkitä vuoden 2024 kuntalaisaloitteet tiedoksi ja käsitellyiksi. Aloitteita oli kaksi: koko perheen liikuntapuisto Vienolaan ja valaistuksen pidentäminen Kuninkojan ulkoilureitille. Aloitteisiin oli vastattu.\n\nLautakunta päätti olla käyttämättä otto-oikeutta viranhaltijoiden päätöksiin. Päätökset koskivat Paattisten liikuntasalia, harrastekorttia ja uimalaitosten päällikön viran täyttämistä. Otto-oikeutta koskevat päätökset liittyivät liikuntapaikkoihin ja palveluihin.\n\nLautakunta merkitsi tiedoksi kaupunginhallituksen ja valtuuston päätökset. Ne koskivat esimerkiksi Paattisten aluetta, työvoiman vähentämistä, hallintosääntöä ja talousarviomuutoksia. Päätöksiä oli kuusi.\n\nIltakoulussa käsiteltiin liikuntapalveluiden avustus- ja tilahinnoittelu-uudistusta.",
+      "sv": "Fritidsnämnden beslutade att anteckna år 2024 medborgarförslagen till kännedom och som behandlade. Förslagen gällde en familjeidrottspark i Vienola och förlängd belysning på Kuninkoja friluftsled. Svar hade getts på förslagen.\n\nNämnden beslutade att inte använda sin rätt att ta upp tjänstemannabeslut. Besluten gällde Paattisten idrottshall, motionskortet och tillsättningen av tjänsten som simhallschef. Rätten att ta upp beslut gällde idrottsplatser och tjänster.\n\nNämnden antecknade stadsstyrelsens och fullmäktiges beslut till kännedom. De gällde till exempel Paattisten område, minskning av arbetskraft, förvaltningsstadgan och budgetändringar. Besluten var sex till antalet.\n\nI informationssammanträdet behandlades reformen av idrottstjänsternas understöd och lokalhyror."
+    }
+  },
   "turku/liikuntalautakunta/2025-03-18": {
     "highlights": {
       "en": [
@@ -13617,6 +14121,56 @@
       "en": "The Sports Committee met on 16 December 2025. The Committee noted decisions by the City Council and City Board, including the 2025 third interim report, changes to the administrative regulations, and the Council’s spring 2026 meetings. It decided not to use its right to take over officials’ decisions. The Committee approved the action plan and service plan for the implementation of the 2026 budget and sent them to the City Board. It also approved changes to the reimbursement terms of the sports services price list from 1 January 2026 and up to three time-limited sales campaigns for Liikuntaranneke Extra per year. TPS Juniorijääkiekko ry’s application for an exception to Parkin kenttä’s price list was rejected. The Committee distributed a grant of EUR 1,932,281.00 for sports facility and orienteering map costs, granted Turun Slalomseura ry EUR 27,695.43 for Hirvensalon hiihtokeskus, and distributed education, disability assistant, and scholarship grants. The tender documents for Ruissalon leirintäalue services were approved. Responses to committee initiatives were noted, and two members’ initiatives were sent for preparation.",
       "fi": "Liikuntalautakunta kokoontui 16.12.2025. Lautakunta merkitsi tiedoksi kaupunginvaltuuston ja kaupunginhallituksen päätöksiä, jotka koskivat muun muassa vuoden 2025 kolmatta osavuosikatsausta, hallintosäännön muutoksia ja valtuuston kevätkokouksia 2026. Se päätti olla käyttämättä otto-oikeuttaan viranhaltijoiden päätöksiin. Lautakunta hyväksyi toimintasuunnitelman ja palvelusuunnitelman vuoden 2026 talousarvion täytäntöönpanoksi ja lähetti ne kaupunginhallitukselle. Se hyväksyi myös liikuntapalvelujen hinnaston hyvitysehtojen muutokset 1.1.2026 alkaen sekä Liikuntaranneke Extran enintään kolme aikarajattua myyntikampanjaa vuodessa. TPS Juniorijääkiekko ry:n anomus Parkin kentän hinnastosta hylättiin. Lautakunta jakoi 1 932 281,00 euron avustusmäärärahan liikuntatila- ja suunnistuskarttakustannuksiin, myönsi Turun Slalomseura ry:lle 27 695,43 euroa Hirvensalon hiihtokeskukselle ja jakoi koulutus-, vammaisavustaja- ja stipendiavustuksia. Ruissalon leirintäalueen palveluiden tarjouspyyntöasiakirjat hyväksyttiin. Vastaukset lautakunta-aloitteisiin merkittiin tiedoksi, ja kahden jäsenen aloitteet lähetettiin valmisteltavaksi.",
       "sv": "Fritidsnämnden sammanträdde 16.12.2025. Nämnden antecknade till kännedom stadsfullmäktiges och stadsstyrelsens beslut, som bland annat gällde år 2025 tredje kvartalsredovisning, ändringar av förvaltningsstadgan och fullmäktiges vårsammanträden 2026. Den beslöt att inte ta över tjänstemännens beslut. Nämnden godkände verksamhetsplanen och serviceplanen för verkställighet av budgeten för 2026 och sände dem till stadsstyrelsen. Den godkände också ändringar av ersättningsvillkoren i motionsservicens prislista från 1.1.2026 samt högst tre tidsbegränsade försäljningskampanjer för Liikuntaranneke Extra per år. TPS Juniorijääkiekko ry:s ansökan om undantag från Parkin kenttäs prislista avslogs. Nämnden delade ut 1 932 281,00 euro till motionsanläggnings- och orienteringskartkostnader, beviljade Turun Slalomseura ry 27 695,43 euro till Hirvensalon hiihtokeskus och delade ut utbildnings-, funktionshindersassistent- och stipendiebidrag. Anbudshandlingarna för Ruissalon leirintäalues tjänster godkändes. Svaren på nämndinitiativen antecknades till kännedom, och två ledamöters initiativ sändes till beredning."
+    }
+  },
+  "turku/lounais-suomen-jatehuoltolautakunta/2025-02-06": {
+    "highlights": {
+      "en": [
+        "Waste tariff changes on 1.3.2025",
+        "Multi-compartment container emptying costs 12.94 euros",
+        "Fees for swap containers and compactors rise",
+        "Plans for 2025 approved"
+      ],
+      "fi": [
+        "Jätetaksa muuttuu 1.3.2025",
+        "Monilokeroastian tyhjennys maksaa 12,94 euroa",
+        "Vaihtolava- ja puristinmaksut nousevat",
+        "Suunnitelmat vuodelle 2025 hyväksyttiin"
+      ],
+      "sv": [
+        "Avfallstaxan ändras 1.3.2025",
+        "Tomtning av flerfackskärl kostar 12,94 euro",
+        "Avgifter för växelflak och pressar stiger",
+        "Planer för 2025 godkändes"
+      ]
+    },
+    "input_sha256": "a5403ce77b7ee06fff570af4602d926275d0de672868ca90f7a447953c4630e7",
+    "items": {
+      "3": {
+        "brief": {
+          "en": "The committee approved changes to the waste tariff. The new fees enter into force on 1.3.2025.",
+          "fi": "Lautakunta hyväksyi jätetaksan muutokset. Uudet maksut ovat voimassa 1.3.2025 alkaen.",
+          "sv": "Nämnden godkände ändringar av avfallstaxan. De nya avgifterna träder i kraft den 1.3.2025."
+        },
+        "sha": "9dfb25e11ea5a3fe5f02764fee7dce44043bb8c580e184f91cb4dad7f41760cf"
+      },
+      "4": {
+        "brief": {
+          "en": "The committee approved the service plan and action plan for 2025. The plans include objectives and indicators.",
+          "fi": "Lautakunta hyväksyi palvelusuunnitelman ja toimintasuunnitelman vuodelle 2025. Suunnitelmat sisältävät tavoitteet ja tunnusluvut.",
+          "sv": "Nämnden godkände tjänsteplanen och handlingsplanen för 2025. Planerna innehåller mål och nyckeltal."
+        },
+        "sha": "6ba8d4dc82ab18129b9feb13bc0e3eb246269a019e21ef9a8a5e9fdd3b1ad4c1"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 6,
+    "stage": "minutes",
+    "summary": {
+      "en": "The Lounais-Suomen jätehuoltolautakunta approved changes to the waste tariff entering into force on 1.3.2025 despite any appeal. Emptying of a multi-compartment container for households costs 12.94 euros, and fees for swap containers and compactors rise from 120.79 euros to 131.67 euros. The multi-compartment service starts in October 2025, and clarifications do not change the fee bases or amounts.\n\nThe committee also approved the service plan for the permits and supervision area and the action plan for the urban environment for 2025. The plans include objectives and indicators. The budget increases by about 45,000 euros for 2025, and the city council approved the budget on 11.11.2024.",
+      "fi": "Lounais-Suomen jätehuoltolautakunta hyväksyi jätetaksan muutokset, jotka tulevat voimaan 1.3.2025 mahdollisesta muutoksenhausta huolimatta. Monilokeroastian tyhjennyshinta kotitalouksille on 12,94 euroa, ja vaihtolavojen ja puristinten maksut nousevat 120,79 eurosta 131,67 euroon. Monilokeropalvelu alkaa lokakuussa 2025, ja tarkennukset eivät muuta maksujen perusteita tai suuruutta.\n\nLautakunta hyväksyi myös luvat ja valvonta -palvelualueen palvelusuunnitelman ja kaupunkiympäristön toimintasuunnitelman vuodelle 2025. Suunnitelmat sisältävät tavoitteet ja tunnusluvut. Talouteen lisätään noin 45 000 euroa vuodelle 2025, ja kaupunginvaltuusto hyväksyi talousarvion 11.11.2024.",
+      "sv": "Lounais-Suomen jätehuoltolautakunta godkände ändringar av avfallstaxan som träder i kraft den 1.3.2025 trots eventuellt överklagande. Tomtning av flerfackskärl för hushåll kostar 12,94 euro, och avgifter för växelflak och pressar stiger från 120,79 euro till 131,67 euro. Flerkärlstjänsten börjar i oktober 2025, och förtydliganden ändrar inte avgiftsgrunderna eller beloppen.\n\nNämnden godkände också tillstånds- och tillsynsområdets tjänsteplan och stadsmiljöns handlingsplan för 2025. Planerna innehåller mål och nyckeltal. Budgeten ökas med cirka 45 000 euro för 2025, och stadsfullmäktige godkände budgeten den 11.11.2024."
     }
   },
   "turku/lounais-suomen-jatehuoltolautakunta/2025-03-06": {
