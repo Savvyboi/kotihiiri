@@ -940,4 +940,9 @@ export const en: Dict = {
   'data.sql.run': "Run query",
   'data.sql.csv': "Download the result as CSV",
   'data.sql.noscript': "The SQL tool needs JavaScript. The Parquet files can be downloaded above.",
+  'offline.title': 'No connection',
+  'offline.lead': "This page isn't saved on your device and can't be fetched right now. Try again once you're back online.",
+  'offline.retry': 'Try again',
+  'offline.saved': 'Pages you can read offline',
+  'offline.none': 'No pages are saved on your device yet. Pages you open are saved, so you can read them later without a connection.',
 };

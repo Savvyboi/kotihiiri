@@ -940,4 +940,9 @@ export const sv: Dict = {
   'data.sql.run': "Kör frågan",
   'data.sql.csv': "Ladda ner resultatet som CSV",
   'data.sql.noscript': "SQL-verktyget kräver JavaScript. Parquet-filerna kan laddas ner ovan.",
+  'offline.title': 'Ingen nätanslutning',
+  'offline.lead': 'Den här sidan är inte sparad på din enhet och kan inte hämtas nu. Försök igen när anslutningen är tillbaka.',
+  'offline.retry': 'Försök igen',
+  'offline.saved': 'Sidor du kan läsa utan anslutning',
+  'offline.none': 'Inga sidor är sparade på din enhet ännu. Sidor du öppnar sparas, så att du kan läsa dem senare utan anslutning.',
 };

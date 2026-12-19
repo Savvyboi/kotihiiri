@@ -938,6 +938,11 @@ export const fi = {
   'data.sql.run': "Aja kysely",
   'data.sql.csv': "Lataa tulos CSV:nä",
   'data.sql.noscript': "SQL-työkalu vaatii JavaScriptin. Parquet-tiedostot voi ladata yllä.",
+  'offline.title': 'Ei verkkoyhteyttä',
+  'offline.lead': 'Tätä sivua ei ole tallennettu laitteellesi, eikä sitä voi nyt hakea. Yritä uudelleen, kun yhteys palaa.',
+  'offline.retry': 'Yritä uudelleen',
+  'offline.saved': 'Sivut, jotka voit lukea ilman yhteyttä',
+  'offline.none': 'Laitteellesi ei ole vielä tallennettu sivuja. Avaamasi sivut tallentuvat, ja voit lukea niitä myöhemmin ilman yhteyttä.',
 } as const;
 
 export type Dict = { [K in keyof typeof fi]: string };

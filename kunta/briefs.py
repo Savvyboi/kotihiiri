@@ -892,7 +892,11 @@ def run(
 
     left = _meetings(pending, client, report, data_dir, names, max_requests - reserve, deadline, workers)
     if report.stopped is None:
-        digests(cities, client, report, data_dir, names, max_requests, deadline)
+        # Retries of cut answers can run the meetings past their share; the digests still get theirs
+        # (OpenRouter's own daily cap is well above DAILY_REQUESTS).
+        digests(
+            cities, client, report, data_dir, names, max(max_requests, client.requests + reserve), deadline
+        )
     if report.stopped is None and left:
         left = _meetings(left, client, report, data_dir, names, max_requests, deadline, workers)
     report.pending = len(left)
