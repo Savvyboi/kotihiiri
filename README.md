@@ -102,6 +102,19 @@ council group where the person is a councillor.
 https://kotihiiri.eu/, on every push to `main`. GitHub Pages (source "GitHub Actions") only serves a
 redirect from the old `savvyboi.github.io/kotihiiri/` addresses to the same path on kotihiiri.eu.
 
+## Installable app (PWA)
+
+The site installs as an app (`site/public/site.webmanifest`: standalone window, shortcuts to
+meetings, votes, map and search) and works offline through a service worker (`site/public/sw.js`,
+registered by production builds only). Nothing is downloaded ahead of time except the offline page
+`/ei-yhteytta/` and the files it needs: pages are fetched from the network first and kept as the
+reader opens them (the latest 80), content-hashed files are served from the cache, images are
+refreshed in the background. JSON, CSV and feeds always go to the network. Offline, a page the reader
+has opened comes from the cache and any other shows the offline page, which lists the saved ones.
+`site/scripts/sw.mjs` writes the offline page's files and a version hash into `dist/sw.js` after the
+build, so a changed worker or offline page replaces the old caches, and an unchanged build writes the
+same file.
+
 ## Search engines and AI search
 
 Every page names its canonical URL on `https://{site_domain}/` (config/project.yaml), whichever host
