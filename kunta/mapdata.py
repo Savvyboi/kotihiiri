@@ -261,7 +261,9 @@ def _contains(rings: list[list[list[float]]], x: float, y: float) -> bool:
     return _inside_dist(x, y, rings) > 0
 
 
-def region_membership(region_fc: dict, country_fc: dict, regions: dict[str, dict], *, year: int, layer: str) -> dict:
+def region_membership(
+    region_fc: dict, country_fc: dict, regions: dict[str, dict], *, year: int, layer: str
+) -> dict:
     """site/src/data/region-municipalities.json from the county and municipality layers.
 
     `regions` is config/regions.yaml's `regions` mapping (matched on name_fi / name_sv). Raises if a
@@ -324,7 +326,9 @@ def region_map(region_fc: dict, country_fc: dict, membership: dict, *, year: int
     code_to_region = {c: r for r, codes in membership["regions"].items() for c in codes}
     code_to_region.update({c: "helsinki" for c in membership["self"]["helsinki"]})
     muni_points = {
-        f["properties"]["kunta"]: label_point(f["geometry"]) for f in feats if f["properties"]["kunta"] in code_to_region
+        f["properties"]["kunta"]: label_point(f["geometry"])
+        for f in feats
+        if f["properties"]["kunta"] in code_to_region
     }
     rows = []
     for f in region_fc["features"]:

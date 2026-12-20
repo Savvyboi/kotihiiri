@@ -125,7 +125,11 @@ def test_region_membership_and_outlines():
     }
 
     def county(nimi: str, geometry: dict) -> dict:
-        return {"type": "Feature", "properties": {"hyvinvointialue": "x", "nimi": nimi, "namn": ""}, "geometry": geometry}
+        return {
+            "type": "Feature",
+            "properties": {"hyvinvointialue": "x", "nimi": nimi, "namn": ""},
+            "geometry": geometry,
+        }
 
     counties = {
         "type": "FeatureCollection",
@@ -144,4 +148,10 @@ def test_region_membership_and_outlines():
     assert [r["id"] for r in out["regions"]] == ["helsinki", "lansi-uusimaa"]
 
     with pytest.raises(ValueError):
-        region_membership(counties, country, {**regions, "pirkanmaa": {"name_fi": "Pirkanmaan hyvinvointialue"}}, year=2026, layer="x")
+        region_membership(
+            counties,
+            country,
+            {**regions, "pirkanmaa": {"name_fi": "Pirkanmaan hyvinvointialue"}},
+            year=2026,
+            layer="x",
+        )

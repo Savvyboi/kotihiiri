@@ -57,7 +57,10 @@ def main() -> None:
     members = region_membership(counties, country, regions, year=region_year, layer=region_layer)
     jsonio.write(MEMBERSHIP, members)
     jsonio.write(REGION_MAP, region_map(counties, country, members, year=region_year, layer=region_layer))
-    print(f"{MEMBERSHIP.relative_to(ROOT)}: {sum(map(len, members['regions'].values()))} municipalities in 21 counties")
+    print(
+        f"{MEMBERSHIP.relative_to(ROOT)}: "
+        f"{sum(map(len, members['regions'].values()))} municipalities in 21 counties"
+    )
     n = len(data["municipalities"])
     print(f"{OUT.relative_to(ROOT)}: {n} municipalities ({year}), {OUT.stat().st_size // 1024} KB")
 
