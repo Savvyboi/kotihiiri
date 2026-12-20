@@ -1,8 +1,7 @@
 {
-  "input_sha256": "fcfba62fa5f1fb4d06342605891784cb42b1b084f9253961b5992f09d9d28b6a",
+  "input_sha256": "3d0e01dff9bdfe9971f20ea477159fac090a0b5bf21a5917efcfb882c6461b15",
   "lang": "fi",
   "meetings": [
-    "helsinki/kaupunginhallitus/2026-11-16",
     "helsinki/kaupunkiymparistolautakunta/2026-11-17",
     "helsinki/kulttuuri-ja-vapaa-aikalautakunta/2026-11-17",
     "helsinki/tarkastuslautakunta/2026-11-17",
@@ -10,12 +9,10 @@
     "helsinki/kaupunginhallitus/2026-11-23",
     "helsinki/kaupunkiymparistolautakunta/2026-11-24",
     "helsinki/sosiaali-terveys-ja-pelastuslautakunta/2026-11-24",
-    "helsinki/kaupunkiymparistolautakunnan-rakennusten-ja-yleisten-alueiden-jaosto/2026-11-26",
     "helsinki/kaupunginhallitus/2026-11-30",
     "helsinki/kaupunkiymparistolautakunta/2026-12-01",
     "helsinki/kulttuuri-ja-vapaa-aikalautakunnan-kulttuuri-ja-kirjastojaosto/2026-12-01",
     "helsinki/kulttuuri-ja-vapaa-aikalautakunnan-liikuntajaosto/2026-12-01",
-    "helsinki/kulttuuri-ja-vapaa-aikalautakunnan-nuorisojaosto/2026-12-01",
     "helsinki/kaupunginvaltuusto/2026-12-02",
     "helsinki/kasvatus-ja-koulutuslautakunta/2026-12-03",
     "helsinki/kaupunginhallituksen-konsernijaosto/2026-12-07",
@@ -26,95 +23,98 @@
     "helsinki/sosiaali-terveys-ja-pelastuslautakunta/2026-12-08",
     "helsinki/kaupunkiymparistolautakunnan-rakennusten-ja-yleisten-alueiden-jaosto/2026-12-10",
     "helsinki/kaupunginhallitus/2026-12-14",
-    "helsinki/sosiaali-terveys-ja-pelastuslautakunta/2026-12-15"
+    "helsinki/kasvatus-ja-koulutuslautakunta/2026-12-15",
+    "helsinki/kulttuuri-ja-vapaa-aikalautakunta/2026-12-15",
+    "helsinki/sosiaali-terveys-ja-pelastuslautakunta/2026-12-15",
+    "helsinki/kaupunginvaltuusto/2026-12-16"
   ],
   "model": "nvidia/nemotron-3.5-super-vl:free",
-  "period_end": "2026-12-15",
-  "period_start": "2026-11-15",
+  "period_end": "2026-12-16",
+  "period_start": "2026-11-16",
   "points": [
     {
       "meeting_id": "helsinki/kaupunginvaltuusto/2026-11-18",
       "text": {
-        "en": "The City Council approved the 2027 budget and the 2027–2029 financial plan at its meeting on 18.11.2026.",
-        "fi": "Kaupunginvaltuusto hyväksyi talousarvion vuodelle 2027 ja taloussuunnitelman 2027–2029 kokouksessaan 18.11.2026.",
-        "sv": "Stadsfullmäktige godkände budgeten för 2027 och finansplanen 2027–2029 vid sitt möte 18.11.2026."
+        "en": "The City Council approved the 2027 budget and financial plan 2027–2029. The return proposal was rejected 76–3.",
+        "fi": "Kaupunginvaltuusto hyväksyi talousarvion vuodelle 2027 ja taloussuunnitelman 2027–2029. Palautusehdotus hylättiin äänin 76–3.",
+        "sv": "Stadsfullmäktige godkände budgeten för 2027 och finansplanen 2027–2029. Förslaget om återremiss avslogs med rösterna 76–3."
       },
       "title": {
-        "en": "2027 budget approved",
+        "en": "Budget 2027 approved",
         "fi": "Talousarvio 2027 hyväksyttiin",
-        "sv": "Budget 2027 godkändes"
+        "sv": "Budget 2027 godkänd"
       }
     },
     {
-      "meeting_id": "helsinki/kaupunginhallitus/2026-11-16",
+      "meeting_id": "helsinki/kaupunginhallitus/2026-11-23",
       "text": {
-        "en": "The City Board established 36 new positions in the social, health and rescue sector starting 1.12.2026.",
-        "fi": "Kaupunginhallitus perusti 36 uutta virkaa sosiaali-, terveys- ja pelastustoimialalle 1.12.2026 alkaen.",
-        "sv": "Stadsstyrelsen inrättade 36 nya tjänster inom social-, hälso- och räddningssektorn från och med 1.12.2026."
+        "en": "The City Board decided to transfer the clinic to HUS consortium by business transfer from 1.2.2027. The sector director may sign the agreement.",
+        "fi": "Kaupunginhallitus päätti siirtää poliklinikan liikkeenluovutuksella HUS-yhtymälle 1.2.2027 alkaen. Toimialajohtaja saa allekirjoittaa sopimuksen.",
+        "sv": "Stadsstyrelsen beslutade att överlåta polikliniken till HUS-samkommunen genom verksamhetsöverlåtelse från 1.2.2027. Sektordirektören får underteckna avtalet."
       },
       "title": {
-        "en": "36 new positions social sector",
-        "fi": "36 uutta virkaa sote-toimialalle",
-        "sv": "36 nya tjänster social- och hälsovård"
-      }
-    },
-    {
-      "meeting_id": "helsinki/kaupunkiymparistolautakunnan-rakennusten-ja-yleisten-alueiden-jaosto/2026-12-10",
-      "text": {
-        "en": "The Urban Environment Committee proposed the Itäkeskus comprehensive school plan to the City Board; maximum price estimate EUR 39,800,000.",
-        "fi": "Kaupunkiympäristölautakunta esitti Itäkeskuksen peruskoulun hankesuunnitelman kaupunginhallituksen käsiteltäväksi; enimmäishinta-arvio 39 800 000 euroa.",
-        "sv": "Stadsmiljönämnden föreslog Itäkeskuksen peruskoulun byggplan för stadsstyrelsen; högsta prisuppskattning 39 800 000 euro."
-      },
-      "title": {
-        "en": "Itäkeskus school project advances",
-        "fi": "Itäkeskuksen koulun hanke etenee",
-        "sv": "Itäkeskus skolprojekt går vidare"
+        "en": "Internal medicine clinic moves to HUS",
+        "fi": "Sisätautien poliklinikka siirtyy HUS:lle",
+        "sv": "Sjukhuspolikliniken för internmedicin övergår till HUS"
       }
     },
     {
       "meeting_id": "helsinki/kaupunginhallitus/2026-11-30",
       "text": {
-        "en": "The City Board proposed selling the Hakaniemenranta plots for at least EUR 24,421,500 to the City Council.",
-        "fi": "Kaupunginhallitus esitti Hakaniemenrannan tonttien myyntiä vähintään 24 421 500 eurolla kaupunginvaltuustolle.",
-        "sv": "Stadsstyrelsen föreslog försäljning av tomter i Hakaniemenranta för minst 24 421 500 euro till stadsfullmäktige."
+        "en": "The City Board proposed selling the plots for at least EUR 24,421,500. Urban Partners Oy was selected as winner and NSF VI Fin NewCo 7 Oy conditionally as implementer.",
+        "fi": "Kaupunginhallitus esitti tonttien myyntiä vähintään 24 421 500 eurolla. Urban Partners Oy valittiin voittajaksi ja NSF VI Fin NewCo 7 Oy ehdolliseksi toteuttajaksi.",
+        "sv": "Stadsstyrelsen föreslog försäljning av tomterna för minst 24 421 500 euro. Urban Partners Oy valdes till vinnare och NSF VI Fin NewCo 7 Oy villkorad som genomförare."
       },
       "title": {
-        "en": "Hakaniemenranta plots for sale",
-        "fi": "Hakaniemenrannan tontit myyntiin",
-        "sv": "Hakaniemenranta tomter till salu"
+        "en": "Hakaniemi shore plots to be sold",
+        "fi": "Hakaniemenrannan tontteja myydään",
+        "sv": "Tomter i Hakaniemenranta säljs"
       }
     },
     {
-      "meeting_id": "helsinki/kaupunginhallitus/2026-12-14",
+      "meeting_id": "helsinki/kaupunkiymparistolautakunta/2026-12-08",
       "text": {
-        "en": "The City Board granted organizations a total of EUR 6,829,052 in grants for 2027.",
-        "fi": "Kaupunginhallitus myönsi järjestöille avustuksia yhteensä 6 829 052 euroa vuodelle 2027.",
-        "sv": "Stadsstyrelsen beviljade organisationer bidrag sammanlagt 6 829 052 euro för 2027."
+        "en": "The Urban Environment Committee approved nine street plans. The park plans for Töölönlahti Park and Makasiinipuisto Park were also approved.",
+        "fi": "Kaupunkiympäristölautakunta hyväksyi yhdeksän katusuunnitelmaa. Myös puistosuunnitelmat Töölönlahdenpuisto ja Makasiinipuisto hyväksyttiin.",
+        "sv": "Stadsmiljönämnden godkände nio gatuplaner. Även parkplanerna för Töölönlahdenpuisto och Makasiinipuisto godkändes."
       },
       "title": {
-        "en": "Organization grants EUR 6.8 million",
-        "fi": "Järjestöavustuksia 6,8 miljoonaa euroa",
-        "sv": "Organisationsbidrag 6,8 miljoner euro"
+        "en": "Street and park plans approved",
+        "fi": "Katu- ja puistosuunnitelmia hyväksyttiin",
+        "sv": "Gatu- och parkeplaner godkända"
       }
     },
     {
-      "meeting_id": "helsinki/kaupunginhallitus/2026-12-14",
+      "meeting_id": "helsinki/sosiaali-terveys-ja-pelastuslautakunta/2026-12-08",
       "text": {
-        "en": "The City Board decided that Helsinki joins the World Health Organization network for age-friendly cities free of charge.",
-        "fi": "Kaupunginhallitus päätti, että Helsinki liittyy Maailman terveysjärjestön Ikäystävällisten kaupunkien verkostoon maksutta.",
-        "sv": "Stadsstyrelsen beslutade att Helsinki ansluter sig till Världshälsoorganisationens nätverk för åldervänliga städer avgiftsfritt."
+        "en": "The Social, Health and Rescue Committee raised the service voucher value by 15 percent from 1.2.2027. It concerns round-the-clock housing.",
+        "fi": "Sosiaali-, terveys- ja pelastuslautakunta korotti palvelusetelin arvoa 15 prosentilla 1.2.2027 alkaen. Se koskee ympärivuorokautista palveluasumista.",
+        "sv": "Social-, hälso- och räddningsnämnden höjde servicecheckens värde med 15 procent från 1.2.2027. Det gäller dygnet runt-boende."
       },
       "title": {
-        "en": "Helsinki joins WHO age-friendly network",
-        "fi": "Helsinki liittyy WHO-verkostoon",
-        "sv": "Helsinki ansluter till WHO-nätverk"
+        "en": "Elderly service voucher price rises",
+        "fi": "Ikääntyneiden palveluseteli kallistuu",
+        "sv": "Äldres servicecheck dyrare"
+      }
+    },
+    {
+      "meeting_id": "helsinki/kaupunginvaltuusto/2026-12-16",
+      "text": {
+        "en": "The City Council approved the amendment to the administrative regulation. It enters into force on 1.1.2027.",
+        "fi": "Kaupunginvaltuusto hyväksyi hallintosäännön muutoksen. Se tulee voimaan 1.1.2027.",
+        "sv": "Stadsfullmäktige godkände ändringen av förvaltningsregeln. Den träder i kraft 1.1.2027."
+      },
+      "title": {
+        "en": "Administrative regulation changes at year start",
+        "fi": "Hallintosääntö muuttuu vuoden alussa",
+        "sv": "Förvaltningsregeln ändras vid årsskiftet"
       }
     }
   ],
   "prompt": 6,
   "summary": {
-    "en": "The City Council, City Board and committees have decided on the budget, zoning, schools and services over the past few weeks. Organization and grants have also been considered. Some matters were referred for further preparation.",
-    "fi": "Kaupunginvaltuusto, kaupunginhallitus ja lautakunnat ovat päättäneet viime viikoilla talousarviosta, kaavoituksesta, kouluista ja palveluista. Myös organisaatiota ja avustuksia on käsitelty. Joitakin asioita siirrettiin jatkovalmisteluun.",
-    "sv": "Stadsfullmäktige, stadsstyrelsen och nämnderna har beslutat om budget, planläggning, skolor och tjänster under de senaste veckorna. Även organisation och bidrag har behandlats. Vissa ärenden sköts till fortsatt beredning."
+    "en": "The City Council, City Board and committees have decided on the budget, planning and schools in recent weeks. Changes are expected in health care, housing and construction. Some matters were tabled or returned for preparation.",
+    "fi": "Kaupunginvaltuusto, kaupunginhallitus ja lautakunnat ovat päättäneet viime viikoina talousarviosta, kaavoituksesta ja kouluista. Muutoksia on tulossa esimerkiksi terveydenhuoltoon, asumiseen ja rakentamiseen. Joitakin asioita pantiin pöydälle tai palautettiin valmisteluun.",
+    "sv": "Stadsfullmäktige, stadsstyrelsen och nämnderna har beslutat om budget, planläggning och skolor under de senaste veckorna. Förändringar väntas inom hälsovård, boende och byggande. Vissa ärenden bordlades eller återremitterades."
   }
 }

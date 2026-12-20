@@ -1,5 +1,5 @@
 {
-  "input_sha256": "105d76bb0aa7cbeef9bcd52af9c272c7eaa26ddb07a915c5b170277c85cf0cd9",
+  "input_sha256": "1b9050626838c278e2699db05a1e74f1c8f9c319478f0066ca85e8e6f89ee49a",
   "lang": "fi",
   "meetings": [
     "espoo/kaupunginhallituksen-konserni-ja-tilajaosto/2026-11-16",
@@ -17,96 +17,99 @@
     "espoo/kaupunginhallituksen-elinkeino-ja-kilpailukykyjaosto/2026-12-07",
     "espoo/kaupunginhallitus/2026-12-07",
     "espoo/kaupunkisuunnittelulautakunta/2026-12-09",
+    "espoo/tarkastuslautakunta/2026-12-09",
     "espoo/ymparisto-ja-rakennuslautakunta/2026-12-10",
-    "espoo/valtuusto/2026-12-14"
+    "espoo/kaupunginhallituksen-tyollisyys-ja-kotoutumisjaosto/2026-12-14",
+    "espoo/valtuusto/2026-12-14",
+    "espoo/kulttuuri-ja-nuorisolautakunta/2026-12-15"
   ],
   "model": "nvidia/nemotron-3.5-super-vl:free",
-  "period_end": "2026-12-14",
-  "period_start": "2026-11-14",
+  "period_end": "2026-12-15",
+  "period_start": "2026-11-15",
   "points": [
     {
       "meeting_id": "espoo/valtuusto/2026-12-03",
       "text": {
-        "en": "City Council approved the City Board's proposal for the 2027 budget and financial plan for 2028–2029 at the meeting on 3 December 2026.",
-        "fi": "Valtuusto hyväksyi kaupunginhallituksen ehdotuksen vuoden 2027 talousarvioksi ja taloussuunnitelmaksi 2028–2029 kokouksessa 3.12.2026.",
-        "sv": "Stadsfullmäktige godkände stadsstyrelsens förslag till budget för 2027 och finansplan för 2028–2029 i mötet 3.12.2026."
+        "en": "The City Council approved the 2027 budget and the financial plan for 2028–2029.",
+        "fi": "Valtuusto hyväksyi vuoden 2027 talousarvion ja taloussuunnitelman 2028–2029.",
+        "sv": "Stadsfullmäktige godkände budgeten för 2027 och finansplanen för 2028–2029."
       },
       "title": {
-        "en": "Budget 2027 approved",
+        "en": "2027 budget approved",
         "fi": "Talousarvio 2027 hyväksyttiin",
-        "sv": "Budget 2027 godkänd"
+        "sv": "Budgeten för 2027 godkändes"
       }
     },
     {
       "meeting_id": "espoo/valtuusto/2026-12-14",
       "text": {
-        "en": "City Council approved the updated Carbon neutral Espoo roadmap with amendments at the meeting on 14 December 2026. The target is a 90 percent emissions reduction by 2040.",
-        "fi": "Valtuusto hyväksyi päivitetyn Hiilineutraali Espoo -tiekartan muutoksin kokouksessa 14.12.2026. Tavoite on 90 prosentin päästövähennys vuoteen 2040 mennessä.",
-        "sv": "Stadsfullmäktige godkände den uppdaterade koldioxidneutrala Espoo-vägkartan med ändringar i mötet 14.12.2026. Målet är 90 procents utsläppsminskning till 2040."
+        "en": "The City Council approved the updated Carbon Neutral Espoo roadmap; the target is a 90 percent emission reduction by 2040.",
+        "fi": "Valtuusto hyväksyi päivitetyn Hiilineutraali Espoo -tiekartan; tavoite on 90 prosentin päästövähennys vuoteen 2040.",
+        "sv": "Stadsfullmäktige godkände den uppdaterade koldioxidneutrala Espoo-färdplanen; målet är 90 procents utsläppsminskning till 2040."
       },
       "title": {
-        "en": "Carbon neutral Espoo roadmap updated",
-        "fi": "Hiilineutraali Espoo -tiekartta päivitetty",
-        "sv": "Hiilineutraali Espoo -tiekartta uppdaterad"
+        "en": "Emission reduction target 90 percent by 2040",
+        "fi": "Päästövähennystavoite 90 prosenttia vuoteen 2040",
+        "sv": "Utsläppsmålet 90 procent till 2040"
       }
     },
     {
       "meeting_id": "espoo/valtuusto/2026-12-14",
       "text": {
-        "en": "City Council approved the updated building order after a vote with amendments. The order enters into force on 1 January 2027.",
-        "fi": "Valtuusto hyväksyi uusitun rakennusjärjestyksen äänestyksen jälkeen muutoksella. Järjestys tulee voimaan 1.1.2027.",
-        "sv": "Stadsfullmäktige godkände den uppdaterade byggnadsordningen efter omröstning med ändringar. Ordningen träder i kraft 1.1.2027."
+        "en": "The City Council approved the project plan for Kera's new lower secondary school, daycare and youth facility at Kukkavaasinkatu 5.",
+        "fi": "Valtuusto hyväksyi Keran uuden yläkoulun, päiväkodin ja nuorisotilan hankesuunnitelman osoitteessa Kukkavaasinkatu 5.",
+        "sv": "Stadsfullmäktige godkände Keras nya högstadieskola, daghem och ungdomslokal i projektplanen på adressen Kukkavaasinkatu 5."
       },
       "title": {
-        "en": "New building order in force",
-        "fi": "Uusi rakennusjärjestys voimaan",
-        "sv": "Ny byggnadsordning i kraft"
+        "en": "Kera school project plan approved",
+        "fi": "Keran kouluhankesuunnitelma hyväksyttiin",
+        "sv": "Keras skolprojektplan godkändes"
       }
     },
     {
       "meeting_id": "espoo/valtuusto/2026-12-14",
       "text": {
-        "en": "City Council approved the proposal for the Kera school and daycare project at Kukkavaasinkatu 5 at the meeting on 14 December 2026.",
-        "fi": "Valtuusto hyväksyi Keran uuden yläkoulun, päiväkodin ja nuorisotilan hankesuunnitelman osoitteeseen Kukkavaasinkatu 5 kokouksessa 14.12.2026.",
-        "sv": "Stadsfullmäktige godkände förslaget till Kera skola- och daghemsprojekt på Kukkavaasinkatu 5 i mötet 14.12.2026."
+        "en": "The City Council approved the updated building order of the City of Espoo.",
+        "fi": "Valtuusto hyväksyi uusitun Espoon kaupungin rakennusjärjestyksen.",
+        "sv": "Stadsfullmäktige godkände den uppdaterade byggnadsordningen för Esbo stad."
       },
       "title": {
-        "en": "Kera school and daycare project",
-        "fi": "Keran koulu- ja päiväkotihanke",
-        "sv": "Kera skola- och daghemsprojekt"
+        "en": "New building order approved",
+        "fi": "Uusi rakennusjärjestys hyväksyttiin",
+        "sv": "Den nya byggnadsordningen godkändes"
+      }
+    },
+    {
+      "meeting_id": "espoo/kulttuuri-ja-nuorisolautakunta/2026-12-15",
+      "text": {
+        "en": "The Culture and Youth Committee granted EUR 12,261,966 to professional art and culture communities for 2027.",
+        "fi": "Lautakunta myönsi 12 261 966 euroa ammatillisille taide- ja kulttuuriyhteisöille vuodelle 2027.",
+        "sv": "Kulttuuri- ja nuorisolautakunta beviljade 12 261 966 euro till yrkesverksamma konst- och kultursamfund för 2027."
+      },
+      "title": {
+        "en": "EUR 12,261,966 for art and culture",
+        "fi": "12 261 966 euroa taiteelle",
+        "sv": "12 261 966 euro till konsten"
       }
     },
     {
       "meeting_id": "espoo/ymparisto-ja-rakennuslautakunta/2026-12-10",
       "text": {
-        "en": "Environment and Building Committee proposed to the City Board that six new nature protection areas be established on city land. The protection area is approximately 85.3 hectares.",
-        "fi": "Ympäristö- ja rakennuslautakunta esitti kaupunginhallitukselle kuuden uuden luonnonsuojelualueen perustamista Espoon maille. Suojeluala on noin 85,3 hehtaaria.",
-        "sv": "Miljö- och byggnadsnämnden föreslog för stadsstyrelsen att sex nya naturskyddsområden inrättas på Esbos marker. Skyddsområdet är cirka 85,3 hektar."
+        "en": "The Environment and Building Control Committee proposed to the City Board the establishment of six new nature protection areas; the protection area is approximately 85.3 hectares.",
+        "fi": "Ympäristö- ja rakennuslautakunta esitti kaupunginhallitukselle kuuden uuden luonnonsuojelualueen perustamista; suojeluala on noin 85,3 hehtaaria.",
+        "sv": "Ympäristö- ja rakennuslautakunta föreslog för stadsstyrelsen att sex nya naturskyddsområden inrättas; skyddsområdet är cirka 85,3 hektar."
       },
       "title": {
         "en": "Six new nature protection areas",
         "fi": "Kuusi uutta luonnonsuojelualuetta",
         "sv": "Sex nya naturskyddsområden"
       }
-    },
-    {
-      "meeting_id": "espoo/kaupunginhallituksen-elinkeino-ja-kilpailukykyjaosto/2026-12-07",
-      "text": {
-        "en": "Business and Competitiveness Committee decided to launch city renewal programmes in Matinkylä and Espoo centre as pilot areas 2026–2029.",
-        "fi": "Elinkeino- ja kilpailukykyjaosto päätti käynnistää kaupunkiuudistusohjelmat Matinkylässä ja Espoon keskuksessa pilottialueina 2026–2029.",
-        "sv": "Näringslivs- och konkurrenskraftsutskottet beslutade att starta stadsförnyelseprogram i Mattby och Esbo centrum som pilotområden 2026–2029."
-      },
-      "title": {
-        "en": "City renewal programmes started",
-        "fi": "Kaupunkiuudistusohjelmat käynnistyivät",
-        "sv": "Stadsförnyelseprogram startade"
-      }
     }
   ],
   "prompt": 6,
   "summary": {
-    "en": "The municipality recently decided on the budget, climate roadmap and building order. It also handled a school and daycare project and new nature protection areas. Some planning and service changes moved forward in the decision-making process.",
-    "fi": "Kunnassa päätettiin viime viikoilla muun muassa talousarviosta, ilmastotiekartasta ja rakennusjärjestyksestä. Käsiteltiin myös koulu- ja päiväkotihanketta sekä uusia luonnonsuojelualueita. Joitakin kaavoitus- ja palvelumuutoksia eteni päätöksentekoon.",
-    "sv": "Kommunen beslutade under de senaste veckorna bland annat om budget, klimatvägkarta och byggnadsordning. Behandling skedde också av skol- och daghemsprojekt samt nya naturskyddsområden. Vissa planerings- och tjänsteändringar gick vidare i beslutsprocessen."
+    "en": "The municipality recently decided on the budget, climate targets, school construction and grants. The City Council approved the 2027 budget. The building order and nature protection areas also advanced.",
+    "fi": "Kunnassa päätettiin viime viikoilla muun lisäksi talousarviosta, ilmastotavoitteista, koulurakentamisesta ja avustuksilla. Valtuusto hyväksyi vuoden 2027 talousarvion. Myös rakennusjärjestys ja luonnonsuojalueet etenivät.",
+    "sv": "Kommunen beslutade nyligen bland annat om budgeten, klimatmålen, skolbyggandet och bidragen. Stadsfullmäktige godkände budgeten för 2027. Även byggnadsordningen och naturskyddsområden framskred."
   }
 }
