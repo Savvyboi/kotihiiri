@@ -1,0 +1,7 @@
+# file	url	http_status	content_type	note
+pk-01-entry.html	https://lapinhva-julkaisu.triplancloud.fi/ktwebscr/pk_tek_tweb.htm	200	text/html	pk entry page; contains <form>, contains <script>, JS handlers/links; meeting search is a POST form (no links): POST *_kokl_tweb.htm oper=where&kirjaamo=<body id>&pvm1=&pvm2=
+pk-02-meetings-aluehallitus.html	https://lapinhva-julkaisu.triplancloud.fi/ktwebscr/pk_kokl_tweb.htm [POST oper=where&kirjaamo=683&pvm1=&pvm2=]	200	text/html	meeting list: Aluehallitus (POST search form, kirjaamo=body id)
+pk-03-items-aluehallitus-23-11-2026-10-00.html	https://lapinhva-julkaisu.triplancloud.fi/ktwebscr/pk_asil_tweb.htm?bid=1918	200	text/html	item list: Aluehallitus / 23.11.2026 10:00; contains <script>, JS handlers/links
+pk-04-item1-toiminta-ja-taloussuunnitelma-2027--92b240.html	https://lapinhva-julkaisu.triplancloud.fi/ktwebscr/fileshow?doctype=7&docid=687973	200	text/html; charset=utf-16	item: Toiminta- ja taloussuunnitelma 2027-2029 ja talousarvio 2027; JS handlers/links
+pk-04-item3-kokous-ja-osallistujatiedot-2ebfed.html	https://lapinhva-julkaisu.triplancloud.fi/ktwebscr/fileshow?doctype=7&docid=687947	200	text/html; charset=utf-16	item: Kokous- ja osallistujatiedot; JS handlers/links
+epj-02-meetings-aluehallitus.html	https://lapinhva-julkaisu.triplancloud.fi/ktwebscr/epj_kokl_tweb.htm [POST oper=where&kirjaamo=683&pvm1=&pvm2=]	200	text/html	meeting list: Aluehallitus (POST search form, kirjaamo=body id); empty result: no agendas currently published for this body

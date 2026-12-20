@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="fi">
+
+<head>
+<title>Pöytäkirjojen haku</title>
+
+<meta charset="windows-1252">
+<meta name="robots" content="noindex, nofollow" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+
+<link rel="stylesheet" type="text/css" href="/css/bootstrap.min.css" />
+<link rel="stylesheet" type="text/css" href="/css/ktweb.css" />
+<link rel="stylesheet" type="text/css" href="/css/ktweb_forms.css" />
+<link rel="stylesheet" type="text/css" href="/css/ktweb_media.css" />
+<link rel="shortcut icon" href="/images/favicon.ico" /> 
+<LINK REL="apple-touch-icon" href="/images/apple-touch-icon.png" />
+<LINK REL="apple-touch-icon-precomposed" href="/images/apple-touch-icon.png" /> 
+
+<script src="/js/jquery.min.js"></script>
+<script src="/js/bootstrap.min.js"></script>		
+<script src="/js/setactive.js"></script>
+<script>$(document).ready(function() {
+  $('#one').focus();
+});
+</script>
+
+
+</head>
+
+
+
+
+<body class="wrap" >
+	<div id="wrapper">
+
+
+<header>
+<div tabindex="0" id="one" style="outline: none;">&nbsp;</div>
+	<a class="screen-reader-text skip-link" href="#sisaltoon" tabindex="0" class="focus-visible">Siirry sisältöön</a>
+		<div id="logo">
+		<a href="https://www.paijatha.fi/" class="logoimg" style="border:0;display:block;width:100px" aria-label="Tästä voit siirtyä organisaation kotisivuille, linkki avautuu uutteen ikkunaan" target="_blank">
+		<img class="logo" src="/images/logo.png" alt="Organisaation logo" style="height:100px" /></a>
+<!--
+		<div style="position:absolute; top:0; right:10px">
+		
+		<a style=" font-size:16px; float:right;padding-right:10px;  padding-top:50px; text-decoration:none" href=""  >På svenska (SV)</a> 
+		<a style="color:#000;font-size:16px; float:right; padding-top:50px; " href="" >Suomeksi (FI) /</a>
+		</div>
+		</div>
+		-->
+</header>
+
+<nav aria-label="päävalikko" class="navbar navbar-default" style="box-shadow:none">
+	<div class="containerNav">
+	<button aria-label="Valikkopainike" class="navbar-toggle focus-visible" type="button" data-toggle="collapse" data-target=".navbar-collapse" aria-controls="navbarNav" aria-expanded="false" >
+					<span class="navbar-toggler-icon"></span>
+					</button>
+
+				<div class="navbar-collapse collapse">
+					<ul id="nav" class="nav navbar-nav">
+						
+						
+							
+							<li><a tabindex="0" href="/ktwebscr/epj_tek_tweb.htm" class="focus-visible">Esityslistat</a></li>    
+							<li><a tabindex="0" href="/ktwebscr/pk_tek_tweb.htm" class="focus-visible">Pöytäkirjat</a></li>  
+							
+						
+							
+							<li><a tabindex="0" href="/ktwebscr/vparhaku_tweb.htm" class="focus-visible">Viranhaltijapäätökset</a></li>  
+							
+						
+						<li><a tabindex="0" href="/ktwebscr/lumu_organ.htm" class="focus-visible">Luottamushenkilöt</a></li>  
+						<!--<li><a tabindex="0" href="/ktwebscr/saadoslist_tweb.htm" class="focus-visible">Sääntökokoelma</a></li>-->
+				<li><a tabindex="0" href="/ktwebscr/valtalist_tweb.htm" class="focus-visible">Valtuustoaloitteet</a></li> 
+							<li><a tabindex="0" href="/ktwebscr/ktohje.htm" class="focus-visible">Ohje</a></li>
+					</ul>
+				</div><!--/.navbar-collapse -->
+			</div><!--containerNav-->
+</nav>
+<main>
+<div id="containerAll">
+<a name="sisaltoon"></a>	
+
+
+		<nav aria-label="murupolku" class="breadcrumb">
+			<ol>
+				<li aria-hidden="true" >Olet tässä:</li> 
+				<li>
+					<a href="#" aria-current="page">Pöytäkirjojen haku</a>
+				</li>
+			</ol>
+		</nav>
+
+	
+
+		<div id="content" >
+				
+				
+				<h1>Pöytäkirjojen haku</h1>
+				<p>Pöytäkirjoja voit hakea etsimällä kokousta (Kokoushaku) tai kohdistamalla haun yksittäiseen pöytäkirjan asiaan (Asian haku).</p>
+
+				<form class="meet" ACTION="/ktwebscr/pk_kokl_tweb.htm" name="form1" METHOD="POST">
+					<input type="hidden" name="oper" value="where">
+					<div>
+						<h2>Kokoushaku</h2>
+						<p>
+						Voit hakea kokousta toimielimen mukaan. Lisäksi voit rajata hakua  kokouspäivämäärävälin perusteella.<br>
+						Viimeisimmät kokoukset saat valitsemalla Kaikki toimielimet ja klikkaamalla Hae kokoukset -painiketta. Hakutuloksessa näkyy 200 riviä.
+						</p>
+					</div>
+
+					<div class="form-group col-md-12">
+						<label for="Toimielin kokoushakuun">Toimielin</label>
+					
+						<select class="form-control" name="kirjaamo" size="1" id="Toimielin kokoushakuun">
+							<option value="" >Kaikki toimielimet</option>
+							
+					<option  value="3070">Aluevaalilautakunta</option>
+				
+					<option  value="3337">Päijät-Hämeen aluehallitus</option>
+				
+					<option  value="3868">Päijät-Hämeen aluehallitus SALAINEN</option>
+				
+					<option  value="3330">Päijät-Hämeen aluevaltuusto</option>
+				
+					<option  value="3739">Päijät-Hämeen hyvinvointialueen asiakas- ja osallisuuslautakunta (päättyen 31.5.2025)</option>
+				
+					<option  value="3669">Päijät-Hämeen hyvinvointialueen hyvinvoinnin ja terveyden edistämisen lautakunta</option>
+				
+					<option  value="4120">Päijät-Hämeen hyvinvointialueen järjestöneuvottelukunta</option>
+				
+					<option  value="6457">Päijät-Hämeen hyvinvointialueen kokonaisturvallisuuden lautakunta (alkaen 1.6.2025)</option>
+				
+					<option  value="4595">Päijät-Hämeen hyvinvointialueen nuorisovaltuusto</option>
+				
+					<option  value="3344">Päijät-Hämeen hyvinvointialueen tarkastuslautakunta</option>
+				
+					<option  value="6464">Päijät-Hämeen hyvinvointialueen tulevaisuuslautakunta (alkaen 1.6.2025)</option>
+				
+					<option  value="3698">Päijät-Hämeen hyvinvointialueen turvallisuuden ja varautumisen lautakunta (päättyen 31.5.2025)</option>
+				
+					<option  value="4614">Päijät-Hämeen hyvinvointialueen vammaisneuvosto</option>
+				
+					<option  value="4581">Päijät-Hämeen hyvinvointialueen vanhusneuvosto</option>
+				
+					<option  value="4448">Päijät-Hämeen hyvinvointialueen yhdyspintaneuvottelukunta</option>
+				
+					<option  value="4463">Päijät-Hämeen hyvinvointialueen yksilöasioiden jaosto (päättyen 31.5.2025)</option>
+				
+						</select>
+					</div>
+
+					<div class="form-row">
+						<div class="form-group col-md-6">
+							<label for="Alkupäivämäärä kokoushakuun">Alkupäivämäärä </label>
+							<input class="form-control" NAME="pvm1" SIZE="10" MAXLENGTH="10" placeholder="pp.kk.vvvv" id="Alkupäivämäärä kokoushakuun" >
+						</div>
+						<div class="form-group col-md-6">
+							<label for="Loppupäivämäärä kokoushakuun">Loppupäivämäärä </label>
+							<input class="form-control" NAME="pvm2" SIZE="10" MAXLENGTH="10" placeholder="pp.kk.vvvv" id="Loppupäivämäärä kokoushakuun" >
+						</div>
+					</div>
+
+					<div>
+						<button class="tn btn-primary btn-lg" TYPE="submit" onclick="return submitoi1()" >Hae kokoukset</button>
+					</div>
+				
+				</form>
+
+				<form class="meet" ACTION="/ktwebscr/pk_asil2_tweb.htm" name="form2" METHOD="POST">
+					<div>
+						<h2>Asian haku</h2>
+						<p>Voit hakea pöytäkirjoja kohdistamalla haun suoraan yksittäiseen asiaan. Haun voit tehdä toimielimen mukaan ja lisäksi voit rajata hakua  kokouspäivämäärävälin perusteella.</p>
+						<p>Voit hakea asioita myös tekstihaulla kirjoittamalla hakusanan Hakuteksti-kenttään. Tällöin haku  kohdistuu  asioiden otsikkoteksteihin.</p>
+						<p>Lisäksi voit hakea asiaa myös antamalla Diaarinumeron.</p>
+					</div>
+
+					<div class="form-group col-md-12">
+					<label for="Toimielin asiahakuun">Toimielin</label>
+						<select class="form-control" name="kirjaamo" size="1" id="Toimielin asiahakuun"><option value="">Kaikki toimielimet</option>
+							
+					<option  value="3070">Aluevaalilautakunta</option>
+				
+					<option  value="3337">Päijät-Hämeen aluehallitus</option>
+				
+					<option  value="3868">Päijät-Hämeen aluehallitus SALAINEN</option>
+				
+					<option  value="3330">Päijät-Hämeen aluevaltuusto</option>
+				
+					<option  value="3739">Päijät-Hämeen hyvinvointialueen asiakas- ja osallisuuslautakunta (päättyen 31.5.2025)</option>
+				
+					<option  value="3669">Päijät-Hämeen hyvinvointialueen hyvinvoinnin ja terveyden edistämisen lautakunta</option>
+				
+					<option  value="4120">Päijät-Hämeen hyvinvointialueen järjestöneuvottelukunta</option>
+				
+					<option  value="6457">Päijät-Hämeen hyvinvointialueen kokonaisturvallisuuden lautakunta (alkaen 1.6.2025)</option>
+				
+					<option  value="4595">Päijät-Hämeen hyvinvointialueen nuorisovaltuusto</option>
+				
+					<option  value="3344">Päijät-Hämeen hyvinvointialueen tarkastuslautakunta</option>
+				
+					<option  value="6464">Päijät-Hämeen hyvinvointialueen tulevaisuuslautakunta (alkaen 1.6.2025)</option>
+				
+					<option  value="3698">Päijät-Hämeen hyvinvointialueen turvallisuuden ja varautumisen lautakunta (päättyen 31.5.2025)</option>
+				
+					<option  value="4614">Päijät-Hämeen hyvinvointialueen vammaisneuvosto</option>
+				
+					<option  value="4581">Päijät-Hämeen hyvinvointialueen vanhusneuvosto</option>
+				
+					<option  value="4448">Päijät-Hämeen hyvinvointialueen yhdyspintaneuvottelukunta</option>
+				
+					<option  value="4463">Päijät-Hämeen hyvinvointialueen yksilöasioiden jaosto (päättyen 31.5.2025)</option>
+				
+							
+						</select>
+					</div>
+
+					<div class="form-group col-md-12">
+						<label for="Hakuteksti asiahakuun">Hakuteksti </label> 
+							<input class="form-control" type="text" size="30" maxlength="30" name="text" placeholder="min. 3 merkkiä, max. 30 merkkiä" id="Hakuteksti asiahakuun">
+					</div>
+
+					<div class="form-row">
+						<div class="form-group col-md-6">
+						<label for="Kokouksen alkupäivämäärä asiahakuun">Alkupäivämäärä </label>
+							<input class="form-control" NAME="pvm1" SIZE="10" MAXLENGTH="10" placeholder="pp.kk.vvvv" id="Kokouksen alkupäivämäärä asiahakuun"> 
+						</div>
+						<div class="form-group col-md-6">	
+						<label for="Kokouksen loppupäivämäärä asiahakuun">Loppupäivämäärä </label>		
+								<input class="form-control" NAME="pvm2" SIZE="10" MAXLENGTH="10" placeholder="pp.kk.vvvv" id="Kokouksen loppupäivämäärä asiahakuun">
+						</div>
+					</div>
+					<div class="form-group col-md-12">
+						<label for="Diaarinumero">Diaarinumero </label>
+							<div>
+								<input  class="form-control" type="text" name="dnro" size="20" maxlength="20" placeholder="min. 3 merkkiä, max. 20 merkkiä" id="Diaarinumero">
+							</div>
+					</div>
+
+					<div class="button" >
+						<button  class="tn btn-primary btn-lg" TYPE="submit" onclick="return submitoi2()">Hae asiat</button>
+					</div>
+				
+			</form>
+		</div><!--content-->
+		</main>
+		</div><!--containerAll-->
+
+	<div class="clear"></div>
+
+		<footer>
+			<a href="http://www.triplan.fi" target="_blank" aria-label="Ulkoinen sivusto">&copy; www.triplan.fi</a><br><br>
+			<a href="/Saavutettavuusseloste_Julkaisu.pdf" class="focus-visible" target="_blank" aria-label="PDF-tiedosto, linkki avautuu uuteen ikkunaan">Julkaisu - Saavutettavuusseloste</a><br><br>
+			
+		</footer>
+
+
+
+
+<SCRIPT type="text/javascript">
+<!--
+function submitoi2() {
+	var f = document.form2;
+	if (f.text.value != "" && f.text.value.length < 3) {
+	        alert('Hakutekstin tulee sisältää vähintään kolme merkkiä');
+		return false
+	}
+	if (f.dnro.value != "" && f.dnro.value.length < 3) {
+	        alert('Diaarinumeron tulee sisältää vähintään kolme merkkiä');
+		return false
+	}
+	if (isDate(f.pvm1.value)==false) {
+		f.pvm1.focus();
+		return false;
+	}
+	if (isDate(f.pvm2.value)==false) {
+		f.pvm2.focus();
+		return false;
+	}
+	return true
+}
+function submitoi1() {
+	var f = document.form1;
+	if (isDate(f.pvm1.value)==false) {
+		f.pvm1.focus();
+		return false;
+	}
+	if (isDate(f.pvm2.value)==false) {
+		f.pvm2.focus();
+		return false;
+	}
+	return true
+}
+
+//Date validation Courtesy of SmartWebby.com
+
+var dtCh= ".";
+var minYear=1900;
+var maxYear=2100;
+
+function isInteger(s){
+	var i;
+    for (i = 0; i < s.length; i++){   
+        var c = s.charAt(i);
+        if (((c < "0") || (c > "9"))) return false;
+    }
+    return true;
+}
+
+function stripCharsInBag(s, bag){
+	var i;
+    var returnString = "";
+    for (i = 0; i < s.length; i++){   
+        var c = s.charAt(i);
+        if (bag.indexOf(c) == -1) returnString += c;
+    }
+    return returnString;
+}
+
+function daysInFebruary (year){
+    return (((year % 4 == 0) && ( (!(year % 100 == 0)) || (year % 400 == 0))) ? 29 : 28 );
+}
+function daysInMonth(i) {
+
+	if (i==4 || i==6 || i==9 || i==11) 
+		return 30;
+	if (i==2)
+		return 29;
+	return 31;
+}
+
+function isDate(dtStr){
+	if (dtStr.length == 0)
+		return true;
+	if (dtStr == "pp.kk.vvvv")
+         return true;
+	var pos1=dtStr.indexOf(dtCh)
+	var pos2=dtStr.indexOf(dtCh,pos1+1)
+	var strDay=dtStr.substring(0,pos1)
+	var strMonth=dtStr.substring(pos1+1,pos2)
+	var strYear=dtStr.substring(pos2+1)
+	strYr=strYear
+	if (strDay.charAt(0)=="0" && strDay.length>1) strDay=strDay.substring(1)
+	if (strMonth.charAt(0)=="0" && strMonth.length>1) strMonth=strMonth.substring(1)
+	for (var i = 1; i <= 3; i++) {
+		if (strYr.charAt(0)=="0" && strYr.length>1) strYr=strYr.substring(1)
+	}
+	month=parseInt(strMonth)
+	day=parseInt(strDay)
+	year=parseInt(strYr)
+	if (pos1==-1 || pos2==-1){
+		alert("Anna päivämäärä muodossa pp.kk.vvvv")
+		return false
+	}
+	if (strMonth.length<1 || month<1 || month>12){
+		alert("Tarkista kuukausi")
+		return false
+	}
+	if (strDay.length<1 || day<1 || day>31 || (month==2 && day>daysInFebruary(year)) || day > daysInMonth(month)){
+		alert("Tarkista päivä")
+		return false
+	}
+	if (strYear.length != 4 || year==0 || year<minYear || year>maxYear){
+		alert("Vuosiluvun tulee olla välillä "+minYear+" ja "+maxYear)
+		return false
+	}
+	if (dtStr.indexOf(dtCh,pos2+1)!=-1 || isInteger(stripCharsInBag(dtStr, dtCh))==false){
+		alert("Epäkelpo päivämäärä")
+		return false
+	}
+return true
+}
+
+//-->
+</SCRIPT>
+
+	</div><!--wrapper end-->
+</body>
+</html>

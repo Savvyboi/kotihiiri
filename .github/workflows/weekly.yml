@@ -125,6 +125,9 @@ jobs:
           done
       # One municipality after another, sharing the job's time budget; one that fails validation or
       # raises a layout alarm is left out of the upload, the others still go through (§10).
+      # Wellbeing services counties (config/regions.yaml, §23) come through `kunta groups` like
+      # registry municipalities: storage r2, never committed; `kunta crawl` raises SINCE to their own
+      # `since` (2025-06-01).
       - name: Crawl
         id: crawl
         env:

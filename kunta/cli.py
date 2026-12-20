@@ -10,7 +10,17 @@ from pathlib import Path
 import typer
 
 from . import jsonio
-from .config import CACHE_DIR, DATA_DIR, ROOT, ConfigError, load_cities, load_project, require_enabled
+from .config import (
+    CACHE_DIR,
+    DATA_DIR,
+    ROOT,
+    ConfigError,
+    load_cities,
+    load_place,
+    load_places,
+    load_project,
+    require_enabled,
+)
 from .text import is_confidential
 from .validate import validate_city
 
@@ -90,11 +100,16 @@ def crawl(
     from .crawl import crawl as run_crawl
 
     try:
+        # A place's own `since` wins over an earlier --since (regions start on 2025-06-01, §23).
+        start = max(
+            dt.date.fromisoformat(since),
+            dt.date.fromisoformat(require_enabled(city).extra.get("since") or since),
+        )
         with _client(city) as client:
             report = run_crawl(
                 adapter_for(city, client),
                 city,
-                since=dt.date.fromisoformat(since),
+                since=start,
                 until=dt.date.fromisoformat(until) if until else None,
                 body_filter=body,
                 window_weeks=window_weeks,
@@ -223,9 +238,16 @@ def export(out: str | None = typer.Option(None, "--out", help="default build/exp
 
 
 @app.command()
-def stats() -> None:
+def stats(
+    city: str | None = typer.Option(None, "--city"),
+    kind: str = typer.Option("municipality", "--kind", help="municipality, region or all"),
+) -> None:
     """Counts per city/body."""
-    for cid, cfg in load_cities().items():
+    places = load_places(kind=kind)
+    if city:
+        cfg = load_place(city)
+        places = {city: cfg} if cfg else {}
+    for cid, cfg in places.items():
         meetings: Counter[str] = Counter()
         items = votes = review = minutes_items = with_decision = 0
         for path in (DATA_DIR / cid / "meetings").glob("*/*.json"):

@@ -70,13 +70,14 @@ def kunta(*args: str) -> int:
 
 
 def local_municipalities() -> dict[str, bool]:
-    """{slug: stored in git} for every enabled `crawl_from: local` municipality, in rank order."""
+    """{slug: stored in git} for every enabled `crawl_from: local` municipality, in rank order, then
+    the `crawl_from: local` wellbeing services counties (config/regions.yaml, always R2)."""
     sys.path.insert(0, str(ROOT))
-    from kunta.config import load_cities
+    from kunta.config import load_places
 
     return {
-        slug: int(c.extra.get("rank", 99)) <= 6
-        for slug, c in load_cities().items()
+        slug: not c.is_region and int(c.extra.get("rank", 99)) <= 6
+        for slug, c in load_places(kind="all").items()
         if c.enabled and c.extra.get("crawl_from") == "local"
     }
 

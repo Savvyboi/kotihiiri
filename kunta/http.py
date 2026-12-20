@@ -304,7 +304,9 @@ class PoliteClient:
         if not self.cache_dir:
             return None
         digest = hashlib.sha256(url.encode()).hexdigest()
-        return self.cache_dir / urlsplit(url).netloc / digest[:2] / digest
+        # "julkaisut.kymenhva.fi:8443" (Kymenlaakso): no colon in a folder name on Windows, where
+        # scripts/crawl_local.py runs
+        return self.cache_dir / urlsplit(url).netloc.replace(":", "_") / digest[:2] / digest
 
     def get(self, url: str) -> Response:
         return self._request("GET", url)

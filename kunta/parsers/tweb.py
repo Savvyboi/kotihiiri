@@ -48,6 +48,8 @@ MEETING_HREF = re.compile(r"(pk|epj)_asil_tweb\.htm\?bid=(\d+)")
 DOC_HREF = re.compile(r"fileshow\?doctype=\d+&docid=(\d+)")
 # "… / PT", "…/PT (kvalt)", "… / TeA": the presenter's initials on board agendas
 INITIALS_TAIL = re.compile(r"\s*/\s*[A-ZÅÄÖ][A-Za-zÅÄÖåäö]{1,3}(?:\s*\([a-zåäö]+\))?\s*$")
+# The wellbeing counties link each item twice, as HTML and as "(PDF)", in the same cell
+PDF_TAIL = re.compile(r"\s*\(PDF\)\s*$")
 
 
 def parse_date(text: str) -> dt.date | None:
@@ -126,11 +128,14 @@ class MeetingPage:
 
 
 def clean_title(title: str) -> str:
-    return INITIALS_TAIL.sub("", clean(title)).strip()
+    return INITIALS_TAIL.sub("", PDF_TAIL.sub("", clean(title))).strip()
 
 
 COVER_ROW = re.compile(
-    r"kansilehti|försättsblad|läsnäolijat|läsnäolevat|närvarande|^osallistujat\b", re.IGNORECASE
+    r"kansilehti|försättsblad|läsnäolijat|läsnäolevat|närvarande|^osallistujat\b"
+    # wellbeing counties: "Kokous- ja osallistujatiedot" (Lappi), "Kokouksen tiedot ja osallistujat"
+    r"|osallistujatiedot|tiedot ja osallistujat",
+    re.IGNORECASE,
 )
 
 
@@ -145,7 +150,13 @@ def parse_meeting(html: str, base: str = BASE) -> MeetingPage:
         links = [(a, a.attributes.get("href") or "") for a in tr.css("a")]
         docs = [(a, h) for a, h in links if DOC_HREF.search(h)]
         if len(cells) == 1:
-            if first.startswith("Kooste") and docs:
+            # Varsinais-Suomi adds a second Kooste row with the attachments ("… pöytäkirja liitteet")
+            if (
+                first.startswith("Kooste")
+                and docs
+                and not page.compiled_pdf
+                and "liitteet" not in first.lower()
+            ):
                 page.compiled_pdf = urljoin(base + "/ktwebscr/", docs[0][1])
             continue
         title_cell = cells[1]
@@ -155,9 +166,7 @@ def parse_meeting(html: str, base: str = BASE) -> MeetingPage:
         url = urljoin(base + "/ktwebscr/", doc_href) if doc_href else None
         if not re.fullmatch(r"\d+", first):
             # Rows without § are the cover page and the appeal instructions; not items (§7.4).
-            if url and re.search(
-                r"kansilehti|försättsblad|läsnäolijat|närvarande|^osallistujat\b", title, re.IGNORECASE
-            ):
+            if url and COVER_ROW.search(PDF_TAIL.sub("", title)):
                 page.cover_pdf = url
             continue
         ordinal += 1
@@ -679,6 +688,9 @@ SECTION_GROUPS = {
     "poissa olleet": ("jäsen", False),
     "poissaolleet": ("jäsen", False),
     "muut läsnäolijat": ("muu osallistuja", True),
+    # wellbeing counties: Kymenlaakso "Kutsuttuna", Lappi "Saapuvilla olleet jäsenet"
+    "kutsuttuna": ("muu osallistuja", True),
+    "poissa olleet jäsenet": ("jäsen", False),
 }
 SECTION_TIME_HEADINGS = ("aika", "tid", "kokousaika", "sammanträdestid")
 SECTION_PLACE_HEADINGS = ("paikka", "plats", "kokouspaikka", "sammanträdesplats")
@@ -711,6 +723,10 @@ SECTION_ROLE_FIRST = re.compile(
 # a trailing ", poissa" (absent) or ", varajäsen" (a deputy): Muurame, Pirkkala's table cells
 SECTION_TAIL = re.compile(r"\s*,\s*(?P<tail>poissa|varajäsen|varavaltuutettu)\s*$", re.IGNORECASE)
 _LIST_NAME = re.compile(r"^[A-ZÅÄÖ][\wÅÄÖåäö'’-]+(?:\s+[A-ZÅÄÖ][\wÅÄÖåäö'’-]+){1,2}$")
+
+
+# ", Teams", ", etänä", ", paikalla" between the role and the note (Lappi, Varsinais-Suomi)
+SECTION_REMOTE = re.compile(r",\s*(?:Teams|etänä)\b|,\s*paikalla\b(?=\s*(?:§|,|$))", re.IGNORECASE)
 
 
 def _section_entries(value: str) -> list[str]:
@@ -759,7 +775,17 @@ def parse_cover_sections(html: str) -> Cover:
             cover.location = values[0]
         elif heading in SECTION_GROUPS:
             group, present = SECTION_GROUPS[heading]
-            for value in (e for v in values for e in _section_entries(SECTION_PARTY.sub("", v))):
+            entries = [e for v in values for e in _section_entries(SECTION_PARTY.sub("", v))]
+            if any(re.match(r"^\d+\s+[a-zåäö]", e) for e in entries):
+                # Varsinais-Suomi's council: "78 aluevaltuutettua", head counts and no names
+                continue
+            for value in entries:
+                if (sub := value.rstrip(": ").lower()) in SECTION_GROUPS:
+                    # Varsinais-Suomi: one table with "Jäsenet", "Muut osallistujat" … header rows
+                    group, present = SECTION_GROUPS[sub]
+                    continue
+                # Lappi: "Name, role, Teams, paikalla §:t 465-480, poistui klo 16.12"
+                value, how = SECTION_REMOTE.subn("", value)
                 here, role_first = present, None
                 while t := SECTION_TAIL.search(value):
                     value = value[: t.start()]
@@ -770,7 +796,8 @@ def parse_cover_sections(html: str) -> Cover:
                 if f := SECTION_ROLE_FIRST.match(value):
                     value, role_first = f.group("name"), f.group("role")
                     role_first = role_first if re.match(r"[IV]+\s", role_first) else role_first.lower()
-                if ":" in value or not (m := SECTION_ENTRY.match(value)):  # "Liite: Nimenhuutoluettelo"
+                # "Liite: Nimenhuutoluettelo"
+                if re.match(r"^[^,(§]*:", value) or not (m := SECTION_ENTRY.match(value)):
                     continue
                 name = m.group("name").strip()
                 if not re.match(r"^[A-ZÅÄÖ]", name) or name.lower() == "poissa":
@@ -785,6 +812,8 @@ def parse_cover_sections(html: str) -> Cover:
                 role = (printed_role or bracket or "").strip(" ,") or role_first or group
                 if printed_role and bracket:
                     note = " ".join(filter(None, [bracket.strip(), note]))
+                if how:
+                    note = " ".join(filter(None, ["etänä", note]))
                 cover.participants.append(Participant(name=name, role=role, present=here, note=note))
     return cover
 
@@ -1029,8 +1058,13 @@ HTML_PARTS = {
     "perustelut": SectionType.background,
     "beredningstext": SectionType.background,
     "beredning": SectionType.background,
+    # wellbeing counties (PLAN.md §23): Lappi "Asiaselostus", Kymenlaakso "Selostus asiasta",
+    # Päijät-Häme "Perusteluosa"
+    "asiaselostus": SectionType.background,
+    "selostus asiasta": SectionType.background,
+    "perusteluosa": SectionType.background,
 }
-HTML_ATTACHMENTS = {"liitteet", "liite", "bilagor", "bilaga"}
+HTML_ATTACHMENTS = {"liitteet", "liite", "liitteenä", "bilagor", "bilaga"}
 HTML_HEADINGS = {
     SectionType.decision: "Päätös:",
     SectionType.proposal: "Päätösehdotus:",
@@ -1039,18 +1073,58 @@ HTML_HEADINGS = {
 HTML_BLOCK = re.compile(r"^(?P<body>[A-ZÅÄÖ][^§]*?)\s+(?P<date>\d{1,2}\.\d{1,2}\.\d{4})\s*§\s*(?P<n>\d+)$")
 
 
+# Päijät-Häme prints no <header>: a <p> "{Body}<br>Kokouspäivä: d.m.yyyy<br>Asianumero: …" and
+# the § in the <h1> ("§ 30 Title")
+HEAD_DATE = re.compile(r"^(?:Kokouspäivä|Kokouspäivämäärä)\s*:\s*(\d{1,2}\.\d{1,2}\.\d{4})$")
+HEAD_DIARY = re.compile(r"^(?:Asianumero|Diaarinumero|Dnro)\s*:\s*(\S+)$")
+H1_PYKALA = re.compile(r"^(?:§\s*(\d+)|(\d+)\s*§)\s")
+
+
 def is_html_item(html: str) -> bool:
     """An item page of the <header> + <h2> layout (not a plain page of lines)."""
-    return bool(re.search(r"<header\b", html, re.IGNORECASE)) and "<h2" in html.lower()
+    low = html.lower()
+    if "<h2" not in low:
+        return False
+    return bool(re.search(r"<header\b", html, re.IGNORECASE)) or (
+        "<h1" in low and re.search(r"Kokouspäivä\s*:", html) is not None
+    )
+
+
+def _headless_own(root, doc: ItemDoc) -> Block | None:
+    """The meeting's own block of a page without <header> (Päijät-Häme)."""
+    h1 = root.css_first("h1")
+    if h1 is None:
+        return None
+    m = H1_PYKALA.match(clean(h1.text(deep=True)))
+    for p in root.css("p"):
+        lines = [clean(v) for v in p.text(deep=True, separator="\n").splitlines() if clean(v)]
+        dates = [d for ln in lines if (d := HEAD_DATE.match(ln))]
+        if not dates:
+            continue
+        for ln in lines:
+            if (d := HEAD_DIARY.match(ln)) and doc.case_number is None:
+                doc.case_number = d.group(1)
+        date = parse_date(dates[0].group(1))
+        if date is None or m is None:
+            return None
+        return Block(body=lines[0], date=date, pykala=int(m.group(1) or m.group(2)))
+    return None
+
+
+# Varsinais-Suomi heads the council's own proposal with the proposing body: "Aluehallitus"
+PROPOSING_BODY = re.compile(r"^[\wåäö-]*(?:hallitus|lautakunta|jaosto|valiokunta)$")
 
 
 def _html_part(heading: str) -> SectionType | None:
-    key = heading.rstrip(":").strip().lower()
+    # Kymenlaakso: "Päätös- ehdotus"
+    key = re.sub(r"(\w)-\s+(?=\w)", r"\1", heading.rstrip(":").strip().lower())
     if key in HTML_PARTS:
         return HTML_PARTS[key]
     if key.endswith(" päätös"):  # Hamina: "Kaupunginvaltuuston päätös", "Kaupunginhallituksen päätös"
         return SectionType.decision
-    if re.search(r"(?:esitys|förslag)$", key):  # "Kaupunginjohtajan esitys", "Stadsdirektörens förslag"
+    # "Kaupunginjohtajan esitys", "Stadsdirektörens förslag"; wellbeing counties:
+    # "Hyvinvointialuejohtajan päätösehdotus", "Hyvinvointialue-johtajan ehdotus"
+    if re.search(r"(?:esitys|förslag|päätösehdotus|johtajan ehdotus)$", key) or PROPOSING_BODY.match(key):
         return SectionType.proposal
     return None
 
@@ -1090,8 +1164,19 @@ def parse_item_html(html: str) -> ItemDoc:
         date = parse_date(m.group("date"))
         assert date is not None
         own = Block(body=m.group("body"), date=date, pykala=int(m.group("n")))
-        if len(head) > 2 and DIARY.match(head[2]):
+        if len(head) > 2 and (DIARY.match(head[2]) or HTML_DIARY.match(head[2])):
             doc.case_number = head[2]
+    elif len(head) >= 2 and re.fullmatch(r"\d{1,2}\.\d{1,2}\.\d{4}", head[1]):
+        # Kymenlaakso: "{Body}<br>d.m.yyyy" in the <header>, the § only in the <h1>
+        h1 = root.css_first("h1")
+        m = H1_PYKALA.match(clean(h1.text(deep=True))) if h1 is not None else None
+        date = parse_date(head[1])
+        if m and date:
+            own = Block(body=head[0], date=date, pykala=int(m.group(1) or m.group(2)))
+            if len(head) > 2 and (DIARY.match(head[2]) or HTML_DIARY.match(head[2])):
+                doc.case_number = head[2]
+    elif header is None:
+        own = _headless_own(root, doc)
     earlier: list[Block] = []
     cur = own
     part: SectionType | str | None = None  # a SectionType, "attachments", "diary" or None (skipped)
@@ -1120,7 +1205,10 @@ def parse_item_html(html: str) -> ItemDoc:
             date = parse_date(m.group("date"))
             assert date is not None
             if own and date == own.date and int(m.group("n")) == own.pykala:
-                continue  # Kerava repeats the header line
+                # Kerava repeats the header line; the wellbeing counties print the earlier handlings
+                # first and the meeting's own block last, under this line
+                cur, part = own, None
+                continue
             cur = Block(body=m.group("body"), date=date, pykala=int(m.group("n")))
             earlier.append(cur)
             part = None
@@ -1482,8 +1570,9 @@ KANNALLA = re.compile(
 )
 TYHJA_NONE = re.compile(r"^\W*Tyhjiä\s+ääniä\s+ei\s+annettu", re.IGNORECASE)
 # One side of the result, either order: "61 jaa-ääntä", "55 jaa ääntä", "45 jaaääntä",
-# "yksi tyhjä-ääni", "Jaa-ääniä 6", each with the voters' surnames in brackets on boards.
-_SIDE = r"(?P<w>jaa|ei|tyhjä)[- ]?ään\w*|tyhjää"
+# "yksi tyhjä-ääni", "Jaa-ääniä 6", each with the voters' surnames in brackets on boards;
+# Päijät-Häme: "JAA ääniä 60, EI ääniä 7 ja TYHJÄ 2".
+_SIDE = r"(?P<w>jaa|ei|tyhjä)[- ]?ään\w*|tyhjä(?:ä|(?=\s+\d))"
 COUNT = re.compile(
     rf"(?:(?P<n1>{_NUM})\s+(?:{_SIDE.replace('?P<w>', '?P<w1>')})"
     rf"|(?:{_SIDE.replace('?P<w>', '?P<w2>')})\s+(?P<n2>{_NUM}))"

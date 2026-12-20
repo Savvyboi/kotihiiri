@@ -135,14 +135,17 @@ PATTERNS: list[tuple[str, re.Pattern[str]]] = [
             + NAMES
         ),
     ),
-    # "annettiin JAA ääniä 3 ja EI ääniä 7", "JAA-ääniä tuli 5"
+    # "annettiin JAA ääniä 3 ja EI ääniä 7", "JAA-ääniä tuli 5", "JAA-ääniä annettiin 56 ja EI-ääniä 2"
+    # (Etelä-Karjala)
     (
         "choice",
         re.compile(
-            r"\b(?P<c>JAA|EI|TYHJIÄ|Jaa|Ei|Tyhjiä)\s*-?\s*(?P<aan>ään\w*)\s+(?:tuli\s+)?(?P<n>\d+)\b(?:\s*kpl)?"
+            r"\b(?P<c>JAA|EI|TYHJIÄ|Jaa|Ei|Tyhjiä)\s*-?\s*(?P<aan>ään\w*)\s+(?:tuli\s+|annettiin\s+)?(?P<n>\d+)\b(?:\s*kpl)?"
             + NAMES
         ),
     ),
+    # Päijät-Häme: "annettiin JAA ääniä 60, EI ääniä 7 ja TYHJÄ 2"
+    ("choice", re.compile(r"\bja\s+(?P<c>TYHJÄ|TYHJIÄ|TYHJÄÄ)\s+(?P<n>\d+)\b" + NAMES)),
     # Bare results.
     ("pair", re.compile(r"\btasan\s+(?P<a>\d+)\s*-\s*(?P<b>\d+)\b", re.I)),
     (

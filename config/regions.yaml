@@ -244,8 +244,12 @@ regions:
     sources:
     - adapter: dynasty
       base_url: https://ovph-d10julk.oncloudos.com
+    # Swedish copies of the Finnish documents: not crawled (PLAN.md §1 Swedish duplicates, §18.5),
+    # as in Terveyshamsteri, which kept this host switched off.
     - adapter: dynasty
       base_url: https://ovph-d10julk-swe.oncloudos.com
+      lang: sv
+      enabled: false
     links:
       waiting: https://pohjanmaanhyvinvointi.fi/nain-toimimme/asiakkaan-ja-potilaan-oikeudet/hoidon-saatavuus/
   pohjois-karjala:
