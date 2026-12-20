@@ -956,3 +956,11 @@ municipalities and a municipality page to its region.
 
 ### 23.7 Build log
 - 2026-12-20: plan written; work split into crawl, import, region data and site streams.
+- 2026-12-20: region-only data (§23.4) in `kunta/regions/` (`kunta region-data …`, `regions-context.yml`
+  weekly/monthly, invoices from `scripts/crawl_local.py`): `data/{region}/{funding,procurement,finances}.json`,
+  `data/{region}/invoices.json` (avoindata, none published yet), `data/alueet/{indicators,population,hilma-index}.json`;
+  region budgets (HTAS) in the shape of §19 as `data/talous/{region}.json` with KTAS line keys plus
+  `valtion-rahoitus`, line list `data/talous/items-alueet.json`. Funding keeps only elected councillors and
+  deputies (matched to people.json, 2758 of 2762) and supporters ≥ 1 500 €; no occupation. Bootstrapped from
+  Terveyshamsteri's data branch (`kunta region-data import-terveyshamsteri`). Sotkanet `/rest/1.1/` and
+  avoindata.fi's package search and `/data/dataset/` joined `robots_exceptions` (Savvas, 2026-12-20).

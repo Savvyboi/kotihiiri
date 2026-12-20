@@ -1,0 +1,125 @@
+# Region-only data of the wellbeing services counties (PLAN.md §23.4, kunta/regions/): campaign
+# funding (VTV), THL Sotkanet indicators and procurement notices (Hilma, TED) weekly; State Treasury
+# finances and Statistics Finland residents monthly. Purchase invoices come from Savvas's computer
+# (scripts/crawl_local.py), because avoindata.fi answers 403 to GitHub's servers.
+#
+# Region data lives only in the R2 bucket kotihiiri-data (§18.4): last run's files are fetched from
+# R2 first (each command keeps them when its source fails, and reuses unchanged reports), and the new
+# files are copied back file by file (never a sync, so the weekly crawl's files are left alone) and
+# only from main. Without the R2 secrets the job only reports what it would write; without
+# HILMA_API_KEY the procurement step uses TED alone. Funding needs each region's people.json (2025
+# election results), which the weekly crawl writes.
+name: regions-context
+
+on:
+  schedule:
+    - cron: "41 5 * * 0" # weekly, Sunday 05:41 UTC: funding, indicators, procurement
+    - cron: "41 6 5 * *" # monthly, the 5th: finances and population as well
+  push:
+    branches: ["claude/**"]
+    paths:
+      - kunta/regions/**
+      - .github/workflows/regions-context.yml
+  workflow_dispatch:
+    inputs:
+      what:
+        description: "Steps, comma-separated: funding, indicators, procurement, finances, population, or `all`"
+        default: "all"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: data-writer
+  cancel-in-progress: false
+
+jobs:
+  context:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      RCLONE_CONFIG_R2_TYPE: s3
+      RCLONE_CONFIG_R2_PROVIDER: Cloudflare
+      RCLONE_CONFIG_R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      RCLONE_CONFIG_R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      RCLONE_CONFIG_R2_ENDPOINT: https://${{ secrets.CLOUDFLARE_ACCOUNT_ID }}.r2.cloudflarestorage.com
+      HAVE_R2: ${{ secrets.R2_ACCESS_KEY_ID != '' && secrets.R2_SECRET_ACCESS_KEY != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e .
+      - name: Ready?
+        id: ready
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import yaml
+          p = yaml.safe_load(open("config/project.yaml"))
+          print("ready=" + ("true" if p.get("site_domain") and p.get("contact_email") else "false"))
+          PY
+      - name: Steps
+        id: steps
+        env:
+          WHAT: ${{ inputs.what || '' }}
+          SCHEDULE: ${{ github.event.schedule || '' }}
+        run: |
+          if [ -n "$WHAT" ] && [ "$WHAT" != all ]; then steps=",$WHAT,"
+          elif [ "$SCHEDULE" = "41 5 * * 0" ]; then steps=",funding,indicators,procurement,"
+          else steps=",funding,indicators,procurement,finances,population,"; fi
+          echo "steps=$steps" >> "$GITHUB_OUTPUT"
+          echo "regions=$(python -c 'import yaml; print(" ".join(yaml.safe_load(open("config/regions.yaml"))["regions"]))')" >> "$GITHUB_OUTPUT"
+      - name: Install rclone
+        if: env.HAVE_R2 == 'true'
+        run: |
+          curl -fsSL -o rclone.deb https://downloads.rclone.org/v1.71.0/rclone-v1.71.0-linux-amd64.deb
+          sudo dpkg -i rclone.deb
+      - name: Fetch stored data from R2
+        if: env.HAVE_R2 == 'true'
+        env:
+          REGIONS: ${{ steps.steps.outputs.regions }}
+        run: |
+          rclone copy r2:kotihiiri-data/data/alueet data/alueet --checksum --s3-no-check-bucket --fast-list
+          for c in $REGIONS; do
+            rclone copy "r2:kotihiiri-data/data/$c" "data/$c" --checksum --s3-no-check-bucket --fast-list \
+              --include "meetings/**" --include people.json --include funding.json \
+              --include procurement.json --include finances.json
+            rclone copy "r2:kotihiiri-data/data/talous/$c.json" data/talous/ --checksum --s3-no-check-bucket || true
+          done
+      - name: Fetch
+        if: steps.ready.outputs.ready == 'true'
+        env:
+          STEPS: ${{ steps.steps.outputs.steps }}
+          HILMA_API_KEY: ${{ secrets.HILMA_API_KEY }}
+        run: |
+          set +e
+          failed=""
+          for s in funding indicators procurement finances population; do
+            [[ "$STEPS" == *",$s,"* ]] || continue
+            if [ "$s" = procurement ] && [ -z "$HILMA_API_KEY" ]; then
+              echo "::notice::HILMA_API_KEY is not set; procurement uses TED only"
+            fi
+            kunta region-data "$s" || failed="$failed $s"
+          done
+          [ -z "$failed" ] || echo "::warning::failed:$failed (their last files are kept)"
+          exit 0
+      - name: Upload region data to R2
+        if: steps.ready.outputs.ready == 'true' && env.HAVE_R2 == 'true' && github.ref == 'refs/heads/main'
+        env:
+          REGIONS: ${{ steps.steps.outputs.regions }}
+        run: |
+          [ -d data/alueet ] && rclone copy data/alueet r2:kotihiiri-data/data/alueet --checksum --s3-no-check-bucket
+          [ -f data/talous/items-alueet.json ] && rclone copy data/talous/items-alueet.json r2:kotihiiri-data/data/talous/ --checksum --s3-no-check-bucket
+          for c in $REGIONS; do
+            for f in funding.json procurement.json finances.json; do
+              [ -f "data/$c/$f" ] && rclone copy "data/$c/$f" "r2:kotihiiri-data/data/$c/" --checksum --s3-no-check-bucket
+            done
+            [ -f "data/talous/$c.json" ] && rclone copy "data/talous/$c.json" r2:kotihiiri-data/data/talous/ --checksum --s3-no-check-bucket
+          done
+          true
+      - name: Report
+        if: always()
+        run: |
+          [ "$HAVE_R2" = true ] || echo "::notice::R2 secrets missing: nothing was uploaded"
+          ls -l data/alueet data/talous/items-alueet.json 2>/dev/null || true
