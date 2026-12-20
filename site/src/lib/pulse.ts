@@ -1,15 +1,15 @@
 // The home page's pulse: monthly counts for the sparklines and three short feeds (closest recent
 // votes, votes where a group split, newest initiatives), computed at build time.
-import { cities, meetingFiles } from './data';
+import { placesOf, meetingFiles, type PlaceKind } from './data';
 import { flaggedVotesRows } from './voteFlags';
 import { allInitiativeRows } from './initiatives';
 
 export interface Monthly { months: string[]; meetings: number[]; items: number[]; votes: number[] }
 
 /** The last `n` calendar months that have data, oldest first. */
-export function monthly(n = 12): Monthly {
+export function monthly(n = 12, kind: PlaceKind = 'municipality'): Monthly {
   const m = new Map<string, [number, number, number]>();
-  for (const c of cities().filter((x) => x.enabled)) {
+  for (const c of placesOf(kind).filter((x) => x.enabled)) {
     for (const f of meetingFiles(c.id)) {
       const k = f.meeting.date.slice(0, 7);
       const v = m.get(k) ?? [0, 0, 0];
@@ -28,13 +28,14 @@ export function monthly(n = 12): Monthly {
   return { months, meetings: pick(0), items: pick(1), votes: pick(2) };
 }
 
-export function pulse() {
-  const rows = flaggedVotesRows();
+export function pulse(kind: PlaceKind = 'municipality') {
+  const rows = flaggedVotesRows(kind);
   const newest = rows.reduce((a, r) => (r.d > a ? r.d : a), '');
   const since = newest ? new Date(Date.parse(newest) - 120 * 864e5).toISOString().slice(0, 10) : '';
   const recent = rows.filter((r) => r.d >= since && r.j + r.e > 0);
   const closest = [...recent].sort((a, b) => Math.abs(a.j - a.e) - Math.abs(b.j - b.e) || b.d.localeCompare(a.d)).slice(0, 5);
   const split = rows.filter((r) => r.sp).sort((a, b) => b.d.localeCompare(a.d)).slice(0, 5);
-  const initiatives = allInitiativeRows().slice(0, 5);
+  // Residents' initiatives (kuntalaisaloite.fi) are municipal only.
+  const initiatives = kind === 'municipality' ? allInitiativeRows().slice(0, 5) : [];
   return { closest, split, initiatives };
 }

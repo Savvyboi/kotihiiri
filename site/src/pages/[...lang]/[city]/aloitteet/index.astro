@@ -5,15 +5,15 @@ import Base from '../../../../layouts/Base.astro';
 import CityHero from '../../../../components/CityHero.astro';
 import CityTabs from '../../../../components/CityTabs.astro';
 import { localized, useI18n, type Locale } from '../../../../i18n';
-import { cities, cityName, type City } from '../../../../lib/data';
+import { places, cityName, type City } from '../../../../lib/data';
 import { initiativeFile, initiatives, initiativeUrl } from '../../../../lib/initiatives';
 
 export function getStaticPaths() {
-  return localized(cities().filter((c) => initiatives(c.id).length > 0).map((city) => ({ params: { city: city.id }, props: { city } })));
+  return localized(places().filter((c) => initiatives(c.id).length > 0).map((city) => ({ params: { city: city.id }, props: { city } })));
 }
 interface Props { city: City; locale: Locale }
 const { city, locale } = Astro.props;
-const { t, path, date, num } = useI18n(locale);
+const { t, path, date, num } = useI18n(locale, city.kind);
 const list = initiatives(city.id);
 const file = initiativeFile(city.id)!;
 const name = cityName(city, locale);

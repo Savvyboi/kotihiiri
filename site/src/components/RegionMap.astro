@@ -1,0 +1,222 @@
+---
+// The alueet level of the map (PLAN.md §23.6): Finland's 21 wellbeing services counties, each drawn
+// as the municipalities it is made of with their inner borders hidden, one link per county. Helsinki,
+// which organises the services itself, is hatched and links to its own page; Åland is grey. Plain
+// SVG with links, works without JavaScript (the script only adds the label that follows the pointer).
+// The county boundaries come from the municipality boundaries and the membership in
+// src/data/region-municipalities.json (lib/regions.ts), so no second geometry file is needed.
+import { useI18n, type Locale } from '../i18n';
+import { regions, cityStats, placeTitle, cityName, city as placeById } from '../lib/data';
+import { MUNICIPALITY_MAP as MAP, type MapShape } from '../lib/map';
+import { regionOfCode, regionMembers } from '../lib/regions';
+
+interface Props { locale: Locale; compact?: boolean; skipTo?: string; skipLabel?: string }
+const { locale, compact = false, skipTo, skipLabel } = Astro.props;
+const { t, num, path } = useI18n(locale, 'region');
+const ofCode = regionOfCode();
+// County outlines from Statistics Finland, once the municipality-map workflow has written them
+// (scripts/fetch_municipality_map.py); drawn over the grouped municipalities as crisp county edges.
+const outlineFiles = import.meta.glob<{ regions: { id: string; d: string }[] }>('../data/region-map.json', { eager: true, import: 'default' });
+const outlines = Object.values(outlineFiles)[0]?.regions ?? [];
+const list = regions();
+
+const bbox = (d: string) => {
+  let x = 0, y = 0, minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  for (const seg of d.match(/[Mlz][^Mlz]*/g) ?? []) {
+    const nums = (seg.slice(1).match(/-?\d+(?:\.\d+)?/g) ?? []).map(Number);
+    for (let i = 0; i + 1 < nums.length; i += 2) {
+      if (seg[0] === 'M' && i === 0) { x = nums[0]; y = nums[1]; } else { x += nums[i]; y += nums[i + 1]; }
+      minX = Math.min(minX, x); maxX = Math.max(maxX, x); minY = Math.min(minY, y); maxY = Math.max(maxY, y);
+    }
+  }
+  return [minX, minY, maxX, maxY];
+};
+const group = (shapes: MapShape[]) => {
+  const by = new Map<string, MapShape[]>();
+  for (const s of shapes) { const r = ofCode.get(s.code) ?? 'aland'; by.set(r, [...(by.get(r) ?? []), s]); }
+  return by;
+};
+// Five tints, given greedily so that counties whose boxes touch differ (a stand-in for adjacency).
+const main = MAP ? group(MAP.municipalities) : new Map<string, MapShape[]>();
+const boxes = new Map([...main].map(([r, ss]) => {
+  const bs = ss.map((s) => bbox(s.d));
+  return [r, [Math.min(...bs.map((b) => b[0])), Math.min(...bs.map((b) => b[1])), Math.max(...bs.map((b) => b[2])), Math.max(...bs.map((b) => b[3]))]];
+}));
+// Label point: the centre of the county's largest municipality's box, nudged to the county box centre.
+const labelAt = (r: string) => {
+  const [a, b, c, d] = boxes.get(r)!;
+  return [Math.round((a + c) / 2), Math.round((b + d) / 2)];
+};
+const touch = (p: number[], q: number[]) => p[0] <= q[2] && q[0] <= p[2] && p[1] <= q[3] && q[1] <= p[3];
+const tint = new Map<string, number>();
+for (const r of [...list.map((x) => x.id)].sort((a, b) => (boxes.get(a)![1] - boxes.get(b)![1]))) {
+  if (!boxes.has(r)) continue;
+  const used = new Set([...tint].filter(([o]) => touch(boxes.get(o)!, boxes.get(r)!)).map(([, c]) => c));
+  let c = 0; while (used.has(c) && c < 4) c++;
+  tint.set(r, c);
+}
+const detail = (r: string) => {
+  const c = placeById(r);
+  if (r === 'helsinki') return t('rlist.map.self');
+  if (!c) return t('rlist.map.aland');
+  const st = cityStats(c.id);
+  return [t('rhome.members', { n: regionMembers(r).length }), `${num(st.meetings)} ${t('city.stats.meetings')}`, st.votes ? `${num(st.votes)} ${t('home.stats.votes')}` : '']
+    .filter(Boolean).join(' · ');
+};
+const label = (r: string) => { const c = placeById(r); return r === 'aland' ? t('rlist.map.aland') : c ? (r === 'helsinki' ? cityName(c, locale) : placeTitle(c, locale)) : r; };
+const short = (r: string) => { const c = placeById(r); return c ? cityName(c, locale) : ''; };
+const cls = (r: string) => (r === 'aland' ? 'm-other' : r === 'helsinki' ? 'r-self' : `r-t${tint.get(r) ?? 0}`);
+const order = MAP ? [...main.keys()].sort((a, b) => (a === 'aland' ? 1 : b === 'aland' ? -1 : label(a).localeCompare(label(b), locale))) : [];
+const box = (v: number[]) => v.join(' ');
+// The small Uusimaa counties are named in the capital-region inset instead of on the main map.
+const INSET_LABELLED = ['vantaa-kerava', 'keski-uusimaa', 'ita-uusimaa', 'lansi-uusimaa'];
+const inset = MAP?.inset ? group(MAP.inset.municipalities) : undefined;
+// A county's inset label sits on its member municipality nearest the inset's centre, among those
+// whose label point is well inside the frame (the first member may lie outside it).
+const insetLabel = (ss: { label?: number[] }[]): number[] | undefined => {
+  const [x0, y0, w, h] = MAP!.inset!.viewbox;
+  const inside = ss.map((s) => s.label).filter((l): l is number[] => !!l && l[0] > x0 + w * 0.12 && l[0] < x0 + w * 0.88 && l[1] > y0 + h * 0.08 && l[1] < y0 + h * 0.92);
+  const [cx, cy] = [x0 + w / 2, y0 + h / 2];
+  return inside.sort((a, b) => Math.hypot(a[0] - cx, a[1] - cy) - Math.hypot(b[0] - cx, b[1] - cy))[0];
+};
+---
+<div class="map-block">
+{MAP && <a class="map-skip" href={`#${skipTo ?? 'kartta-ohi'}`}>{skipLabel ?? t('map.skip')}</a>}
+{MAP ? (
+  <div class:list={['muni-map', 'region-map', { compact }]}>
+    <figure class="map-main" id="kuntakartta">
+      <svg viewBox={box(MAP.viewbox)} role="group" aria-label={t('rlist.map.title')} data-map>
+        <defs>
+          <pattern id="rm-hatch" patternUnits="userSpaceOnUse" width="40" height="40" patternTransform="rotate(45)"><rect width="40" height="40" class="hatch-bg" /><rect width="14" height="40" class="hatch-line" /></pattern>
+        </defs>
+        {order.map((r) => {
+          const g = <g class={cls(r)} data-name={label(r)} data-detail={detail(r)}>{main.get(r)!.map((s) => <path d={s.d} />)}<title>{label(r)}: {detail(r)}</title></g>;
+          return r === 'aland' ? g : <a href={path(`/${r}/`)} aria-label={`${label(r)}: ${detail(r)}`}>{g}</a>;
+        })}
+        {outlines.map((o) => <path class="r-edge" d={o.d} aria-hidden="true" />)}
+        {!compact && order.filter((r) => r !== 'aland' && r !== 'helsinki' && !(MAP.inset && INSET_LABELLED.includes(r))).map((r) => { const [x, y] = labelAt(r); return <text x={x} y={y} class="lbl" aria-hidden="true">{short(r)}</text>; })}
+        {MAP.inset && <rect class="inset-frame" x={MAP.inset.viewbox[0]} y={MAP.inset.viewbox[1]} width={MAP.inset.viewbox[2]} height={MAP.inset.viewbox[3]} aria-hidden="true" />}
+      </svg>
+    </figure>
+    <div class="map-side">
+      <ul class="map-legend">
+        <li><span class="swatch r-t0" aria-hidden="true"></span>{t('region.kind')} <span class="muted">{num(list.length)}</span></li>
+        <li><span class="swatch r-self" aria-hidden="true"></span>Helsinki: {t('rlist.map.self').toLowerCase()}</li>
+        <li><span class="swatch m-other" aria-hidden="true"></span>{t('rlist.map.aland')}</li>
+      </ul>
+      {inset && (
+        <figure class="map-inset">
+          <svg viewBox={box(MAP.inset!.viewbox)} role="group" aria-label={t('map.inset')} data-map>
+            <defs><pattern id="rm-hatch-i" patternUnits="userSpaceOnUse" width="14" height="14" patternTransform="rotate(45)"><rect width="14" height="14" class="hatch-bg" /><rect width="5" height="14" class="hatch-line" /></pattern></defs>
+            {[...inset].map(([r, ss]) => (
+              <a href={path(`/${r}/`)} tabindex="-1" aria-hidden="true"><g class={cls(r)} data-name={label(r)} data-detail={detail(r)}>{ss.map((s) => <path d={s.d} />)}</g></a>
+            ))}
+            {[...inset].map(([r, ss]) => { const at = insetLabel(ss); return at ? <text x={at[0]} y={at[1]} class="lbl lbl-i" aria-hidden="true">{short(r)}</text> : null; })}
+          </svg>
+          <figcaption class="small muted">{t('map.inset')}</figcaption>
+        </figure>
+      )}
+      <p class="map-label" data-map-label aria-hidden="true" hidden><b></b><span class="small muted"></span></p>
+    </div>
+  </div>
+) : <p class="empty">{t('map.missing')}</p>}
+{MAP && !skipTo && <span id="kartta-ohi" tabindex="-1"></span>}
+{MAP && (
+  <p class="small muted map-source">
+    {t('map.source', { year: MAP.year })} <a href="https://stat.fi/org/avoindata/paikkatietoaineistot/tilastoalueet.html">Tilastokeskus</a>, {MAP.licence}.
+    {!compact && <>{' '}<a href={path('/alueet/#alueet')}>{t('nav.allRegions')}</a></>}
+  </p>
+)}
+</div>
+<script>
+  const label = document.querySelector<HTMLElement>('.region-map [data-map-label]');
+  if (label) {
+    const [nameEl, detailEl] = [label.querySelector('b')!, label.querySelector('span')!];
+    let current: Element | null = null;
+    const show = (g: Element | null) => {
+      if (g === current) return;
+      current?.classList.remove('hover');
+      current = g;
+      if (!g) { label.hidden = true; return; }
+      g.classList.add('hover');
+      nameEl.textContent = (g as HTMLElement).dataset.name ?? '';
+      detailEl.textContent = (g as HTMLElement).dataset.detail ?? '';
+      label.hidden = false;
+    };
+    for (const svg of document.querySelectorAll('.region-map [data-map]')) {
+      svg.addEventListener('pointerover', (e) => show((e.target as Element).closest('g[data-name]')));
+      svg.addEventListener('pointerleave', () => show(null));
+      svg.addEventListener('focusin', (e) => show((e.target as Element).querySelector('g[data-name]')));
+      svg.addEventListener('focusout', () => show(null));
+    }
+  }
+</script>
+<style>
+  .region-map {
+    --r0: color-mix(in srgb, var(--c-primary) 100%, var(--c-bg));
+    --r1: color-mix(in srgb, var(--c-primary) 52%, var(--c-bg));
+    --r2: color-mix(in srgb, var(--c-primary) 26%, var(--c-bg));
+    --r3: color-mix(in srgb, var(--c-primary) 62%, var(--c-text));
+    --r4: color-mix(in srgb, var(--c-primary) 76%, var(--c-bg));
+    --m-other: color-mix(in srgb, var(--c-muted) 18%, var(--c-bg));
+    --m-hatch: color-mix(in srgb, var(--c-primary) 75%, var(--c-bg));
+    --m-pending: color-mix(in srgb, var(--c-primary) 22%, var(--c-bg));
+  }
+  @media (prefers-color-scheme: dark) {
+    .region-map {
+      --r0: color-mix(in srgb, var(--c-link) 100%, var(--c-bg)); --r1: color-mix(in srgb, var(--c-link) 55%, var(--c-bg));
+      --r2: color-mix(in srgb, var(--c-link) 28%, var(--c-bg)); --r3: color-mix(in srgb, var(--c-link) 70%, var(--c-text));
+      --r4: color-mix(in srgb, var(--c-link) 78%, var(--c-bg));
+      --m-other: color-mix(in srgb, var(--c-muted) 22%, var(--c-bg)); --m-hatch: color-mix(in srgb, var(--c-link) 70%, var(--c-bg));
+      --m-pending: color-mix(in srgb, var(--c-link) 22%, var(--c-bg));
+    }
+  }
+  .map-skip { position: absolute; left: -999px; }
+  .map-skip:focus { position: static; display: inline-block; margin: .4rem 0; padding: .4rem .7rem; background: var(--c-surface); border: 2px solid var(--c-text); }
+  #kartta-ohi:focus { outline: none; }
+  .muni-map { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 300px); gap: 1.5rem; align-items: start; margin: 1.5rem 0 1rem; }
+  .muni-map figure { margin: 0; }
+  .map-main svg { display: block; width: 100%; height: auto; max-height: 82vh; }
+  .map-side { position: sticky; top: 1rem; display: grid; gap: 1rem; }
+  .map-inset { background: var(--c-surface); border: 1px solid var(--c-border); border-radius: var(--radius); padding: .6rem; }
+  .map-inset svg { display: block; width: 100%; height: auto; }
+  .map-inset figcaption { margin-top: .3rem; }
+  /* Inner municipal borders take the county's own fill, so each county reads as one shape;
+     the county edge is the page colour drawn by the neighbours' strokes. */
+  g path { stroke-width: .6px; vector-effect: non-scaling-stroke; stroke-linejoin: round; transition: fill .12s; }
+  g.r-t0 path { fill: var(--r0); stroke: var(--r0); } g.r-t1 path { fill: var(--r1); stroke: var(--r1); }
+  g.r-t2 path { fill: var(--r2); stroke: var(--r2); } g.r-t3 path { fill: var(--r3); stroke: var(--r3); }
+  g.r-t4 path { fill: var(--r4); stroke: var(--r4); }
+  g.r-self path { fill: url(#rm-hatch); stroke: var(--c-text); stroke-dasharray: 3 2; }
+  .map-inset g.r-self path { fill: url(#rm-hatch-i); }
+  g.m-other path { fill: var(--m-other); stroke: var(--m-other); }
+  .hatch-bg { fill: var(--m-pending); }
+  .hatch-line { fill: var(--m-hatch); }
+  a:hover g path, a:focus-visible g path, g.hover path { fill: var(--c-accent); stroke: var(--c-accent); }
+  svg a:focus-visible { outline: none; }
+  svg a:focus-visible g path { stroke: var(--c-text); stroke-width: 2px; }
+  .lbl { font-size: 150px; font-weight: 700; text-anchor: middle; dominant-baseline: middle; pointer-events: none; paint-order: stroke; stroke-width: 26px; stroke-linejoin: round; fill: var(--c-text); stroke: var(--c-bg); }
+  .lbl-i { font-size: 24px; stroke-width: 5px; }
+  .r-edge { fill: none; stroke: var(--c-bg); stroke-width: 1.4px; vector-effect: non-scaling-stroke; pointer-events: none; }
+  .inset-frame { fill: none; stroke: var(--c-text); stroke-width: 1px; vector-effect: non-scaling-stroke; stroke-dasharray: 3 2; pointer-events: none; }
+  .map-legend { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
+  .map-legend li { display: flex; align-items: center; gap: .5rem; }
+  .swatch { width: 1.1rem; height: 1.1rem; flex: none; border: 1px solid var(--c-text); }
+  .swatch.r-t0 { background: linear-gradient(90deg, var(--r0) 0 33%, var(--r1) 33% 66%, var(--r2) 66%); }
+  .swatch.r-self { background: repeating-linear-gradient(45deg, var(--m-pending) 0 3px, var(--m-hatch) 3px 5px); border-style: dashed; }
+  .swatch.m-other { background: var(--m-other); border-color: var(--c-border); }
+  .map-label { margin: 0; padding: .6rem .8rem; background: var(--c-surface); border: 1px solid var(--c-border); border-radius: var(--radius); display: grid; }
+  .map-label[hidden] { display: none; }
+  .map-source { margin-top: 1rem; }
+  .muni-map.compact { grid-template-columns: 1fr; margin: 0; }
+  .muni-map.compact .map-side { position: static; grid-template-columns: 1fr 1fr; align-items: start; }
+  .muni-map.compact .map-label { grid-column: 1 / -1; }
+  .muni-map.compact .map-main svg { max-height: 70vh; }
+  @media (max-width: 760px) {
+    .muni-map { grid-template-columns: 1fr; }
+    .muni-map.compact .map-side { grid-template-columns: 1fr; }
+    .map-side { position: static; }
+    .map-main svg { max-height: none; }
+    .map-label { display: none; }
+  }
+</style>

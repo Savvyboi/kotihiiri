@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import YAML from 'yaml';
 import Base from '../../layouts/Base.astro';
 import { localeParams, useI18n, type Locale } from '../../i18n';
-import { cities, disabledKey, cityName } from '../../lib/data';
+import { cities, regions, disabledKey, cityName, placeTitle } from '../../lib/data';
 import { cityImages, type ImageCredit } from '../../lib/images';
 import { COVERAGE_KEYS, coverageRows } from '../../lib/coverage';
 
@@ -32,6 +32,10 @@ const credit = (x: ImageCredit) => [x.author, x.licence_name].filter(Boolean).jo
       {cities().filter((c) => c.rank <= 6 || c.enabled).map((c) => (
         <li data-city={c.id}><b>{cityName(c, locale)}</b>: <a href={c.portal_url ?? c.base_urls[0]} rel="external noopener">{c.source_name ?? new URL(c.base_urls[0]).host}</a>
           {!c.enabled && <> <span class="badge">{t(disabledKey(c))}</span></>}</li>
+      ))}
+      {/* The wellbeing services counties (PLAN.md §23). */}
+      {regions().map((c) => (
+        <li><b>{placeTitle(c, locale)}</b>: <a href={c.base_urls[0]} rel="external noopener">{new URL(c.base_urls[0]).host}</a></li>
       ))}
     </ul>
     {coverage.length > 0 && <>

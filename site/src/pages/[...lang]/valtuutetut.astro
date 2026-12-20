@@ -9,17 +9,20 @@ import PartyChip from '../../components/PartyChip.astro';
 import { assetPath, localeParams, localePath, sharedPath, useI18n, type Locale } from '../../i18n';
 import { city as cityRec, cityName } from '../../lib/data';
 import { councillorRows } from '../../lib/councillors';
+import { levelParams, type Level } from '../../lib/level';
 import { NAMED_PARTIES } from '../../lib/national';
 import { PARTY_ABBR, PARTY_COLOURS, lightColour, partyKey } from '../../lib/parties';
 
+// Two levels, municipalities here and wellbeing services counties under /alueet/ (PLAN.md §23.6).
 export function getStaticPaths() {
-  return localeParams().map(({ lang, locale }) => ({ params: { lang }, props: { locale } }));
+  return levelParams();
 }
-interface Props { locale: Locale }
-const { locale } = Astro.props;
+interface Props { locale: Locale; level: Level }
+const { locale, level } = Astro.props;
+const R = level === 'region';
 const { t, num } = useI18n(locale);
 
-const rows = councillorRows();
+const rows = councillorRows(level);
 const FIRST = 100;
 const muniIds = [...new Set(rows.map((r) => r.c))];
 const munis = muniIds.map((id) => ({ id, name: cityName(cityRec(id)!, locale) })).sort((a, b) => a.name.localeCompare(b.name, locale));
@@ -28,21 +31,21 @@ const parties = NAMED_PARTIES.filter((p) => rows.some((r) => r.p === p));
 const chips = Object.fromEntries(parties.map((p) => [p, { a: PARTY_ABBR[p], c: PARTY_COLOURS[p], l: lightColour(PARTY_COLOURS[p]) }]));
 const i18n = { shown: t('cl.shown', { n: '{n}' }) };
 const lang = locale;
-const json = assetPath('/valtuutetut.json');
+const json = assetPath(R ? '/alueet/valtuutetut.json' : '/valtuutetut.json');
 const prefix = localePath('/').replace(/\/$/, '');
 const pct = (n: number | null) => (n === null ? '' : `${n} %`);
 ---
-<Base title={t('cl.title')} locale={locale}>
+<Base title={R ? t('rlist.cl.title') : t('cl.title')} locale={locale}>
   <section class="hero">
     <div class="wrap">
-      <h1>{t('cl.title')}</h1>
-      <p class="lead">{t('cl.lead', { n: num(rows.length), munis: num(munis.length) })}</p>
+      <h1>{R ? t('rlist.cl.title') : t('cl.title')}</h1>
+      <p class="lead">{t(R ? 'rlist.cl.lead' : 'cl.lead', { n: num(rows.length), munis: num(munis.length) })}</p>
     </div>
   </section>
   <div class="wrap">
     <PinNote locale={locale} />
     <form class="vote-filters" aria-label={t('votes.filters')} hidden data-filters>
-      <label>{t('allVotes.muni')}
+      <label>{R ? t('rlist.region') : t('allVotes.muni')}
         <select name="kunta">
           <option value="">{t('votes.all')}</option>
           {munis.map((m) => <option value={m.id}>{m.name}</option>)}
@@ -61,7 +64,7 @@ const pct = (n: number | null) => (n === null ? '' : `${n} %`);
     <div class="table-scroll">
       <table class="party-table councillors">
         <thead><tr>
-          <th data-sort="n">{t('cl.col.name')}</th><th data-sort="c">{t('allVotes.muni')}</th>
+          <th data-sort="n">{t('cl.col.name')}</th><th data-sort="c">{R ? t('rlist.region') : t('allVotes.muni')}</th>
           <th class="num" data-sort="e">{t('cl.col.election')}</th><th class="num" data-sort="v">{t('cl.col.votes')}</th>
           <th class="num" data-sort="a">{t('cl.col.attendance')}</th><th class="num" data-sort="m">{t('cl.col.motions')}</th>
         </tr></thead>

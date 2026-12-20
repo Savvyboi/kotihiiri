@@ -4,11 +4,11 @@
 // A short intro, then one block per decision: a headline (digests from DIGEST_VERSION 2 on), one
 // or two sentences, and the body and date it came from on a line of their own.
 import { useI18n, type Locale } from '../i18n';
-import { bodyName, meetingFiles, meetingSegment } from '../lib/data';
+import { bodyName, meetingFiles, meetingSegment, city as placeById } from '../lib/data';
 import { cityDigest, digestIn, modelName, readableParas } from '../lib/briefs';
 interface Props { city: string; locale: Locale }
 const { city, locale } = Astro.props;
-const { t, path, date } = useI18n(locale);
+const { t, path, date } = useI18n(locale, placeById(city)?.kind);
 const d = cityDigest(city);
 const dl = d ? digestIn(d, locale) : undefined;
 const paras = dl ? readableParas(dl.summary) : [];

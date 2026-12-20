@@ -13,12 +13,12 @@ import { flow, treemap } from '../lib/budgetViz';
 
 interface Props { city: City; y: BudgetYear; locale: Locale; show?: ('flow' | 'treemap')[]; actions?: boolean }
 const { city, y, locale, show = ['flow', 'treemap'], actions = false } = Astro.props;
-const { t } = useI18n(locale);
+const { t } = useI18n(locale, city.kind);
 const intl = locale === 'fi' ? 'fi-FI' : locale === 'sv' ? 'sv-FI' : 'en-GB';
 const one = new Intl.NumberFormat(intl, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const signed = new Intl.NumberFormat(intl, { maximumFractionDigits: 1, signDisplay: 'exceptZero' });
 const mil = (v: number) => `${v < -5e4 ? '−' : ''}${t('book.mil', { v: one.format(Math.abs(v) / 1e6) })}`;
-const label = (p: Part) => (p.synthetic ? FIN_LABEL[p.synthetic][locale] : lineLabel(line(p.key)!, locale));
+const label = (p: Part) => (p.synthetic ? FIN_LABEL[p.synthetic][locale] : lineLabel(line(p.key, city.kind)!, locale));
 const income = incomeGroup(y);
 const costs = costGroup(y);
 const svcFile = serviceData(city.id);

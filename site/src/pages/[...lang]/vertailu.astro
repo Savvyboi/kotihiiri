@@ -4,27 +4,33 @@
 // name. Without JavaScript the full table is shown in population order (src/lib/compare.ts).
 import Base from '../../layouts/Base.astro';
 import { assetPath, localeParams, useI18n, type Key, type Locale } from '../../i18n';
-import { GROUPS, compareColumns, compareRows, countryValues } from '../../lib/compare';
+import { GROUPS, compareFor, countryValues } from '../../lib/compare';
+import { levelParams, type Level } from '../../lib/level';
+import { regionMembers, indicatorFile } from '../../lib/regions';
 import { cityImages } from '../../lib/images';
 import { factsSource } from '../../lib/facts';
 import { budgetItems } from '../../lib/budget';
 
+// Two levels: municipalities here, the wellbeing services counties under /alueet/ (PLAN.md §23.6).
 export function getStaticPaths() {
-  return localeParams().map(({ lang, locale }) => ({ params: { lang }, props: { locale } }));
+  return levelParams();
 }
-interface Props { locale: Locale }
-const { locale } = Astro.props;
+interface Props { locale: Locale; level: Level }
+const { locale, level } = Astro.props;
+const R = level === 'region';
+const both = compareFor(level, locale, (id) => regionMembers(id).length);
 const { t, path, num } = useI18n(locale);
 
-const cols = compareColumns(locale).map((c) => ({
+const cols = both.cols.map((c) => ({
   ...c,
   label: c.labelKey ? t(c.labelKey as Key) : c.label,
   sub: c.subKey ? t(c.subKey as Key, c.subVars ?? {}) : c.sub,
 }));
-const rows = compareRows(locale);
-const country = countryValues();
+const rows = both.rows;
+const ind = R ? indicatorFile() : undefined;
+const country = R ? {} : countryValues();
 const facts = factsSource();
-const budget = budgetItems();
+const budget = budgetItems(level);
 const intl = { fi: 'fi-FI', sv: 'sv-FI', en: 'en-GB' }[locale];
 const fmt = (v: number | null | undefined, decimals: number, percent: boolean) => {
   if (v == null) return '–';
@@ -51,13 +57,13 @@ const lang = locale;
   <section class="hero">
     <div class="wrap">
       <h1>{t('cmp.title')}</h1>
-      <p class="lead">{t('cmp.lead', { n: num(rows.length), cols: num(cols.length) })}</p>
+      <p class="lead">{R ? t('rlist.cmp.lead') : t('cmp.lead', { n: num(rows.length), cols: num(cols.length) })}</p>
     </div>
   </section>
   <div class="wrap">
     <form class="vote-filters cmp-filters" aria-label={t('votes.filters')} hidden data-filters>
       <label>{t('cmp.q')}<input type="search" name="q" autocomplete="off" /></label>
-      <label class="check"><input type="checkbox" name="seuratut" value="1" /> {t('cmp.followed')}</label>
+      <label class="check" hidden={R}><input type="checkbox" name="seuratut" value="1" /> {t('cmp.followed')}</label>
       <details class="cmp-cols">
         <summary>{t('cmp.columns')} <span class="muted" data-colcount></span></summary>
         <div class="cmp-cols-body">
@@ -76,7 +82,7 @@ const lang = locale;
         </div>
       </details>
     </form>
-    {PRESETS.length > 0 && (
+    {!R && PRESETS.length > 0 && (
       <div class="presets" hidden data-presets>
         <span class="small muted">{t('cmp.presets')}</span>
         {PRESETS.map((p) => <button type="button" class="preset" data-preset={p.id} data-cols={p.cols.join(',')} data-sortkey={p.sort}>{t(p.k)}</button>)}
@@ -101,7 +107,7 @@ const lang = locale;
       <table class="party-table cmp-table" data-table>
         <thead>
           <tr>
-            <th scope="col" class="cmp-name" data-sort="name">{t('budget.col.municipality')}</th>
+            <th scope="col" class="cmp-name" data-sort="name">{R ? t('rlist.region') : t('budget.col.municipality')}</th>
             {cols.map((c) => (
               <th scope="col" class="num" data-col={c.key} data-sort={c.key}>
                 <span class="cmp-head"><span class="cmp-label">{c.label}</span>{c.sub && <span class="cmp-sub">{c.sub}</span>}</span>
@@ -142,12 +148,13 @@ const lang = locale;
     </div>
     <p class="empty" hidden data-nomatch>{t('cmp.none')}</p>
     <dl class="party-help small">
-      <div><dt>{t('cmp.group.people')}, {t('cmp.group.work')}</dt><dd>
+      {R && ind && <div><dt>{t('cmp.group.health')}</dt><dd><a href={ind.source} rel="external noopener">{t('ind.source')}</a></dd></div>}
+      {!R && <div><dt>{t('cmp.group.people')}, {t('cmp.group.work')}</dt><dd>
         {t('cmp.help.facts')}{facts && <> <a href={facts.page_url[locale] ?? facts.page_url.fi} rel="external noopener">{facts.title[locale] ?? facts.title.fi}</a> ({facts.licence})</>}
-      </dd></div>
+      </dd></div>}
       <div><dt>{t('cmp.group.budget')}</dt><dd>
         {t('cmp.help.budget')}{budget && <> <a href={budget.source.url} rel="external noopener">{budget.source.name}</a> ({budget.source.licence})</>}{' '}
-        <a href={path('/talous/')}>{t('cmp.help.budgetLink')}</a>
+        <a href={path(R ? '/alueet/talous/' : '/talous/')}>{t('cmp.help.budgetLink')}</a>
       </dd></div>
       <div><dt>{t('cmp.group.decisions')}</dt><dd>{t('cmp.help.decisions')}</dd></div>
     </dl>

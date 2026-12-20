@@ -1,0 +1,22 @@
+---
+// The kunnat / alueet switch (PLAN.md §23.6): two links, municipalities and wellbeing services
+// counties. On a listing that exists at both levels they lead to the same listing at the other
+// level; elsewhere to the two home pages. The current level carries aria-current. Plain links, so it
+// works without JavaScript; Base.astro's head script stores the pick (localStorage `kotihiiri-taso`).
+import { localePath, t, type Locale } from '../i18n';
+import { hasTwin, levelPath, pathLevel, type Level } from '../lib/level';
+import T from './T.astro';
+interface Props { locale: Locale; rest: string; level?: Level; variant?: 'header' | 'menu' | 'hero' }
+const { locale, rest, variant = 'header' } = Astro.props;
+const level: Level = Astro.props.level ?? pathLevel(rest);
+const twin = hasTwin(rest);
+const href = (l: Level) => localePath(twin ? levelPath(rest, l) : levelPath('/', l), locale);
+// "page" when the link is this very page, "true" when it is the level this page belongs to.
+const current = (l: Level) => (l !== level ? undefined : twin ? 'page' : 'true');
+---
+<nav class:list={['level-switch', `ls-${variant}`]} aria-label={t('level.switchLabel', {}, locale)} data-i18n-aria="level.switchLabel">
+  <a href={href('municipality')} aria-current={current('municipality')} data-level-set="kunnat"><T k="level.munis" locale={locale} /></a>
+  <a href={href('region')} aria-current={current('region')} data-level-set="alueet">
+    <span class="ls-long"><T k="level.regions" locale={locale} /></span><span class="ls-short"><T k="level.regionsShort" locale={locale} /></span>
+  </a>
+</nav>

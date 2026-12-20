@@ -14,6 +14,16 @@ export function isLocale(x: unknown): x is Locale {
   return typeof x === 'string' && (LOCALES as string[]).includes(x);
 }
 
+/** The key to use on a region's pages (PLAN.md §23): `key.r` where the dictionaries have one
+ * ("Aluevaltuusto" for "Valtuusto", "aluevaltuutettu" for "valtuutettu"), else `key`. */
+export function placeKey(key: Key, kind?: string): Key {
+  if (kind === 'region') {
+    const r = `${key}.r`;
+    if (r in DICTS.fi) return r as Key;
+  }
+  return key;
+}
+
 /** Translate `key` for `locale`, filling `{name}` placeholders from `vars`. */
 export function t(key: Key, vars: Record<string, string | number> = {}, locale: Locale = DEFAULT_LOCALE as Locale): string {
   const template = DICTS[locale][key] ?? DICTS.fi[key] ?? key;
@@ -74,11 +84,13 @@ export function localized<P extends Record<string, string>, T extends object>(
     paths.map((p) => ({ params: { ...p.params, lang }, props: { ...p.props, locale } })));
 }
 
-/** Bound helpers for one locale, for use in pages and components. */
-export function useI18n(locale: Locale) {
+/** Bound helpers for one locale, for use in pages and components. With `kind` 'region', keys that
+ * have a region wording (placeKey) use it. */
+export function useI18n(locale: Locale, kind?: string) {
   return {
     locale,
-    t: (key: Key, vars: Record<string, string | number> = {}) => t(key, vars, locale),
+    t: (key: Key, vars: Record<string, string | number> = {}) => t(placeKey(key, kind), vars, locale),
+    k: (key: Key) => placeKey(key, kind),
     path: (p: string) => localePath(p, locale),
     shared: (p: string) => sharedPath(p, locale),
     date: (iso: string) => formatDate(iso, locale),

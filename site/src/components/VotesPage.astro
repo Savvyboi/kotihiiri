@@ -10,7 +10,7 @@ import { useI18n, type Locale } from '../i18n';
 import { allVotes, voteYears, bodyName, bodySlug, cityName, voteOutcome, type City } from '../lib/data';
 interface Props { city: City; year: string; locale: Locale }
 const { city, year, locale } = Astro.props;
-const { t, path, num } = useI18n(locale);
+const { t, path, num } = useI18n(locale, city.kind);
 const years = voteYears(city.id);
 const rows = allVotes(city.id).filter((r) => r.meeting.date.startsWith(year));
 const bodyCounts = new Map<string, number>();

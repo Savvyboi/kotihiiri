@@ -7,18 +7,18 @@ import PartyLegend from '../../../../components/PartyLegend.astro';
 import MemberList from '../../../../components/MemberList.astro';
 import CityTabs from '../../../../components/CityTabs.astro';
 import { localized, useI18n, type Locale } from '../../../../i18n';
-import { cities, bodies, meetingFiles, meetingUrl, bodySlug, cityName, allVotes, councilBody, voteYears, type Body, type City } from '../../../../lib/data';
+import { places, bodies, meetingFiles, meetingUrl, bodySlug, cityName, allVotes, councilBody, voteYears, type Body, type City } from '../../../../lib/data';
 import { councilRoster, bodyRoster, attendanceRoster, TERM_START } from '../../../../lib/people';
 import { bodyLd } from '../../../../lib/seo';
 
 export function getStaticPaths() {
-  return localized(cities().flatMap((city) => bodies(city.id).map((body) => ({
+  return localized(places().flatMap((city) => bodies(city.id).map((body) => ({
     params: { city: city.id, body: bodySlug(body.id) }, props: { city, body },
   }))));
 }
 interface Props { city: City; body: Body; locale: Locale }
 const { city, body, locale } = Astro.props;
-const { t, path, date } = useI18n(locale);
+const { t, path, date } = useI18n(locale, city.kind);
 const files = meetingFiles(city.id).filter((f) => f.meeting.body_id === body.id);
 const byYear = new Map<string, typeof files>();
 for (const f of files) {

@@ -9,15 +9,15 @@ import Base from '../../../../layouts/Base.astro';
 import CityHero from '../../../../components/CityHero.astro';
 import CityTabs from '../../../../components/CityTabs.astro';
 import { assetPath, localized, useI18n, type Key, type Locale } from '../../../../i18n';
-import { cities, cityName, meetingFiles, type City } from '../../../../lib/data';
+import { places, cityName, meetingFiles, type City } from '../../../../lib/data';
 import { calendarMeetings, calendarMonths, type CalMeeting, type KindGroup } from '../../../../lib/notices';
 
 export function getStaticPaths() {
-  return localized(cities().filter((c) => meetingFiles(c.id).length).map((city) => ({ params: { city: city.id }, props: { city } })));
+  return localized(places().filter((c) => meetingFiles(c.id).length).map((city) => ({ params: { city: city.id }, props: { city } })));
 }
 interface Props { city: City; locale: Locale }
 const { city, locale } = Astro.props;
-const { t, path, num } = useI18n(locale);
+const { t, path, num } = useI18n(locale, city.kind);
 const name = cityName(city, locale);
 const all = calendarMeetings(city.id);
 const months = calendarMonths(all);
