@@ -94,7 +94,8 @@ jobs:
           failed=""
           for r in $(cat regions.txt); do
             if python scripts/import_terveyshamsteri.py --src th-data --out data --regions "$r" --no-people \
-              && kunta people --city "$r" && kunta validate --city "$r"; then
+              && kunta people --city "$r" && kunta council-initiatives --cities "$r" \
+              && kunta validate --city "$r"; then
               ok="$ok $r"
             else
               echo "::error::$r: import, people or validation failed"
