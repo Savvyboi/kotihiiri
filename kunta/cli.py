@@ -146,8 +146,12 @@ def people(city: str = typer.Option(..., "--city")) -> None:
     from .http import FetchFailed, RobotsDisallowed
     from .people import name_key
     from .people_sources import statfin
+    from .region_people import is_region
     from .roster import PartyRow, build, council_body_id, load_overrides
 
+    if is_region(city):  # wellbeing services county (PLAN.md §23.4)
+        _region_people(city)
+        return
     try:
         cfg = require_enabled(city)
         ua = load_project().user_agent
@@ -188,6 +192,23 @@ def people(city: str = typer.Option(..., "--city")) -> None:
     unmatched = [f"{r.name} ({r.party})" for r in rows if r.result == "elected" and id(r) not in taken]
     if unmatched:
         typer.echo(f"  elected candidates not on any roster ({len(unmatched)}): {', '.join(unmatched)}")
+
+
+def _region_people(region: str) -> None:
+    from .region_people import run
+
+    try:
+        ua = load_project().user_agent
+    except ConfigError:
+        ua = None  # the cached election data still works
+    r, changed = run(region, DATA_DIR, ua)
+    typer.echo(
+        f"{region}: persons={r.persons} with_party={r.with_party} "
+        f"elected_in_minutes={r.elected_in_minutes}/{r.elected} "
+        f"deputies_in_minutes={r.deputies_in_minutes}/{r.deputies} changed={changed}"
+    )
+    if r.missing:
+        typer.echo(f"  council members without a party ({len(r.missing)}): {', '.join(r.missing)}")
 
 
 @app.command()

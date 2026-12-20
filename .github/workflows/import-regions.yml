@@ -1,0 +1,119 @@
+# Bootstrap import of the 21 wellbeing services counties from Terveyshamsteri (PLAN.md §23.3).
+# Converts Terveyshamsteri's published `data` branch into Kotihiiri's format, rebuilds people.json
+# from the 2025 regional election and the minutes, validates, and copies the result into the R2
+# bucket kotihiiri-data like the registry municipalities (§18.4). Region data is never committed
+# (.gitignore lists data/{region}/). Meeting files the crawler already wrote stay as they are: the
+# region's stored data is fetched from R2 first, and the import never overwrites a file without its
+# `source_ids.import` mark. Run by hand; once the crawler covers the regions it is not needed.
+name: import-regions
+
+on:
+  workflow_dispatch:
+    inputs:
+      regions:
+        description: "Regions, comma-separated, or `all` for every one in config/regions.yaml"
+        default: "all"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: data-writer
+  cancel-in-progress: false
+
+jobs:
+  r2-ready:
+    runs-on: ubuntu-latest
+    outputs:
+      ok: ${{ steps.check.outputs.ok }}
+    steps:
+      - id: check
+        env:
+          ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          KEY: ${{ secrets.R2_ACCESS_KEY_ID }}
+          SECRET: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          if [ -n "$ACCOUNT" ] && [ -n "$KEY" ] && [ -n "$SECRET" ]; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::R2 secrets (CLOUDFLARE_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY) not set; skipping the R2 upload."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  import:
+    needs: r2-ready
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      RCLONE_CONFIG_R2_TYPE: s3
+      RCLONE_CONFIG_R2_PROVIDER: Cloudflare
+      RCLONE_CONFIG_R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      RCLONE_CONFIG_R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      RCLONE_CONFIG_R2_ENDPOINT: https://${{ secrets.CLOUDFLARE_ACCOUNT_ID }}.r2.cloudflarestorage.com
+      R2_OK: ${{ needs.r2-ready.outputs.ok }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch Terveyshamsteri's data branch
+        uses: actions/checkout@v4
+        with:
+          repository: Savvyboi/terveyshamsteri
+          ref: data
+          path: th-data
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e .
+      - name: Install rclone
+        if: env.R2_OK == 'true'
+        run: |
+          curl -fsSL -o rclone.deb https://downloads.rclone.org/v1.71.0/rclone-v1.71.0-linux-amd64.deb
+          sudo dpkg -i rclone.deb
+      - name: List regions
+        env:
+          REGIONS: ${{ inputs.regions || 'all' }}
+        run: |
+          if [ "$REGIONS" = all ]; then
+            python -c "import yaml; print(' '.join(yaml.safe_load(open('config/regions.yaml'))['regions']))" > regions.txt
+          else
+            echo "${REGIONS//,/ }" > regions.txt
+          fi
+          cat regions.txt
+      # What the crawler (or an earlier import) stored wins over the import (§23.3).
+      - name: Fetch stored region data from R2
+        if: env.R2_OK == 'true'
+        run: |
+          for r in $(cat regions.txt); do
+            rclone copy "r2:kotihiiri-data/data/$r" "data/$r" --checksum --s3-no-check-bucket --fast-list
+          done
+      - name: Import, people, validate
+        run: |
+          set +e
+          ok=""
+          failed=""
+          for r in $(cat regions.txt); do
+            if python scripts/import_terveyshamsteri.py --src th-data --out data --regions "$r" --no-people \
+              && kunta people --city "$r" && kunta validate --city "$r"; then
+              ok="$ok $r"
+            else
+              echo "::error::$r: import, people or validation failed"
+              failed="$failed $r"
+            fi
+          done
+          echo "$ok" > ok.txt
+          [ -z "$failed" ]
+      - name: Upload region data to R2
+        if: ${{ !cancelled() && env.R2_OK == 'true' }}
+        run: |
+          for r in $(cat ok.txt); do
+            rclone copy "data/$r" "r2:kotihiiri-data/data/$r" --checksum --s3-no-check-bucket --fast-list
+          done
+      - name: Region data stays out of git
+        if: ${{ !cancelled() }}
+        run: |
+          for r in $(cat regions.txt); do
+            if [ -n "$(git status --porcelain -- "data/$r")" ]; then
+              echo "::error::data/$r is not git-ignored"; exit 1
+            fi
+          done
