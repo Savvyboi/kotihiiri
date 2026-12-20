@@ -78,9 +78,9 @@ def validate_meeting_file(path: Path, report: Report, has_attendance: bool = Tru
 def _has_attendance(city: str) -> bool:
     """Whether the city's adapter publishes attendance at all (Helsinki's pages do not)."""
     from .adapters import ADAPTERS
-    from .config import load_cities
+    from .config import load_place
 
-    cfg = load_cities().get(city)
+    cfg = load_place(city)
     return getattr(ADAPTERS.get(cfg.adapter) if cfg else None, "has_attendance", True)
 
 

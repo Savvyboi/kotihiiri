@@ -1,0 +1,130 @@
+---
+// The region-only parts of a wellbeing services county's page (PLAN.md §23.4): THL indicators,
+// member municipalities, the county's own links, campaign funding of its councillors and the
+// newest procurement notices. Same register look as "Kunta lukuina" (MunicipalityFacts.astro).
+import { useI18n, type Key, type Locale } from '../i18n';
+import { peopleFile, type City } from '../lib/data';
+import { personUrl } from '../lib/people';
+import { IND_TOPICS, fundingFile, indicatorFile, indicatorValue, procurement, regionMembers, winnerName } from '../lib/regions';
+import { PARTY_ABBR, partyOf } from '../lib/parties';
+import PartyChip from './PartyChip.astro';
+interface Props { city: City; locale: Locale }
+const { city, locale } = Astro.props;
+const { t, path, date, num } = useI18n(locale, 'region');
+const intl = { fi: 'fi-FI', sv: 'sv-FI', en: 'en-GB' }[locale];
+const fmt = (n: number, d: number) => new Intl.NumberFormat(intl, { minimumFractionDigits: d, maximumFractionDigits: d }).format(n);
+const eur = (n: number) => `${num(Math.round(n))} €`;
+
+// THL indicators, by topic
+const ind = indicatorFile();
+const indRows = (ind?.indicators ?? []).map((i) => ({ i, v: indicatorValue(i, city.id) })).filter((r) => r.v)
+  .sort((a, b) => IND_TOPICS.indexOf(a.i.topic) - IND_TOPICS.indexOf(b.i.topic));
+const dec = (d: number | null) => d ?? 1;
+
+const members = regionMembers(city.id, locale);
+const links = [
+  ...(city.homepage ? [{ key: 'region.link.homepage', href: city.homepage }] : []),
+  ...Object.entries(city.links ?? {}).filter(([k]) => k === 'interests' || k === 'waiting').map(([k, href]) => ({ key: `region.link.${k}`, href })),
+];
+
+// Campaign funding: totals, by party, largest campaigns
+const fund = fundingFile(city.id);
+const persons = new Map(peopleFile(city.id).persons.map((p) => [p.id, p]));
+const fpeople = fund?.people ?? [];
+const costs = fpeople.reduce((s, p) => s + p.costs_total, 0);
+const median = (xs: number[]) => { const s = [...xs].sort((a, b) => a - b); const n = s.length; return n ? (n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2) : 0; };
+const byParty = [...fpeople.reduce((m, p) => { const k = p.party ?? '–'; m.set(k, [...(m.get(k) ?? []), p]); return m; }, new Map<string, typeof fpeople>())]
+  .map(([party, ps]) => ({ party, n: ps.length, costs: ps.reduce((s, p) => s + p.costs_total, 0), median: median(ps.map((p) => p.costs_total)),
+    donors: ps.reduce((s, p) => s + p.donors.reduce((x, d) => x + d.amount, 0), 0) }))
+  .sort((a, b) => b.costs - a.costs);
+const top = [...fpeople].filter((p) => p.costs_total > 0).sort((a, b) => b.costs_total - a.costs_total).slice(0, 8);
+const partyLabel = (abbr: string) => { const p = partyOf(abbr); return p && p !== 'other' && p !== 'none' ? PARTY_ABBR[p] : abbr; };
+
+// Procurement: newest notices
+const proc = procurement(city.id);
+const recentProc = [...(proc?.notices ?? [])].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
+---
+{indRows.length > 0 && (
+  <section class="key-figures" id="terveys">
+    <div class="section-head"><h2>{t('ind.title')}</h2></div>
+    <p class="small muted">{t('ind.lead')}</p>
+    <dl class="facts-list">
+      {indRows.map(({ i, v }) => (
+        <div class="fact-row">
+          <dt><span class="small muted">{t(`ind.topic.${i.topic}` as Key)}</span><br />{i.title[locale] ?? i.title.fi}</dt>
+          <dd class="fv"><b>{fmt(v!.v, dec(i.decimals))}</b>{' '}<span class="small muted">{v!.year}</span></dd>
+          <dd class="fc small muted">{v!.median !== undefined && t('ind.median', { v: fmt(v!.median, dec(i.decimals)) })}{v!.prev !== undefined && <> · {t('ind.prev', { year: v!.prevYear!, v: fmt(v!.prev, dec(i.decimals)) })}</>}</dd>
+        </div>
+      ))}
+    </dl>
+    <p class="small muted"><a href={ind!.source} rel="external noopener">{t('ind.source')}</a></p>
+  </section>
+)}
+
+<div class="two-col">
+  <section id="jasenkunnat">
+    <div class="section-head"><h2>{t('region.members')}</h2><span class="small muted">{members.length}</span></div>
+    <p class="small muted">{t('region.membersLead', { n: members.length })}</p>
+    <ul class="inline-list region-members">
+      {members.map((m) => <li>{m.city?.enabled ? <a href={path(`/${m.city.id}/`)}>{m.name}</a> : <span>{m.name}</span>}</li>)}
+    </ul>
+  </section>
+  {links.length > 0 && (
+    <aside>
+      <h2>{t('region.links')}</h2>
+      <ul class="list">{links.map((l) => <li><a href={l.href} rel="external noopener">{t(l.key as Key)}</a></li>)}</ul>
+    </aside>
+  )}
+</div>
+
+{fpeople.length > 0 && (
+  <section id="vaalirahoitus">
+    <div class="section-head"><h2>{t('fund.summary')}</h2></div>
+    <p>{t('fund.summaryLead', { n: num(fpeople.length), costs: eur(costs) })}</p>
+    <div class="two-col">
+      <div>
+        <h3>{t('fund.byParty')}</h3>
+        <div class="table-scroll">
+          <table class="budget-table" data-sortable={t('table.sort')}>
+            <thead><tr><th scope="col">{t('fund.col.party')}</th><th scope="col" class="num">{t('fund.col.people')}</th><th scope="col" class="num">{t('fund.col.costs')}</th><th scope="col" class="num">{t('fund.col.median')}</th></tr></thead>
+            <tbody>{byParty.map((r) => <tr><td><PartyChip group={r.party} /> <span class="visually-hidden">{partyLabel(r.party)}</span></td><td class="num">{num(r.n)}</td><td class="num">{eur(r.costs)}</td><td class="num">{eur(r.median)}</td></tr>)}</tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h3>{t('fund.top')}</h3>
+        <ol class="list">
+          {top.map((p) => { const per = persons.get(p.person_id); return (
+            <li><span>{per ? <a href={path(personUrl(per))}>{p.name}</a> : p.name} <PartyChip group={p.party} /></span><span class="nowrap">{eur(p.costs_total)}</span></li>
+          ); })}
+        </ol>
+      </div>
+    </div>
+    <p class="small muted"><a href={fund!.source} rel="external noopener">{t('fund.lead')}</a></p>
+  </section>
+)}
+
+{recentProc.length > 0 && (
+  <section id="hankinnat">
+    <div class="section-head"><h2>{t('proc.recent')}</h2><a href={path(`/${city.id}/hankinnat/`)}>{t('proc.all')}</a></div>
+    <ul class="list">
+      {recentProc.map((n) => (
+        <li><span class="date">{date(n.date)}</span>
+          <span><a href={n.url} rel="external noopener">{n.title}</a><br />
+          <span class="small muted">{t(`proc.status.${n.status ?? 'other'}` as Key)}{n.winners?.length ? ` · ${n.winners.map(winnerName).join(', ')}` : ''}{n.awarded ? ` · ${eur(n.awarded)}` : n.value ? ` · ${eur(n.value)}` : ''}</span></span></li>
+      ))}
+    </ul>
+  </section>
+)}
+
+<style>
+  .facts-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); gap: 0 2.2rem; margin: 0 0 .8rem; }
+  .fact-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 1rem; align-items: baseline; padding: .45rem 0; border-bottom: 1px solid var(--c-border); }
+  .fact-row dt { grid-row: 1 / span 2; font-size: .92rem; line-height: 1.3; align-self: center; overflow-wrap: anywhere; hyphens: auto; }
+  .fact-row dd { margin: 0; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .fact-row .fv b { font-size: 1.05rem; }
+  .region-members { display: block; columns: 3 11rem; list-style: none; padding: 0; margin: .4rem 0 1rem; }
+  .region-members li { padding: .15rem 0; break-inside: avoid; }
+  ol.list li { display: flex; justify-content: space-between; gap: 1rem; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+</style>

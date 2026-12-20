@@ -5,13 +5,13 @@
 //
 // The KTAS report has no breakdown by service or department, only by type of income and cost, so
 // the groups below are built from its lines by key.
-import { cities, type City } from './data';
+import { placesOf, type City, type PlaceKind } from './data';
 import { budget, budgetItems, population, value, type BudgetLine, type BudgetYear, type Column } from './budget';
 
 export interface Part { key: string; v: number; prev?: number; synthetic?: 'finIncome' | 'finCost' }
 export interface Group { total: number; prevTotal?: number; parts: Part[] }
 
-export const INCOME_KEYS = ['verotulot', 'valtionosuudet', 'myyntitulot', 'maksutulot', 'tuet-ja-avustukset', 'muut-toimintatulot'];
+export const INCOME_KEYS = ['verotulot', 'valtionosuudet', 'valtion-rahoitus', 'myyntitulot', 'maksutulot', 'tuet-ja-avustukset', 'muut-toimintatulot'];
 export const COST_KEYS = ['henkilostomenot', 'palvelujen-ostot', 'aineet-tarvikkeet-ja-tavarat', 'avustukset', 'muut-toimintamenot'];
 export const INVEST_KEYS = [
   'rakennukset-opetus-ja-kulttuuritoimi', 'rakennukset-sosiaali-ja-terveystoimi', 'rakennukset-muut',
@@ -91,11 +91,12 @@ const medianCache = new Map<string, { median: number; n: number; sorted: number[
  * Per-resident figure of a budget line (or a synthetic part) across every municipality with a
  * budget for `year`: the median and the sorted list, for "where does this municipality stand".
  */
-export function peers(year: number, key: string, synthetic?: Part['synthetic']) {
-  const id = `${year}:${key}:${synthetic ?? ''}`;
+export function peers(year: number, key: string, synthetic?: Part['synthetic'], kind: PlaceKind = 'municipality') {
+  const id = `${year}:${key}:${synthetic ?? ''}:${kind}`;
   if (!medianCache.has(id)) {
     const vals: number[] = [];
-    for (const c of cities()) {
+    // Municipalities are compared with municipalities, regions with regions.
+    for (const c of placesOf(kind)) {
       const y = budget(c.id)?.years.find((x) => x.year === year);
       const pop = population(c);
       if (!y || !pop) continue;
@@ -112,15 +113,15 @@ export function peers(year: number, key: string, synthetic?: Part['synthetic']) 
 }
 
 /** Rank of a per-resident figure among the peers, largest first: 1 = the most per resident. */
-export function rank(year: number, key: string, perResident: number, synthetic?: Part['synthetic']): { rank: number; n: number } | undefined {
-  const { sorted, n } = peers(year, key, synthetic);
+export function rank(year: number, key: string, perResident: number, synthetic?: Part['synthetic'], kind: PlaceKind = 'municipality'): { rank: number; n: number } | undefined {
+  const { sorted, n } = peers(year, key, synthetic, kind);
   if (n < 5) return undefined;
   return { rank: sorted.filter((x) => x > perResident + 1e-9).length + 1, n };
 }
 
 /** One budget line by key. */
-export function line(key: string): BudgetLine | undefined {
-  return budgetItems()?.lines.find((l) => l.key === key);
+export function line(key: string, kind: PlaceKind = 'municipality'): BudgetLine | undefined {
+  return budgetItems(kind)?.lines.find((l) => l.key === key) ?? budgetItems()?.lines.find((l) => l.key === key);
 }
 
 /** The main figures over the years, for the trend charts: past budgets, then the latest plan years. */
@@ -153,7 +154,7 @@ const csvCell = (x: unknown) => {
 
 export function budgetCsvRows(c: City): string[] {
   const data = budget(c.id);
-  const lines = budgetItems()?.lines ?? [];
+  const lines = budgetItems(c.kind)?.lines ?? [];
   if (!data) return [];
   const rows: string[] = [];
   for (const y of data.years) {

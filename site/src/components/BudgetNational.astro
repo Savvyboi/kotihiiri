@@ -4,14 +4,18 @@
 // script switches the unit. Without JavaScript the per-resident figures show.
 import Base from '../layouts/Base.astro';
 import { useI18n, type Locale } from '../i18n';
-import { cities, cityName } from '../lib/data';
-import { SUMMARY, budget, budgetItems, budgetYears, population, summaryValue } from '../lib/budget';
-interface Props { year: number; locale: Locale }
-const { year, locale } = Astro.props;
-const { t, path, num } = useI18n(locale);
-const all = cities();
+import { placesOf, cityName, type PlaceKind } from '../lib/data';
+import { summaryFor, budget, budgetItems, budgetYears, population, summaryValue } from '../lib/budget';
+interface Props { year: number; locale: Locale; level?: PlaceKind }
+const { year, locale, level = 'municipality' } = Astro.props;
+const { t, path, num } = useI18n(locale, level);
+// Municipalities, or the wellbeing services counties under /alueet/talous/ (PLAN.md §23.6).
+const R = level === 'region';
+const all = placesOf(level);
+const SUMMARY = summaryFor(level);
+const base = R ? '/alueet/talous/' : '/talous/';
 const years = budgetYears(all.map((c) => c.id));
-const items = budgetItems();
+const items = budgetItems(level);
 const rows = all.map((c) => ({ c, y: budget(c.id)?.years.find((y) => y.year === year) }))
   .filter((r) => r.y);
 const intl = locale === 'fi' ? 'fi-FI' : locale === 'sv' ? 'sv-FI' : 'en-GB';
@@ -19,18 +23,18 @@ const pct = new Intl.NumberFormat(intl, { maximumFractionDigits: 2 });
 const mil = new Intl.NumberFormat(intl, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const lang = locale;
 ---
-<Base title={t('budget.title')} locale={locale}>
+<Base title={t('budget.title')} locale={locale} description={R ? t('rlist.budget.lead') : t('budget.lead')}>
   <section class="hero">
     <div class="wrap">
       <h1>{t('budget.title')}</h1>
-      <p class="lead">{t('budget.lead')}</p>
+      <p class="lead">{R ? t('rlist.budget.lead') : t('budget.lead')}</p>
     </div>
   </section>
   <div class="wrap">
     {years.length === 0 ? <p class="empty" style="margin-top:2rem">{t('common.none')}</p> : <>
       <nav class="year-tabs" aria-label={t('budget.year')}>
         <ul>{years.map((y, i) => (
-          <li><a href={path(i === 0 ? '/talous/' : `/talous/${y}/`)} aria-current={y === year ? 'page' : undefined}>{y}</a></li>
+          <li><a href={path(i === 0 ? base : `${base}${y}/`)} aria-current={y === year ? 'page' : undefined}>{y}</a></li>
         ))}</ul>
       </nav>
       <div class="budget-unit-switch" role="group" aria-label={t('budget.unit.label')} hidden data-unit-switch>
@@ -41,7 +45,7 @@ const lang = locale;
       <div class="table-scroll">
         <table class="party-table budget-national" data-budget-table>
           <thead><tr>
-            <th data-sort="name">{t('budget.col.municipality')}</th>
+            <th data-sort="name">{R ? t('rlist.region') : t('budget.col.municipality')}</th>
             <th class="num" scope="col" data-sort="pop">{t('budget.col.population')}</th>
             {SUMMARY.map((m) => <th class="num" scope="col" data-sort={m.id}>{t(m.label)}</th>)}
           </tr></thead>
@@ -54,7 +58,7 @@ const lang = locale;
                   <th scope="row"><a href={path(`/${c.id}/talous/`)}>{name}</a></th>
                   <td class="num" data-col="pop" data-v={pop ?? ''}>{pop ? num(pop) : '–'}</td>
                   {SUMMARY.map((m) => {
-                    const v = summaryValue(y, m);
+                    const v = summaryValue(y, m, level);
                     if (v === undefined) return <td class="num" data-col={m.id} data-per="" data-abs="">–</td>;
                     if (!m.amount) return <td class="num" data-col={m.id} data-per={v} data-abs={v}>{`${pct.format(v)} %`}</td>;
                     const per = pop ? v / pop : undefined;

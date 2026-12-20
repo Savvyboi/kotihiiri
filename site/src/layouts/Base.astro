@@ -9,11 +9,13 @@ import '../styles/koti.css';
 import headLatin from '@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2?url';
 import sourceSansLatin from '@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2?url';
 import { t, localePath, assetPath, splitLocale, LOCALES, type Locale } from '../i18n';
-import { cities, cityName, IS_DEMO } from '../lib/data';
+import { city as placeById, cityName, IS_DEMO } from '../lib/data';
 import Logo from '../components/Logo.astro';
 import T from '../components/T.astro';
 import SharedI18n from '../components/SharedI18n.astro';
 import SiteNav from '../components/SiteNav.astro';
+import LevelSwitch from '../components/LevelSwitch.astro';
+import { LEVEL_PAGES, REGION_SEGMENT, pathLevel, type Level } from '../lib/level';
 import { cityImages } from '../lib/images';
 import { KOTI_IDS } from '../lib/koti';
 import { absUrl, canonicalOrigin, ldJson, metaText, OG_LOCALE } from '../lib/seo';
@@ -35,14 +37,28 @@ interface Props {
 }
 const { title, city, locale, shared = false, feed, noindex = false, ogType = 'website', jsonld } = Astro.props;
 const description = metaText(Astro.props.description) ?? t('site.tagline', {}, locale);
-const cityRec = city ? cities().find((c) => c.id === city) : undefined;
+const cityRec = city ? placeById(city) : undefined;
 const fullTitle = title ? `${title} · ${t('site.name', {}, locale)}` : `${t('site.name', {}, locale)} · ${t('home.title', {}, locale)}`;
 const { rest: pageRest } = splitLocale(Astro.url.pathname);
 // The 404 and offline pages have no /sv/ or /en/ twin: their language links go to each home page.
 const rest = /\/(?:404(?:\.html|\/)?|ei-yhteytta\/)$/.test(pageRest) ? '/' : pageRest;
 const sprite = assetPath('/nav-icons.svg');
+
 const pinBase = JSON.stringify(import.meta.env.BASE_URL.replace(/\/$/, ''));
 const pinScript = `(() => { const r = document.documentElement; r.classList.add('js'); try { const p = localStorage.getItem('kotihiiri_pinned_municipality'); const b = ${pinBase}; let path = location.pathname; if (b && path.startsWith(b)) path = path.slice(b.length); path = path.replace(/^\\/(sv|en)(?=\\/)/, ''); if (p && /^[a-z0-9-]+$/.test(p) && ['/kokoukset/', '/aanestykset/', '/aloitteet/', '/valtuutetut/'].includes(path) && !location.search && sessionStorage.getItem('kotihiiri-pin-off') !== path) { history.replaceState(null, '', '?kunta=' + p + location.hash); r.dataset.pinned = p; } } catch (e) {} })();`;
+// The level this page belongs to (PLAN.md §23.6): /alueet/… listings and region pages are 'region'.
+const level: Level = cityRec ? cityRec.kind : pathLevel(rest);
+// ?taso=alueet|kunnat on a listing that exists at both levels opens that level (and remembers it);
+// without it, the level the reader last picked with the switch (localStorage) is opened. Clicking a
+// switch link stores the pick before the browser follows it.
+const levelScript = `(() => { try { const b = ${pinBase}; const twins = ${JSON.stringify(LEVEL_PAGES)}; const seg = ${JSON.stringify(REGION_SEGMENT)}; const K = 'kotihiiri-taso';
+let p = location.pathname; if (b && p.startsWith(b)) p = p.slice(b.length); const m = p.match(/^\\/(sv|en)(?=\\/)/); const pre = m ? m[0] : ''; p = p.slice(pre.length);
+const isR = p === '/' + seg + '/' || p.startsWith('/' + seg + '/'); const base = isR ? (p === '/' + seg + '/' ? '/' : p.slice(seg.length + 1)) : p;
+const q = new URLSearchParams(location.search); const want = q.get('taso'); if (want === 'alueet' || want === 'kunnat') localStorage.setItem(K, want);
+const pick = want || localStorage.getItem(K);
+if (twins.includes(base) && (pick === 'alueet' || pick === 'kunnat') && (pick === 'alueet') !== isR) { q.delete('taso'); const s = q.toString(); location.replace(b + pre + (pick === 'alueet' ? (base === '/' ? '/' + seg + '/' : '/' + seg + base) : base) + (s ? '?' + s : '') + location.hash); }
+document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('[data-level-set]'); if (a) try { localStorage.setItem(K, a.dataset.levelSet); } catch (x) {} });
+} catch (e) {} })();`;
 const langHref = (l: Locale) => shared ? localePath(rest) + (l === 'fi' ? '' : `?lang=${l}`) : localePath(rest, l);
 // Canonical URL, language alternates and share tags always name the canonical site
 // (lib/seo.ts), so the GitHub Pages copy and previews point search engines there, and are noindex.
@@ -71,6 +87,7 @@ const ld = (Array.isArray(jsonld) ? jsonld : jsonld ? [jsonld] : []).map((o) => 
     <script is:inline>(() => { const r = document.documentElement; let v = null; try { v = localStorage.getItem('kotihiiri-theme'); } catch (e) {} if (v === 'light' || v === 'dark' || v === 'contrast' || v === 'koti') r.dataset.theme = v; else if (matchMedia('(prefers-contrast: more)').matches) r.dataset.theme = 'contrast'; if (v === 'koti') { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = r.dataset.kotiHref; l.setAttribute('blocking', 'render'); l.dataset.koti = ''; document.head.appendChild(l); } })();</script>
     {/* "Oma kunta" (public/nav.js): a pinned municipality opens the national list pages filtered to
          it, by giving the address its ?kunta= before the page's own filter script reads it. */}
+    <script is:inline set:html={levelScript} />
     <script is:inline set:html={pinScript} />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
@@ -115,6 +132,7 @@ const ld = (Array.isArray(jsonld) ? jsonld : jsonld ? [jsonld] : []).map((o) => 
           <Logo />{t('site.name', {}, locale)}{cityRec && <span class="city">/ {cityName(cityRec, locale)}</span>}
         </a>
         <div class="hd-tools">
+          <LevelSwitch locale={locale} rest={rest} level={level} variant="header" />
           <div class="pin" data-pin hidden>
             <button type="button" class="pin-btn" aria-expanded="false" aria-controls="pin-pop" data-pin-btn>
               <span class="pin-arms" data-pin-arms><svg class="ic" aria-hidden="true"><use href={`${sprite}#pin`} /></svg></span>
@@ -145,7 +163,7 @@ const ld = (Array.isArray(jsonld) ? jsonld : jsonld ? [jsonld] : []).map((o) => 
       {IS_DEMO && <div class="demo-banner" role="note"><div class="wrap"><T k="site.demo" locale={locale} /></div></div>}
     </header>
     <div class="shell">
-      <SiteNav locale={locale} rest={pageRest} city={city} />
+      <SiteNav locale={locale} rest={pageRest} city={city} level={level} />
       <div class="sb-backdrop" data-menu-close hidden></div>
       <div class="page">
         <main id="main" tabindex="-1">

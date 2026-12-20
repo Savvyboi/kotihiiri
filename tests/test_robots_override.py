@@ -4,7 +4,7 @@ import httpx
 import pytest
 
 from kunta import registry
-from kunta.config import ConfigError, RobotsOverride, _robots_override, load_cities, load_project
+from kunta.config import ConfigError, RobotsOverride, _robots_override, load_places, load_project
 from kunta.http import HostRefused, PoliteClient, RateLimiter, RobotsDisallowed
 from kunta.robots import RobotsRules
 from tests.test_http import UA, FakeClock
@@ -32,12 +32,15 @@ def test_override_in_the_committed_config():
     assert ro.approved_by and ro.approved_on
     # Lowered from 5 s to 3 s, approved by Savvas on 2026-12-06.
     assert ro.min_interval_s >= 3
-    # The 26 municipalities the audit found disallowed or partial, plus Oulu and Turku.
-    assert len(ro.municipalities) == 28
+    # The 26 municipalities the audit found disallowed or partial, plus Oulu and Turku, plus the six
+    # wellbeing services counties approved by Savvas on 2026-12-20 (config/regions.yaml).
+    regions = {"etela-karjala", "etela-pohjanmaa", "kymenlaakso", "lappi", "paijat-hame", "varsinais-suomi"}
+    assert regions <= set(ro.municipalities)
+    assert len(set(ro.municipalities) - regions) == 28
     assert {"oulu", "turku"} <= set(ro.municipalities)
     # The five hosts that did not answer the audit stay out.
     assert not {"vaasa", "aanekoski", "kalajoki", "maarianhamina", "pedersore"} & set(ro.municipalities)
-    cities = load_cities()
+    cities = load_places(kind="all")
     for slug in ro.municipalities:
         assert cities[slug].enabled is True, slug
 

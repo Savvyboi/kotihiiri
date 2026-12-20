@@ -1,10 +1,10 @@
 // New agenda items in one municipality, as RSS (/{city}/syote.xml).
 import type { APIRoute } from 'astro';
-import { cities, type City } from '../../lib/data';
+import { places, type City } from '../../lib/data';
 import { cityEntries, rss } from '../../lib/feeds';
 
 export function getStaticPaths() {
-  return cities().filter((c) => c.enabled).map((c) => ({ params: { city: c.id }, props: { city: c } }));
+  return places().filter((c) => c.enabled).map((c) => ({ params: { city: c.id }, props: { city: c } }));
 }
 
 export const GET: APIRoute = ({ site, props }) => {

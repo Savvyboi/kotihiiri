@@ -9,17 +9,20 @@ import MunicipalityFacts from '../../../components/MunicipalityFacts.astro';
 import CityDigest from '../../../components/CityDigest.astro';
 import CityLedger from '../../../components/CityLedger.astro';
 import { localized, useI18n, assetPath } from '../../../i18n';
-import { cities, activeBodies, meetingFiles, recentVotes, cityStats, bodyName, meetingUrl, bodySlug, cityName, disabledKey, type City } from '../../../lib/data';
+import { places, activeBodies, meetingFiles, recentVotes, cityStats, bodyName, meetingUrl, bodySlug, cityName, disabledKey, type City } from '../../../lib/data';
 import { councilRoster } from '../../../lib/people';
 import { initiatives, initiativeUrl } from '../../../lib/initiatives';
 import { cityLd } from '../../../lib/seo';
+import RegionPanels from '../../../components/RegionPanels.astro';
+import { regionOfMunicipality } from '../../../lib/regions';
+import { placeTitle } from '../../../lib/data';
 
 export function getStaticPaths() {
-  return localized(cities().map((city) => ({ params: { city: city.id }, props: { city } })));
+  return localized(places().map((city) => ({ params: { city: city.id }, props: { city } })));
 }
 interface Props { city: City; locale: import('../../../i18n').Locale }
 const { city, locale } = Astro.props;
-const { t, path, date, num } = useI18n(locale);
+const { t, path, date, num } = useI18n(locale, city.kind);
 const s = cityStats(city.id);
 const kinds = ['council', 'board', 'section', 'committee', 'enterprise_board'];
 const sortedBodies = [...activeBodies(city.id)].sort((a, b) =>
@@ -27,6 +30,8 @@ const sortedBodies = [...activeBodies(city.id)].sort((a, b) =>
 const votes = recentVotes(city.id, 6);
 const roster = councilRoster(city.id);
 const name = cityName(city, locale);
+// Municipality → its wellbeing services county; Helsinki organises the services itself (PLAN.md §23.6).
+const region = city.kind === 'municipality' ? regionOfMunicipality(city) : undefined;
 const inits = initiatives(city.id);
 const description = city.enabled ? t('seo.cityDesc', { city: name, meetings: num(s.meetings), votes: num(s.votes) }) : `${name}: ${t('site.tagline')}`;
 ---
@@ -40,7 +45,8 @@ const description = city.enabled ? t('seo.cityDesc', { city: name, meetings: num
         <li><b>{num(s.bodies)}</b>{t('city.stats.bodies')}</li>
       </ul>
     ) : <p class="lead"><span class="badge">{t(disabledKey(city))}</span> {t(`${disabledKey(city)}Long`)}</p>}
-    {city.enabled && city.rank > 6 && <p class="small">{t('city.scopeCouncilBoard')}</p>}
+    {city.enabled && city.kind === 'municipality' && city.rank > 6 && <p class="small">{t('city.scopeCouncilBoard')}</p>}
+    {city.kind === 'region' && <p class="small">{t('region.scope')}{city.population ? ` ${t('region.populationLine', { n: num(city.population) })}` : ''}</p>}
     {city.enabled && <p class="feed-link small"><a href={assetPath(`/${city.id}/syote.xml`)}><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="3" cy="13" r="2" fill="currentColor"/><path d="M1 7a8 8 0 0 1 8 8M1 2a13 13 0 0 1 13 13" stroke="currentColor" stroke-width="2.2" fill="none"/></svg>{t('feed.link')}</a></p>}
   </CityHero>
   <div class="wrap">
@@ -74,6 +80,7 @@ const description = city.enabled ? t('seo.cityDesc', { city: name, meetings: num
     )}
 
     <MunicipalityFacts city={city.id} locale={locale} />
+    {city.kind === 'region' && <RegionPanels city={city} locale={locale} />}
 
     <div class="two-col">
       <section>
@@ -98,6 +105,11 @@ const description = city.enabled ? t('seo.cityDesc', { city: name, meetings: num
             ))}
           </ul>
         </>}
+        {region && <>
+          <h2>{t('region.ofMuni')}</h2>
+          <p><a href={path(`/${region.id}/`)}>{placeTitle(region, locale)}</a><br /><span class="small muted">{t('region.ofMuniLead')}</span></p>
+        </>}
+        {city.id === 'helsinki' && <><h2>{t('region.ofMuni')}</h2><p class="small">{t('region.selfHelsinki')}</p></>}
         <h2>{t('city.source')}</h2>
         <p><a href={city.base_urls[0]} rel="external noopener">{city.source_name ?? city.base_urls[0]}</a></p>
         {city.video_url && <p><a href={city.video_url} rel="external noopener">{t('city.video')}</a></p>}

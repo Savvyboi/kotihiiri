@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { DATA_DIR, type City } from './data';
+import { DATA_DIR, regionPopulation, type City, type PlaceKind } from './data';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 
@@ -31,10 +31,13 @@ function memo<T>(key: string, fn: () => T): T {
   return cache.get(key) as T;
 }
 
-export function budgetItems(): Items | undefined {
-  return memo('items', () => {
+/** The budget lines: the municipalities' KTAS list (items.json), or the regions' HTAS list
+ * (items-alueet.json: KTAS keys where a line means the same, plus `valtion-rahoitus`, PLAN.md §23.4). */
+export function budgetItems(kind: PlaceKind = 'municipality'): Items | undefined {
+  return memo(`items:${kind}`, () => {
     const d = dir();
-    return d ? (JSON.parse(fs.readFileSync(path.join(d, 'items.json'), 'utf8')) as Items) : undefined;
+    const p = d && path.join(d, kind === 'region' ? 'items-alueet.json' : 'items.json');
+    return p && fs.existsSync(p) ? (JSON.parse(fs.readFileSync(p, 'utf8')) as Items) : undefined;
   });
 }
 
@@ -81,18 +84,25 @@ export const SUMMARY: Measure[] = [
   { id: 'expenses', label: 'budget.m.expenses', amount: true, match: /^toimintamenot$/i },
   { id: 'tax', label: 'budget.m.tax', amount: true, match: /^verotulot$/i },
   { id: 'transfers', label: 'budget.m.transfers', amount: true, match: /^valtionosuudet$/i },
+  // Regions have no taxes or transfers: the state funds them (PLAN.md §23.4).
+  { id: 'statefunding', label: 'budget.m.stateFunding', amount: true, match: /^valtion rahoitus$/i },
   { id: 'margin', label: 'budget.m.margin', amount: true, match: /^vuosikate$/i },
   { id: 'investments', label: 'budget.m.investments', amount: true, match: /^investointimenot yhteensä/i },
   { id: 'loans', label: 'budget.m.loans', amount: true, match: /^lainakanta/i },
   { id: 'result', label: 'budget.m.result', amount: true, match: /^tilikauden tulos$/i },
 ];
 
-function measureKey(m: Measure): string | undefined {
-  return memo(`m:${m.id}`, () => budgetItems()?.lines.find((l) => m.match.test(l.fi))?.key);
+/** The summary measures a level has lines for. */
+export function summaryFor(kind: PlaceKind = 'municipality'): Measure[] {
+  return SUMMARY.filter((m) => measureKey(m, kind));
 }
 
-export function summaryValue(y: BudgetYear | undefined, m: Measure): number | undefined {
-  const k = measureKey(m);
+function measureKey(m: Measure, kind: PlaceKind = 'municipality'): string | undefined {
+  return memo(`m:${m.id}:${kind}`, () => budgetItems(kind)?.lines.find((l) => m.match.test(l.fi))?.key);
+}
+
+export function summaryValue(y: BudgetYear | undefined, m: Measure, kind: PlaceKind = 'municipality'): number | undefined {
+  const k = measureKey(m, kind);
   return k ? value(y, k) : undefined;
 }
 
@@ -104,6 +114,7 @@ const facts: Facts | undefined = Object.values(factFiles)[0];
 const popCode = facts?.figures.find((f) => /^väkiluku\b/i.test(f.label.fi ?? ''))?.code;
 
 export function population(c: City): number | undefined {
+  if (c.kind === 'region') return regionPopulation(c.id)?.population ?? c.population;
   const v = popCode ? facts?.municipalities[c.id]?.values[popCode] : undefined;
   return v ?? c.population ?? undefined;
 }

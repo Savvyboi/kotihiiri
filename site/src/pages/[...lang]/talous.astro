@@ -1,14 +1,17 @@
 ---
 import BudgetNational from '../../components/BudgetNational.astro';
 import { localeParams, type Locale } from '../../i18n';
-import { cities } from '../../lib/data';
+import { placesOf } from '../../lib/data';
+import { levelParams, type Level } from '../../lib/level';
 import { budgetYears } from '../../lib/budget';
 
+// Two levels, municipalities here and wellbeing services counties under /alueet/ (PLAN.md §23.6).
 export function getStaticPaths() {
-  return localeParams().map(({ lang, locale }) => ({ params: { lang }, props: { locale } }));
+  return levelParams();
 }
-interface Props { locale: Locale }
-const { locale } = Astro.props;
-const year = budgetYears(cities().map((c) => c.id))[0] ?? 0;
+interface Props { locale: Locale; level: Level }
+const { locale, level } = Astro.props;
+const R = level === 'region';
+const year = budgetYears(placesOf(level).map((c) => c.id))[0] ?? 0;
 ---
-<BudgetNational year={year} locale={locale} />
+<BudgetNational year={year} locale={locale} level={level} />

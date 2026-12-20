@@ -3,11 +3,11 @@
 import Embed from '../../../../../layouts/Embed.astro';
 import BudgetCharts from '../../../../../components/BudgetCharts.astro';
 import { localized, t, type Locale } from '../../../../../i18n';
-import { cities, cityName, type City } from '../../../../../lib/data';
+import { places, cityName, type City } from '../../../../../lib/data';
 import { budget, type BudgetYear } from '../../../../../lib/budget';
 
 export function getStaticPaths() {
-  return localized(cities().filter((c) => budget(c.id)).map((city) => ({ params: { city: city.id }, props: { city, y: budget(city.id)!.years[0] } })));
+  return localized(places().filter((c) => budget(c.id)).map((city) => ({ params: { city: city.id }, props: { city, y: budget(city.id)!.years[0] } })));
 }
 interface Props { city: City; y: BudgetYear; locale: Locale }
 const { city, y, locale } = Astro.props;

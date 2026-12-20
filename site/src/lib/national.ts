@@ -1,5 +1,5 @@
 // Views across every enabled municipality: all meetings (/kokoukset/) and parties (/puolueet/).
-import { allVotes, bodies, bodyName, cities, itemUrl, meetingFiles, meetingUrl, voteOutcome, type Choice, type VoteRow } from './data';
+import { allVotes, bodies, bodyName, placesOf, itemUrl, meetingFiles, meetingUrl, voteOutcome, type Choice, type VoteRow, type PlaceKind } from './data';
 import { ballotGroup, councilRoster, findPerson, personGroup } from './people';
 import { PARTY_ORDER, partyOf, type Party } from './parties';
 
@@ -16,12 +16,14 @@ export interface MeetingRow {
   u: string; // meeting page path (Finnish)
 }
 
-let meetingCache: MeetingRow[] | undefined;
+const meetingCache = new Map<PlaceKind, MeetingRow[]>();
 
-export function allMeetingRows(): MeetingRow[] {
-  if (meetingCache) return meetingCache;
+/** Every meeting of one level's places: municipalities (default) or regions (PLAN.md §23.6). */
+export function allMeetingRows(kind: PlaceKind = 'municipality'): MeetingRow[] {
+  const hit = meetingCache.get(kind);
+  if (hit) return hit;
   const rows: MeetingRow[] = [];
-  for (const c of cities().filter((x) => x.enabled)) {
+  for (const c of placesOf(kind).filter((x) => x.enabled)) {
     const kinds = new Map(bodies(c.id).map((b) => [b.id, b.kind]));
     for (const { meeting, items } of meetingFiles(c.id)) {
       rows.push({
@@ -31,8 +33,9 @@ export function allMeetingRows(): MeetingRow[] {
       });
     }
   }
-  meetingCache = rows.sort((a, b) => b.d.localeCompare(a.d) || a.c.localeCompare(b.c) || a.u.localeCompare(b.u));
-  return meetingCache;
+  const sorted = rows.sort((a, b) => b.d.localeCompare(a.d) || a.c.localeCompare(b.c) || a.u.localeCompare(b.u));
+  meetingCache.set(kind, sorted);
+  return sorted;
 }
 
 /** Parties named on councils; "other" groups and members without a group are left out. */
@@ -73,11 +76,12 @@ export interface PartySide { row: VoteRow; city: string; choice: 'jaa' | 'ei'; w
 
 export const pairKey = (a: Party, b: Party) => `${a}|${b}`;
 
-let partyCache: PartyView | undefined;
+const partyCache = new Map<PlaceKind, PartyView>();
 
 /** Seats from each council's roster; voting behaviour from every vote that names its voters. */
-export function partyView(): PartyView {
-  if (partyCache) return partyCache;
+export function partyView(kind: PlaceKind = 'municipality'): PartyView {
+  const hit = partyCache.get(kind);
+  if (hit) return hit;
   const stats = new Map<Party, PartyStat>(NAMED_PARTIES.map((p) => [p, {
     party: p, seats: 0, munis: 0, positions: 0, wins: 0, together: 0, cast: 0,
   }]));
@@ -89,7 +93,7 @@ export function partyView(): PartyView {
   const compare: CompareRow[] = [];
   let votes = 0;
   const voteMunis = new Set<string>();
-  for (const c of cities().filter((x) => x.enabled)) {
+  for (const c of placesOf(kind).filter((x) => x.enabled)) {
     const roster = councilRoster(c.id);
     const here = new Map<Party, number>();
     const total = (roster?.seats ?? []).reduce((k, s) => k + s.n, 0);
@@ -165,6 +169,7 @@ export function partyView(): PartyView {
     list.sort((a, b) => b.row.meeting.date.localeCompare(a.row.meeting.date) || a.row.item.id.localeCompare(b.row.item.id));
   }
   compare.sort((a, b) => b.d.localeCompare(a.d) || a.c.localeCompare(b.c) || a.u.localeCompare(b.u, 'fi', { numeric: true }));
-  partyCache = { stats: [...stats.values()], pairs, votes, munis: voteMunis.size, seats, sides, cityPairs, motions, compare };
-  return partyCache;
+  const view = { stats: [...stats.values()], pairs, votes, munis: voteMunis.size, seats, sides, cityPairs, motions, compare };
+  partyCache.set(kind, view);
+  return view;
 }

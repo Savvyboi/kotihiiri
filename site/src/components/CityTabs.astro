@@ -4,9 +4,10 @@ import { bodySlug, councilBody, meetingFiles, peopleFile, type City } from '../l
 import { initiatives } from '../lib/initiatives';
 import { councilInitiatives } from '../lib/councilInitiatives';
 import { budget } from '../lib/budget';
-interface Props { city: City; locale: Locale; current: 'overview' | 'noticeboard' | 'calendar' | 'meetings' | 'votes' | 'council' | 'people' | 'councilInitiatives' | 'initiatives' | 'budget' }
+import { procurement } from '../lib/regions';
+interface Props { city: City; locale: Locale; current: 'overview' | 'noticeboard' | 'calendar' | 'meetings' | 'votes' | 'council' | 'people' | 'councilInitiatives' | 'initiatives' | 'budget' | 'procurement' }
 const { city, locale, current } = Astro.props;
-const { t, path } = useI18n(locale);
+const { t, path } = useI18n(locale, city.kind);
 const council = councilBody(city.id);
 const hasBudget = !!budget(city.id);
 const tabs = [
@@ -22,6 +23,8 @@ const tabs = [
   ...(councilInitiatives(city.id).length ? [{ id: 'councilInitiatives', href: `/${city.id}/valtuustoaloitteet/`, label: t('city.tab.councilInitiatives') }] : []),
   ...(initiatives(city.id).length ? [{ id: 'initiatives', href: `/${city.id}/aloitteet/`, label: t('city.tab.initiatives') }] : []),
   ...(hasBudget ? [{ id: 'budget', href: `/${city.id}/talous/`, label: t('city.tab.budget') }] : []),
+  // Regions: procurement notices from Hilma (PLAN.md §23.4).
+  ...(procurement(city.id)?.notices.length ? [{ id: 'procurement', href: `/${city.id}/hankinnat/`, label: t('city.tab.procurement') }] : []),
 ];
 ---
 {tabs.length > 1 && (

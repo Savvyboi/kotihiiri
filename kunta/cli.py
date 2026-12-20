@@ -10,12 +10,24 @@ from pathlib import Path
 import typer
 
 from . import jsonio
-from .config import CACHE_DIR, DATA_DIR, ROOT, ConfigError, load_cities, load_project, require_enabled
+from .config import (
+    CACHE_DIR,
+    DATA_DIR,
+    ROOT,
+    ConfigError,
+    load_cities,
+    load_place,
+    load_places,
+    load_project,
+    require_enabled,
+)
+from .regions.cli import app as region_data_app
 from .text import is_confidential
 from .validate import validate_city
 
 app = typer.Typer(no_args_is_help=True, help="Finnish city decisions scraper. See PLAN.md.")
 log = logging.getLogger("kunta")
+app.add_typer(region_data_app, name="region-data")  # region-only data, PLAN.md §23.4
 
 
 def _client(city: str):
@@ -90,11 +102,16 @@ def crawl(
     from .crawl import crawl as run_crawl
 
     try:
+        # A place's own `since` wins over an earlier --since (regions start on 2025-06-01, §23).
+        start = max(
+            dt.date.fromisoformat(since),
+            dt.date.fromisoformat(require_enabled(city).extra.get("since") or since),
+        )
         with _client(city) as client:
             report = run_crawl(
                 adapter_for(city, client),
                 city,
-                since=dt.date.fromisoformat(since),
+                since=start,
                 until=dt.date.fromisoformat(until) if until else None,
                 body_filter=body,
                 window_weeks=window_weeks,
@@ -112,6 +129,10 @@ def crawl(
     )
     for url in report.needs_refetch:
         typer.echo(f"  needs_refetch: {url}")
+    from .imported import prune_imported
+
+    for path in prune_imported(city):
+        typer.echo(f"  dropped imported duplicate: {path.relative_to(DATA_DIR)}")
     if report.alarms:
         for a in report.alarms:
             typer.secho(f"  LAYOUT ALARM: {a}", fg=typer.colors.RED, err=True)
@@ -146,8 +167,12 @@ def people(city: str = typer.Option(..., "--city")) -> None:
     from .http import FetchFailed, RobotsDisallowed
     from .people import name_key
     from .people_sources import statfin
+    from .region_people import is_region
     from .roster import PartyRow, build, council_body_id, load_overrides
 
+    if is_region(city):  # wellbeing services county (PLAN.md §23.4)
+        _region_people(city)
+        return
     try:
         cfg = require_enabled(city)
         ua = load_project().user_agent
@@ -190,6 +215,23 @@ def people(city: str = typer.Option(..., "--city")) -> None:
         typer.echo(f"  elected candidates not on any roster ({len(unmatched)}): {', '.join(unmatched)}")
 
 
+def _region_people(region: str) -> None:
+    from .region_people import run
+
+    try:
+        ua = load_project().user_agent
+    except ConfigError:
+        ua = None  # the cached election data still works
+    r, changed = run(region, DATA_DIR, ua)
+    typer.echo(
+        f"{region}: persons={r.persons} with_party={r.with_party} "
+        f"elected_in_minutes={r.elected_in_minutes}/{r.elected} "
+        f"deputies_in_minutes={r.deputies_in_minutes}/{r.deputies} changed={changed}"
+    )
+    if r.missing:
+        typer.echo(f"  council members without a party ({len(r.missing)}): {', '.join(r.missing)}")
+
+
 @app.command()
 def validate(city: str | None = typer.Option(None, "--city")) -> None:
     """Validate committed data. Exits non-zero if any city has errors."""
@@ -211,10 +253,11 @@ def validate(city: str | None = typer.Option(None, "--city")) -> None:
 @app.command()
 def export(out: str | None = typer.Option(None, "--out", help="default build/exports")) -> None:
     """Write one CSV and one Parquet file per table plus all.zip and manifest.json (PLAN.md §13
-    /data/), from the committed data of the enabled cities, with takedowns applied."""
+    /data/), from the data of the enabled municipalities and wellbeing services counties present in
+    data/, with takedowns applied."""
     from .export import collect, write
 
-    cities = [c for c, cfg in load_cities().items() if cfg.enabled and (DATA_DIR / c).exists()]
+    cities = [c for c, cfg in load_places(kind="all").items() if cfg.enabled and (DATA_DIR / c).exists()]
     out_dir = Path(out) if out else ROOT / "build" / "exports"
     manifest = write(collect(cities), out_dir)
     for table, t in manifest["tables"].items():
@@ -223,9 +266,16 @@ def export(out: str | None = typer.Option(None, "--out", help="default build/exp
 
 
 @app.command()
-def stats() -> None:
+def stats(
+    city: str | None = typer.Option(None, "--city"),
+    kind: str = typer.Option("municipality", "--kind", help="municipality, region or all"),
+) -> None:
     """Counts per city/body."""
-    for cid, cfg in load_cities().items():
+    places = load_places(kind=kind)
+    if city:
+        cfg = load_place(city)
+        places = {city: cfg} if cfg else {}
+    for cid, cfg in places.items():
         meetings: Counter[str] = Counter()
         items = votes = review = minutes_items = with_decision = 0
         for path in (DATA_DIR / cid / "meetings").glob("*/*.json"):
@@ -322,12 +372,20 @@ def audit(
 
 @app.command("council-initiatives")
 def council_initiatives(
-    cities: str = typer.Option("helsinki,espoo,tampere,vantaa,oulu,turku", "--cities"),
+    cities: str = typer.Option(
+        "helsinki,espoo,tampere,vantaa,oulu,turku",
+        "--cities",
+        help="comma-separated slugs; `regions` for the wellbeing services counties, `all` for both",
+    ),
 ) -> None:
     """Council initiatives (valtuustoaloitteet) from stored minutes → data/{city}/council_initiatives.json:
-    authors, how many others signed, and every item that handled them. Makes no requests (PLAN.md §21)."""
+    authors, how many others signed, and every item that handled them. Makes no requests (PLAN.md §21).
+    Wellbeing services counties' aluevaltuustoaloitteet are read with their own rules (§23)."""
     from .council_initiatives import run
 
+    six = "helsinki,espoo,tampere,vantaa,oulu,turku"
+    regions = ",".join(load_places(kind="region"))
+    cities = {"regions": regions, "all": f"{six},{regions}"}.get(cities.strip(), cities)
     for city, (n, changed) in run([c.strip() for c in cities.split(",") if c.strip()]).items():
         typer.echo(f"{city}: {n} council initiatives, changed={changed}")
 

@@ -18,8 +18,16 @@ class ConfigError(RuntimeError):
     pass
 
 
+MUNICIPALITY = "municipality"
+REGION = "region"  # wellbeing services county (hyvinvointialue), PLAN.md §23
+REGION_SINCE = "2025-06-01"  # start of the 2025–2029 regional council term (§23.1)
+
+
 @dataclass(frozen=True)
 class CityConfig:
+    """One place: a municipality (config/municipalities.yaml) or a wellbeing services county
+    (config/regions.yaml, `kind == "region"`). "City" keeps meaning any place (§5.1, §23.2)."""
+
     id: str
     name_fi: str
     enabled: bool
@@ -28,6 +36,11 @@ class CityConfig:
     name_sv: str | None = None
     reason: str | None = None
     extra: dict[str, Any] = field(default_factory=dict)
+    kind: str = MUNICIPALITY
+
+    @property
+    def is_region(self) -> bool:
+        return self.kind == REGION
 
 
 @dataclass(frozen=True)
@@ -165,11 +178,93 @@ def load_cities(config_dir: Path = CONFIG_DIR) -> dict[str, CityConfig]:
     }
 
 
+_REGION_KNOWN = {"kind", "name_fi", "name_sv", "enabled", "sources", "reason"}
+
+
+def _iso(value: Any) -> str | None:
+    return str(value) if value not in (None, "") else None
+
+
+def active_sources(raw: dict[str, Any]) -> list[dict[str, Any]]:
+    """A region's publishing systems that hold meetings inside its window: not switched off
+    (`enabled: false`, e.g. Pohjanmaa's Swedish duplicate host, §1) and not retired before the
+    region's `since` (Pohjois-Pohjanmaa's Tweb, valid to 2025-05-31). Dates as ISO strings."""
+    since = str(raw.get("since") or REGION_SINCE)
+    out = []
+    for src in raw.get("sources") or []:
+        if src.get("enabled") is False:
+            continue
+        valid_to = _iso(src.get("valid_to"))
+        if valid_to and valid_to < since:
+            continue
+        out.append(
+            {
+                **{k: v for k, v in src.items() if k not in ("valid_from", "valid_to")},
+                "valid_from": _iso(src.get("valid_from")),
+                "valid_to": valid_to,
+            }
+        )
+    return out
+
+
+def load_regions(config_dir: Path = CONFIG_DIR) -> dict[str, CityConfig]:
+    """The 21 wellbeing services counties from config/regions.yaml (PLAN.md §23.2). `adapter` is the
+    current source's (the one with no `valid_to`); `base_urls` lists every active source's host;
+    `extra["sources"]` keeps the sources with their windows for the adapter (kunta.adapters)."""
+    if not (config_dir / "regions.yaml").exists():
+        return {}
+    from .registry import host_of, provider_of
+
+    raw = _load("regions.yaml", config_dir).get("regions") or {}
+    out: dict[str, CityConfig] = {}
+    for rid, r in raw.items():
+        sources = active_sources(r)
+        current = next((s for s in sources if not s["valid_to"]), sources[0] if sources else None)
+        extra = {k: v for k, v in r.items() if k not in _REGION_KNOWN}
+        extra["since"] = str(r.get("since") or REGION_SINCE)
+        extra["sources"] = sources
+        if current:
+            extra["provider"] = provider_of(host_of(current["base_url"]))
+        out[rid] = CityConfig(
+            id=rid,
+            name_fi=r["name_fi"],
+            name_sv=r.get("name_sv"),
+            enabled=bool(r.get("enabled", True)) and current is not None,
+            adapter=current["adapter"] if current else "none",
+            base_urls=[s["base_url"] for s in sources],
+            reason=r.get("reason") or (None if current else "no_source"),
+            extra=extra,
+            kind=REGION,
+        )
+    return out
+
+
+def load_places(config_dir: Path = CONFIG_DIR, kind: str = MUNICIPALITY) -> dict[str, CityConfig]:
+    """Places of one kind (`municipality`, `region`) or `all` (municipalities first). The default
+    stays municipalities, so code that iterates places is unchanged by the regions (§23.2)."""
+    if kind == MUNICIPALITY:
+        return load_cities(config_dir)
+    if kind == REGION:
+        return load_regions(config_dir)
+    if kind != "all":
+        raise ConfigError(f"unknown place kind {kind!r} (municipality, region or all)")
+    municipalities, regions = load_cities(config_dir), load_regions(config_dir)
+    clash = sorted(set(municipalities) & set(regions))
+    if clash:
+        raise ConfigError(f"config/regions.yaml reuses municipality ids: {', '.join(clash)}")
+    return {**municipalities, **regions}
+
+
+def load_place(city: str, config_dir: Path = CONFIG_DIR) -> CityConfig | None:
+    """A municipality or a region by id, or None."""
+    return load_cities(config_dir).get(city) or load_regions(config_dir).get(city)
+
+
 def require_enabled(city: str, config_dir: Path = CONFIG_DIR) -> CityConfig:
-    cities = load_cities(config_dir)
-    if city not in cities:
+    cfg = load_place(city, config_dir)
+    if cfg is None:
         raise ConfigError(f"unknown city {city!r}")
-    cfg = cities[city]
     if not cfg.enabled:
-        raise ConfigError(f"{city} is disabled ({cfg.reason}); see config/municipalities.yaml")
+        where = "config/regions.yaml" if cfg.is_region else "config/municipalities.yaml"
+        raise ConfigError(f"{city} is disabled ({cfg.reason}); see {where}")
     return cfg

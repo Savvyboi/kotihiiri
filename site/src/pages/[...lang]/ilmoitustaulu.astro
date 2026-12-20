@@ -5,21 +5,25 @@ import Base from '../../layouts/Base.astro';
 import Noticeboard from '../../components/Noticeboard.astro';
 import { assetPath, localeParams, useI18n, type Locale } from '../../i18n';
 import { nationalBoard } from '../../lib/notices';
+import { levelParams, type Level } from '../../lib/level';
 
+// Two levels, municipalities here and wellbeing services counties under /alueet/ (PLAN.md §23.6).
 export function getStaticPaths() {
-  return localeParams().map(({ lang, locale }) => ({ params: { lang }, props: { locale } }));
+  return levelParams();
 }
-interface Props { locale: Locale }
-const { locale } = Astro.props;
+interface Props { locale: Locale; level: Level }
+const { locale, level } = Astro.props;
+const R = level === 'region';
 const { t, num } = useI18n(locale);
 const DAYS = 14;
-const notices = nationalBoard(locale, DAYS);
+const notices = nationalBoard(locale, DAYS, 900, level);
+const lead = R ? t('rlist.notice.lead') : t('notice.lead');
 ---
-<Base title={t('notice.title')} locale={locale} feed="/syote.xml" description={t('notice.lead')}>
+<Base title={t('notice.title')} locale={locale} feed="/syote.xml" description={lead}>
   <section class="hero">
     <div class="wrap">
       <h1>{t('notice.title')}</h1>
-      <p class="lead">{t('notice.lead')}</p>
+      <p class="lead">{lead}</p>
       <p class="feed-link small"><a href={assetPath('/syote.xml')}><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="3" cy="13" r="2" fill="currentColor"/><path d="M1 7a8 8 0 0 1 8 8M1 2a13 13 0 0 1 13 13" stroke="currentColor" stroke-width="2.2" fill="none"/></svg>{t('feed.link')}</a> <span class="muted">{t('feed.lead')}</span></p>
     </div>
   </section>

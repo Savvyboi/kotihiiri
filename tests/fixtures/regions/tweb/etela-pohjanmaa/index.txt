@@ -1,0 +1,8 @@
+# file	url	http_status	content_type	note
+pk-01-entry.html	https://hyvaep-julkaisu.tweb.fi/ktwebscr/pk_tek_tweb.htm	200	text/html	pk entry page; contains <form>, contains <script>, JS handlers/links; meeting search is a POST form (no links): POST *_kokl_tweb.htm oper=where&kirjaamo=<body id>&pvm1=&pvm2=
+pk-02-meetings-aluehallitus.html	https://hyvaep-julkaisu.tweb.fi/ktwebscr/pk_kokl_tweb.htm [POST oper=where&kirjaamo=232&pvm1=&pvm2=]	200	text/html	meeting list: Aluehallitus (POST search form, kirjaamo=body id)
+pk-03-items-aluehallitus-9-11-2026-09-00.html	https://hyvaep-julkaisu.tweb.fi/ktwebscr/pk_asil_tweb.htm?bid=11495	200	text/html	item list: Aluehallitus / 9.11.2026 09:00; contains <script>, JS handlers/links
+pk-04-item1-tarkastuslautakunnan-ja-tilintarkas-f5ece8.html	https://hyvaep-julkaisu.tweb.fi/ktwebscr/fileshow?doctype=7&docid=862534	200	text/html; charset=utf-16	item: Tarkastuslautakunnan ja tilintarkastuksen talousarvio vuodelle 2027; JS handlers/links
+pk-04-item2-lasnaolijat-d5cb8a.html	https://hyvaep-julkaisu.tweb.fi/ktwebscr/fileshow?doctype=7&docid=862516	200	text/html; charset=utf-16	item: Läsnäolijat; JS handlers/links
+pk-04-item3-kokouksen-avaus-dccbd8.html	https://hyvaep-julkaisu.tweb.fi/ktwebscr/fileshow?doctype=7&docid=862522	200	text/html; charset=utf-16	item: Kokouksen avaus; JS handlers/links
+epj-02-meetings-aluehallitus.html	https://hyvaep-julkaisu.tweb.fi/ktwebscr/epj_kokl_tweb.htm [POST oper=where&kirjaamo=232&pvm1=&pvm2=]	200	text/html	meeting list: Aluehallitus (POST search form, kirjaamo=body id)
