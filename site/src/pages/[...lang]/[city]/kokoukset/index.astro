@@ -10,14 +10,14 @@ import { places, cityName, type City } from '../../../../lib/data';
 import { allMeetingRows } from '../../../../lib/national';
 
 export function getStaticPaths() {
-  const withMeetings = new Set(allMeetingRows().map((r) => r.c));
+  const withMeetings = new Set([...allMeetingRows('municipality'), ...allMeetingRows('region')].map((r) => r.c));
   return localized(places().filter((c) => withMeetings.has(c.id)).map((city) => ({ params: { city: city.id }, props: { city } })));
 }
 interface Props { city: City; locale: Locale }
 const { city, locale } = Astro.props;
 const { t, path, date, num } = useI18n(locale, city.kind);
 const name = cityName(city, locale);
-const rows = allMeetingRows().filter((r) => r.c === city.id);
+const rows = allMeetingRows(city.kind).filter((r) => r.c === city.id);
 const withVotes = rows.filter((r) => r.v > 0).length;
 const years = [...new Set(rows.map((r) => r.d.slice(0, 4)))].sort().reverse();
 const bodies = [...new Set(rows.map((r) => r.b))].sort((a, b) => a.localeCompare(b, 'fi'));
