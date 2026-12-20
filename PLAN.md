@@ -887,3 +887,72 @@ Possible follow-ups that need new sources (robots and §2.2 checks first, each a
 - **Background**: occupation and age from Oikeusministeriö's 2025 candidate data (ehdokastiedot), which the election result tables we use do not carry.
 - **Follow a councillor** stored only in the browser (localStorage), with a page of followed people's latest votes and initiatives; no account.
 
+
+## 23. Wellbeing services counties (hyvinvointialueet, added 2026-12-20)
+
+Savvas asked to bring the wellbeing-region data of his separate project Terveyshamsteri
+(github.com/Savvyboi/terveyshamsteri) into Kotihiiri. The name Terveyshamsteri is not used on the
+site: regions are simply part of Kotihiiri, with Kotihiiri's UI, themes and layouts unchanged
+(Savvas, 2026-12-20). Regions are crawled the same way as municipalities, and the site gets an easy
+switch between a **kunnat** (municipalities) view and an **alueet** (regions) view.
+
+### 23.1 Scope
+- **All 21 wellbeing services counties** (Helsinki is not a county: it organises these services
+  itself and is already a municipality here). Ids are Terveyshamsteri's slugs (`pirkanmaa`,
+  `vantaa-kerava`, `lansi-uusimaa`, …); none collides with a municipality slug.
+- **Bodies:** aluevaltuusto (`council`), aluehallitus (`board`), lautakunnat (`committee`), jaostot
+  (`section`), tarkastuslautakunta. Same exclusions as §1, plus Terveyshamsteri's
+  `DEFAULT_EXCLUDE_BODIES` (individual-case and personnel sections, employer bodies, officials'
+  groups) and each region's `exclude_bodies`.
+- **Time window:** since 2025-06-01, the start of the 2025–2029 regional council term (Terveyshamsteri's `since`).
+- **Glossary additions (§0):** hyvinvointialue = wellbeing services county (`kind: region`), aluevaltuusto = regional council (`council`), aluehallitus = regional board (`board`), välfärdsområde / områdesfullmäktige / områdesstyrelse in Swedish.
+
+### 23.2 Config and model
+- `config/regions.yaml`: one entry per region, ported from Terveyshamsteri's `regions/*.yaml`:
+  names (fi/sv, short forms), homepage, `adapter`, `base_urls` (with `valid_from`/`valid_to` per
+  host where a region changed host or platform: Lappi, Pohjois-Pohjanmaa, Pohjanmaa's Swedish
+  host), `crawl_from: local` for the Tweb regions that do not answer GitHub Actions, business id,
+  links (declarations of interests, waiting times), member municipalities.
+- Every place carries `kind: municipality | region`. Code that iterates places takes a `kind`
+  filter; the default stays municipalities so nothing existing changes. URLs keep the `/{city}/…`
+  shape (`/pirkanmaa/aluevaltuusto/2025-09-22/3/`).
+- Region data lives in R2 (`kotihiiri-data`) like the registry municipalities (§18.4), never in git.
+
+### 23.3 Crawling
+- Kotihiiri's own adapters: `dynasty` (8 regions), `casem` (7, CloudNC), `tweb` (5 + Pohjois-Pohjanmaa
+  before 2025-06), and a new `mfiles` adapter ported from Terveyshamsteri (Etelä-Karjala; also the
+  M16 candidate for Imatra and Lappeenranta). Terveyshamsteri's fixtures become tests.
+- Weekly crawl groups include regions under the same provider caps (§18.2). Tweb regions are
+  `crawl_from: local` (`scripts/crawl_local.py`).
+- **Robots (approved by Savvas 2026-12-20, decision card in the project thread):** Etelä-Karjala
+  and the five Tweb regions (Päijät-Häme, Lappi, Etelä-Pohjanmaa, Kymenlaakso, Varsinais-Suomi),
+  which Terveyshamsteri already fetched "gently", join `robots_override` (§2.1 rule 1b, 3 s pace);
+  THL Sotkanet's REST API and avoindata.fi's dataset API join `robots_exceptions`.
+- **Bootstrap:** `scripts/import_terveyshamsteri.py` converts Terveyshamsteri's `data` branch into
+  Kotihiiri's models once, so regions have data before the first backfill finishes; the crawler
+  then refetches as usual and its output wins.
+
+### 23.4 Region-only data (from Terveyshamsteri)
+- Councillors and deputies with party from the 2025 regional elections (aluevaalit), seeding `people.json`.
+- Campaign funding of elected councillors (VTV vaalirahoitusvalvonta.fi CSV).
+- Health and welfare indicators per region (THL Sotkanet, CC BY 4.0).
+- Procurement notices (Hilma AVP-Read, key `HILMA_API_KEY`; TED fallback) matched to items.
+- Purchase invoices (avoindata.fi) and finances (region financial statements).
+
+### 23.5 Kotihiiri features extended to regions
+Meeting, item, vote, person, group and case pages; calendars and noticeboard; votes and
+meetings listings; council initiatives (aluevaltuustoaloitteet, §21); AI briefs (§20);
+person-page statistics (§22); comparison table (`/vertailu/`), map (`/kartta/` with region
+boundaries from Statistics Finland's `hyvinvointialue` layers), search filters, feeds, data downloads.
+
+### 23.6 The kunnat / alueet switch
+A two-way switch ("Kunnat | Hyvinvointialueet", sv "Kommuner | Välfärdsområden", en
+"Municipalities | Wellbeing counties") in the site header and on the home page. It sets the
+level for listings that span places (home, map, comparison, meetings, votes, calendar,
+noticeboard, parties, search filter) and is remembered in the browser (localStorage, no cookie);
+every level also has its own URL (`/alueet/` for the regions home, `?taso=alueet` on shared
+listings) so it works without JS and can be linked. A region page links to its member
+municipalities and a municipality page to its region.
+
+### 23.7 Build log
+- 2026-12-20: plan written; work split into crawl, import, region data and site streams.
