@@ -1,0 +1,104 @@
+---
+// The sidebar menu, after the "Reddit-style" side menu Savvas picked from vahtikissa.fi
+// (2026-12-17): rows with a line icon, a name and a one-line explanation, gathered into five
+// groups that fold open and shut. Wide windows show it beside the page; narrower ones open it as a
+// drawer from the Valikko button (public/nav.js). Groups are <details>, so the menu works without
+// JavaScript; nav.js remembers which ones the reader shut (localStorage). Icons are one cached
+// sprite (/nav-icons.svg). Every label goes through <T>, so shared item pages translate it too.
+import { assetPath, localePath, placeKey, t, type Key, type Locale } from '../i18n';
+import { majorCities, cityName } from '../lib/data';
+import { hasTwin, levelPath, type Level } from '../lib/level';
+import LevelSwitch from './LevelSwitch.astro';
+import { cityImages } from '../lib/images';
+import type { NavIcon } from '../lib/navIcons';
+import T from './T.astro';
+interface Props { locale: Locale; rest: string; city?: string; level?: Level }
+const { locale, rest, city, level = 'municipality' } = Astro.props;
+// At the alueet level the listings that exist at both levels lead to their /alueet/ versions (PLAN.md §23.6).
+const sk = (k: Key): Key => (level === 'region' ? placeKey(k, 'region') : k);
+const lv = (href: string) => (level === 'region' && hasTwin(href.split('#')[0]) ? levelPath(href, 'region') : href);
+type Row = { href: string; key: Key; sub?: Key; icon?: NavIcon; arms?: string; label?: string; match?: string };
+const sprite = assetPath('/nav-icons.svg');
+const groups: { id: string; key: Key; icon: NavIcon; rows: Row[] }[] = [
+  { id: 'paatokset', key: 'nav.g.decisions', icon: 'landmark', rows: [
+    { href: '/ilmoitustaulu/', key: 'nav.noticeboard', sub: 'nav.sub.noticeboard', icon: 'board' },
+    { href: '/kokoukset/', key: 'nav.meetings', sub: 'nav.sub.meetings', icon: 'calendar' },
+    { href: '/aanestykset/', key: 'nav.votes', sub: 'nav.sub.votes', icon: 'ballot' },
+    { href: '/aloitteet/', key: 'nav.initiatives', sub: 'nav.sub.initiatives', icon: 'bulb' },
+    { href: '/aiheet/', key: 'nav.topics', sub: 'nav.sub.topics', icon: 'tag' },
+  ] },
+  { id: 'toimijat', key: 'nav.g.actors', icon: 'people', rows: [
+    { href: '/puolueet/', key: 'nav.parties', sub: 'nav.sub.parties', icon: 'flag' },
+    { href: '/valtuutetut/', key: 'nav.councillors', sub: 'nav.sub.councillors', icon: 'people' },
+  ] },
+  { id: 'talous', key: 'nav.g.money', icon: 'coins', rows: [
+    { href: '/talous/', key: 'nav.budget', sub: 'nav.sub.budget', icon: 'coins' },
+    { href: '/vertailu/', key: 'nav.compare', sub: 'nav.sub.compare', icon: 'scales' },
+    { href: '/kartta/', key: 'nav.map', sub: 'nav.sub.map', icon: 'map' },
+  ] },
+  { id: 'kunnat', key: 'nav.g.munis', icon: 'pin', rows: [
+    ...majorCities().filter((c) => c.enabled).map((c): Row => ({
+      href: `/${c.id}/`, key: 'nav.city', label: cityName(c, locale), match: `/${c.id}/`,
+      arms: cityImages(c.id).arms ? assetPath(`/images/cities/${c.id}-arms.svg`) : undefined, icon: 'pin',
+    })),
+    { href: '/#kunnat', key: 'nav.allMunicipalities', sub: 'nav.sub.allMunicipalities', icon: 'grid', match: '' },
+    { href: '/alueet/#alueet', key: 'nav.allRegions', sub: 'nav.sub.allRegions', icon: 'map', match: '' },
+  ] },
+  { id: 'data', key: 'nav.g.data', icon: 'database', rows: [
+    { href: '/data/', key: 'nav.data', sub: 'nav.sub.data', icon: 'database' },
+    { href: '/tietoa/', key: 'nav.about', sub: 'nav.sub.about', icon: 'info' },
+    { href: '/sanasto/', key: 'nav.glossary', sub: 'nav.sub.glossary', icon: 'book' },
+    { href: '/visat/', key: 'nav.quizzes', sub: 'nav.sub.quizzes', icon: 'quiz' },
+    { href: '/saavutettavuus/', key: 'nav.a11y', sub: 'nav.sub.a11y', icon: 'access' },
+  ] },
+];
+const top: Row[] = [
+  { href: '/', key: 'nav.home', sub: 'nav.sub.home', icon: 'home', match: '' },
+  { href: '/haku/', key: 'nav.search', sub: 'nav.sub.search', icon: 'search' },
+];
+// The page is the row's own page ("page"), or one under it ("true"); city pages mark their city.
+const current = (r0: Row) => {
+  const r = { ...r0, href: lv(r0.href) };
+  const m = r.match ?? r.href;
+  if (rest === r.href || (r.href === '/' && rest === '/')) return 'page';
+  if (m && m !== '/' && rest.startsWith(m)) return 'true';
+  if (r.match && city && r.match === `/${city}/`) return 'true';
+  return undefined;
+};
+const ic = (name: NavIcon) => `${sprite}#${name}`;
+---
+<aside class="sidebar" id="site-menu" aria-label={t('nav.main', {}, locale)} data-i18n-aria="nav.main" data-sidebar>
+  <div class="sb-head">
+    <span class="sb-title"><T k="nav.menu" locale={locale} /></span>
+    <button type="button" class="sb-close" data-menu-close>
+      <svg class="ic" aria-hidden="true"><use href={ic('close')} /></svg><span class="visually-hidden"><T k="nav.closeMenu" locale={locale} /></span>
+    </button>
+  </div>
+  <LevelSwitch locale={locale} rest={rest} level={level} variant="menu" />
+  <nav class="sb-nav">
+    <ul class="sb-rows">
+      <li data-pin-row hidden><a href={localePath('/', locale)} data-pin-link><svg aria-hidden="true"><use href={ic('pin')} /></svg><b data-t="pin.label">{t('pin.label', {}, locale)}</b><small data-pin-name></small></a></li>
+      {top.map((r) => <li><a href={localePath(lv(r.href), locale)} aria-current={current(r)} aria-keyshortcuts={r.href === '/haku/' ? 'Control+K' : undefined} data-search-link={r.href === '/haku/' ? '' : undefined}><svg aria-hidden="true"><use href={ic(r.icon!)} /></svg><b data-t={r.key}>{t(r.key, {}, locale)}</b>{r.sub && <small data-t={sk(r.sub)}>{t(sk(r.sub), {}, locale)}</small>}</a></li>)}
+    </ul>
+    {groups.map((g) => (
+      <details class="sb-group" open data-group={g.id}>
+        <summary>
+          <svg class="ic" aria-hidden="true"><use href={ic(g.icon)} /></svg>
+          <span><T k={g.key} locale={locale} /></span>
+          <svg class="ic sb-chev" aria-hidden="true"><use href={ic('chevron')} /></svg>
+        </summary>
+        <ul class="sb-rows">
+          {g.rows.map((r) => <li><a href={localePath(lv(r.href), locale)} aria-current={current(r)}>{r.arms ? <img src={r.arms} alt="" width="20" height="20" loading="lazy" decoding="async" /> : <svg aria-hidden="true"><use href={ic(r.icon!)} /></svg>}{r.label ? <b>{r.label}</b> : <b data-t={r.key}>{t(r.key, {}, locale)}</b>}{r.sub && <small data-t={sk(r.sub)}>{t(sk(r.sub), {}, locale)}</small>}</a></li>)}
+        </ul>
+      </details>
+    ))}
+  </nav>
+  <div class="sb-settings">
+    <p class="sb-label"><svg class="ic" aria-hidden="true"><use href={ic('palette')} /></svg> <T k="nav.g.settings" locale={locale} /></p>
+    <div class="theme-switch" role="group" aria-label={t('theme.label', {}, locale)} data-i18n-aria="theme.label" data-theme-switch hidden>
+      {(['light', 'dark', 'contrast', 'koti'] as const).map((th) => (
+        <button type="button" data-theme-set={th} aria-pressed="false"><T k={`theme.${th}`} locale={locale} /></button>
+      ))}
+    </div>
+  </div>
+</aside>

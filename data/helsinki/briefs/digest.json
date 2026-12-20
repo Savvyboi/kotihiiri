@@ -1,8 +1,7 @@
 {
-  "input_sha256": "2768e14216ec46d9c6b6c34afdd2f2e11d866832ce220406a258b0e495523702",
+  "input_sha256": "1028e953b5c7d6df812667932448d7d9c02d820810ac4d73aed731e7351b96fd",
   "lang": "fi",
   "meetings": [
-    "helsinki/kaupunginhallitus/2026-11-16",
     "helsinki/kaupunkiymparistolautakunta/2026-11-17",
     "helsinki/kulttuuri-ja-vapaa-aikalautakunta/2026-11-17",
     "helsinki/tarkastuslautakunta/2026-11-17",
@@ -10,12 +9,9 @@
     "helsinki/kaupunginhallitus/2026-11-23",
     "helsinki/kaupunkiymparistolautakunta/2026-11-24",
     "helsinki/sosiaali-terveys-ja-pelastuslautakunta/2026-11-24",
-    "helsinki/kaupunkiymparistolautakunnan-rakennusten-ja-yleisten-alueiden-jaosto/2026-11-26",
     "helsinki/kaupunginhallitus/2026-11-30",
     "helsinki/kaupunkiymparistolautakunta/2026-12-01",
     "helsinki/kulttuuri-ja-vapaa-aikalautakunnan-kulttuuri-ja-kirjastojaosto/2026-12-01",
-    "helsinki/kulttuuri-ja-vapaa-aikalautakunnan-liikuntajaosto/2026-12-01",
-    "helsinki/kulttuuri-ja-vapaa-aikalautakunnan-nuorisojaosto/2026-12-01",
     "helsinki/kaupunginvaltuusto/2026-12-02",
     "helsinki/kasvatus-ja-koulutuslautakunta/2026-12-03",
     "helsinki/kaupunginhallituksen-konsernijaosto/2026-12-07",
@@ -26,95 +22,99 @@
     "helsinki/sosiaali-terveys-ja-pelastuslautakunta/2026-12-08",
     "helsinki/kaupunkiymparistolautakunnan-rakennusten-ja-yleisten-alueiden-jaosto/2026-12-10",
     "helsinki/kaupunginhallitus/2026-12-14",
-    "helsinki/sosiaali-terveys-ja-pelastuslautakunta/2026-12-15"
+    "helsinki/kasvatus-ja-koulutuslautakunta/2026-12-15",
+    "helsinki/kaupunkiymparistolautakunta/2026-12-15",
+    "helsinki/kulttuuri-ja-vapaa-aikalautakunta/2026-12-15",
+    "helsinki/sosiaali-terveys-ja-pelastuslautakunta/2026-12-15",
+    "helsinki/kaupunginvaltuusto/2026-12-16"
   ],
   "model": "nvidia/nemotron-3.5-super-vl:free",
-  "period_end": "2026-12-15",
-  "period_start": "2026-11-15",
+  "period_end": "2026-12-16",
+  "period_start": "2026-11-16",
   "points": [
     {
       "meeting_id": "helsinki/kaupunginvaltuusto/2026-11-18",
       "text": {
-        "en": "The City Council approved the 2027 budget and the 2027–2029 financial plan. The recommitment proposal was rejected 76–3.",
-        "fi": "Valtuusto hyväksyi talousarvion vuodelle 2027 ja taloussuunnitelman 2027–2029. Palautusehdotus hylättiin äänin 76–3.",
-        "sv": "Stadsfullmäktige godkände budgeten för 2027 och finansplanen 2027–2029. Återremissförslaget röstades ned med 76–3."
+        "en": "The City Council approved the 2027 budget and the financial plan for 2027–2029. The recommittal proposal was rejected 76–3.",
+        "fi": "Kaupunginvaltuusto hyväksyi talousarvion vuodelle 2027 ja taloussuunnitelman 2027–2029. Palautusehdotus hylättiin äänin 76–3.",
+        "sv": "Stadsfullmäktige godkände budgeten för 2027 och finansplanen 2027–2029. Återremissförslaget avslogs med rösterna 76–3."
       },
       "title": {
         "en": "Budget 2027 approved",
         "fi": "Talousarvio 2027 hyväksyttiin",
-        "sv": "Budget 2027 godkändes"
+        "sv": "Budget 2027 godkänd"
       }
     },
     {
-      "meeting_id": "helsinki/kaupunginhallitus/2026-11-16",
+      "meeting_id": "helsinki/kaupunginhallitus/2026-11-23",
       "text": {
-        "en": "The City Board established 36 new positions in social, health and rescue services from 1 December 2026. The positions include health centre doctors and fire inspectors.",
-        "fi": "Kaupunginhallitus perusti 36 uutta virkaa sosiaali-, terveys- ja pelastustoimialalle 1.12.2026 alkaen. Virkoja ovat muun muassa lääkärin ja palotarkastajan virat.",
-        "sv": "Stadsstyrelsen inrättade 36 nya tjänster inom social-, hälso- och räddningssektorn från och med 1.12.2026. Tjänsterna inkluderar bland annat hälsocentralläkare och brandinspektörer."
+        "en": "The City Board decided to transfer the outpatient clinic to HUS by transfer of business effective 1.2.2027.",
+        "fi": "Kaupunginhallitus päätti siirtää sisätautien poliklinikan liikkeenluovutuksella HUS-yhtymälle 1.2.2027 alkaen.",
+        "sv": "Stadsstyrelsen beslutade att överlåta sjukvårdspolikliniken till HUS genom rörelseöverlåtelse från och med 1.2.2027."
       },
       "title": {
-        "en": "36 new social and health positions",
-        "fi": "36 uutta virkaa sote-toimialalle",
-        "sv": "36 nya tjänster inom social- och hälsovård"
-      }
-    },
-    {
-      "meeting_id": "helsinki/kaupunginhallitus/2026-11-30",
-      "text": {
-        "en": "The City Board proposed that the City Council approve the project plan for renovation and extension of Sophie Mannerheimin pääkoulu. The maximum price estimate is EUR 19,997,000.",
-        "fi": "Kaupunginhallitus esitti valtuustolle Sophie Mannerheimin pääkoulun perusparannuksen ja laajennuksen hankesuunnitelman hyväksymistä. Enimmäishinta-arvio on 19 997 000 euroa.",
-        "sv": "Stadsstyrelsen föreslog att fullmäktige godkänner projektplanen för renovering och utbyggnad av Sophie Mannerheimin pääkoulu. Högsta prisuppskattning är 19 997 000 euro."
-      },
-      "title": {
-        "en": "School renovation on Lääkärinkatu",
-        "fi": "Koulun perusparannus Lääkärinkadulla",
-        "sv": "Skolrenovering på Lääkärinkatu"
-      }
-    },
-    {
-      "meeting_id": "helsinki/kaupunginhallitus/2026-12-14",
-      "text": {
-        "en": "The City Board granted organisations a total of EUR 6,829,052 in subsidies for 2027. It also reserved EUR 179,698 for small grants.",
-        "fi": "Kaupunginhallitus myönsi järjestöille avustuksia yhteensä 6 829 052 euroa vuodelle 2027. Lisäksi varattiin 179 698 euroa pienavustushakuun.",
-        "sv": "Stadsstyrelsen beviljade organisationer sammanlagt 6 829 052 euro i bidrag för 2027. Dessutom reserverades 179 698 euro för småstöd."
-      },
-      "title": {
-        "en": "6.8 million euros in organisation grants",
-        "fi": "Järjestöavustuksia 6,8 miljoonaa euroa",
-        "sv": "6,8 miljoner euro i organisationsbidrag"
-      }
-    },
-    {
-      "meeting_id": "helsinki/sosiaali-terveys-ja-pelastuslautakunta/2026-12-08",
-      "text": {
-        "en": "The Social, Health and Rescue Committee approved the 2027 action plan and proposed a one-time appropriation of EUR 26 million for treatment queues.",
-        "fi": "Sosiaali-, terveys- ja pelastuslautakunta hyväksyi vuoden 2027 toimintasuunnitelman ja esitti 26 miljoonan euron kertaluonteista määrärahaa hoitojonoille.",
-        "sv": "Social-, hälso- och räddningsnämnden godkände verksamhetsplanen för 2027 och föreslog ett engångsanslag på 26 miljoner euro till vårdköer."
-      },
-      "title": {
-        "en": "EUR 26 million for treatment queues",
-        "fi": "Hoitojonoille 26 miljoonaa euroa",
-        "sv": "26 miljoner euro till vårdköer"
+        "en": "Outpatient clinic transferred to HUS",
+        "fi": "Sisätautien poliklinikka siirtyy HUS:lle",
+        "sv": "Sjukvårdspolikliniken övergår till HUS"
       }
     },
     {
       "meeting_id": "helsinki/kulttuuri-ja-vapaa-aikalautakunta/2026-12-08",
       "text": {
-        "en": "The Culture and Leisure Committee decided on a family pass trial for sports services. The family pass costs EUR 10 during the campaign and is valid in four swimming halls.",
-        "fi": "Kulttuuri- ja vapaa-aikalautakunta päätti liikuntapalveluiden perhelippukokeilusta. Perhelippu maksaa kampanjanaikana 10 euroa ja käy neljässä uimahallissa.",
-        "sv": "Kultur- och fritidsnämnden beslutade om ett familjebiljettförsök för idrottstjänster. Familjebiljett kostar 10 euro under kampanjperioden och gäller i fyra simhallar."
+        "en": "The Culture and Leisure Committee decided on a family ticket trial for 2026–2027. The ticket costs EUR 10 during the campaign period.",
+        "fi": "Kulttuuri- ja vapaa-aikalautakunta päätti perhelippukokeilusta 2026–2027. Lippu maksaa 10 euroa kampanjanaikana.",
+        "sv": "Kultur- och fritidsnämnden beslutade om familjebiljettförsök 2026–2027. Biljetten kostar 10 euro under kampanjperioden."
       },
       "title": {
-        "en": "Family swimming pass for EUR 10",
-        "fi": "Perhelippu uimahalleihin 10 eurolla",
-        "sv": "Familjebiljett till simhallar för 10 euro"
+        "en": "Family ticket trial at swimming pools",
+        "fi": "Perhelippu kokeiluun uimahalleissa",
+        "sv": "Familjebiljett provas i simhallar"
+      }
+    },
+    {
+      "meeting_id": "helsinki/kasvatus-ja-koulutuslautakunta/2026-12-15",
+      "text": {
+        "en": "The Education Committee raised the private daycare support Helsinki supplement effective 1.3.2027.",
+        "fi": "Kasvatus- ja koulutuslautakunta korotti yksityisen hoidon tuen Helsinki-lisää 1.3.2027 alkaen.",
+        "sv": "Utbildningsnämnden höjde stödet för privat vård med Helsinki-tillägget från och med 1.3.2027."
+      },
+      "title": {
+        "en": "Helsinki supplement raised 1.3.2027",
+        "fi": "Helsinki-lisää korotettu 1.3.2027",
+        "sv": "Helsinki-tillägg höjs 1.3.2027"
+      }
+    },
+    {
+      "meeting_id": "helsinki/kaupunkiymparistolautakunta/2026-12-15",
+      "text": {
+        "en": "The Urban Environment Committee approved the general principles of ecological compensation by a vote of 8–5.",
+        "fi": "Kaupunkiympäristölautakunta hyväksyi ekologisen kompensaation toimintamallin yleiset periaatteet äänin 8–5.",
+        "sv": "Stadsmiljönämnden godkände de allmänna principerna för ekologisk kompensation med rösterna 8–5."
+      },
+      "title": {
+        "en": "Principles of ecological compensation approved",
+        "fi": "Ekologisen kompensaation periaatteet hyväksyttiin",
+        "sv": "Principer för ekologisk kompensation godkända"
+      }
+    },
+    {
+      "meeting_id": "helsinki/kaupunginvaltuusto/2026-12-16",
+      "text": {
+        "en": "The City Council approved the amendment to the administrative regulations. It enters into force on 1.1.2027.",
+        "fi": "Kaupunginvaltuusto hyväksyi hallintosäännön muutoksen. Se tulee voimaan 1.1.2027.",
+        "sv": "Stadsfullmäktige godkände ändringen av förvaltningsstadgan. Den träder i kraft 1.1.2027."
+      },
+      "title": {
+        "en": "Administrative regulations change 1.1.2027",
+        "fi": "Hallintosääntö muuttuu 1.1.2027",
+        "sv": "Förvaltningsstadgan ändras 1.1.2027"
       }
     }
   ],
   "prompt": 6,
   "summary": {
-    "en": "Recent decisions covered the city budget, zoning and school renovations. Social and health services will get new positions and organisations receive grants. Sports and elderly services are also renewed.",
-    "fi": "Viime viikoilla päätettiin kaupungin talousarviosta, kaavoituksesta ja koulujen perusparannuksista. Sosiaali- ja terveyspalveluihin lisätään virkoja ja järjestöille myönnetään avustuksia. Myös liikuntapalveluita ja ikääntyneiden palveluja uudistettiin.",
-    "sv": "Under de senaste veckorna fattades beslut om stadens budget, planläggning och skolrenoveringar. Social- och hälsovården får nya tjänster och organisationer beviljas bidrag. Även motions- och äldretjänster förnyas."
+    "en": "In recent weeks, decisions were made on the city’s economy and administration, social and health services, education, as well as planning and transport. Key themes included the 2027 budget, service organisation and construction projects. Some matters were referred for further preparation.",
+    "fi": "Viime viikoilla päätettiin kaupungin taloudesta ja hallinnosta, sosiaali- ja terveyspalveluista, koulutuksesta sekä kaavoituksesta ja liikenteestä. Keskeisiä aiheita olivat talousarvio 2027, palvelujen järjestäminen ja rakennushankkeet. Joitakin asioita siirrettiin jatkovalmisteluun.",
+    "sv": "Under de senaste veckorna fattades beslut om stadens ekonomi och förvaltning, social- och hälsovårdstjänster, utbildning samt planläggning och trafik. Centrala teman var budgeten för 2027, ordnandet av tjänster och byggprojekt. Några ärenden sköts vidare till fortsatt beredning."
   }
 }

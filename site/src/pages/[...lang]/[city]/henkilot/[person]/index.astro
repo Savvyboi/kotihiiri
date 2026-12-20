@@ -9,21 +9,26 @@ import Base from '../../../../../layouts/Base.astro';
 import Breadcrumb from '../../../../../components/Breadcrumb.astro';
 import PartyChip from '../../../../../components/PartyChip.astro';
 import T from '../../../../../components/T.astro';
-import { formatDate, formatNumber, localePath, sharedPath, t, type Locale } from '../../../../../i18n';
-import { bodyName, bodySlug, cities, councilBody, feature, itemUrl, speechExcerpt, meetingUrl, peopleFile, type City, type Person } from '../../../../../lib/data';
+import { formatDate, formatNumber, localePath, sharedPath, t, placeKey, type Locale } from '../../../../../i18n';
+import { bodyName, bodySlug, places, councilBody, feature, itemUrl, speechExcerpt, speeches, meetingUrl, peopleFile, type City, type Person } from '../../../../../lib/data';
 import { councilRoster, personGroup, personRecords, personSlug, personUrl } from '../../../../../lib/people';
 import { PARTY_COLOURS, partyKey, partyOf } from '../../../../../lib/parties';
 import { absUrl, cityLd } from '../../../../../lib/seo';
 import { activityFigures, distinctiveWords, initiativePartners, MIN_SHARED, voteCloseness } from '../../../../../lib/personStats';
+import { costLabel, fundingCode, fundingFile, fundingOf } from '../../../../../lib/regions';
 import { councilInitiativesUrl, initiativeAnchor, initiativesByPerson, type CouncilInitiative } from '../../../../../lib/councilInitiatives';
 
 export function getStaticPaths() {
-  return cities().filter((c) => c.enabled).flatMap((city) => peopleFile(city.id).persons.map((person) => ({
+  return places().filter((c) => c.enabled).flatMap((city) => peopleFile(city.id).persons.map((person) => ({
     params: { lang: undefined, city: city.id, person: personSlug(person) }, props: { city, person },
   })));
 }
 interface Props { city: City; person: Person }
 const { city, person } = Astro.props;
+// Regions: the 2025 county elections' campaign funding disclosure (PLAN.md §23.4).
+const fund = city.kind === 'region' ? fundingOf(city.id, person.id) : undefined;
+const fundMin = fundingFile(city.id)?.threshold ?? 1500;
+const eur = (v: number) => `${formatNumber(Math.round(v))} €`;
 const locale: Locale = 'fi';
 const rec = personRecords(city.id).get(person.id) ?? { votes: [], motions: [], speeches: [], attendance: new Map() };
 const group = personGroup(person);
@@ -40,11 +45,14 @@ const totals = { jaa: 0, ei: 0, tyhja: 0, poissa: 0 };
 for (const v of votes) totals[v.choice] += 1;
 const against = votes.filter((v) => v.against).length;
 const motions = [...rec.motions].sort((a, b) => b.meeting.date.localeCompare(a.meeting.date));
+// Speeches only where the municipality publishes transcripts (so far Helsinki); elsewhere one
+// line says so instead of an empty section.
+const transcripts = speeches(city.id).length > 0;
+const showSpeeches = feature('SPEECHES_BY_PERSON') && transcripts;
 const ci = initiativesByPerson(city.id).get(person.id) ?? { made: [], signed: [] };
 const ciRows = [...ci.made.map((x) => ({ x, role: 'person.ciMade' as const })), ...ci.signed.map((x) => ({ x, role: 'person.ciSigned' as const }))]
   .sort((a, b) => (b.x.filed ?? b.x.first_seen).localeCompare(a.x.filed ?? a.x.first_seen));
 const ciHref = (x: CouncilInitiative) => `${localePath(councilInitiativesUrl(city.id))}#${initiativeAnchor(x)}`;
-const showSpeeches = feature('SPEECHES_BY_PERSON');
 const talk = [...rec.speeches].sort((a, b) => b.speech.meeting_id.localeCompare(a.speech.meeting_id) || a.speech.ordinal - b.speech.ordinal);
 const figures = activityFigures(city.id, rec);
 const closeness = voteCloseness(person);
@@ -52,14 +60,17 @@ const partners = initiativePartners(person);
 const partnerHref = (id: string) => { const p = peopleFile(city.id).persons.find((x) => x.id === id); return p ? localePath(personUrl(p)) : undefined; };
 const words = showSpeeches ? distinctiveWords(person) : [];
 const pct = (a: number, b: number) => `${formatNumber(Math.round((100 * a) / b))} %`;
+// Their closest votes: the ballots they cast where the result was decided by the fewest votes.
+const closest = votes.filter((v) => v.choice !== 'poissa').map((v) => ({ v, gap: Math.abs(v.row.vote.counts.jaa - v.row.vote.counts.ei) }))
+  .sort((a, b) => a.gap - b.gap || b.v.row.meeting.date.localeCompare(a.v.row.meeting.date)).slice(0, 5);
 const d = (iso?: string) => (iso ? formatDate(iso) : '');
 const bodyPath = (id: string) => localePath(`/${city.id}/${bodySlug(id)}/`);
 const itemHref = (i: Parameters<typeof itemUrl>[0]) => sharedPath(itemUrl(i));
-const description = t('seo.personDesc', { who: `${person.name}${group ? ` (${group})` : ''}, ${t(status)}`, city: city.name_fi });
+const description = t(placeKey('seo.personDesc', city.kind), { who: `${person.name}${group ? ` (${group})` : ''}, ${t(placeKey(status, city.kind))}`, city: city.name_fi });
 // An elected official's public role only: name, group and the municipality they serve.
 const jsonld = {
   '@type': 'Person', '@id': absUrl(`${self}#henkilo`), name: person.name, url: absUrl(self), description,
-  jobTitle: t(status), worksFor: cityLd(city),
+  jobTitle: t(placeKey(status, city.kind)), worksFor: cityLd(city),
   ...(group ? { affiliation: { '@type': 'PoliticalParty', name: group } } : {}),
 };
 ---
@@ -71,49 +82,82 @@ const jsonld = {
         { label: 'people.title', href: `/${city.id}/henkilot/`, key: true },
         { label: person.name },
       ]} />
-      <p class="eyebrow"><T k={status} locale={locale} /> · {city.name_fi}</p>
+      <p class="eyebrow"><T kind={city.kind} k={status} locale={locale} /> · {city.name_fi}</p>
       <h1>{person.name}<PartyChip group={group} /></h1>
-      <h2 class="visually-hidden"><T k="person.figures" locale={locale} /></h2>
+      <h2 class="visually-hidden"><T kind={city.kind} k="person.figures" locale={locale} /></h2>
       <ul class="stats">
-        {figures.attendance && figures.attendance.listed > 0 && <li><b>{pct(figures.attendance.present, figures.attendance.listed)}</b><T k="person.fig.attendance" locale={locale} /></li>}
-        {figures.groupLine && <li><b>{pct(figures.groupLine.with, figures.groupLine.total)}</b><T k="person.fig.groupLine" locale={locale} /></li>}
-        <li><b>{formatNumber(votes.length)}</b><T k="person.fig.votes" locale={locale} /></li>
-        {motions.length > 0 && <li><b>{formatNumber(motions.length)}</b><T k="person.fig.motions" locale={locale} /></li>}
-        {ciRows.length > 0 && <li><b><a href="#valtuustoaloitteet">{formatNumber(ciRows.length)}</a></b><T k="person.fig.initiatives" locale={locale} /></li>}
-        {showSpeeches && talk.length > 0 && <li><b><a href="#puheenvuorot">{formatNumber(talk.length)}</a></b><T k="person.fig.speeches" locale={locale} /></li>}
+        {figures.attendance && figures.attendance.listed > 0 && <li><b>{pct(figures.attendance.present, figures.attendance.listed)}</b><T kind={city.kind} k="person.fig.attendance" locale={locale} /></li>}
+        {figures.groupLine && <li><b>{pct(figures.groupLine.with, figures.groupLine.total)}</b><T kind={city.kind} k="person.fig.groupLine" locale={locale} /></li>}
+        <li><b>{formatNumber(votes.length)}</b><T kind={city.kind} k="person.fig.votes" locale={locale} /></li>
+        {motions.length > 0 && <li><b>{formatNumber(motions.length)}</b><T kind={city.kind} k="person.fig.motions" locale={locale} /></li>}
+        {ciRows.length > 0 && <li><b><a href="#valtuustoaloitteet">{formatNumber(ciRows.length)}</a></b><T kind={city.kind} k="person.fig.initiatives" locale={locale} /></li>}
+        {showSpeeches && talk.length > 0 && <li><b><a href="#puheenvuorot">{formatNumber(talk.length)}</a></b><T kind={city.kind} k="person.fig.speeches" locale={locale} /></li>}
       </ul>
-      {(figures.attendance || figures.groupLine) && <p class="small"><T k="person.figNote" locale={locale} /></p>}
+      {(figures.attendance || figures.groupLine) && <p class="small"><T kind={city.kind} k="person.figNote" locale={locale} /></p>}
     </div>
   </section>
   <div class="wrap">
+    {closest.length >= 3 && (
+      <section class="fp" aria-labelledby="fp-h">
+        <h2 id="fp-h"><T kind={city.kind} k="fp.close" locale={locale} /></h2>
+        <ul class="list">{closest.map(({ v }) => (
+          <li><span class="date">{d(v.row.meeting.date)}</span><span><a href={itemHref(v.row.item)} data-shared lang="fi">{v.row.item.title}</a>
+            <span class="small muted"> · {v.row.vote.counts.jaa}–{v.row.vote.counts.ei} · </span><span class="small"><span class="dot" style={`background:var(--c-${v.choice})`} /><T kind={city.kind} k={`vote.${v.choice}`} locale={locale} /></span></span></li>
+        ))}</ul>
+      </section>
+    )}
     <div class="two-col">
       <section>
-        <h2><T k="person.info" locale={locale} /></h2>
+        <h2><T kind={city.kind} k="person.info" locale={locale} /></h2>
         <dl class="facts">
-          {group && <><dt><T k={partyOf(group) && person.party && group === person.party ? 'person.party' : 'person.group'} locale={locale} /></dt>
-            <dd>{party && party !== 'other' && party !== 'none' ? <T k={partyKey(party)} locale={locale} /> : group}</dd></>}
-          {person.election && <><dt><T k="person.election" locale={locale} /></dt>
-            <dd>{person.election.party} · <T k={`person.result.${person.election.result}`} vars={{ votes: person.election.votes ?? '–' }} locale={locale} /></dd></>}
+          {group && <><dt><T kind={city.kind} k={partyOf(group) && person.party && group === person.party ? 'person.party' : 'person.group'} locale={locale} /></dt>
+            <dd>{party && party !== 'other' && party !== 'none' ? <T kind={city.kind} k={partyKey(party)} locale={locale} /> : group}</dd></>}
+          {person.election && <><dt><T kind={city.kind} k="person.election" locale={locale} /></dt>
+            <dd>{person.election.party} · <T kind={city.kind} k={`person.result.${person.election.result}`} vars={{ votes: person.election.votes ?? '–' }} locale={locale} /></dd></>}
         </dl>
 
-        <h2><T k="person.votes" locale={locale} /></h2>
-        {votes.length === 0 ? <p class="empty"><T k="person.noVotes" locale={locale} /></p> : <>
-          <p><T k="person.votesLead" vars={{ n: votes.length }} locale={locale} />
-            {' '}<T k="vote.summary" vars={totals} locale={locale} />.
-            {against > 0 && <> <T k="person.against" vars={{ n: against }} locale={locale} /></>}</p>
-          <p class="csv-download" hidden><button type="button" class="btn-link" data-csv-for="henkilon-aanestykset"><T k="table.csv" locale={locale} /></button></p>
+        {fund && (
+          <section id="vaalirahoitus" class="ci-box">
+            <h2><T kind={city.kind} k="fund.title" locale={locale} /></h2>
+            <p class="small muted"><T kind={city.kind} k="fund.lead" locale={locale} />{fund.filed && <> <T kind={city.kind} k="fund.filed" vars={{ date: fund.filed }} locale={locale} /></>}{fund.late && <> · <T kind={city.kind} k="fund.late" locale={locale} /></>}</p>
+            {fund.costs_total === 0 && fund.funding_total === 0 ? <p><T kind={city.kind} k="fund.zero" locale={locale} /></p> : (
+              <div class="fund-cols">
+                <dl class="facts">
+                  <dt><b><T kind={city.kind} k="fund.costs" locale={locale} /></b></dt><dd><b>{eur(fund.costs_total)}</b></dd>
+                  {fund.costs.filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).map(([k, v]) => <><dt lang="fi">{costLabel(k)}</dt><dd>{eur(v)}</dd></>)}
+                </dl>
+                <dl class="facts">
+                  <dt><b><T kind={city.kind} k="fund.funding" locale={locale} /></b></dt><dd><b>{eur(fund.funding_total)}</b></dd>
+                  {fund.funding.filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).map(([k, v]) => <><dt>{fundingCode(k) ? <T kind={city.kind} k={`fund.src.${fundingCode(k)}` as 'fund.src.2_1'} locale={locale} /> : <span lang="fi">{k}</span>}</dt><dd>{eur(v)}</dd></>)}
+                </dl>
+              </div>
+            )}
+            {fund.donors.length > 0 ? <>
+              <h3><T kind={city.kind} k="fund.donors" vars={{ min: formatNumber(fundMin) }} locale={locale} /></h3>
+              <ul class="list">{fund.donors.map((d) => <li><span>{d.donor}</span><span class="nowrap">{eur(d.amount)}</span></li>)}</ul>
+            </> : (fund.funding_total > 0 && <p class="small muted"><T kind={city.kind} k="fund.noDonors" vars={{ min: formatNumber(fundMin) }} locale={locale} /></p>)}
+            <p class="small"><a href={fundingFile(city.id)!.source} rel="external noopener"><T kind={city.kind} k="fund.source" locale={locale} /></a></p>
+          </section>
+        )}
+
+        <h2><T kind={city.kind} k="person.votes" locale={locale} /></h2>
+        {votes.length === 0 ? <p class="empty"><T kind={city.kind} k="person.noVotes" locale={locale} /></p> : <>
+          <p><T kind={city.kind} k="person.votesLead" vars={{ n: votes.length }} locale={locale} />
+            {' '}<T kind={city.kind} k="vote.summary" vars={totals} locale={locale} />.
+            {against > 0 && <> <T kind={city.kind} k="person.against" vars={{ n: against }} locale={locale} /></>}</p>
+          <p class="csv-download" hidden><button type="button" class="btn-link" data-csv-for="henkilon-aanestykset"><T kind={city.kind} k="table.csv" locale={locale} /></button></p>
           <div class="table-scroll">
             <table id="henkilon-aanestykset" class="person-votes" data-sortable={t('table.sort', {}, locale)} data-filterable={t('allVotes.q', {}, locale)}
               data-csv={`${personSlug(person)}-aanestykset.csv`}>
-              <thead><tr><th><T k="person.date" locale={locale} /></th><th><T k="person.item" locale={locale} /></th><th><T k="vote.choice" locale={locale} /></th></tr></thead>
+              <thead><tr><th><T kind={city.kind} k="person.date" locale={locale} /></th><th><T kind={city.kind} k="person.item" locale={locale} /></th><th><T kind={city.kind} k="vote.choice" locale={locale} /></th></tr></thead>
               <tbody>
                 {votes.map((v) => (
                   <tr class:list={{ against: v.against }}>
                     <td class="nowrap">{d(v.row.meeting.date)}</td>
                     <td data-csv={`${v.row.item.title} · ${bodyName(v.row.meeting.body_id)}${v.row.item.votes.length > 1 ? ` · ${t('vote.title', { n: v.row.vote.ordinal }, locale)}` : ''}`}><a href={itemHref(v.row.item)} data-shared lang="fi">{v.row.item.title}</a>
-                      <span class="small muted"> · {bodyName(v.row.meeting.body_id)}{v.row.item.votes.length > 1 && <> · <T k="vote.title" vars={{ n: v.row.vote.ordinal }} locale={locale} /></>}</span>
-                      {v.against && <span class="visually-hidden"> (<T k="vote.againstGroup" locale={locale} />)</span>}</td>
-                    <td class="nowrap"><span class="dot" style={`background:var(--c-${v.choice})`} /><T k={`vote.${v.choice}`} locale={locale} /></td>
+                      <span class="small muted"> · {bodyName(v.row.meeting.body_id)}{v.row.item.votes.length > 1 && <> · <T kind={city.kind} k="vote.title" vars={{ n: v.row.vote.ordinal }} locale={locale} /></>}</span>
+                      {v.against && <span class="visually-hidden"> (<T kind={city.kind} k="vote.againstGroup" locale={locale} />)</span>}</td>
+                    <td class="nowrap"><span class="dot" style={`background:var(--c-${v.choice})`} /><T kind={city.kind} k={`vote.${v.choice}`} locale={locale} /></td>
                   </tr>
                 ))}
               </tbody>
@@ -122,92 +166,93 @@ const jsonld = {
         </>}
 
         {closeness.groups.length > 0 && <>
-          <h2 id="aanestaa-samoin"><T k="person.closeness" locale={locale} /></h2>
-          <p><T k="person.closenessLead" vars={{ n: closeness.votes }} locale={locale} /></p>
+          <h2 id="aanestaa-samoin"><T kind={city.kind} k="person.closeness" locale={locale} /></h2>
+          <p><T kind={city.kind} k="person.closenessLead" vars={{ n: closeness.votes }} locale={locale} /></p>
           <ul class="agree-bars">
             {closeness.groups.map((g) => (
               <li class:list={{ own: g.own }}>
                 <span class="agree-label"><PartyChip group={g.group} /><span class="small muted">{g.group}</span></span>
                 <span class="agree-bar" aria-hidden="true"><span style={`width:${(100 * g.same) / g.total}%;background:${PARTY_COLOURS[g.party] ?? 'var(--c-primary)'}`} /></span>
-                <span class="agree-pct"><b>{pct(g.same, g.total)}</b> <span class="small muted"><T k="person.sameOf" vars={{ same: g.same, total: g.total }} locale={locale} /></span></span>
+                <span class="agree-pct"><b>{pct(g.same, g.total)}</b> <span class="small muted"><T kind={city.kind} k="person.sameOf" vars={{ same: g.same, total: g.total }} locale={locale} /></span></span>
               </li>
             ))}
           </ul>
           {closeness.allies.length > 0 && <>
-            <h3><T k="person.allies" locale={locale} /></h3>
-            <p class="small"><T k="person.alliesLead" vars={{ min: MIN_SHARED }} locale={locale} /></p>
+            <h3><T kind={city.kind} k="person.allies" locale={locale} /></h3>
+            <p class="small"><T kind={city.kind} k="person.alliesLead" vars={{ min: MIN_SHARED }} locale={locale} /></p>
             <ul class="list">
               {closeness.allies.map((a) => (
                 <li><span><a href={localePath(personUrl(a.person))}>{a.person.name}</a><PartyChip group={a.group} />
-                  <span class="small muted"> · {pct(a.same, a.total)} · <T k="person.sameOf" vars={{ same: a.same, total: a.total }} locale={locale} /></span></span></li>
+                  <span class="small muted"> · {pct(a.same, a.total)} · <T kind={city.kind} k="person.sameOf" vars={{ same: a.same, total: a.total }} locale={locale} /></span></span></li>
               ))}
             </ul>
           </>}
-          <p class="small muted"><T k="person.closenessNote" locale={locale} /></p>
+          <p class="small muted"><T kind={city.kind} k="person.closenessNote" locale={locale} /></p>
         </>}
 
         {motions.length > 0 && <>
-          <h2><T k="person.motions" locale={locale} /> ({motions.length})</h2>
+          <h2><T kind={city.kind} k="person.motions" locale={locale} /> ({motions.length})</h2>
           <ul class="list">
             {motions.map(({ item, meeting, motion }) => (
               <li><span class="date">{d(meeting.date)}</span>
                 <span><a href={itemHref(item)} data-shared lang="fi">{item.title}</a>
-                  <span class="small muted"> · {bodyName(meeting.body_id)} · <T k={`motion.${motion.kind}` as 'motion.other'} locale={locale} />
-                  {motion.outcome && <> · <T k={`outcome.${motion.outcome}` as 'outcome.unknown'} locale={locale} /></>}</span></span></li>
+                  <span class="small muted"> · {bodyName(meeting.body_id)} · <T kind={city.kind} k={`motion.${motion.kind}` as 'motion.other'} locale={locale} />
+                  {motion.outcome && <> · <T kind={city.kind} k={`outcome.${motion.outcome}` as 'outcome.unknown'} locale={locale} /></>}</span></span></li>
             ))}
           </ul>
         </>}
 
         {ciRows.length > 0 && <>
-          <h2 id="valtuustoaloitteet"><T k="person.councilInitiatives" locale={locale} /> ({ciRows.length})</h2>
-          <p><T k="person.ciLead" vars={{ made: ci.made.length, signed: ci.signed.length }} locale={locale} /></p>
+          <h2 id="valtuustoaloitteet"><T kind={city.kind} k="person.councilInitiatives" locale={locale} /> ({ciRows.length})</h2>
+          <p><T kind={city.kind} k="person.ciLead" vars={{ made: ci.made.length, signed: ci.signed.length }} locale={locale} /></p>
           <ul class="list">
             {ciRows.map(({ x, role }) => (
               <li><span class="date">{d(x.filed ?? x.first_seen)}</span>
                 <span><a href={ciHref(x)} lang="fi">{x.title}</a>
-                  <span class="small muted"> · <T k={role} locale={locale} /> · <T k={`ci.status.${x.status}` as 'ci.status.filed'} locale={locale} /></span></span></li>
+                  <span class="small muted"> · <T kind={city.kind} k={role} locale={locale} /> · <T kind={city.kind} k={`ci.status.${x.status}` as 'ci.status.filed'} locale={locale} /></span></span></li>
             ))}
           </ul>
-          {city.id !== 'vantaa' && city.id !== 'espoo' && <p class="small muted"><T k="person.ciNote" locale={locale} /></p>}
+          {city.id !== 'vantaa' && city.id !== 'espoo' && <p class="small muted"><T kind={city.kind} k="person.ciNote" locale={locale} /></p>}
           {partners.length > 0 && <>
-            <h3><T k="person.partners" locale={locale} /></h3>
-            <p class="small"><T k="person.partnersLead" locale={locale} /></p>
+            <h3><T kind={city.kind} k="person.partners" locale={locale} /></h3>
+            <p class="small"><T kind={city.kind} k="person.partnersLead" locale={locale} /></p>
             <ul class="chips">
               {partners.map((x) => { const href = partnerHref(x.id); return (
-                <li>{href ? <a href={href}>{x.name}</a> : x.name} <span class="small muted"><T k="person.partnerN" vars={{ n: x.n }} locale={locale} /></span></li>
+                <li>{href ? <a href={href}>{x.name}</a> : x.name} <span class="small muted"><T kind={city.kind} k="person.partnerN" vars={{ n: x.n }} locale={locale} /></span></li>
               ); })}
             </ul>
           </>}
         </>}
 
         {showSpeeches && <>
-          <h2 id="puheenvuorot"><T k="person.speeches" locale={locale} />{talk.length > 0 && ` (${talk.length})`}</h2>
-          {talk.length === 0 ? <p class="empty"><T k="person.noSpeeches" locale={locale} /></p> : <>
-            <p><T k="person.speechesLead" vars={{ n: talk.length }} locale={locale} /></p>
+          <h2 id="puheenvuorot"><T kind={city.kind} k="person.speeches" locale={locale} />{talk.length > 0 && ` (${talk.length})`}</h2>
+          {talk.length === 0 ? <p class="empty"><T kind={city.kind} k="person.noSpeeches" locale={locale} /></p> : <>
+            <p><T kind={city.kind} k="person.speechesLead" vars={{ n: talk.length }} locale={locale} /></p>
             {words.length > 0 && <>
-              <h3><T k="person.words" locale={locale} /></h3>
-              <p class="small"><T k="person.wordsLead" locale={locale} /></p>
+              <h3><T kind={city.kind} k="person.words" locale={locale} /></h3>
+              <p class="small"><T kind={city.kind} k="person.wordsLead" locale={locale} /></p>
               <ul class="chips words" lang="fi">
                   {words.map((w) => <li>{w.word} <span class="small muted">{w.n}</span></li>)}
               </ul>
-              <p class="small muted"><T k="person.wordsNote" locale={locale} /></p>
+              <p class="small muted"><T kind={city.kind} k="person.wordsNote" locale={locale} /></p>
             </>}
             <ul class="list speech-list">
               {talk.map(({ speech, meeting, item }) => (
                 <li><span class="date">{d(meeting?.date)}</span>
                   <span>{item ? <a href={`${itemHref(item)}#puhe-${speech.ordinal}`} data-shared lang="fi">{item.title}</a>
                       : meeting ? <a href={localePath(meetingUrl(meeting))}>{bodyName(meeting.body_id)}</a> : null}
-                    {speech.kind === 'reply' && <span class="small muted"> · <T k="speech.reply" locale={locale} /></span>}
+                    {speech.kind === 'reply' && <span class="small muted"> · <T kind={city.kind} k="speech.reply" locale={locale} /></span>}
                     <br /><span class="small muted" lang={speech.lang}>{speechExcerpt(speech.text)}</span></span></li>
               ))}
             </ul>
           </>}
-          <p class="small muted"><T k="person.speechesNote" locale={locale} /></p>
+          <p class="small muted"><T kind={city.kind} k="person.speechesNote" locale={locale} /></p>
         </>}
+        {feature('SPEECHES_BY_PERSON') && !transcripts && <p class="small muted data-note"><T kind={city.kind} k="person.noTranscripts" locale={locale} /></p>}
       </section>
 
       <aside>
-        <h2><T k="person.memberships" locale={locale} /></h2>
+        <h2><T kind={city.kind} k="person.memberships" locale={locale} /></h2>
         {memberships.length === 0 && councilId && rec.votes.some((v) => v.row.meeting.body_id === councilId) && (
           <p><a href={bodyPath(councilId)}>{bodyName(councilId)}</a></p>
         )}
@@ -220,15 +265,22 @@ const jsonld = {
             return (
               <li><span>
                 <a href={bodyPath(bodyId)}>{bodyName(bodyId)}</a><br />
-                <span class="small muted">{[...new Set(ms.map((m) => m.role))].map((r, i) => <>{i > 0 && ', '}<T k={`person.role.${r}` as 'person.role.member'} locale={locale} /></>)}
-                  {' · '}<T k="person.seenRange" vars={{ from: d(start), to: d(end) }} locale={locale} />
-                  {att && <><br /><T k="person.attendance" vars={{ present: att.present, total: att.listed }} locale={locale} /></>}</span>
+                <span class="small muted">{[...new Set(ms.map((m) => m.role))].map((r, i) => <>{i > 0 && ', '}<T kind={city.kind} k={`person.role.${r}` as 'person.role.member'} locale={locale} /></>)}
+                  {' · '}<T kind={city.kind} k="person.seenRange" vars={{ from: d(start), to: d(end) }} locale={locale} />
+                  {att && <><br /><T kind={city.kind} k="person.attendance" vars={{ present: att.present, total: att.listed }} locale={locale} /></>}</span>
               </span></li>
             );
           })}
         </ul>
-        <p class="small muted"><T k="person.source" locale={locale} /></p>
+        <p class="small muted"><T kind={city.kind} k="person.source" locale={locale} /></p>
       </aside>
     </div>
   </div>
 </Base>
+
+<style>
+  .fund-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 0 2rem; }
+  .fund-cols .facts { grid-template-columns: minmax(0, 1fr) auto; margin: .4rem 0 .8rem; }
+  .fund-cols dd { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  #vaalirahoitus .list li { display: flex; justify-content: space-between; gap: 1rem; }
+</style>

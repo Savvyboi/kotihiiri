@@ -57,9 +57,10 @@ def base_url(base: str) -> Iterator[None]:
 
 
 DATE = re.compile(r"(\d{1,2})\.(\d{1,2})\.(\d{4})")
-BODY_HREF = re.compile(r"/Toimielimet/([^/?#]+)/?$")
-MEETING_HREF = re.compile(r"/Toimielimet/([^/?#]+)/(Kokous_[^/?#]+)/?$")
-ITEM_HREF = re.compile(r"/fi-FI/content/(\d+)/(\d+)/?$")
+# Swedish-language sites (as Terveyshamsteri saw on wellbeing counties) say `/sv-FI/Organ/…`
+BODY_HREF = re.compile(r"/(?:Toimielimet|Organ)/([^/?#]+)/?$")
+MEETING_HREF = re.compile(r"/(?:Toimielimet|Organ)/([^/?#]+)/(Kokous_[^/?#]+)/?$")
+ITEM_HREF = re.compile(r"/(?:fi|sv)-FI/content/(\d+)/(\d+)/?$")
 DOWNLOAD_HREF = re.compile(r"^https?://[^/]+/download/")
 PYKALA_TITLE = re.compile(r"^§\s*(\d+)\s*(.*)$")
 START_TIME = re.compile(r"klo\.?\s*(\d{1,2})[.:](\d{2})", re.IGNORECASE)

@@ -3,15 +3,17 @@ import fs from 'node:fs';
 import YAML from 'yaml';
 import Base from '../../layouts/Base.astro';
 import { localeParams, useI18n, type Locale } from '../../i18n';
-import { cities, disabledKey, cityName } from '../../lib/data';
+import { cities, regions, disabledKey, cityName, placeTitle } from '../../lib/data';
 import { cityImages, type ImageCredit } from '../../lib/images';
+import { COVERAGE_KEYS, coverageRows } from '../../lib/coverage';
 
 export function getStaticPaths() {
   return localeParams().map(({ lang, locale }) => ({ params: { lang }, props: { locale } }));
 }
 interface Props { locale: Locale }
 const { locale } = Astro.props;
-const { t } = useI18n(locale);
+const { t, num, date, path } = useI18n(locale);
+const coverage = coverageRows();
 const project = YAML.parse(fs.readFileSync(new URL('../../../../config/project.yaml', import.meta.url), 'utf8'));
 const contact: string | null = project.contact_email;
 // PLAN.md §2.1 rule 1b: while the robots override is on, say so instead of claiming we follow robots.txt.
@@ -31,7 +33,40 @@ const credit = (x: ImageCredit) => [x.author, x.licence_name].filter(Boolean).jo
         <li data-city={c.id}><b>{cityName(c, locale)}</b>: <a href={c.portal_url ?? c.base_urls[0]} rel="external noopener">{c.source_name ?? new URL(c.base_urls[0]).host}</a>
           {!c.enabled && <> <span class="badge">{t(disabledKey(c))}</span></>}</li>
       ))}
+      {/* The wellbeing services counties (PLAN.md §23). */}
+      {regions().map((c) => (
+        <li><b>{placeTitle(c, locale)}</b>: <a href={c.base_urls[0]} rel="external noopener">{new URL(c.base_urls[0]).host}</a></li>
+      ))}
     </ul>
+    {coverage.length > 0 && <>
+      <h2 id="kattavuus">{t('about.coverageTitle')}</h2>
+      <p>{t('about.coverageLead')}</p>
+    </>}
+  </div>
+  {coverage.length > 0 && (
+    <div class="wrap">
+      <div class="table-scroll">
+        <table class="party-table coverage">
+          <caption class="visually-hidden">{t('about.coverageTitle')}</caption>
+          <thead><tr>
+            <th scope="col">{t('allVotes.muni')}</th><th scope="col">{t('about.cov.period')}</th>
+            {COVERAGE_KEYS.map((k) => <th scope="col" class="num">{t(`about.cov.${k}` as 'about.title')}</th>)}
+          </tr></thead>
+          <tbody>
+            {coverage.map((r) => (
+              <tr>
+                <th scope="row"><a href={path(`/${r.city.id}/`)}>{cityName(r.city, locale)}</a></th>
+                <td class="small">{r.from ? `${date(r.from)} – ${date(r.to!)}` : '–'}</td>
+                {COVERAGE_KEYS.map((k) => <td class:list={['num', r.n[k] ? 'cov-yes' : 'cov-no']}>{r.n[k] ? <><span aria-hidden="true">✓ </span>{num(r.n[k])}</> : <span title={t('about.cov.none')}>–<span class="visually-hidden"> {t('about.cov.none')}</span></span>}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">{t('about.coverageNote')}</p>
+    </div>
+  )}
+  <div class="wrap" style="max-width:52rem">
     <h2>{t('about.privacyTitle')}</h2>
     <p>{t('about.privacy')}</p>
     <h2>{t('about.takedownTitle')}</h2>

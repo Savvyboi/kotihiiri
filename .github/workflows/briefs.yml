@@ -4,6 +4,12 @@
 # round) and deploys once at the end. The daily budget (475, Savvas's OpenRouter account) is shared
 # with any run on the PC, so only one of the two should be scheduled.
 # Needs the repository secret OPENROUTER_API_KEY; without it the job says so and stops.
+#
+# The 21 wellbeing services counties (PLAN.md §23) share the same daily budget, queued after the six
+# cities (`kunta briefs` orders six cities, then counties, then registry municipalities, newest
+# meetings first within each): their meetings and briefs come from the R2 bucket kotihiiri-data,
+# and their briefs go back there after every round, never into git (§18.4). Without the R2 secrets
+# the job briefs the six cities only.
 name: briefs
 
 on:
@@ -37,6 +43,11 @@ jobs:
       OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
       MAX_REQUESTS: ${{ inputs.max_requests || '475' }}
       WORKERS: ${{ inputs.workers || '4' }}
+      RCLONE_CONFIG_R2_TYPE: s3
+      RCLONE_CONFIG_R2_PROVIDER: Cloudflare
+      RCLONE_CONFIG_R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      RCLONE_CONFIG_R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      RCLONE_CONFIG_R2_ENDPOINT: https://${{ secrets.CLOUDFLARE_ACCOUNT_ID }}.r2.cloudflarestorage.com
     steps:
       - name: Check the key
         run: |
@@ -50,13 +61,25 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -e .
+      - name: Fetch the counties' meetings and briefs from R2
+        if: env.RCLONE_CONFIG_R2_ACCESS_KEY_ID != ''
+        run: |
+          curl -fsSL -o rclone.deb https://downloads.rclone.org/v1.71.0/rclone-v1.71.0-linux-amd64.deb
+          sudo dpkg -i rclone.deb
+          regions=""
+          for c in $(python -c "from kunta.config import load_places; print(' '.join(s for s, c in load_places(kind='region').items() if c.enabled))"); do
+            rclone copy "r2:kotihiiri-data/data/$c" "data/$c" --checksum --s3-no-check-bucket --fast-list \
+              --include "meetings/**" --include "briefs/**" --include bodies.json \
+              && [ -d "data/$c/meetings" ] && regions="$regions $c"
+          done
+          echo "REGIONS=$regions" >> "$GITHUB_ENV"
       - name: Write briefs in rounds, committing after each
         id: run
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          cities=$(for c in helsinki espoo tampere vantaa oulu turku; do [ -d "data/$c/meetings" ] && printf '%s,' "$c"; done)
-          cities=${cities%,}
+          six=$(for c in helsinki espoo tampere vantaa oulu turku; do [ -d "data/$c/meetings" ] && printf '%s ' "$c"; done)
+          cities=$(echo $six $REGIONS | tr ' ' ',')
           left=$MAX_REQUESTS
           start=$(date +%s)
           committed=false
@@ -69,7 +92,12 @@ jobs:
             grep -q "^briefs:" round.log || { echo "::error::kunta briefs failed (see above)"; exit 1; }
             used=$(grep -oP 'requests=\K[0-9]+' round.log | tail -1)
             left=$(( left - ${used:-$round} ))
-            git add -A data/ # only briefs change here; a glob would fail before the first brief
+            # The counties' briefs go to R2 (never git), after every round like the commits.
+            for c in $REGIONS; do
+              [ -d "data/$c/briefs" ] && rclone sync "data/$c/briefs" "r2:kotihiiri-data/data/$c/briefs" \
+                --checksum --s3-no-check-bucket --fast-list
+            done
+            for c in $six; do git add -A "data/$c/briefs" 2>/dev/null || true; done
             if ! git diff --cached --quiet; then
               git commit -q -m "data: AI briefs $(date -u +%F)"
               for i in 1 2 3; do

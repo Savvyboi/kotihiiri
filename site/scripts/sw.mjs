@@ -18,7 +18,7 @@ const offline = fs.readFileSync(path.join(DIST, 'ei-yhteytta', 'index.html'), 'u
 const src = fs.readFileSync(worker, 'utf8');
 
 const files = new Set();
-for (const [, ref] of offline.matchAll(/\b(?:href|src)="([^"#?]+)"/g)) {
+for (const [, ref] of offline.matchAll(/\b(?:href|src)="([^"#?]+)(?:#[^"]*)?"/g)) {
   if (!ref.startsWith(base) || !/\.(?:css|js|woff2|svg|png|ico)$/.test(ref)) continue;
   const rel = ref.slice(base.length);
   if (fs.existsSync(path.join(DIST, rel))) files.add(rel);

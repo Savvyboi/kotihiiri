@@ -32,6 +32,22 @@ robots_exceptions:
       robots.txt disallows .osm.pbf files for all bots, and Overpass disallows /api/. The extract is
       published for download; .github/workflows/overworld.yml fetches this one file at most once a
       month (cached between runs).
+  - host: sotkanet.fi
+    paths: ["/rest/1.1/"]
+    approved_by: Savvas
+    approved_on: "2026-12-20"
+    reason: >-
+      THL's Sotkanet REST API (CC BY 4.0) for the region indicators (PLAN.md §23.4); robots.txt turns
+      crawlers away from the whole site. Same terms as Terveyshamsteri: one request every 5 s, about
+      30 requests a week (`kunta region-data indicators`).
+  - host: avoindata.suomi.fi
+    paths: ["/data/api/3/action/package_search", "/data/dataset/"]
+    approved_by: Savvas
+    approved_on: "2026-12-20"
+    reason: >-
+      avoindata.fi's CKAN dataset search and the regions' purchase-invoice CSV resources under
+      /data/dataset/ (PLAN.md §23.4). Fetched only from Savvas's computer (scripts/crawl_local.py),
+      because avoindata.fi answers 403 to GitHub's servers; 1 request/second.
 # Municipalities crawled although their robots.txt disallows us (PLAN.md §2.1 rule 1b). Switched on
 # by Savvas on 2026-11-15. Only Disallow rules in a robots.txt the host served are set aside: a host
 # that answers robots.txt with 401/403/5xx, or not at all, stays blocked, and a 401/403 (or a 429
@@ -80,3 +96,11 @@ robots_override:
     - lohja
     - ylivieska
     - nivala
+    # Wellbeing services counties (config/regions.yaml `robots_override: true`), approved by Savvas
+    # on 2026-12-20 on the decision card in the project thread ("Approve, same as Terveyshamsteri")
+    - etela-karjala
+    - etela-pohjanmaa
+    - kymenlaakso
+    - lappi
+    - paijat-hame
+    - varsinais-suomi

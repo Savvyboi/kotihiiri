@@ -1,0 +1,64 @@
+---
+// How the open-data tables join (/data/): one box per table with its key columns, and a line per
+// join labelled with the column. Drawn as plain SVG from the lists below; the same joins are
+// written out in the text under it (data.joins), which is the accessible version.
+import { t, type Locale } from '../i18n';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const W = 190, ROW = 19, HEAD = 28, GAP_X = 50, GAP_Y = 56;
+type Box = { name: string; col: number; row: number; cols: string[] };
+const boxes: Box[] = [
+  { name: 'bodies', col: 0, row: 0, cols: ['id', 'city', 'name_fi', 'kind'] },
+  { name: 'meetings', col: 1, row: 0, cols: ['id', 'body_id →', 'date', 'stage'] },
+  { name: 'items', col: 2, row: 0, cols: ['id', 'meeting_id →', 'title', 'case_number'] },
+  { name: 'sections', col: 3, row: 0, cols: ['item_id →', 'type', 'text'] },
+  { name: 'memberships', col: 0, row: 1, cols: ['person_id →', 'body_id →', 'role'] },
+  { name: 'attendance', col: 1, row: 1, cols: ['meeting_id →', 'person_id →', 'present'] },
+  { name: 'votes', col: 2, row: 1, cols: ['id', 'item_id →', 'jaa, ei, tyhja', 'jaa_label'] },
+  { name: 'motions', col: 3, row: 1, cols: ['item_id →', 'kind', 'outcome'] },
+  { name: 'persons', col: 1, row: 2, cols: ['id', 'city', 'name', 'party'] },
+  { name: 'ballots', col: 2, row: 2, cols: ['vote_id →', 'person_id →', 'choice', 'group'] },
+];
+const H = HEAD + 4 * ROW + 8;
+const pos = (b: Box) => ({ x: b.col * (W + GAP_X), y: b.row * (H + GAP_Y) });
+const by = Object.fromEntries(boxes.map((b) => [b.name, b]));
+const centre = (n: string) => { const b = by[n]; const p = pos(b); return { x: p.x + W / 2, y: p.y + H / 2 }; };
+const joins: [string, string, string][] = [
+  ['meetings', 'bodies', 'body_id'], ['items', 'meetings', 'meeting_id'], ['sections', 'items', 'item_id'],
+  ['votes', 'items', 'item_id'], ['motions', 'items', 'item_id'], ['ballots', 'votes', 'vote_id'],
+  ['ballots', 'persons', 'person_id'], ['attendance', 'meetings', 'meeting_id'], ['attendance', 'persons', 'person_id'],
+  ['memberships', 'persons', 'person_id'], ['memberships', 'bodies', 'body_id'],
+];
+const width = 4 * W + 3 * GAP_X, height = 3 * H + 2 * GAP_Y;
+---
+<figure class="er">
+  <div class="table-scroll">
+    <svg viewBox={`-2 -2 ${width + 4} ${height + 4}`} width={width} role="img" aria-label={t('data.erAlt', {}, locale)}>
+      <g class="er-lines">
+        {joins.map(([a, b, col]) => { const p = centre(a), q = centre(b); return (
+          <g><line x1={p.x} y1={p.y} x2={q.x} y2={q.y} /><text x={(p.x + q.x) / 2} y={(p.y + q.y) / 2 - 4} text-anchor="middle">{col}</text></g>
+        ); })}
+      </g>
+      {boxes.map((b) => { const p = pos(b); return (
+        <g class="er-box" transform={`translate(${p.x} ${p.y})`}>
+          <rect width={W} height={H} />
+          <rect class="er-head" width={W} height={HEAD} />
+          <text class="er-name" x="10" y="19">{b.name}</text>
+          {b.cols.map((c, i) => <text class:list={['er-col', { key: c === 'id' || c.endsWith('→') }]} x="10" y={HEAD + 16 + i * ROW}>{c}</text>)}
+        </g>
+      ); })}
+    </svg>
+  </div>
+  <figcaption class="small muted">{t('data.erCaption', {}, locale)}</figcaption>
+</figure>
+<style>
+  .er { margin: 1.5rem 0; }
+  .er svg { display: block; max-width: none; height: auto; font-family: var(--font); }
+  .er-lines line { stroke: var(--c-muted); stroke-width: 1.5; }
+  .er-lines text { font-size: 11px; fill: var(--c-muted); paint-order: stroke; stroke: var(--c-bg); stroke-width: 4px; }
+  .er-box rect { fill: var(--c-bg); stroke: var(--c-text); stroke-width: 1; }
+  .er-box .er-head { fill: var(--c-text); }
+  .er-name { font-family: var(--font-head); font-weight: 800; font-size: 14px; fill: var(--c-bg); }
+  .er-col { font-size: 12.5px; fill: var(--c-text); }
+  .er-col.key { font-weight: 700; }
+</style>

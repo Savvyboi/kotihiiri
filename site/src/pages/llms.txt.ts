@@ -2,7 +2,7 @@
 // search, so an assistant can find the right page, the data downloads and how to cite them.
 // Built from the same data as the pages; English, with the Finnish URL words explained.
 import type { APIRoute } from 'astro';
-import { cities, cityStats } from '../lib/data';
+import { cities, cityStats, regions } from '../lib/data';
 import { absUrl } from '../lib/seo';
 
 export const GET: APIRoute = () => {
@@ -10,6 +10,7 @@ export const GET: APIRoute = () => {
   const stats = enabled.map((c) => ({ c, s: cityStats(c.id) }));
   const total = stats.reduce((a, { s }) => ({ meetings: a.meetings + s.meetings, items: a.items + s.items, votes: a.votes + s.votes }), { meetings: 0, items: 0, votes: 0 });
   const n = (x: number) => x.toLocaleString('en-GB');
+  const rstats = regions().filter((c) => c.enabled).map((c) => ({ c, s: cityStats(c.id) }));
   const link = (name: string, p: string, note?: string) => `- [${name}](${absUrl(p)})${note ? `: ${note}` : ''}`;
   const body = `# Kotihiiri
 
@@ -30,6 +31,8 @@ export const GET: APIRoute = () => {
 - \`/{municipality}/aanestykset/{yyyy}/\`: every vote (äänestys) of a year
 - \`/{municipality}/henkilot/{person}/\`: an elected official: party, election result, every vote cast, motions and speeches
 - \`/{municipality}/talous/\`: budget and financial statements (talous = finances)
+- \`/{county}/\`: the same pages for Finland's 21 wellbeing services counties (hyvinvointialueet), which run health, social and rescue services since 2023: regional council (aluevaltuusto), regional board (aluehallitus) and committees, e.g. ${absUrl('/pirkanmaa/')}; also \`/{county}/hankinnat/\` (procurement notices from Hilma) and campaign funding on councillors' pages
+- \`/alueet/\`: the counties' front page; \`/alueet/kokoukset/\`, \`/alueet/aanestykset/\`, \`/alueet/valtuutetut/\`, \`/alueet/puolueet/\`, \`/alueet/vertailu/\`, \`/alueet/kartta/\`, \`/alueet/talous/\` and \`/alueet/ilmoitustaulu/\` are the national listings for the counties (the same paths without /alueet/ cover the municipalities)
 
 ## Main pages
 
@@ -52,11 +55,17 @@ ${link('aanestykset.json', '/aanestykset.json', 'all votes')}
 ${link('valtuutetut.json', '/valtuutetut.json', 'all councillors')}
 ${link('aloitteet.json', '/aloitteet.json', 'all initiatives')}
 ${link('RSS feed', '/syote.xml', 'new minutes from every municipality; each municipality also has /{municipality}/syote.xml')}
+${link('alueet/kokoukset.json', '/alueet/kokoukset.json', 'all meetings of the wellbeing services counties')}
+${link('alueet/aanestykset.json', '/alueet/aanestykset.json', 'all votes of the counties')}
 ${link('Sitemap', '/sitemap-index.xml')}
 
 ## Municipalities
 
 ${stats.map(({ c, s }) => link(c.name_sv && c.name_sv !== c.name_fi ? `${c.name_fi} (${c.name_sv})` : c.name_fi, `/${c.id}/`, s.meetings ? `${n(s.meetings)} meetings, ${n(s.votes)} votes` : undefined)).join('\n')}
+
+## Wellbeing services counties
+
+${rstats.map(({ c, s }) => link(c.full_fi ?? c.name_fi, `/${c.id}/`, s.meetings ? `${n(s.meetings)} meetings, ${n(s.votes)} votes` : undefined)).join('\n')}
 `;
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };

@@ -75,9 +75,13 @@ def decode(content: bytes, declared: str | None = None) -> str:
     charset (header or meta tag), falling back to Windows-1252 (a superset of ISO-8859-1).
 
     Some Tweb installs (Hämeenlinna, Kerava, Raasepori) serve documents as UTF-16LE without a BOM,
-    which also passes as UTF-8 (every other byte NUL), so UTF-16 is checked first."""
+    which also passes as UTF-8 (every other byte NUL), so UTF-16 is checked first. The wellbeing
+    counties' Tweb hosts pad those documents with ASCII spaces after `</html>`, which read as "†"
+    in UTF-16; they are cut off."""
     if utf16 := _utf16(content):
-        return content.decode(utf16, errors="replace")
+        text = content.decode(utf16, errors="replace")
+        end = text.rfind("</html>")
+        return text[: end + len("</html>")] if end >= 0 else text
     try:
         return content.decode("utf-8")
     except UnicodeDecodeError:

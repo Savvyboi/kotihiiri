@@ -3,7 +3,9 @@
 // then one table to filter by municipality, status, dates and words. Without JavaScript the newest
 // initiatives are listed; the script loads the rest from /aloitteet.json.
 import Pager from '../../components/Pager.astro';
+import ChartActions from '../../components/ChartActions.astro';
 import Base from '../../layouts/Base.astro';
+import PinNote from '../../components/PinNote.astro';
 import { assetPath, localeParams, localePath, useI18n, type Locale } from '../../i18n';
 import { city as cityRec, cityName } from '../../lib/data';
 import { allInitiativeRows } from '../../lib/initiatives';
@@ -23,7 +25,24 @@ const names = Object.fromEntries(munis.map((m) => [m.id, m.name]));
 const yearAgo = new Date(Date.now() - 365 * 864e5).toISOString().slice(0, 10);
 const sent = rows.filter((r) => r.s).length;
 const lastYear = rows.filter((r) => r.d >= yearAgo).length;
-const i18n = { shown: t('initiatives.shown', { n: '{n}' }), sent: t('initiatives.status.sent'), open: t('initiatives.status.open') };
+// Kuntalaki 23 §: an initiative backed by at least 2 % of the residents must go to the council
+// within six months of being sent. Kotihiiri cannot yet see whether it did, so the page shows the
+// deadline, not a verdict. Open initiatives under six months old are still collecting supporters.
+const thr: Record<string, number> = Object.fromEntries(muniIds.map((id) => [id, Math.ceil((cityRec(id)?.population ?? 0) * 0.02)]).filter(([, n]) => (n as number) > 0));
+const today = new Date().toISOString().slice(0, 10);
+const addMonths = (iso: string, m: number) => { const d = new Date(`${iso}T00:00:00Z`); d.setUTCMonth(d.getUTCMonth() + m); return d.toISOString().slice(0, 10); };
+const big = (r: { c: string; p: number }) => thr[r.c] !== undefined && r.p >= thr[r.c];
+const funnel = (list: typeof rows) => {
+  const s = list.filter((r) => r.s);
+  return [list.length, s.length, s.filter(big).length];
+};
+const f0 = funnel(rows);
+const i18n = {
+  shown: t('initiatives.shown', { n: '{n}' }), sent: t('initiatives.status.sent'), open: t('initiatives.status.open'),
+  collecting: t('initiatives.collecting', { n: '{n}' }), deadline: t('initiatives.deadline', { date: '{date}' }),
+  overdue: t('initiatives.deadlinePassed', { date: '{date}' }), big: t('initiatives.big'),
+};
+const daysSince = (iso: string) => Math.floor((Date.parse(today) - Date.parse(iso)) / 864e5);
 const lang = locale;
 const dateTpl = t('common.date');
 const json = assetPath('/aloitteet.json');
@@ -48,6 +67,7 @@ const src = (i: number) => locale === 'sv' ? `https://www.kuntalaisaloite.fi/sv/
   <div class="wrap">
     <p class="small muted">{t('initiatives.note')}</p>
     {rows.length === 0 ? <p class="empty">{t('initiatives.none')}</p> : <>
+    <PinNote locale={locale} />
     <form class="vote-filters" aria-label={t('initiatives.filters')} hidden data-filters>
       <label>{t('allVotes.muni')}
         <select name="kunta">
@@ -60,6 +80,7 @@ const src = (i: number) => locale === 'sv' ? `https://www.kuntalaisaloite.fi/sv/
           <option value="">{t('votes.all')}</option>
           <option value="sent">{t('initiatives.status.sent')}</option>
           <option value="open">{t('initiatives.status.open')}</option>
+          <option value="kynnys">{t('initiatives.status.big')}</option>
         </select>
       </label>
       <label>{t('allVotes.from')}<input type="date" name="alkaen" /></label>
@@ -74,6 +95,20 @@ const src = (i: number) => locale === 'sv' ? `https://www.kuntalaisaloite.fi/sv/
       </label>
       <p class="small"><a href={json} download="aloitteet.json">JSON</a></p>
     </form>
+    <figure class="ini-funnel" id="eteneminen" aria-labelledby="ini-funnel-h">
+      <figcaption id="ini-funnel-h"><b>{t('initiatives.funnel')}</b> <span class="small muted" data-funnel-scope>{t('votes.all')}</span></figcaption>
+      <ol>
+        {[t('initiatives.funnel.published'), t('initiatives.funnel.sent'), t('initiatives.funnel.big')].map((label, i) => (
+          <li data-f={i}>
+            <span class="if-label">{label}</span>
+            <span class="if-track"><span class="if-bar" style={`width:${f0[0] ? Math.max(0.5, (100 * f0[i]) / f0[0]) : 0}%`}></span></span>
+            <span class="if-n"><b data-fn>{num(f0[i])}</b> <span class="small muted" data-fp>{i > 0 && f0[0] ? `${Math.round((100 * f0[i]) / f0[0])} %` : ''}</span></span>
+          </li>
+        ))}
+      </ol>
+      <p class="small muted">{t('initiatives.funnelNote')}</p>
+      <ChartActions locale={locale} target="eteneminen" name={t('initiatives.funnel')} />
+    </figure>
     <p class="small muted" aria-live="polite" data-count>{t('initiatives.shown', { n: num(rows.length) })}</p>
     <div class="table-scroll">
       <table class="all-votes all-initiatives">
@@ -88,7 +123,8 @@ const src = (i: number) => locale === 'sv' ? `https://www.kuntalaisaloite.fi/sv/
               <td><a href={path(`/${r.c}/aloitteet/`)}>{names[r.c]}</a></td>
               <td><a href={src(r.i)} rel="external noopener">{r.n}</a></td>
               <td class="num">{r.p || ''}</td>
-              <td>{r.s ? date(r.s) : <span class="muted">{t('initiatives.status.open')}</span>}</td>
+              <td>{r.s ? date(r.s) : r.d && daysSince(r.d) < 183 ? <span class="badge ini-open">{t('initiatives.collecting', { n: num(daysSince(r.d)) })}</span> : <span class="muted">{t('initiatives.status.open')}</span>}
+                {r.s && big(r) && <><br /><span class="badge ini-big">{t('initiatives.big')}</span> <span class:list={['small', addMonths(r.s, 6) < today ? 'ini-late' : 'muted']}>{t(addMonths(r.s, 6) < today ? 'initiatives.deadlinePassed' : 'initiatives.deadline', { date: date(addMonths(r.s, 6)) })}</span></>}</td>
             </tr>
           ))}
         </tbody>
@@ -98,7 +134,7 @@ const src = (i: number) => locale === 'sv' ? `https://www.kuntalaisaloite.fi/sv/
     <Pager locale={locale} />
     </>}
   </div>
-  <script is:inline define:vars={{ json, prefix, dateTpl, i18n, names, lang, FIRST }}>
+  <script is:inline define:vars={{ json, prefix, dateTpl, i18n, names, lang, FIRST, thr, today, allLabel: t('votes.all') }}>
     (async () => {
       const form = document.querySelector('[data-filters]');
       const body = document.querySelector('[data-rows]');
@@ -117,9 +153,28 @@ const src = (i: number) => locale === 'sv' ? `https://www.kuntalaisaloite.fi/sv/
       const params = new URLSearchParams(location.search);
       for (const k of keys) if (params.get(k)) form.elements[k].value = params.get(k);
       let page = kotiPager.start(), started = false, current = [];
+      const addM = (iso, m) => { const d = new Date(`${iso}T00:00:00Z`); d.setUTCMonth(d.getUTCMonth() + m); return d.toISOString().slice(0, 10); };
+      const days = (iso) => Math.floor((Date.parse(today) - Date.parse(iso)) / 864e5);
+      const big = (r) => thr[r.c] !== undefined && r.p >= thr[r.c];
+      const status = (r) => {
+        if (!r.s) return r.d && days(r.d) < 183 ? `<span class="badge ini-open">${esc(i18n.collecting.replace('{n}', nf.format(days(r.d))))}</span>` : `<span class="muted">${esc(i18n.open)}</span>`;
+        if (!big(r)) return fmt(r.s);
+        const dl = addM(r.s, 6), late = dl < today;
+        return `${fmt(r.s)}<br><span class="badge ini-big">${esc(i18n.big)}</span> <span class="small ${late ? 'ini-late' : 'muted'}">${esc((late ? i18n.overdue : i18n.deadline).replace('{date}', fmt(dl)))}</span>`;
+      };
+      const funnelEl = document.querySelector('.ini-funnel');
+      const drawFunnel = (list, kunta) => {
+        const sent = list.filter((r) => r.s), f = [list.length, sent.length, sent.filter(big).length];
+        funnelEl.querySelectorAll('[data-f]').forEach((li, i) => {
+          li.querySelector('.if-bar').style.width = `${f[0] ? Math.max(0.5, (100 * f[i]) / f[0]) : 0}%`;
+          li.querySelector('[data-fn]').textContent = nf.format(f[i]);
+          li.querySelector('[data-fp]').textContent = i > 0 && f[0] ? `${Math.round((100 * f[i]) / f[0])} %` : '';
+        });
+        funnelEl.querySelector('[data-funnel-scope]').textContent = kunta ? (names[kunta] ?? kunta) : allLabel;
+      };
       const row = (r) => `<tr><td>${fmt(r.d)}</td><td><a href="${esc(href(`/${r.c}/aloitteet/`))}">${esc(names[r.c] ?? r.c)}</a></td>`
         + `<td><a href="${esc(src(r.i))}" rel="external noopener">${esc(r.n)}</a></td><td class="num">${r.p || ''}</td>`
-        + `<td>${r.s ? fmt(r.s) : `<span class="muted">${esc(i18n.open)}</span>`}</td></tr>`;
+        + `<td>${status(r)}</td></tr>`;
       const render = () => {
         page = Math.min(page, Math.max(1, Math.ceil(current.length / FIRST)));
         body.innerHTML = current.slice((page - 1) * FIRST, page * FIRST).map(row).join('');
@@ -130,9 +185,12 @@ const src = (i: number) => locale === 'sv' ? `https://www.kuntalaisaloite.fi/sv/
       const apply = () => {
         const v = Object.fromEntries(keys.map((k) => [k, form.elements[k].value.trim()]));
         const words = v.q.toLowerCase().split(/\s+/).filter(Boolean);
-        current = rows.filter((r) => (!v.kunta || r.c === v.kunta) && (!v.tila || (v.tila === 'sent') === Boolean(r.s))
+        // The funnel follows every filter but the status one, so it always shows all three stages.
+        const scope = rows.filter((r) => (!v.kunta || r.c === v.kunta)
           && (!v.alkaen || r.d >= v.alkaen) && (!v.asti || r.d <= v.asti)
           && words.every((w) => r.n.toLowerCase().includes(w)));
+        drawFunnel(scope, v.kunta);
+        current = scope.filter((r) => !v.tila || (v.tila === 'kynnys' ? Boolean(r.s) && big(r) : (v.tila === 'sent') === Boolean(r.s)));
         if (v.jarjestys === 'old') current = [...current].reverse();
         else if (v.jarjestys === 'tuki') current = [...current].sort((a, b) => b.p - a.p || b.d.localeCompare(a.d));
         if (started) page = 1;

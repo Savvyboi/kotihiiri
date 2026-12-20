@@ -232,7 +232,11 @@ def build(
         raise ValueError(
             f"electoral_districts.yaml names unknown municipalities: {sorted(set(tables) - names)}"
         )
-    unknown = (rollout | set(overrides) | set(ro.municipalities)) - set(out)
+    from .config import load_regions
+
+    # Wellbeing services counties may be under the robots override too (config/regions.yaml).
+    regions = set(load_regions(config_dir)) if (config_dir / "regions.yaml").exists() else set()
+    unknown = (rollout | set(overrides) | (set(ro.municipalities) - regions)) - set(out)
     if unknown:
         raise ValueError(f"rollout.yaml or robots_override names unknown municipalities: {sorted(unknown)}")
     return out
@@ -268,10 +272,12 @@ SELF_HOSTED_BATCH = 6
 def crawl_groups(selected: list[str] | None = None) -> list[dict[str, str]]:
     """The weekly matrix (§18.2): one job per enabled six-city municipality (data in git), one per
     shared provider, and batches of self-hosted municipalities (data in R2). Within a job the
-    municipalities run one after another, so the provider-wide rate cap holds."""
-    from .config import load_cities
+    municipalities run one after another, so the provider-wide rate cap holds. Wellbeing services
+    counties (config/regions.yaml, §23) join after the municipalities, in their provider's group or
+    a self-hosted batch; their data goes to R2 too."""
+    from .config import load_places
 
-    cities = load_cities()
+    cities = load_places(kind="all")
     # `crawl_from: local` municipalities (Turku) block GitHub's servers and are crawled from a home
     # connection with scripts/crawl_local.py; Actions only tries them when named explicitly.
     chosen = [
@@ -284,7 +290,7 @@ def crawl_groups(selected: list[str] | None = None) -> list[dict[str, str]]:
     own: list[str] = []
     for slug in chosen:
         cfg = cities[slug]
-        if int(cfg.extra.get("rank", 0)) <= 6:
+        if not cfg.is_region and int(cfg.extra.get("rank", 0)) <= 6:
             groups.append({"name": slug, "cities": slug, "storage": "git"})
             continue
         provider = cfg.extra.get("provider") or ""

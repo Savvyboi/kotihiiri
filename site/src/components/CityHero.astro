@@ -2,13 +2,14 @@
 // City page header: the city's public-domain photo behind its name and coat of arms. The arms sit
 // beside the name, so they are decorative (alt=""): screen readers would otherwise say the name twice.
 import { t, assetPath, type Locale } from '../i18n';
-import { cityName, type City } from '../lib/data';
+import { placeTitle, type City } from '../lib/data';
 import { cityImages, shortAuthor } from '../lib/images';
 interface Props { city: City; locale: Locale }
 const { city, locale } = Astro.props;
 const img = cityImages(city.id);
 const photo = img.photo;
-const name = cityName(city, locale);
+// Regions show their full name ("Pirkanmaan hyvinvointialue"), PLAN.md §23.
+const name = placeTitle(city, locale);
 ---
 <section class:list={['hero', 'city-hero', { 'has-photo': photo }]}>
   {photo && (

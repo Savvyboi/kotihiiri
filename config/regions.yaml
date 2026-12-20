@@ -1,0 +1,350 @@
+# Wellbeing services counties (hyvinvointialueet), PLAN.md §23. Ported 2026-12-20 from
+# Terveyshamsteri's regions/*.yaml. Hand-edited. `sources` lists the publishing systems in time
+# order where a region changed host (valid_from / valid_to). `robots_override: true` marks the hosts
+# whose robots.txt disallows us, crawled under §2.1 rule 1b (approved by Savvas 2026-12-20).
+# `crawl_from: local`: the host does not answer GitHub Actions; crawled by scripts/crawl_local.py.
+regions:
+  etela-karjala:
+    kind: region
+    name_fi: Etelä-Karjalan hyvinvointialue
+    name_sv: Södra Karelens välfärdsområde
+    short_fi: Etelä-Karjala
+    short_sv: Södra Karelen
+    homepage: https://ekhva.fi
+    enabled: true
+    business_id: 3221313-1
+    since: '2025-06-01'
+    lang: fi
+    sources:
+    - adapter: mfiles
+      base_url: https://mfiles.ekhva.fi
+      entry_url: https://mfiles.ekhva.fi/Kokoukset/ekhva/
+      robots_override: true
+    exclude_bodies:
+    - johtoryhmä
+    - asiantuntijaryhmä
+  etela-pohjanmaa:
+    kind: region
+    name_fi: Etelä-Pohjanmaan hyvinvointialue
+    name_sv: Södra Österbottens välfärdsområde
+    short_fi: Etelä-Pohjanmaa
+    short_sv: Södra Österbotten
+    homepage: https://www.hyvaep.fi
+    enabled: true
+    business_id: 3221323-8
+    since: '2025-06-01'
+    lang: fi
+    sources:
+    - adapter: tweb
+      base_url: https://hyvaep-julkaisu.tweb.fi
+      entry_url: https://hyvaep-julkaisu.tweb.fi/ktwebscr/epj_tek_tweb.htm
+      robots_override: true
+    crawl_from: local
+    links:
+      interests: https://www.hyvaep.fi/hyvinvointialue/toimielimet-ja-paatoksenteko/sidonnaisuudet/
+  etela-savo:
+    kind: region
+    name_fi: Etelä-Savon hyvinvointialue
+    name_sv: Södra Savolax välfärdsområde
+    short_fi: Etelä-Savo
+    short_sv: Södra Savolax
+    homepage: https://etelasavonha.fi
+    enabled: true
+    business_id: 3221315-8
+    since: '2025-06-01'
+    lang: fi
+    sources:
+    - adapter: dynasty
+      base_url: https://etela-savonhva.oncloudos.com
+  ita-uusimaa:
+    kind: region
+    name_fi: Itä-Uudenmaan hyvinvointialue
+    name_sv: Östra Nylands välfärdsområde
+    short_fi: Itä-Uusimaa
+    short_sv: Östra Nyland
+    homepage: https://itauusimaa.fi
+    enabled: true
+    business_id: 3221339-3
+    since: '2025-06-01'
+    lang: fi
+    sources:
+    - adapter: casem
+      base_url: https://itauusimaa.cloudnc.fi
+  kainuu:
+    kind: region
+    name_fi: Kainuun hyvinvointialue
+    name_sv: Kajanalands välfärdsområde
+    short_fi: Kainuu
+    short_sv: Kajanaland
+    homepage: https://hyvinvointialue.kainuu.fi
+    enabled: true
+    business_id: 3221331-8
+    since: '2025-06-01'
+    lang: fi
+    sources:
+    - adapter: casem
+      base_url: https://kainuunhyvinvointialue.cloudnc.fi
+    links:
+      waiting: https://hyvinvointialue.kainuu.fi/kiireettomaan-hoitoon-paasyn-toteutuminen-terveysasemilla
+  kanta-hame:
+    kind: region
+    name_fi: Kanta-Hämeen hyvinvointialue
+    name_sv: Egentliga Tavastlands välfärdsområde
+    short_fi: Kanta-Häme
+    short_sv: Egentliga Tavastland
+    homepage: https://omahame.fi
+    enabled: true
+    business_id: 3221307-8
+    since: '2025-06-01'
+    lang: fi
+    sources:
+    - adapter: dynasty
+      base_url: https://kantahameenhva.oncloudos.com
+    links:
+      interests: https://omahame.fi/sidonnaisuusilmoitukset
+  keski-pohjanmaa:
+    kind: region
+    name_fi: Keski-Pohjanmaan hyvinvointialue
+    name_sv: Mellersta Österbottens välfärdsområde
+    short_fi: Keski-Pohjanmaa
+    short_sv: Mellersta Österbotten
+    homepage: https://soite.fi
+    enabled: true
+    business_id: 3221325-4
+    since: '2025-06-01'
+    lang: fi
+    sources:
+    - adapter: dynasty
+      base_url: https://kpshp-hva.oncloudos.com
+  keski-suomi:
+    kind: region
+    name_fi: Keski-Suomen hyvinvointialue
+    name_sv: Mellersta Finlands välfärdsområde
+    short_fi: Keski-Suomi
+    short_sv: Mellersta Finland
+    homepage: https://www.hyvaks.fi
+    enabled: true
+    business_id: 3221318-2
+    since: '2025-06-01'
+    lang: fi
+    sources:
+    - adapter: dynasty
+      base_url: https://hyvaks-d10julk.oncloudos.com
+  keski-uusimaa:
+    kind: region
+    name_fi: Keski-Uudenmaan hyvinvointialue
+    name_sv: Mellersta Nylands välfärdsområde
+    short_fi: Keski-Uusimaa
+    short_sv: Mellersta Nyland
+    homepage: https://www.keusote.fi
+    enabled: true
+    business_id: 3221340-6
+    since: '2025-06-01'
+    lang: fi
+    sources:
+    - adapter: casem
+      base_url: https://keuh.cloudnc.fi
+  kymenlaakso:
+    kind: region
+    name_fi: Kymenlaakson hyvinvointialue
+    name_sv: Kymmenedalens välfärdsområde
+    short_fi: Kymenlaakso
+    short_sv: Kymmenedalen
+    homepage: https://kymenhva.fi
+    enabled: true
+    business_id: 3221311-5
+    since: '2025-06-01'
+    lang: fi
+    sources:
+    - adapter: tweb
+      base_url: https://julkaisut.kymenhva.fi:8443
+      entry_url: https://julkaisut.kymenhva.fi:8443/ktwebscr/epj_tek_tweb.htm
+      robots_override: true
+    crawl_from: local
+  lansi-uusimaa:
+    kind: region
+    name_fi: Länsi-Uudenmaan hyvinvointialue
+    name_sv: Västra Nylands välfärdsområde
+    short_fi: Länsi-Uusimaa
+    short_sv: Västra Nyland
+    homepage: https://www.luvn.fi
+    enabled: true
+    business_id: 3221347-3
+    since: '2025-06-01'
+    lang: fi
+    sources:
+    - adapter: dynasty
+      base_url: https://luhva-d10julk.oncloudos.com
+  lappi:
+    kind: region
+    name_fi: Lapin hyvinvointialue
+    name_sv: Lapplands välfärdsområde
+    short_fi: Lappi
+    short_sv: Lappland
+    homepage: https://lapha.fi
+    enabled: true
+    business_id: 3221332-6
+    since: '2025-06-01'
+    lang: fi
+    sources:
+    - adapter: tweb
+      base_url: https://lapinhva-julkaisu.triplancloud.fi
+      valid_from: '2026-01-01'
+      robots_override: true
+    - adapter: tweb
+      base_url: https://lapha-julkaisu.tweb.fi
+      valid_to: '2025-12-31'
+      robots_override: true
+    crawl_from: local
+    links:
+      interests: https://lapha.fi/tietoameista/sidonnaisuudet
+  paijat-hame:
+    kind: region
+    name_fi: Päijät-Hämeen hyvinvointialue
+    name_sv: Päijänne-Tavastlands välfärdsområde
+    short_fi: Päijät-Häme
+    short_sv: Päijänne-Tavastland
+    homepage: https://paijatha.fi
+    enabled: true
+    business_id: 3221309-4
+    since: '2025-06-01'
+    lang: fi
+    sources:
+    - adapter: tweb
+      base_url: https://phhyky-julkaisu.tweb.fi
+      robots_override: true
+    crawl_from: local
+  pirkanmaa:
+    kind: region
+    name_fi: Pirkanmaan hyvinvointialue
+    name_sv: Birkalands välfärdsområde
+    short_fi: Pirkanmaa
+    short_sv: Birkaland
+    homepage: https://www.pirha.fi
+    enabled: true
+    business_id: 3221308-6
+    since: '2025-06-01'
+    lang: fi
+    sources:
+    - adapter: casem
+      base_url: https://pirha.cloudnc.fi
+    links:
+      interests: https://www.pirha.fi/fi/paatoksenteko/sidonnaisuudet
+  pohjanmaa:
+    kind: region
+    name_fi: Pohjanmaan hyvinvointialue
+    name_sv: Österbottens välfärdsområde
+    short_fi: Pohjanmaa
+    short_sv: Österbotten
+    homepage: https://pohjanmaanhyvinvointi.fi
+    enabled: true
+    business_id: 3221324-6
+    since: '2025-06-01'
+    lang: fi
+    sources:
+    - adapter: dynasty
+      base_url: https://ovph-d10julk.oncloudos.com
+    # Swedish copies of the Finnish documents: not crawled (PLAN.md §1 Swedish duplicates, §18.5),
+    # as in Terveyshamsteri, which kept this host switched off.
+    - adapter: dynasty
+      base_url: https://ovph-d10julk-swe.oncloudos.com
+      lang: sv
+      enabled: false
+    links:
+      waiting: https://pohjanmaanhyvinvointi.fi/nain-toimimme/asiakkaan-ja-potilaan-oikeudet/hoidon-saatavuus/
+  pohjois-karjala:
+    kind: region
+    name_fi: Pohjois-Karjalan hyvinvointialue
+    name_sv: Norra Karelens välfärdsområde
+    short_fi: Pohjois-Karjala
+    short_sv: Norra Karelen
+    homepage: https://www.siunsote.fi
+    enabled: true
+    business_id: 3221317-4
+    since: '2025-06-01'
+    lang: fi
+    sources:
+    - adapter: dynasty
+      base_url: https://dynastyjulkaisu.pohjoiskarjala.net/VateJulk
+    links:
+      interests: https://www.siunsote.fi/sidonnaisuudet
+  pohjois-pohjanmaa:
+    kind: region
+    name_fi: Pohjois-Pohjanmaan hyvinvointialue
+    name_sv: Norra Österbottens välfärdsområde
+    short_fi: Pohjois-Pohjanmaa
+    short_sv: Norra Österbotten
+    homepage: https://pohde.fi
+    enabled: true
+    business_id: 3221326-2
+    since: '2025-06-01'
+    lang: fi
+    sources:
+    - adapter: casem
+      base_url: https://pohde.cloudnc.fi
+      valid_from: '2025-06-01'
+    - adapter: tweb
+      base_url: https://tweb.ppshp.fi
+      valid_to: '2025-05-31'
+  pohjois-savo:
+    kind: region
+    name_fi: Pohjois-Savon hyvinvointialue
+    name_sv: Norra Savolax välfärdsområde
+    short_fi: Pohjois-Savo
+    short_sv: Norra Savolax
+    homepage: https://pshyvinvointialue.fi
+    enabled: true
+    business_id: 3221316-6
+    since: '2025-06-01'
+    lang: fi
+    sources:
+    - adapter: dynasty
+      base_url: https://pshva.oncloudos.com
+    links:
+      interests: https://pshyvinvointialue.fi/fi/sidonnaisuudet-ja-luottamushenkiloiden-palkkiot
+  satakunta:
+    kind: region
+    name_fi: Satakunnan hyvinvointialue
+    name_sv: Satakunta välfärdsområde
+    short_fi: Satakunta
+    short_sv: Satakunta
+    homepage: https://www.satakunnanhyvinvointialue.fi
+    enabled: true
+    business_id: 3221304-3
+    since: '2025-06-01'
+    lang: fi
+    sources:
+    - adapter: casem
+      base_url: https://sata.cloudnc.fi
+    links:
+      interests: https://satakunnanhyvinvointialue.fi/tietoa-meista/paatoksenteko/sidonnaisuudet/
+  vantaa-kerava:
+    kind: region
+    name_fi: Vantaan ja Keravan hyvinvointialue
+    name_sv: Vanda och Kervo välfärdsområde
+    short_fi: Vantaa ja Kerava
+    short_sv: Vanda och Kervo
+    homepage: https://vakehyva.fi
+    enabled: true
+    business_id: 3221356-1
+    since: '2025-06-01'
+    lang: fi
+    sources:
+    - adapter: casem
+      base_url: https://vakehyva.cloudnc.fi
+  varsinais-suomi:
+    kind: region
+    name_fi: Varsinais-Suomen hyvinvointialue
+    name_sv: Egentliga Finlands välfärdsområde
+    short_fi: Varsinais-Suomi
+    short_sv: Egentliga Finland
+    homepage: https://www.varha.fi
+    enabled: true
+    business_id: 3221065-1
+    since: '2025-06-01'
+    lang: fi
+    sources:
+    - adapter: tweb
+      base_url: https://varha-julkaisu.triplancloud.fi
+      robots_override: true
+    crawl_from: local

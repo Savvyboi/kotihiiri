@@ -1,0 +1,8 @@
+# file	url	http_status	content_type	note
+pk-01-entry.html	https://julkaisut.kymenhva.fi:8443/ktwebscr/pk_tek_tweb.htm	200	text/html	pk entry page; contains <form>, contains <script>, JS handlers/links; meeting search is a POST form (no links): POST *_kokl_tweb.htm oper=where&kirjaamo=<body id>&pvm1=&pvm2=
+pk-02-meetings-aluehallitus.html	https://julkaisut.kymenhva.fi:8443/ktwebscr/pk_kokl_tweb.htm [POST oper=where&kirjaamo=112&pvm1=&pvm2=]	200	text/html	meeting list: Aluehallitus (POST search form, kirjaamo=body id)
+pk-03-items-aluehallitus-30-11-2026-08-00.html	https://julkaisut.kymenhva.fi:8443/ktwebscr/pk_asil_tweb.htm?bid=6209	200	text/html	item list: Aluehallitus / 30.11.2026 08:00; contains <script>, JS handlers/links
+pk-04-item1-lasnaolijat-6cba51.html	https://julkaisut.kymenhva.fi:8443/ktwebscr/fileshow?doctype=7&docid=619962	200	text/html; charset=utf-16	item: Läsnäolijat; JS handlers/links
+pk-04-item2-laillisuus-ja-paatosvaltaisuus-9473f4.html	https://julkaisut.kymenhva.fi:8443/ktwebscr/fileshow?doctype=7&docid=619964	200	text/html; charset=utf-16	item: Laillisuus ja päätösvaltaisuus; JS handlers/links
+pk-04-item3-poytakirjan-tarkastus-fa1448.html	https://julkaisut.kymenhva.fi:8443/ktwebscr/fileshow?doctype=7&docid=619966	200	text/html; charset=utf-16	item: Pöytäkirjan tarkastus; JS handlers/links
+epj-02-meetings-aluehallitus.html	https://julkaisut.kymenhva.fi:8443/ktwebscr/epj_kokl_tweb.htm [POST oper=where&kirjaamo=112&pvm1=&pvm2=]	200	text/html	meeting list: Aluehallitus (POST search form, kirjaamo=body id)

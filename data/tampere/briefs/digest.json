@@ -1,9 +1,7 @@
 {
-  "input_sha256": "8a66d555bdffa41b9a6dade70e6cf40b38939804bed2366d78dd510324473fdc",
+  "input_sha256": "e43da16c08844f7d5ca44d17d4447208045d58959ba4e67a582598926a19a0b6",
   "lang": "fi",
   "meetings": [
-    "tampere/sara-hildenin-taidemuseon-johtokunta/2026-11-11",
-    "tampere/kaupunginvaltuusto/2026-11-16",
     "tampere/yhdyskuntalautakunta/2026-11-17",
     "tampere/kaupunginhallitus/2026-11-23",
     "tampere/tarkastuslautakunta/2026-11-24",
@@ -17,67 +15,102 @@
     "tampere/alueellinen-jatehuoltolautakunta/2026-12-08",
     "tampere/kaupunginhallituksen-konsernijaosto/2026-12-08",
     "tampere/yhdyskuntalautakunnan-ymparisto-ja-rakennusjaosto/2026-12-08",
+    "tampere/sara-hildenin-taidemuseon-johtokunta/2026-12-09",
     "tampere/tampereen-kaupunkiseudun-joukkoliikennelautakunta/2026-12-09",
     "tampere/asunto-ja-kiinteistolautakunta/2026-12-10",
-    "tampere/yhdyskuntalautakunnan-alueellisen-ymparistoterveydenhuollon-jaosto/2026-12-10"
+    "tampere/yhdyskuntalautakunnan-alueellisen-ymparistoterveydenhuollon-jaosto/2026-12-10",
+    "tampere/kaupunginhallitus/2026-12-14",
+    "tampere/tarkastuslautakunta/2026-12-15",
+    "tampere/yhdyskuntalautakunta/2026-12-15",
+    "tampere/elinvoima-ja-osaamislautakunta/2026-12-16"
   ],
   "model": "nvidia/nemotron-3.5-super-vl:free",
-  "period_end": "2026-12-10",
-  "period_start": "2026-11-10",
+  "period_end": "2026-12-16",
+  "period_start": "2026-11-16",
   "points": [
     {
-      "meeting_id": "tampere/kaupunginvaltuusto/2026-11-16",
+      "meeting_id": "tampere/kaupunginvaltuusto/2026-12-07",
       "text": {
-        "en": "The City Council approved the 2027 budget and the financial plan for 2027–2030. The municipal tax rate is 7.60 percent. The new building code enters into force on 1.1.2027.",
-        "fi": "Kaupunginvaltuusto hyväksyi vuoden 2027 talousarvion ja taloussuunnitelman 2027–2030. Tuloveroprosentti on 7,60. Uusi rakennusjärjestys tulee voimaan 1.1.2027.",
-        "sv": "Stadsfullmäktige godkände budgeten för 2027 och finansplanen för 2027–2030. Kommunalskattesatsen är 7,60 procent. Den nya byggnadsordningen träder i kraft 1.1.2027."
+        "en": "The city council approved budget changes on 7 December 2026. The result for the financial year is -70.1 million euros.",
+        "fi": "Kaupunginvaltuusto hyväksyi muutokset vuoden talousarvioon 7.12.2026. Tilikauden tulos on -70,1 miljoonaa euroa.",
+        "sv": "Stadsfullmäktige godkände ändringar i budgeten 7 december 2026. Resultatet för räkenskapsåret är -70,1 miljoner euro."
+      },
+      "title": {
+        "en": "Budget 2026 changed",
+        "fi": "Talousarvio 2026 muutettiin",
+        "sv": "Budget 2026 ändrades"
       }
     },
     {
       "meeting_id": "tampere/kaupunginvaltuusto/2026-12-07",
       "text": {
-        "en": "The City Council approved the sale of plot 837-132-881-51 to the Pirkanmaa Wellbeing Region for EUR 3,000,000.",
-        "fi": "Valtuusto hyväksyi tontin 837-132-881-51 myynnin Pirkanmaan hyvinvointialueelle hintaan 3 000 000 euroa.",
-        "sv": "Fullmäktige godkände försäljningen av tomten 837-132-881-51 till Välfärdsområdet i Birkaland för 3 000 000 euro."
-      }
-    },
-    {
-      "meeting_id": "tampere/yhdyskuntalautakunta/2026-11-17",
-      "text": {
-        "en": "The Urban Environment Committee put several detailed plans on public display and approved the street plan for the intersection of Mariankatu, Pyynikintie and Hallituskatu by 7–5 votes.",
-        "fi": "Yhdyskuntalautakunta asetti useita asemakaavoja nähtäville ja hyväksyi Mariankadun, Pyynikintien ja Hallituskadun liittymäalueen katusuunnitelman äänin 7–5.",
-        "sv": "Miljö- och byggnadsnämnden lade flera detaljplaner till granskning och godkände gatuplanen för korsningen av Mariankatu, Pyynikintie och Hallituskatu med rösterna 7–5."
+        "en": "The council approved the sale of plot 837-132-881-51 to the Pirkanmaa Wellbeing Region for EUR 3,000,000.",
+        "fi": "Valtuusto hyväksyi tontin 837-132-881-51 myynnin Pirkanmaan hyvinvointialueelle 3 000 000 eurolla.",
+        "sv": "Fullmäktige godkände försäljningen av tomten 837-132-881-51 till Pirkanmas välfärdsområde för 3 000 000 euro."
+      },
+      "title": {
+        "en": "Plot sold to wellbeing region",
+        "fi": "Tontti myydään hyvinvointialueelle",
+        "sv": "Tomt säljs till välfärdsområdet"
       }
     },
     {
       "meeting_id": "tampere/kasvatus-ja-opetuslautakunta/2026-12-01",
       "text": {
-        "en": "The Education and Training Committee established new positions and abolished teaching positions from 1.1.2027. Changes to the basic education curriculum enter into force on 2.12.2026, and the Bahá'í curriculum is removed.",
-        "fi": "Kasvatus- ja opetuslautakunta perusti uusia virkoja ja lakkautti opetusvirkoja 1.1.2027 alkaen. Perusopetuksen opetussuunnitelman muutokset tulevat voimaan 2.12.2026, ja Bahá'í-uskonnon oppimäärä poistetaan.",
-        "sv": "Utbildningsnämnden inrättade nya tjänster och avskaffade undervisningstjänster från och med 1.1.2027. Ändringarna i grundskolans läroplan träder i kraft 2.12.2026, och läroplanen för bahá'í-tron tas bort."
+        "en": "Kasvatus- ja opetuslautakunta approved changes to the basic education curriculum from 2 December 2026. The Bahá'í religion syllabus is removed.",
+        "fi": "Kasvatus- ja opetuslautakunta hyväksyi perusopetuksen opetussuunnitelman muutokset 2.12.2026 alkaen. Bahá'í-uskonnon oppimäärä poistetaan.",
+        "sv": "Kasvatus- ja opetuslautakunta godkände ändringar i grundskolans läroplan från och med 2 december 2026. Bahá'í-religionens lärokurs tas bort."
+      },
+      "title": {
+        "en": "School curriculum changes",
+        "fi": "Koulujen opetussuunnitelma muuttuu",
+        "sv": "Skolornas läroplan ändras"
       }
     },
     {
-      "meeting_id": "tampere/alueellinen-jatehuoltolautakunta/2026-12-08",
+      "meeting_id": "tampere/kaupunginhallitus/2026-11-23",
       "text": {
-        "en": "The Regional Waste Management Board approved new waste charges that enter into force on 1.1.2027. The previous waste charge is repealed.",
-        "fi": "Alueellinen jätehuoltolautakunta hyväksyi uudet jätetaksat, jotka tulevat voimaan 1.1.2027. Aiempi jätetaksa kumotaan.",
-        "sv": "Regionala avfallsnämnden godkände nya avfallstaxor som träder i kraft 1.1.2027. Den tidigare avfallstaxan upphävs."
+        "en": "The city board abolished several positions in group administration from 1 December 2026.",
+        "fi": "Kaupunginhallitus lakkautti useita virkoja konsernihallinnossa 1.12.2026 alkaen.",
+        "sv": "Stadsstyrelsen avskaffade flera tjänster i koncernförvaltningen från och med 1 december 2026."
+      },
+      "title": {
+        "en": "Positions abolished in group administration",
+        "fi": "Virkoja lakkautetaan konsernihallinnossa",
+        "sv": "Tjänster avskaffas i koncernförvaltningen"
       }
     },
     {
       "meeting_id": "tampere/tampereen-kaupunkiseudun-joukkoliikennelautakunta/2026-12-09",
       "text": {
-        "en": "The Tampere Region Transport Committee approved phase 1 of the Nyssen 2028 network plan and decided that Pali transport continues until 30.6.2029.",
-        "fi": "Tampereen kaupunkiseudun joukkoliikennelautakunta hyväksyi Nyssen linjastosuunnitelman 2028 vaiheen 1 ja päätti Pali-palveluliikenteen jatkumisesta 30.6.2029 asti.",
-        "sv": "Tampere stadsregions kollektivtrafiknämnd godkände Nyssen linjeplan för 2028 etapp 1 och beslutade att Pali-trafiken fortsätter till 30.6.2029."
+        "en": "The transport committee approved Nyssen's route plan for 2028 phase 1 and Pali service continuation until 30 June 2029.",
+        "fi": "Joukkoliikennelautakunta hyväksyi Nyssen linjastosuunnitelman 2028 vaiheen 1 ja Pali-liikenteen jatkamisen 30.6.2029 asti.",
+        "sv": "Joukkoliikennelautakunta godkände Nyssens linjeplan för 2028 etapp 1 och Pali-trafikens fortsättning till 30.6.2029."
+      },
+      "title": {
+        "en": "Public transport network renewed",
+        "fi": "Joukkoliikenteen linjasto uudistuu",
+        "sv": "Kollektivtrafikens linjenät förnyas"
+      }
+    },
+    {
+      "meeting_id": "tampere/alueellinen-jatehuoltolautakunta/2026-12-08",
+      "text": {
+        "en": "The regional waste management committee approved new waste charges that enter into force on 1 January 2027.",
+        "fi": "Alueellinen jätehuoltolautakunta hyväksyi uudet jätetaksat, jotka tulevat voimaan 1.1.2027.",
+        "sv": "Alueellinen jätehuoltolautakunta godkände nya avfallstaxor som träder i kraft 1.1.2027."
+      },
+      "title": {
+        "en": "New waste charges from 2027",
+        "fi": "Jätetaksat voimaan 1.1.2027",
+        "sv": "Avfallstaxor i kraft 1.1.2027"
       }
     }
   ],
-  "prompt": 5,
+  "prompt": 6,
   "summary": {
-    "en": "Tampere City Council approved the 2027 budget and the financial plan for 2027–2030. The municipal tax rate is 7.60 percent. The new building code enters into force on 1.1.2027. The City Council approved the sale of plot 837-132-881-51 to the Pirkanmaa Wellbeing Region for EUR 3,000,000 and the Vähäsilta shore master plan no. 8807. The Urban Environment Committee put several detailed plans on public display and approved the street plan for the intersection of Mariankatu, Pyynikintie and Hallituskatu. The Education and Training Committee established new positions and abolished teaching positions from 1.1.2027. The Regional Waste Management Board approved new waste charges from 1.1.2027. The Tampere Region Transport Committee approved phase 1 of the Nyssen 2028 network plan and Pali transport until 30.6.2029. The Culture and Leisure Committee granted grants, including EUR 2,371,000 for well-being activities.",
-    "fi": "Tampereen kaupunginvaltuusto hyväksyi vuoden 2027 talousarvion ja taloussuunnitelman 2027–2030. Tuloveroprosentti on 7,60. Uusi rakennusjärjestys tulee voimaan 1.1.2027. Valtuusto hyväksyi tontin 837-132-881-51 myynnin Pirkanmaan hyvinvointialueelle 3 000 000 eurolla sekä Vähäsillan ranta-asemakaavan nro 8807. Yhdyskuntalautakunta asetti useita asemakaavoja nähtäville ja hyväksyi Mariankadun, Pyynikintien ja Hallituskadun liittymäalueen katusuunnitelman. Kasvatus- ja opetuslautakunta perusti uusia virkoja ja lakkautti joitakin opetusvirkoja 1.1.2027 alkaen. Jätehuoltolautakunta hyväksyi uudet jätetaksat voimaan 1.1.2027. Joukkoliikennelautakunta hyväksyi Nyssen linjastosuunnitelman 2028 ja Pali-palvelun jatkumisen 30.6.2029 asti. Kulttuuri- ja vapaa-aikalautakunta myönsi avustuksia, muun muassa 2 371 000 euroa hyvinvointia edistävään toimintaan.",
-    "sv": "Tammerfors stadsfullmäktige godkände budgeten för 2027 och finansplanen för 2027–2030. Kommunalskattesatsen är 7,60 procent. Den nya byggnadsordningen träder i kraft 1.1.2027. Fullmäktige godkände försäljningen av tomten 837-132-881-51 till Välfärdsområdet i Birkaland för 3 000 000 euro samt strandgeneralplanen nr 8807 för Vähäsilta. Miljö- och byggnadsnämnden lade flera detaljplaner till granskning och godkände gatuplanen för korsningen av Mariankatu, Pyynikintie och Hallituskatu. Utbildningsnämnden inrättade nya tjänster och avskaffade några undervisningstjänster från och med 1.1.2027. Regionala avfallsnämnden godkände nya avfallstaxor som träder i kraft 1.1.2027. Stadsregionens kollektivtrafiknämnd godkände Nyssen linjeplan för 2028 och att Pali-trafiken fortsätter till 30.6.2029. Kultur- och fritidsnämnden beviljade bidrag, bland annat 2 371 000 euro till verksamhet som främjar välbefinnande."
+    "en": "In recent weeks, decisions were made on the budget, zoning, schools and waste charges. The city council changed the budget and approved the sale of a plot. The school curriculum and staff change at the turn of the year.",
+    "fi": "Viime viikoilla päätettiin talousarviosta, kaavoituksesta, kouluista ja jätemaksuista. Kaupunginvaltuusto muutti talousarviota ja hyväksyi tontin myynnin. Koulujen opetussuunnitelma ja henkilöstö muuttuvat vuoden alussa.",
+    "sv": "Under de senaste veckorna fattades beslut om budget, planläggning, skolor och avfallsavgifter. Stadsfullmäktige ändrade budgeten och godkände tomförsäljningen. Skolornas läroplan och personalen förändras vid årsskiftet."
   }
 }

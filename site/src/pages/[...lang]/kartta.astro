@@ -3,27 +3,32 @@
 import Base from '../../layouts/Base.astro';
 import MunicipalityMap from '../../components/MunicipalityMap.astro';
 import { localeParams, useI18n, type Locale } from '../../i18n';
-import { cities } from '../../lib/data';
+import { cities, regions } from '../../lib/data';
+import { levelParams, type Level } from '../../lib/level';
+import RegionMap from '../../components/RegionMap.astro';
 import { MUNICIPALITY_MAP as MAP } from '../../lib/map';
 
+// Two levels, municipalities here and wellbeing services counties under /alueet/ (PLAN.md §23.6).
 export function getStaticPaths() {
-  return localeParams().map(({ lang, locale }) => ({ params: { lang }, props: { locale } }));
+  return levelParams();
 }
-interface Props { locale: Locale }
-const { locale } = Astro.props;
+interface Props { locale: Locale; level: Level }
+const { locale, level } = Astro.props;
+const R = level === 'region';
 const { t, num } = useI18n(locale);
 const followed = new Set(cities().filter((c) => c.enabled).map((c) => c.id));
 const n = MAP ? MAP.municipalities.filter((s) => s.id && followed.has(s.id)).length : 0;
-const lead = MAP ? t('map.lead', { n: num(n), all: num(MAP.municipalities.length) }) : undefined;
+const lead = R ? t('rlist.map.lead') : MAP ? t('map.lead', { n: num(n), all: num(MAP.municipalities.length) }) : undefined;
+const title = R ? t('rlist.map.title') : t('map.title');
 ---
-<Base title={t('map.title')} description={lead} locale={locale}>
+<Base title={title} description={lead} locale={locale}>
   <section class="hero">
     <div class="wrap">
-      <h1>{t('map.title')}</h1>
+      <h1>{title}</h1>
       {lead && <p class="lead">{lead}</p>}
     </div>
   </section>
   <div class="wrap">
-    <MunicipalityMap locale={locale} />
+    {R ? <RegionMap locale={locale} /> : <MunicipalityMap locale={locale} actions />}
   </div>
 </Base>

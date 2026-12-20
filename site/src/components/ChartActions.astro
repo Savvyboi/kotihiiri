@@ -1,0 +1,84 @@
+---
+// Share, embed, PNG and table buttons under a chart (the spec's "every chart can leave the site").
+// Share copies a link to the chart; Embed shows <iframe> code when the chart has an /embed/ page;
+// PNG draws the chart's SVG to an image with its current colours; Table jumps to the same figures
+// as a table. Hidden until the script runs, since every button needs JavaScript.
+import { useI18n, type Locale } from '../i18n';
+import { absUrl } from '../lib/seo';
+
+interface Props { locale: Locale; target: string; embed?: string; table?: string; name: string }
+const { locale, target, embed, table, name } = Astro.props;
+const { t } = useI18n(locale);
+const embedUrl = embed ? absUrl(`${locale === 'fi' ? '' : `/${locale}`}${embed}`) : undefined;
+---
+<div class="chart-actions" hidden data-chart-actions data-target={target} data-name={name}
+  data-copied={t('chart.copied')} data-embed={embedUrl} data-embed-title={name}>
+  <button type="button" data-act="share">{t('chart.share')}</button>
+  {embedUrl && <button type="button" data-act="embed" aria-expanded="false">{t('chart.embed')}</button>}
+  <button type="button" data-act="png">{t('chart.png')}</button>
+  {table && <a href={table} data-act="table">{t('chart.table')}</a>}
+  <span class="small muted" role="status" data-status></span>
+  {embedUrl && <div class="embed-code" hidden data-embed-box>
+    <label class="small">{t('chart.embedCode')}<textarea readonly rows="3"></textarea></label>
+    <button type="button" data-act="copy-embed">{t('chart.copy')}</button>
+  </div>}
+</div>
+<script>
+  // PNG: copy every element's computed paint onto a clone, so CSS variables and classes survive
+  // outside the page, then draw the clone on a canvas at twice the size.
+  const PROPS = ['fill', 'fill-opacity', 'stroke', 'stroke-width', 'stroke-opacity', 'stroke-dasharray', 'opacity', 'font-size', 'font-family', 'font-weight', 'display', 'visibility', 'text-anchor', 'dominant-baseline'];
+  async function png(svg: SVGSVGElement, file: string) {
+    const clone = svg.cloneNode(true) as SVGSVGElement;
+    const src = [svg, ...svg.querySelectorAll('*')], dst = [clone, ...clone.querySelectorAll('*')];
+    src.forEach((el, i) => { const cs = getComputedStyle(el); (dst[i] as SVGElement).setAttribute('style', PROPS.map((p) => `${p}:${cs.getPropertyValue(p)}`).join(';')); });
+    const r = svg.getBoundingClientRect();
+    clone.setAttribute('width', String(r.width)); clone.setAttribute('height', String(r.height));
+    clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)], { type: 'image/svg+xml' }));
+    const img = new Image();
+    await new Promise((ok, fail) => { img.onload = ok; img.onerror = fail; img.src = url; });
+    const c = document.createElement('canvas');
+    c.width = r.width * 2; c.height = r.height * 2;
+    const g = c.getContext('2d')!;
+    g.fillStyle = getComputedStyle(document.body).backgroundColor || '#fff';
+    g.fillRect(0, 0, c.width, c.height);
+    g.drawImage(img, 0, 0, c.width, c.height);
+    URL.revokeObjectURL(url);
+    const a = document.createElement('a');
+    a.download = file; a.href = c.toDataURL('image/png'); a.click();
+  }
+  for (const box of document.querySelectorAll<HTMLElement>('[data-chart-actions]')) {
+    const target = document.getElementById(box.dataset.target!);
+    if (!target) continue;
+    box.hidden = false;
+    const status = box.querySelector<HTMLElement>('[data-status]')!;
+    const say = (s: string) => { status.textContent = s; setTimeout(() => { status.textContent = ''; }, 2500); };
+    const slug = (box.dataset.name ?? 'kaavio').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    const svg = () => target.querySelector<SVGSVGElement>('svg');
+    if (!svg()) box.querySelector('[data-act="png"]')?.remove();
+    box.addEventListener('click', async (e) => {
+      const b = (e.target as Element).closest<HTMLElement>('[data-act]');
+      if (!b || b.tagName === 'A') return;
+      const act = b.dataset.act;
+      if (act === 'share') {
+        const u = new URL(location.href); u.hash = box.dataset.target!;
+        if (navigator.share) { try { await navigator.share({ title: box.dataset.name, url: u.href }); return; } catch { /* cancelled: fall through to copy */ } }
+        if (navigator.clipboard) { await navigator.clipboard.writeText(u.href); say(box.dataset.copied!); }
+      } else if (act === 'embed') {
+        const panel = box.querySelector<HTMLElement>('[data-embed-box]')!;
+        panel.hidden = !panel.hidden; b.setAttribute('aria-expanded', String(!panel.hidden));
+        const ta = panel.querySelector('textarea')!;
+        // The page's own filters (?mittari= on the map) carry over to the embed.
+        const attr = (v: string) => v.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+        const q = new URLSearchParams(location.search).toString();
+        ta.value = `<iframe src="${attr(box.dataset.embed! + (q ? `?${q}` : ''))}" title="${attr(box.dataset.embedTitle ?? '')}" width="100%" height="520" style="border:0" loading="lazy"></iframe>`;
+        if (!panel.hidden) ta.select();
+      } else if (act === 'copy-embed') {
+        const ta = box.querySelector('textarea')!;
+        if (navigator.clipboard) { await navigator.clipboard.writeText(ta.value); say(box.dataset.copied!); } else ta.select();
+      } else if (act === 'png') {
+        const s = svg(); if (s) { try { await png(s, `kotihiiri-${slug}.png`); } catch { /* the browser refused: nothing to download */ } }
+      }
+    });
+  }
+</script>

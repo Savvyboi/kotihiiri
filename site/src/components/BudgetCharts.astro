@@ -1,0 +1,83 @@
+---
+// A municipality's budget as two pictures (used by the budget book and its /embed/ page): where
+// the money comes from and goes (a two-sided flow), and the service costs as a treemap coloured by
+// the change from the year before, with the same figures as a table.
+import ChartActions from './ChartActions.astro';
+import { useI18n, type Locale } from '../i18n';
+import type { City } from '../lib/data';
+import { lineLabel, type BudgetYear } from '../lib/budget';
+import { change, costGroup, incomeGroup, line, type Part } from '../lib/budgetBook';
+import { FIN_LABEL } from '../lib/budgetGlossary';
+import { groupName, grouped, serviceData } from '../lib/services';
+import { flow, treemap } from '../lib/budgetViz';
+
+interface Props { city: City; y: BudgetYear; locale: Locale; show?: ('flow' | 'treemap')[]; actions?: boolean }
+const { city, y, locale, show = ['flow', 'treemap'], actions = false } = Astro.props;
+const { t } = useI18n(locale, city.kind);
+const intl = locale === 'fi' ? 'fi-FI' : locale === 'sv' ? 'sv-FI' : 'en-GB';
+const one = new Intl.NumberFormat(intl, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const signed = new Intl.NumberFormat(intl, { maximumFractionDigits: 1, signDisplay: 'exceptZero' });
+const mil = (v: number) => `${v < -5e4 ? '−' : ''}${t('book.mil', { v: one.format(Math.abs(v) / 1e6) })}`;
+const label = (p: Part) => (p.synthetic ? FIN_LABEL[p.synthetic][locale] : lineLabel(line(p.key, city.kind)!, locale));
+const income = incomeGroup(y);
+const costs = costGroup(y);
+const svcFile = serviceData(city.id);
+const svcYear = svcFile?.years.find((x) => Object.keys(x.services).length > 1);
+const svcPrev = svcYear && svcFile!.years.find((x) => x.year === svcYear.year - 1);
+const svc = svcYear ? grouped(svcYear) : undefined;
+const svcPrevNet = new Map((svcPrev ? grouped(svcPrev).rows : []).map((r) => [r.id, r.net]));
+// Where the money flows: income sources on the left, running costs and what is left (or missing) on the right.
+const flowData = income && costs ? flow(income.parts.map((p) => ({ label: label(p), v: p.v })), costs.parts.map((p) => ({ label: label(p), v: p.v })),
+  { surplus: t('book.sankey.rest'), gap: t('book.sankey.gap') }) : undefined;
+const FW = 520, FL = 250, FR = 330;
+// Year-on-year treemap: net cost by service when the financial statements have it, else running costs by type.
+const tmItems = svc ? svc.rows.filter((r) => r.net > 0).map((r) => ({ name: groupName(r.id, locale), v: r.net, d: change(r.net, svcPrevNet.get(r.id)) }))
+  : costs?.parts.map((p) => ({ name: label(p), v: p.v, d: change(p.v, p.prev) })) ?? [];
+const tmYear = svc ? svcYear!.year : y.year;
+const TW = 640, TH = 300;
+const tiles = treemap(tmItems, (x) => x.v, TW, TH);
+const tone = (d: number | undefined) => d === undefined ? 'tm-na' : d >= 0 ? 'tm-up' : 'tm-down';
+const strength = (d: number | undefined) => d === undefined ? 0.15 : Math.min(0.85, 0.18 + Math.abs(d) / 25);
+---
+      {show.includes('flow') && flowData && (
+        <figure class="sankey" id="rahan-kulku" aria-labelledby="sankey-h">
+          <figcaption id="sankey-h"><b>{t('book.sankey.title', { year: y.year })}</b>{' '}<span class="small muted">{t('book.sankey.lead')}</span></figcaption>
+          <div class="sankey-scroll">
+            <svg viewBox={`${-FL} -4 ${FW + FL + FR} ${flowData.height + 8}`} role="img" aria-label={t('book.sankey.aria', { year: y.year })}>
+              {flowData.links.map((l) => <path d={l.path} class:list={['sk-link', `sk-from-${l.from % 6}`]}><title>{`${flowData.left[l.from].label} → ${flowData.right[l.to].label}: ${mil(l.v)}`}</title></path>)}
+              {flowData.left.map((n, i) => <g class:list={['sk-node', `sk-from-${i % 6}`, n.tone]}>
+                <rect x="0" y={n.y} width="14" height={n.h} /><title>{`${n.label}: ${mil(n.v)}`}</title>
+                {n.h > 9 && <text x="-6" y={n.y + n.h / 2} text-anchor="end" dominant-baseline="middle">{`${n.label} `}<tspan class="sk-v">{mil(n.v)}</tspan></text>}
+              </g>)}
+              {flowData.right.map((n) => <g class:list={['sk-node', 'sk-right', n.tone]}>
+                <rect x={FW - 14} y={n.y} width="14" height={n.h} /><title>{`${n.label}: ${mil(n.v)}`}</title>
+                {n.h > 9 && <text x={FW + 6} y={n.y + n.h / 2} dominant-baseline="middle">{`${n.label} `}<tspan class="sk-v">{mil(n.v)}</tspan></text>}
+              </g>)}
+            </svg>
+          </div>
+          {actions && <ChartActions locale={locale} target="rahan-kulku" name={t('book.sankey.title', { year: y.year })} embed={`/embed/${city.id}/talous/`} table="#all" />}
+        </figure>
+      )}
+
+      {show.includes('treemap') && tiles.length > 1 && (
+        <figure class="treemap" id="muutokset" aria-labelledby="tm-h">
+          <figcaption id="tm-h"><b>{t(svc ? 'book.tm.titleSvc' : 'book.tm.title', { year: tmYear })}</b>{' '}<span class="small muted">{t('book.tm.lead', { year: tmYear - 1 })}</span></figcaption>
+          <div class="sankey-scroll"><svg viewBox={`0 0 ${TW} ${TH}`} role="img" aria-label={t(svc ? 'book.tm.titleSvc' : 'book.tm.title', { year: tmYear })}>
+            {tiles.map(({ item, x, y: ty, w, h }) => (
+              <g class:list={['tm', tone(item.d)]}>
+                <rect x={x + 1} y={ty + 1} width={Math.max(0, w - 2)} height={Math.max(0, h - 2)} style={`fill-opacity:${strength(item.d)}`} />
+                <title>{`${item.name}: ${mil(item.v)}${item.d !== undefined ? ` (${signed.format(item.d)} %)` : ''}`}</title>
+                {w > 70 && h > 34 && <text x={x + 7} y={ty + 17}>{item.name.length * 6.5 > w - 12 ? `${item.name.slice(0, Math.max(3, Math.floor((w - 12) / 6.5) - 1))}…` : item.name}</text>}
+                {w > 70 && h > 34 && (() => { const full = `${mil(item.v)}${item.d !== undefined ? ` · ${signed.format(item.d)} %` : ''}`; return <text x={x + 7} y={ty + 32} class="tm-v">{full.length * 6.5 > w - 12 ? mil(item.v) : full}</text>; })()}
+              </g>
+            ))}
+          </svg></div>
+          <p class="small muted tm-key"><span class="key tm-up"></span>{' '}{t('book.tm.up')}{' '}<span class="key tm-down"></span>{' '}{t('book.tm.down')} · {t('book.tm.strength')}</p>
+          <details class="tm-table"><summary>{t('book.tm.table')}</summary>
+            <table class="party-table"><thead><tr><th>{t('book.tm.col')}</th><th class="num">€</th><th class="num">{t('book.tm.change')}</th></tr></thead>
+              <tbody>{tmItems.map((x) => <tr><th scope="row">{x.name}</th><td class="num">{mil(x.v)}</td><td class="num">{x.d !== undefined ? `${signed.format(x.d)} %` : '–'}</td></tr>)}</tbody></table>
+          </details>
+          {actions && <ChartActions locale={locale} target="muutokset" name={t(svc ? 'book.tm.titleSvc' : 'book.tm.title', { year: tmYear })} embed={`/embed/${city.id}/talous/`} />}
+        </figure>
+      )}
+

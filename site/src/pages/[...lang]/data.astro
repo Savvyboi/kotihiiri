@@ -1,5 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
+import DataSnippets from '../../components/DataSnippets.astro';
+import ErDiagram from '../../components/ErDiagram.astro';
+import SqlExplorer from '../../components/SqlExplorer.astro';
 import { assetPath, localeParams, useI18n, type Key, type Locale } from '../../i18n';
 import { exportManifest, fileSize } from '../../lib/exports';
 import { absUrl, publisherRef } from '../../lib/seo';
@@ -62,7 +65,11 @@ const jsonld = {
             </tbody>
           </table>
         </div>
+        <h2>{t('data.schema')}</h2>
+        <ErDiagram locale={locale} />
         <p>{t('data.joins')}</p>
+        <SqlExplorer locale={locale} manifest={manifest} />
+        <DataSnippets locale={locale} />
       </>
     ) : (
       <p>{t('data.coming')}</p>

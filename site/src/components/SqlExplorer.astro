@@ -1,0 +1,124 @@
+---
+// /data/: run SQL on the Parquet tables in the browser (DuckDB-Wasm). Nothing loads until the
+// reader presses the button (PLAN.md: no third-party code until clicked); then DuckDB (~7 MB)
+// comes from jsDelivr and reads the Parquet files from this site with range requests, so only
+// the columns and rows a query touches are downloaded.
+import { assetPath, useI18n, type Locale } from '../i18n';
+import type { Manifest } from '../lib/exports';
+
+interface Props { locale: Locale; manifest: Manifest }
+const { locale, manifest } = Astro.props;
+const { t } = useI18n(locale);
+const VERSION = '1.32.0';
+const tables = Object.keys(manifest.tables);
+const files = Object.fromEntries(tables.map((n) => [n, assetPath(`/data/files/${n}.parquet`)]));
+const EXAMPLES: { k: string; sql: string }[] = [
+  { k: 'data.sql.ex.votes', sql: "SELECT city, count(*) AS votes, round(avg(abs(jaa - ei)), 1) AS avg_margin\nFROM votes\nGROUP BY city\nORDER BY votes DESC;" },
+  { k: 'data.sql.ex.close', sql: "SELECT v.date, v.city, v.jaa, v.ei, i.title\nFROM votes v JOIN items i ON i.id = v.item_id\nWHERE abs(v.jaa - v.ei) <= 2\nORDER BY v.date DESC\nLIMIT 50;" },
+  { k: 'data.sql.ex.groups', sql: "SELECT \"group\", choice, count(*) AS ballots\nFROM ballots\nWHERE choice IN ('jaa', 'ei')\nGROUP BY ALL\nORDER BY \"group\", choice;" },
+  { k: 'data.sql.ex.words', sql: "SELECT city, count(*) AS items\nFROM items\nWHERE title ILIKE '%koulu%'\nGROUP BY city\nORDER BY items DESC;" },
+];
+const strings = {
+  loading: t('data.sql.loading'), ready: t('data.sql.ready'), running: t('data.sql.running'),
+  rows: t('data.sql.rows', { n: '{n}', ms: '{ms}' }), capped: t('data.sql.capped', { n: '{n}' }), failed: t('data.sql.failed'),
+};
+---
+<section class="sql" id="sql" aria-labelledby="sql-h">
+  <h2 id="sql-h">{t('data.sql.title')}</h2>
+  <p>{t('data.sql.lead')}</p>
+  <div hidden data-sql data-esm={`https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@${VERSION}/+esm`}
+    data-dist={`https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@${VERSION}/dist/`} data-files={JSON.stringify(files)} data-strings={JSON.stringify(strings)}>
+    <p><button type="button" class="sql-start" data-sql-start>{t('data.sql.start')}</button>
+      <span class="small muted"> {t('data.sql.privacy')}</span></p>
+    <div class="sql-ui" hidden data-sql-ui>
+      <p class="sql-ex small"><span class="muted">{t('data.sql.examples')}</span>
+        {EXAMPLES.map((e) => <button type="button" data-sql-ex={e.sql}>{t(e.k as 'data.title')}</button>)}</p>
+      <label for="sql-q" class="small"><b>SQL</b> <span class="muted">· {t('data.sql.tables')}: {tables.map((n, i) => <>{i > 0 && ', '}<code>{n}</code></>)}</span></label>
+      <textarea id="sql-q" rows="6" spellcheck="false" data-sql-q>{EXAMPLES[0].sql}</textarea>
+      <p><button type="button" class="sql-run" data-sql-run>{t('data.sql.run')}</button> <span class="small muted">Ctrl/⌘ + Enter</span>
+        <button type="button" class="linkish" data-sql-csv hidden>{t('data.sql.csv')}</button></p>
+      <p class="small" role="status" aria-live="polite" data-sql-status></p>
+      <div class="table-scroll sql-out" data-sql-out></div>
+    </div>
+  </div>
+  <noscript><p class="small muted">{t('data.sql.noscript')}</p></noscript>
+</section>
+<script>
+  const root = document.querySelector<HTMLElement>('[data-sql]');
+  if (root) {
+    root.hidden = false;
+    const S = JSON.parse(root.dataset.strings!);
+    const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+    const status = $<HTMLElement>('[data-sql-status]'), out = $<HTMLElement>('[data-sql-out]'), q = $<HTMLTextAreaElement>('[data-sql-q]');
+    const csvBtn = $<HTMLButtonElement>('[data-sql-csv]');
+    const esc = (s: unknown) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+    let conn: any, last: { cols: string[]; rows: unknown[][] } | undefined;
+    const MAX = 500;
+    const start = async () => {
+      $<HTMLButtonElement>('[data-sql-start]').disabled = true;
+      status.textContent = S.loading;
+      $<HTMLElement>('[data-sql-ui]').hidden = false;
+      try {
+        const duckdb: any = await import(/* @vite-ignore */ root.dataset.esm!);
+        const dist = root.dataset.dist!;
+        const bundle = await duckdb.selectBundle({
+          mvp: { mainModule: `${dist}duckdb-mvp.wasm`, mainWorker: `${dist}duckdb-browser-mvp.worker.js` },
+          eh: { mainModule: `${dist}duckdb-eh.wasm`, mainWorker: `${dist}duckdb-browser-eh.worker.js` },
+        });
+        // A worker from another origin has to start from a same-origin blob.
+        const workerUrl = URL.createObjectURL(new Blob([`importScripts("${bundle.mainWorker}");`], { type: 'text/javascript' }));
+        const db = new duckdb.AsyncDuckDB(new duckdb.ConsoleLogger(duckdb.LogLevel.WARNING), new Worker(workerUrl));
+        await db.instantiate(bundle.mainModule, bundle.pthreadWorker);
+        URL.revokeObjectURL(workerUrl);
+        conn = await db.connect();
+        const files: Record<string, string> = JSON.parse(root.dataset.files!);
+        for (const [name, path] of Object.entries(files)) {
+          const ext = path.endsWith('.csv') ? 'csv' : 'parquet';
+          await db.registerFileURL(`${name}.${ext}`, new URL(path, location.href).href, duckdb.DuckDBDataProtocol.HTTP, false);
+          await conn.query(`CREATE VIEW ${name} AS SELECT * FROM ${ext === 'csv' ? 'read_csv_auto' : 'read_parquet'}('${name}.${ext}')`);
+        }
+        status.textContent = S.ready;
+        $<HTMLElement>('[data-sql-start]').closest('p')!.hidden = true;
+        q.focus();
+        run();
+      } catch (e) {
+        status.textContent = `${S.failed} ${(e as Error).message ?? ''}`;
+        $<HTMLButtonElement>('[data-sql-start]').disabled = false;
+      }
+    };
+    const run = async () => {
+      if (!conn) return;
+      status.textContent = S.running;
+      const t0 = performance.now();
+      try {
+        const res = await conn.query(q.value);
+        const cols: string[] = res.schema.fields.map((f: any) => f.name);
+        const rows = res.toArray().map((r: any) => cols.map((c) => { const v = r[c]; return typeof v === 'bigint' ? Number(v) : v instanceof Date ? v.toISOString().slice(0, 10) : v; }));
+        last = { cols, rows };
+        const ms = Math.round(performance.now() - t0);
+        status.textContent = S.rows.replace('{n}', rows.length).replace('{ms}', ms) + (rows.length > MAX ? ` ${S.capped.replace('{n}', MAX)}` : '');
+        out.innerHTML = `<table class="party-table"><thead><tr>${cols.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${
+          rows.slice(0, MAX).map((r: unknown[]) => `<tr>${r.map((v) => `<td${typeof v === 'number' ? ' class="num"' : ''}>${esc(typeof v === 'string' && v.length > 300 ? `${v.slice(0, 300)}…` : v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+        csvBtn.hidden = !rows.length;
+      } catch (e) {
+        status.textContent = `${S.failed} ${(e as Error).message ?? ''}`;
+        out.innerHTML = '';
+        csvBtn.hidden = true;
+      }
+    };
+    $('[data-sql-start]').addEventListener('click', start);
+    $('[data-sql-run]').addEventListener('click', run);
+    q.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); run(); } });
+    root.addEventListener('click', (e) => {
+      const b = (e.target as Element).closest<HTMLElement>('[data-sql-ex]');
+      if (b) { q.value = b.dataset.sqlEx!; run(); }
+    });
+    csvBtn.addEventListener('click', () => {
+      if (!last) return;
+      const cell = (v: unknown) => { const s = String(v ?? ''); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+      const text = [last.cols.map(cell).join(','), ...last.rows.map((r) => r.map(cell).join(','))].join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv' })); a.download = 'kotihiiri-kysely.csv'; a.click();
+    });
+  }
+</script>

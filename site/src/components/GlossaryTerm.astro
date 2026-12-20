@@ -1,0 +1,13 @@
+---
+// A council term with a "?" explainer (the Center for Civic Design pattern): the word gets a dotted
+// underline and a small ? after it. Without JavaScript the ? is a link to the term on /sanasto/;
+// public/nav.js turns it into a button that shows the plain-language definition in a popover on
+// hover, focus or tap, loading /sanasto.json the first time. `id` is an entry of lib/glossary.ts.
+import { localePath, type Locale } from '../i18n';
+import { GLOSSARY } from '../lib/glossary';
+import T from './T.astro';
+interface Props { id: string; locale: Locale }
+const { id, locale } = Astro.props;
+if (!GLOSSARY.some((g) => g.id === id)) throw new Error(`GlossaryTerm: no glossary entry "${id}"`);
+---
+<span class="gterm"><span class="gt-word"><slot /></span><a class="gt-q" href={`${localePath('/sanasto/', locale)}#${id}`} data-gt={id}><span aria-hidden="true">?</span><span class="visually-hidden"><T k="gloss.what" locale={locale} /></span></a></span>

@@ -4,18 +4,22 @@
 // listed; the script loads the rest from /kokoukset.json.
 import Pager from '../../components/Pager.astro';
 import Base from '../../layouts/Base.astro';
+import PinNote from '../../components/PinNote.astro';
 import { assetPath, localeParams, localePath, useI18n, type Key, type Locale } from '../../i18n';
 import { city as cityRec, cityName } from '../../lib/data';
 import { allMeetingRows } from '../../lib/national';
+import { levelParams, type Level } from '../../lib/level';
 
+// Two levels, municipalities here and wellbeing services counties under /alueet/ (PLAN.md §23.6).
 export function getStaticPaths() {
-  return localeParams().map(({ lang, locale }) => ({ params: { lang }, props: { locale } }));
+  return levelParams();
 }
-interface Props { locale: Locale }
-const { locale } = Astro.props;
+interface Props { locale: Locale; level: Level }
+const { locale, level } = Astro.props;
+const R = level === 'region';
 const { t, date, num, path } = useI18n(locale);
 
-const rows = allMeetingRows();
+const rows = allMeetingRows(level);
 const FIRST = 100;
 const today = new Date().toISOString().slice(0, 10);
 const upcoming = rows.filter((r) => r.s === 'agenda' && r.d >= today)
@@ -29,14 +33,14 @@ const stageNames = Object.fromEntries(stages.map((s) => [s, t(`meeting.stage.${s
 const i18n = { shown: t('meetings.shown', { n: '{n}' }) };
 const lang = locale;
 const dateTpl = t('common.date');
-const json = assetPath('/kokoukset.json');
+const json = assetPath(R ? '/alueet/kokoukset.json' : '/kokoukset.json');
 const prefix = localePath('/').replace(/\/$/, '');
 ---
-<Base title={t('meetings.title')} locale={locale} feed="/syote.xml">
+<Base title={R ? t('rlist.meetings.title') : t('meetings.title')} locale={locale} feed="/syote.xml">
   <section class="hero">
     <div class="wrap">
-      <h1>{t('meetings.title')}</h1>
-      <p class="lead">{t('meetings.lead')}</p>
+      <h1>{R ? t('rlist.meetings.title') : t('meetings.title')}</h1>
+      <p class="lead">{R ? t('rlist.meetings.lead') : t('meetings.lead')}</p>
       <p class="feed-link small"><a href={assetPath('/syote.xml')}><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><circle cx="3" cy="13" r="2" fill="currentColor"/><path d="M1 7a8 8 0 0 1 8 8M1 2a13 13 0 0 1 13 13" stroke="currentColor" stroke-width="2.2" fill="none"/></svg>{t('feed.link')}</a> <span class="muted">{t('feed.lead')}</span></p>
     </div>
   </section>
@@ -53,8 +57,9 @@ const prefix = localePath('/').replace(/\/$/, '');
     ) : <p class="muted">{t('meetings.noUpcoming')}</p>}
 
     <h2>{t('meetings.all')}</h2>
+    <PinNote locale={locale} />
     <form class="vote-filters" aria-label={t('votes.filters')} hidden data-filters>
-      <label>{t('allVotes.muni')}
+      <label>{R ? t('rlist.region') : t('allVotes.muni')}
         <select name="kunta">
           <option value="">{t('votes.all')}</option>
           {munis.map((m) => <option value={m.id}>{m.name}</option>)}
@@ -81,7 +86,7 @@ const prefix = localePath('/').replace(/\/$/, '');
     <div class="table-scroll">
       <table class="all-votes all-meetings">
         <thead><tr>
-          <th>{t('allVotes.col.date')}</th><th>{t('allVotes.muni')}</th><th>{t('votes.body')}</th>
+          <th>{t('allVotes.col.date')}</th><th>{R ? t('rlist.region') : t('allVotes.muni')}</th><th>{t('votes.body')}</th>
           <th>{t('meetings.stage')}</th><th class="num">{t('meetings.col.items')}</th><th class="num">{t('meetings.col.votes')}</th>
         </tr></thead>
         <tbody data-rows>

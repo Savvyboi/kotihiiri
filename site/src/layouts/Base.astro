@@ -9,10 +9,13 @@ import '../styles/koti.css';
 import headLatin from '@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2?url';
 import sourceSansLatin from '@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2?url';
 import { t, localePath, assetPath, splitLocale, LOCALES, type Locale } from '../i18n';
-import { cities, majorCities, cityName, IS_DEMO } from '../lib/data';
+import { city as placeById, cityName, IS_DEMO } from '../lib/data';
 import Logo from '../components/Logo.astro';
 import T from '../components/T.astro';
 import SharedI18n from '../components/SharedI18n.astro';
+import SiteNav from '../components/SiteNav.astro';
+import LevelSwitch from '../components/LevelSwitch.astro';
+import { LEVEL_PAGES, REGION_SEGMENT, pathLevel, type Level } from '../lib/level';
 import { cityImages } from '../lib/images';
 import { KOTI_IDS } from '../lib/koti';
 import { absUrl, canonicalOrigin, ldJson, metaText, OG_LOCALE } from '../lib/seo';
@@ -34,26 +37,28 @@ interface Props {
 }
 const { title, city, locale, shared = false, feed, noindex = false, ogType = 'website', jsonld } = Astro.props;
 const description = metaText(Astro.props.description) ?? t('site.tagline', {}, locale);
-const cityRec = city ? cities().find((c) => c.id === city) : undefined;
+const cityRec = city ? placeById(city) : undefined;
 const fullTitle = title ? `${title} · ${t('site.name', {}, locale)}` : `${t('site.name', {}, locale)} · ${t('home.title', {}, locale)}`;
 const { rest: pageRest } = splitLocale(Astro.url.pathname);
 // The 404 and offline pages have no /sv/ or /en/ twin: their language links go to each home page.
 const rest = /\/(?:404(?:\.html|\/)?|ei-yhteytta\/)$/.test(pageRest) ? '/' : pageRest;
-const nav = [
-  { href: '/ilmoitustaulu/', key: 'nav.noticeboard' },
-  { href: '/kokoukset/', key: 'nav.meetings' },
-  { href: '/aanestykset/', key: 'nav.votes' },
-  { href: '/aiheet/', key: 'nav.topics' },
-  { href: '/puolueet/', key: 'nav.parties' },
-  { href: '/valtuutetut/', key: 'nav.councillors' },
-  { href: '/aloitteet/', key: 'nav.initiatives' },
-  { href: '/talous/', key: 'nav.budget' },
-  { href: '/vertailu/', key: 'nav.compare' },
-  { href: '/visat/', key: 'nav.quizzes' },
-  { href: '/haku/', key: 'nav.search' },
-  { href: '/data/', key: 'nav.data' },
-  { href: '/tietoa/', key: 'nav.about' },
-] as const;
+const sprite = assetPath('/nav-icons.svg');
+
+const pinBase = JSON.stringify(import.meta.env.BASE_URL.replace(/\/$/, ''));
+const pinScript = `(() => { const r = document.documentElement; r.classList.add('js'); try { const p = localStorage.getItem('kotihiiri_pinned_municipality'); const b = ${pinBase}; let path = location.pathname; if (b && path.startsWith(b)) path = path.slice(b.length); path = path.replace(/^\\/(sv|en)(?=\\/)/, ''); if (p && /^[a-z0-9-]+$/.test(p) && ['/kokoukset/', '/aanestykset/', '/aloitteet/', '/valtuutetut/'].includes(path) && !location.search && sessionStorage.getItem('kotihiiri-pin-off') !== path) { history.replaceState(null, '', '?kunta=' + p + location.hash); r.dataset.pinned = p; } } catch (e) {} })();`;
+// The level this page belongs to (PLAN.md §23.6): /alueet/… listings and region pages are 'region'.
+const level: Level = cityRec ? cityRec.kind : pathLevel(rest);
+// ?taso=alueet|kunnat on a listing that exists at both levels opens that level (and remembers it);
+// without it, the level the reader last picked with the switch (localStorage) is opened. Clicking a
+// switch link stores the pick before the browser follows it.
+const levelScript = `(() => { try { const b = ${pinBase}; const twins = ${JSON.stringify(LEVEL_PAGES)}; const seg = ${JSON.stringify(REGION_SEGMENT)}; const K = 'kotihiiri-taso';
+let p = location.pathname; if (b && p.startsWith(b)) p = p.slice(b.length); const m = p.match(/^\\/(sv|en)(?=\\/)/); const pre = m ? m[0] : ''; p = p.slice(pre.length);
+const isR = p === '/' + seg + '/' || p.startsWith('/' + seg + '/'); const base = isR ? (p === '/' + seg + '/' ? '/' : p.slice(seg.length + 1)) : p;
+const q = new URLSearchParams(location.search); const want = q.get('taso'); if (want === 'alueet' || want === 'kunnat') localStorage.setItem(K, want);
+const pick = want || localStorage.getItem(K);
+if (twins.includes(base) && (pick === 'alueet' || pick === 'kunnat') && (pick === 'alueet') !== isR) { q.delete('taso'); const s = q.toString(); location.replace(b + pre + (pick === 'alueet' ? (base === '/' ? '/' + seg + '/' : '/' + seg + base) : base) + (s ? '?' + s : '') + location.hash); }
+document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('[data-level-set]'); if (a) try { localStorage.setItem(K, a.dataset.levelSet); } catch (x) {} });
+} catch (e) {} })();`;
 const langHref = (l: Locale) => shared ? localePath(rest) + (l === 'fi' ? '' : `?lang=${l}`) : localePath(rest, l);
 // Canonical URL, language alternates and share tags always name the canonical site
 // (lib/seo.ts), so the GitHub Pages copy and previews point search engines there, and are noindex.
@@ -80,6 +85,10 @@ const ld = (Array.isArray(jsonld) ? jsonld : jsonld ? [jsonld] : []).map((o) => 
          theme also needs this municipality's colours: a render-blocking stylesheet, so the page
          does not paint first in the ordinary colours. */}
     <script is:inline>(() => { const r = document.documentElement; let v = null; try { v = localStorage.getItem('kotihiiri-theme'); } catch (e) {} if (v === 'light' || v === 'dark' || v === 'contrast' || v === 'koti') r.dataset.theme = v; else if (matchMedia('(prefers-contrast: more)').matches) r.dataset.theme = 'contrast'; if (v === 'koti') { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = r.dataset.kotiHref; l.setAttribute('blocking', 'render'); l.dataset.koti = ''; document.head.appendChild(l); } })();</script>
+    {/* "Oma kunta" (public/nav.js): a pinned municipality opens the national list pages filtered to
+         it, by giving the address its ?kunta= before the page's own filter script reads it. */}
+    <script is:inline set:html={levelScript} />
+    <script is:inline set:html={pinScript} />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {/* Favicons: /favicon.ico for old browsers and crawlers that only try the root, a 96 px PNG
@@ -114,125 +123,76 @@ const ld = (Array.isArray(jsonld) ? jsonld : jsonld ? [jsonld] : []).map((o) => 
   <body>
     <a class="skip" href="#main"><T k="site.skip" locale={locale} /></a>
     <header class="site-header">
-      <div class="wrap">
+      <div class="hd">
+        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-menu" data-menu-toggle hidden>
+          <svg class="ic" aria-hidden="true"><use href={`${sprite}#menu`} /></svg>
+          <T k="nav.menu" locale={locale} />
+        </button>
         <a class="brand" href={localePath('/', locale)}>
           <Logo />{t('site.name', {}, locale)}{cityRec && <span class="city">/ {cityName(cityRec, locale)}</span>}
         </a>
-        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
-          <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path class="bars" d="M2 4.5h16M2 10h16M2 15.5h16" /><path class="cross" d="M4 4l12 12M16 4 4 16" /></svg>
-          <T k="nav.menu" locale={locale} />
-        </button>
-        <div class="site-menu" id="site-menu">
-        <nav class="site-nav" aria-label={t('nav.main', {}, locale)} data-i18n-aria="nav.main">
-          <ul>
-            {nav.map((n) => (
-              <li><a href={localePath(n.href, locale)} aria-current={rest === n.href ? 'page' : rest.startsWith(n.href) ? 'true' : undefined} aria-keyshortcuts={n.href === '/haku/' ? 'Control+K' : undefined} data-search-link={n.href === '/haku/' ? '' : undefined}><T k={n.key} locale={locale} /></a></li>
-            ))}
-          </ul>
-        </nav>
-        </div>
-      </div>
-      <div class="city-switch">
-        <div class="wrap"><nav class="cities" aria-label={t('nav.cities', {}, locale)} data-i18n-aria="nav.cities"><ul>
-          {majorCities().filter((c) => c.enabled).map((c) => (
-            <li><a href={localePath(`/${c.id}/`, locale)} aria-current={c.id === city ? 'page' : undefined}>{cityName(c, locale)}</a></li>
-          ))}
-          <li><a href={localePath('/#kunnat', locale)} aria-current={cityRec && cityRec.rank > 6 ? 'page' : undefined}><T k="nav.allMunicipalities" locale={locale} /></a></li>
-          <li><a href={localePath('/kartta/', locale)} aria-current={rest === '/kartta/' ? 'page' : undefined}><T k="nav.map" locale={locale} /></a></li>
-        </ul></nav>
-        <div class="theme-switch" role="group" aria-label={t('theme.label', {}, locale)} data-i18n-aria="theme.label" data-theme-switch hidden>
-          {(['light', 'dark', 'contrast', 'koti'] as const).map((th) => (
-            <button type="button" data-theme-set={th} aria-pressed="false"><T k={`theme.${th}`} locale={locale} /></button>
-          ))}
-        </div>
-        <nav class="lang-switch" aria-label={t('nav.language', {}, locale)} data-i18n-aria="nav.language" data-lang-switch>
-          <ul>
-            {(LOCALES as Locale[]).map((l) => (
-              <li><a href={langHref(l)} hreflang={l} lang={l} aria-current={l === locale ? 'true' : undefined}>{l.toUpperCase()}<span class="visually-hidden"> {t(`lang.${l}`, {}, l)}</span></a></li>
-            ))}
-          </ul>
-        </nav>
+        <div class="hd-tools">
+          <LevelSwitch locale={locale} rest={rest} level={level} variant="header" />
+          <div class="pin" data-pin hidden>
+            <button type="button" class="pin-btn" aria-expanded="false" aria-controls="pin-pop" data-pin-btn>
+              <span class="pin-arms" data-pin-arms><svg class="ic" aria-hidden="true"><use href={`${sprite}#pin`} /></svg></span>
+              <span class="pin-txt"><small><T k="pin.label" locale={locale} /></small><b data-pin-name><T k="pin.none" locale={locale} /></b></span>
+              <svg class="ic pin-chev" aria-hidden="true"><use href={`${sprite}#chevron`} /></svg>
+            </button>
+            <div class="pin-pop" id="pin-pop" hidden data-pin-pop data-home={localePath('/', locale)} data-arms={assetPath('/images/cities/')} data-list={assetPath('/kunnat.json')}>
+              <p class="pin-h"><T k="pin.choose" locale={locale} /></p>
+              <p class="small muted"><T k="pin.lead" locale={locale} /></p>
+              <label class="pin-q"><span class="small"><T k="pin.filter" locale={locale} /></span><input type="search" autocomplete="off" data-pin-q /></label>
+              <ul class="pin-list" data-pin-list></ul>
+              <button type="button" class="pin-clear" data-pin-clear><T k="pin.clear" locale={locale} /></button>
+            </div>
+          </div>
+          <a class="search-btn" href={localePath('/haku/', locale)} data-omni-open aria-keyshortcuts="Control+K">
+            <svg class="ic" aria-hidden="true"><use href={`${sprite}#search`} /></svg>
+            <span class="sb-l"><T k="nav.searchShort" locale={locale} /></span><kbd data-kbd>Ctrl K</kbd>
+          </a>
+          <nav class="lang-switch" aria-label={t('nav.language', {}, locale)} data-i18n-aria="nav.language" data-lang-switch>
+            <ul>
+              {(LOCALES as Locale[]).map((l) => (
+                <li><a href={langHref(l)} hreflang={l} lang={l} aria-current={l === locale ? 'true' : undefined}>{l.toUpperCase()}<span class="visually-hidden"> {t(`lang.${l}`, {}, l)}</span></a></li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </div>
       {IS_DEMO && <div class="demo-banner" role="note"><div class="wrap"><T k="site.demo" locale={locale} /></div></div>}
     </header>
-    <main id="main" tabindex="-1">
-      <slot />
-    </main>
-    <footer class="site-footer">
-      <div class="wrap">
-        <span><T k="footer.licence" locale={locale} /></span>
-        <span><T k="footer.noCookies" locale={locale} /> <a href={localePath('/tietoa/', locale)}><T k="nav.about" locale={locale} /></a></span>
-        <span><a href={localePath('/sanasto/', locale)}><T k="nav.glossary" locale={locale} /></a> · <a href={localePath('/saavutettavuus/', locale)}><T k="nav.a11y" locale={locale} /></a></span>
+    <div class="shell">
+      <SiteNav locale={locale} rest={pageRest} city={city} level={level} />
+      <div class="sb-backdrop" data-menu-close hidden></div>
+      <div class="page">
+        <main id="main" tabindex="-1">
+          <slot />
+        </main>
+        <footer class="site-footer">
+          <div class="wrap">
+            <span><T k="footer.licence" locale={locale} /></span>
+            <span><T k="footer.noCookies" locale={locale} /> <a href={localePath('/tietoa/', locale)}><T k="nav.about" locale={locale} /></a></span>
+            <span><a href={localePath('/sanasto/', locale)}><T k="nav.glossary" locale={locale} /></a> · <a href={localePath('/saavutettavuus/', locale)}><T k="nav.a11y" locale={locale} /></a></span>
+          </div>
+        </footer>
       </div>
-    </footer>
+    </div>
+    <dialog class="omnibar" data-omni aria-labelledby="omni-h" data-bundle={assetPath('/pagefind/')} data-lang={locale}
+      data-placeholder={t('search.placeholder', {}, locale)} data-zero={t('search.zero', {}, locale)} data-missing={t('search.missing', {}, locale)}>
+      <div class="om-head">
+        <h2 id="omni-h"><T k="nav.search" locale={locale} /></h2>
+        <a href={localePath('/haku/', locale)} class="small"><T k="nav.searchAll" locale={locale} /></a>
+        <button type="button" class="om-close" data-omni-close><svg class="ic" aria-hidden="true"><use href={`${sprite}#close`} /></svg><span class="visually-hidden"><T k="nav.close" locale={locale} /></span></button>
+      </div>
+      <div class="om-body" data-omni-body></div>
+    </dialog>
+    <span hidden data-gt-more><T k="gloss.more" locale={locale} /></span>
     {shared && <SharedI18n />}
     <script is:inline defer src={assetPath('/enhance.js')}></script>
     {/* Installable app and offline reading (public/sw.js). Production builds only, so the dev
          server never serves pages from a stale cache. */}
     {import.meta.env.PROD && <script is:inline define:vars={{ sw: assetPath('/sw.js') }}>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register(sw).catch(() => {}));</script>}
-    <script is:inline>
-      // Compact menu: if the main menu wraps below the site name, fold them behind the
-      // menu button (global.css, .compact). Measured again when the window changes size.
-      (() => {
-        const header = document.querySelector('.site-header');
-        const btn = header.querySelector('[data-menu-toggle]');
-        const brand = header.querySelector('.brand');
-        const set = (open) => { header.classList.toggle('menu-open', open); btn.setAttribute('aria-expanded', String(open)); };
-        const fit = () => {
-          header.classList.remove('compact');
-          const top = brand.getBoundingClientRect().top;
-          const wraps = [...header.querySelectorAll('.site-nav li')].some((li) => li.getBoundingClientRect().top > top + 30);
-          header.classList.toggle('compact', wraps);
-          if (!wraps) set(false);
-        };
-        btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
-        addEventListener('keydown', (e) => { if (e.key === 'Escape' && header.classList.contains('menu-open')) { set(false); btn.focus(); } });
-        addEventListener('resize', fit);
-        fit();
-        document.fonts?.ready.then(fit);
-      })();
-      // Theme buttons: light, dark, high contrast or koti (the municipality's own colours, light or
-      // dark by the system setting; src/lib/koti.ts). The pick is remembered in this browser only
-      // (localStorage, no cookie); until then the system settings decide (prefers-color-scheme,
-      // prefers-contrast). The button of the theme showing is pressed.
-      (() => {
-        const group = document.querySelector('[data-theme-switch]');
-        const root = document.documentElement;
-        const dark = matchMedia('(prefers-color-scheme: dark)');
-        const more = matchMedia('(prefers-contrast: more)');
-        const now = () => root.dataset.theme || (more.matches ? 'contrast' : dark.matches ? 'dark' : 'light');
-        const btns = [...group.querySelectorAll('[data-theme-set]')];
-        const sync = () => btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.themeSet === now())));
-        group.hidden = false;
-        sync();
-        dark.addEventListener('change', sync);
-        // With no pick saved, "more contrast" switched on or off in the system applies at once.
-        more.addEventListener('change', () => {
-          let saved = null;
-          try { saved = localStorage.getItem('kotihiiri-theme'); } catch (e) {}
-          if (!saved) { if (more.matches) root.dataset.theme = 'contrast'; else delete root.dataset.theme; }
-          sync();
-        });
-        btns.forEach((b) => b.addEventListener('click', () => {
-          if (b.dataset.themeSet === 'koti' && !document.querySelector('link[data-koti]')) {
-            const l = document.createElement('link');
-            l.rel = 'stylesheet'; l.href = root.dataset.kotiHref; l.dataset.koti = '';
-            document.head.appendChild(l);
-          }
-          root.dataset.theme = b.dataset.themeSet;
-          try { localStorage.setItem('kotihiiri-theme', b.dataset.themeSet); } catch (e) {}
-          sync();
-        }));
-      })();
-      // Ctrl+K (⌘K on a Mac) opens search, as on the parliament and wellbeing-services sites.
-      addEventListener('keydown', (e) => {
-        if (e.key.toLowerCase() !== 'k' || !(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey) return;
-        const box = document.querySelector('.pagefind-ui__search-input');
-        if (box) { e.preventDefault(); box.focus(); return; }
-        const link = document.querySelector('[data-search-link]');
-        if (link) { e.preventDefault(); location.href = link.href; }
-      });
-    </script>
+    <script is:inline defer src={assetPath('/nav.js')}></script>
   </body>
 </html>

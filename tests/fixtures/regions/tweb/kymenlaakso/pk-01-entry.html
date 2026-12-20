@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="fi">
+
+<head>
+<title>Pöytäkirjojen haku</title>
+
+<meta charset="windows-1252">
+<meta name="robots" content="noindex, nofollow" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+
+<link rel="stylesheet" type="text/css" href="/ktweb/css/bootstrap.min.css" />
+<link rel="stylesheet" type="text/css" href="/ktweb/css/ktweb.css" />
+<link rel="stylesheet" type="text/css" href="/ktweb/css/ktweb_forms.css" />
+<link rel="stylesheet" type="text/css" href="/ktweb/css/ktweb_media.css" />
+<link rel="shortcut icon" href="/ktweb/images/favicon.ico" /> 
+<link rel="apple-touch-icon" href="/ktweb/images/apple-touch-icon.png" />
+<link rel="apple-touch-icon-precomposed" href="/ktweb/images/apple-touch-icon.png" /> 
+
+<script src="/ktweb/js/jquery.min.js"></script>
+<script src="/ktweb/js/setactive.js"></script>
+<script>$(document).ready(function() {
+  $('#one').focus();
+});
+</script>
+
+</head>
+
+
+
+
+<body class="wrap" >
+	<div id="wrapper">
+
+
+<header>
+<div tabindex="0" id="one" style="outline: none;">&nbsp;</div>
+	<a class="screen-reader-text skip-link" href="#sisaltoon" tabindex="0" class="focus-visible">Siirry sisältöön</a>
+		<div id="logo">
+		<a href="#" class="logoimg" style="border:0;display:block;width:100px" aria-label="Tästä voit siirtyä organisaation kotisivuille, linkki avautuu uutteen ikkunaan" target="_blank">
+		<img class="logo" src="/ktweb/images/logo.png" alt="Organisaation logo" style="width:300px" /></a>
+<!--
+		<div style="position:absolute; top:0; right:0">
+		<a style=" font-size:16px; float:right; padding-right:10px; padding-top:50px; text-decoration:none" href="">På svenska (SV)</a> 
+		<a style="color:#000; font-size:16px; float:right; padding-top:50px; " href="">Suomeksi (FI) /</a>
+		</div>
+		</div>
+-->
+</header>
+
+<nav aria-label="päävalikko" class="navbar navbar-expand-xl" style="box-shadow:none">
+
+			<div class="container-fluid">
+				 
+			<button  class="navbar-toggler"  type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Mobiilivalikon painike">
+			<span class="navbar-toggler-icon" ></span>
+			</button>
+ 
+				<div class="collapse navbar-collapse" id="navbarCollapse">
+					<ul id="nav" class="nav  navbar-nav">
+						
+						
+							
+							<li><a tabindex="0" href="/ktwebscr/epj_tek_tweb.htm" class="focus-visible">Esityslistat</a></li>    
+							<li><a tabindex="0" href="/ktwebscr/pk_tek_tweb.htm" class="focus-visible">Pöytäkirjat</a></li>  
+							
+						
+							
+							<li><a tabindex="0" href="/ktwebscr/vparhaku_tweb.htm" class="focus-visible">Viranhaltijapäätökset</a></li>  
+							
+						
+
+					</ul>
+				</div><!--/.navbar-collapse -->
+			</div><!--container-fluid-->
+</nav>
+<main>
+<div id="containerAll">
+<a name="sisaltoon"></a>	
+
+
+		<nav aria-label="murupolku" class="breadcrumb">
+			<ol>
+				<li aria-hidden="true" >Olet tässä:</li> 
+				<li>
+					<a href="#" aria-current="page">Pöytäkirjojen haku</a>
+				</li>
+			</ol>
+		</nav>
+
+		<div id="content" >
+				
+				
+				<h1>Pöytäkirjojen haku</h1>
+				<p>Pöytäkirjoja voit hakea etsimällä kokousta (Kokoushaku) tai kohdistamalla haun yksittäiseen pöytäkirjan asiaan (Asian haku).</p>
+
+				<form class="row g-3" ACTION="/ktwebscr/pk_kokl_tweb.htm" name="form1" METHOD="POST">
+					<input type="hidden" name="oper" value="where">
+					<div class="col-md-12">
+						<h2>Kokoushaku</h2>
+						<p>
+						Voit hakea kokousta toimielimen mukaan. Lisäksi voit rajata hakua  kokouspäivämäärävälin perusteella.<br>
+						Viimeisimmät kokoukset saat valitsemalla Kaikki toimielimet ja klikkaamalla Hae kokoukset -painiketta. Hakutuloksessa näkyy 200 riviä.
+						</p>
+					</div>
+
+					<div class="col-md-12">
+						<label for="Toimielin kokoushakuun" class="form-label">Toimielin</label>
+						<select class="form-select" name="kirjaamo" size="1" id="Toimielin kokoushakuun">
+							<option value="" >Kaikki toimielimet</option>
+							
+					<option  value="112">Aluehallitus</option>
+				
+					<option  value="3460">Aluevaalilautakunta</option>
+				
+					<option  value="119">Aluevaltuusto</option>
+				
+					<option  value="1428">Henkilöstöjaosto</option>
+				
+					<option  value="1001">Hyvinvoinnin ja terveyden edistämisen lautakunta</option>
+				
+					<option  value="919">Kansalliskielilautakunta</option>
+				
+					<option  value="4598">Konserni- ja toimitilajaosto</option>
+				
+					<option  value="2497">Nationalspråksnämnden</option>
+				
+					<option  value="1559">Nuorisovaltuusto</option>
+				
+					<option  value="1474">Palvelulautakunta</option>
+				
+					<option  value="4515">Sosiaalipalvelujen palvelulautakunta</option>
+				
+					<option  value="154">Tarkastuslautakunta</option>
+				
+					<option  value="4567">Terveyden ja sairaanhoidon palvelulautakunta</option>
+				
+					<option  value="147">Turvallisuuslautakunta</option>
+				
+					<option  value="1481">Vammaisneuvosto</option>
+				
+					<option  value="1488">Vanhusneuvosto</option>
+				
+					<option  value="2903">Välfärdsområdesfullmäktige</option>
+				
+					<option  value="2910">Välfärdsområdesstyrelsen</option>
+				
+						</select>
+					</div>
+					<div class="col-md-6">
+						<label for="Alkupäivämäärä kokoushakuun" class="form-label">Alkupäivämäärä </label>
+						<input class="form-control" NAME="pvm1" SIZE="10" MAXLENGTH="10" placeholder="pp.kk.vvvv" id="Alkupäivämäärä kokoushakuun" >
+					</div>
+					<div class="col-md-6">
+						<label for="Loppupäivämäärä kokoushakuun" class="form-label">Loppupäivämäärä </label>
+						<input class="form-control" NAME="pvm2" SIZE="10" MAXLENGTH="10" placeholder="pp.kk.vvvv" id="Loppupäivämäärä kokoushakuun" >
+					</div>
+					<div class="col-md-12">
+						<button class="btn btn-primary  " TYPE="submit" onclick="return submitoi1()" >Hae kokoukset</button>
+					</div>
+				
+				</form>
+
+				<form class="row g-3" ACTION="/ktwebscr/pk_asil2_tweb.htm" name="form2" METHOD="POST">
+					<div class="col-md-12">
+						<h2>Asian haku</h2>
+						<p>Voit hakea pöytäkirjoja kohdistamalla haun suoraan yksittäiseen asiaan. Haun voit tehdä toimielimen mukaan ja lisäksi voit rajata hakua  kokouspäivämäärävälin perusteella.</p>
+						<p>Voit hakea asioita myös tekstihaulla kirjoittamalla hakusanan Hakuteksti-kenttään. Tällöin haku  kohdistuu  asioiden otsikkoteksteihin.</p>
+						<p>Lisäksi voit hakea asiaa myös antamalla Diaarinumeron.</p>
+					</div>
+					<div class="col-md-12">
+					<label for="Toimielin asiahakuun" class="form-label">Toimielin</label>
+						<select class="form-select" name="kirjaamo" size="1" id="Toimielin asiahakuun"><option value="">Kaikki toimielimet</option>
+						
+					<option  value="112">Aluehallitus</option>
+				
+					<option  value="3460">Aluevaalilautakunta</option>
+				
+					<option  value="119">Aluevaltuusto</option>
+				
+					<option  value="1428">Henkilöstöjaosto</option>
+				
+					<option  value="1001">Hyvinvoinnin ja terveyden edistämisen lautakunta</option>
+				
+					<option  value="919">Kansalliskielilautakunta</option>
+				
+					<option  value="4598">Konserni- ja toimitilajaosto</option>
+				
+					<option  value="2497">Nationalspråksnämnden</option>
+				
+					<option  value="1559">Nuorisovaltuusto</option>
+				
+					<option  value="1474">Palvelulautakunta</option>
+				
+					<option  value="4515">Sosiaalipalvelujen palvelulautakunta</option>
+				
+					<option  value="154">Tarkastuslautakunta</option>
+				
+					<option  value="4567">Terveyden ja sairaanhoidon palvelulautakunta</option>
+				
+					<option  value="147">Turvallisuuslautakunta</option>
+				
+					<option  value="1481">Vammaisneuvosto</option>
+				
+					<option  value="1488">Vanhusneuvosto</option>
+				
+					<option  value="2903">Välfärdsområdesfullmäktige</option>
+				
+					<option  value="2910">Välfärdsområdesstyrelsen</option>
+				
+						
+						</select>
+					</div>
+					<div class="col-md-12">
+						<label for="Hakuteksti asiahakuun" class="form-label">Hakuteksti </label> 
+						<input class="form-control" type="text" size="30" maxlength="30" name="text" placeholder="min. 3 merkkiä, max. 30 merkkiä" id="Hakuteksti asiahakuun">
+					</div>
+					<div class="col-md-6">
+						<label for="Kokouksen alkupäivämäärä asiahakuun" class="form-label">Alkupäivämäärä </label>
+						<input class="form-control" NAME="pvm1" SIZE="10" MAXLENGTH="10" placeholder="pp.kk.vvvv" id="Kokouksen alkupäivämäärä asiahakuun"> 
+					</div>
+					<div class="col-md-6">	
+						<label for="Kokouksen loppupäivämäärä asiahakuun" class="form-label">Loppupäivämäärä </label>		
+						<input class="form-control" NAME="pvm2" SIZE="10" MAXLENGTH="10" placeholder="pp.kk.vvvv" id="Kokouksen loppupäivämäärä asiahakuun">
+					</div>
+					
+					<div class="col-md-12">
+						<label for="Diaarinumero" class="form-label">Diaarinumero </label>
+						<input  class="form-control" type="text" name="dnro" size="20" maxlength="20" placeholder="min. 3 merkkiä, max. 20 merkkiä" id="Diaarinumero">
+					</div>
+					<div class="col-md-12">
+						<button  class="btn btn-primary  " TYPE="submit" onclick="return submitoi2()">Hae asiat</button>
+					</div>
+				
+				</form>
+		</div><!--content-->
+		</main>
+		</div><!--containerAll-->
+
+	<div class="clear"></div>
+
+<footer>
+<p><a href="https://legal.triplancloud.fi/julkaisu/4.6.1-fi/saavutettavuusseloste-julkaisu-4.6.1/?clientEmail=kirjaamo@kymenhva.fi&clientName=Kymenlaakson hyvinvointialue&productUrl=https://julkaisut.kymenhva.fi:8443/" class="focus-visible" >Julkaisu - Saavutettavuusseloste</a></p>
+<p><a tabindex="0" href="/ktwebscr/ktohje.htm" class="focus-visible">Ohjeet - Versio</a></p>
+<p>&copy; www.triplan.fi<br><p>
+</footer>
+<script src="/ktweb/js/bootstrap.bundle.min.js"></script>
+
+
+
+<SCRIPT type="text/javascript">
+<!--
+function submitoi2() {
+	var f = document.form2;
+	if (f.text.value != "" && f.text.value.length < 3) {
+	        alert('Hakutekstin tulee sisältää vähintään kolme merkkiä');
+		return false
+	}
+	if (f.dnro.value != "" && f.dnro.value.length < 3) {
+	        alert('Diaarinumeron tulee sisältää vähintään kolme merkkiä');
+		return false
+	}
+	if (isDate(f.pvm1.value)==false) {
+		f.pvm1.focus();
+		return false;
+	}
+	if (isDate(f.pvm2.value)==false) {
+		f.pvm2.focus();
+		return false;
+	}
+	return true
+}
+function submitoi1() {
+	var f = document.form1;
+	if (isDate(f.pvm1.value)==false) {
+		f.pvm1.focus();
+		return false;
+	}
+	if (isDate(f.pvm2.value)==false) {
+		f.pvm2.focus();
+		return false;
+	}
+	return true
+}
+
+//Date validation Courtesy of SmartWebby.com
+
+var dtCh= ".";
+var minYear=1900;
+var maxYear=2100;
+
+function isInteger(s){
+	var i;
+    for (i = 0; i < s.length; i++){   
+        var c = s.charAt(i);
+        if (((c < "0") || (c > "9"))) return false;
+    }
+    return true;
+}
+
+function stripCharsInBag(s, bag){
+	var i;
+    var returnString = "";
+    for (i = 0; i < s.length; i++){   
+        var c = s.charAt(i);
+        if (bag.indexOf(c) == -1) returnString += c;
+    }
+    return returnString;
+}
+
+function daysInFebruary (year){
+    return (((year % 4 == 0) && ( (!(year % 100 == 0)) || (year % 400 == 0))) ? 29 : 28 );
+}
+function daysInMonth(i) {
+
+	if (i==4 || i==6 || i==9 || i==11) 
+		return 30;
+	if (i==2)
+		return 29;
+	return 31;
+}
+
+function isDate(dtStr){
+	if (dtStr.length == 0)
+		return true;
+	if (dtStr == "pp.kk.vvvv")
+         return true;
+	var pos1=dtStr.indexOf(dtCh)
+	var pos2=dtStr.indexOf(dtCh,pos1+1)
+	var strDay=dtStr.substring(0,pos1)
+	var strMonth=dtStr.substring(pos1+1,pos2)
+	var strYear=dtStr.substring(pos2+1)
+	strYr=strYear
+	if (strDay.charAt(0)=="0" && strDay.length>1) strDay=strDay.substring(1)
+	if (strMonth.charAt(0)=="0" && strMonth.length>1) strMonth=strMonth.substring(1)
+	for (var i = 1; i <= 3; i++) {
+		if (strYr.charAt(0)=="0" && strYr.length>1) strYr=strYr.substring(1)
+	}
+	month=parseInt(strMonth)
+	day=parseInt(strDay)
+	year=parseInt(strYr)
+	if (pos1==-1 || pos2==-1){
+		alert("Anna päivämäärä muodossa pp.kk.vvvv")
+		return false
+	}
+	if (strMonth.length<1 || month<1 || month>12){
+		alert("Tarkista kuukausi")
+		return false
+	}
+	if (strDay.length<1 || day<1 || day>31 || (month==2 && day>daysInFebruary(year)) || day > daysInMonth(month)){
+		alert("Tarkista päivä")
+		return false
+	}
+	if (strYear.length != 4 || year==0 || year<minYear || year>maxYear){
+		alert("Vuosiluvun tulee olla välillä "+minYear+" ja "+maxYear)
+		return false
+	}
+	if (dtStr.indexOf(dtCh,pos2+1)!=-1 || isInteger(stripCharsInBag(dtStr, dtCh))==false){
+		alert("Epäkelpo päivämäärä")
+		return false
+	}
+return true
+}
+
+//-->
+</SCRIPT>
+
+	</div><!--wrapper end-->
+</body>
+</html>

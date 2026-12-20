@@ -1,0 +1,9 @@
+# file	url	http_status	content_type	note
+# Copied from Terveyshamsteri's scraper/tests/fixtures/mfiles (Etelä-Karjala, mfiles.ekhva.fi), trimmed
+# there to a few rows. The *.txt files stand in for the PDFs: their text as pdfplumber reads it.
+root.html	https://mfiles.ekhva.fi/Kokoukset/ekhva/	200	text/html; charset=utf-8	bodies
+body21.html	https://mfiles.ekhva.fi/Kokoukset/ekhva/21	200	text/html; charset=utf-8	meetings of Aluevaltuusto
+meeting356.html	https://mfiles.ekhva.fi/Kokoukset/ekhva/21/356	200	text/html; charset=utf-8	items of Aluevaltuusto 21.4.2026
+meeting356.txt	https://mfiles.ekhva.fi/Kokoukset/ekhva/21/356/0/download/365452	200	text/plain; charset=utf-8	whole minutes, first pages
+item358780.txt	https://mfiles.ekhva.fi/Kokoukset/ekhva/21/356/4105/download/358780	200	text/plain; charset=utf-8	§ 21
+item358784.txt	https://mfiles.ekhva.fi/Kokoukset/ekhva/21/356/4154/download/358784	200	text/plain; charset=utf-8	§ 28, with a vote

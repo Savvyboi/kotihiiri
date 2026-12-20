@@ -1,7 +1,7 @@
 // Every council member of every enabled municipality in one list (/valtuutetut/): party, election
 // votes, and how they voted and attended this term. Members come from each council's roster
 // (people.ts), so a municipality without a roster has no rows.
-import { cities, councilBody, meetingFiles, peopleFile } from './data';
+import { placesOf, councilBody, meetingFiles, peopleFile, type PlaceKind } from './data';
 import { councilRoster, findPerson, personGroup, personRecords, personUrl, TERM_START } from './people';
 import { partyOf, type Party } from './parties';
 
@@ -20,12 +20,13 @@ export interface CouncillorRow {
   u: string; // person page path (Finnish)
 }
 
-let cache: CouncillorRow[] | undefined;
+const cache = new Map<PlaceKind, CouncillorRow[]>();
 
-export function councillorRows(): CouncillorRow[] {
-  if (cache) return cache;
+export function councillorRows(kind: PlaceKind = 'municipality'): CouncillorRow[] {
+  const hit = cache.get(kind);
+  if (hit) return hit;
   const rows: CouncillorRow[] = [];
-  for (const c of cities().filter((x) => x.enabled)) {
+  for (const c of placesOf(kind).filter((x) => x.enabled)) {
     const roster = councilRoster(c.id);
     if (!roster) continue;
     const council = councilBody(c.id)?.id;
@@ -61,6 +62,7 @@ export function councillorRows(): CouncillorRow[] {
       });
     }
   }
-  cache = rows.sort((a, b) => a.c.localeCompare(b.c) || a.s.localeCompare(b.s, 'fi'));
-  return cache;
+  const sorted = rows.sort((a, b) => a.c.localeCompare(b.c) || a.s.localeCompare(b.s, 'fi'));
+  cache.set(kind, sorted);
+  return sorted;
 }

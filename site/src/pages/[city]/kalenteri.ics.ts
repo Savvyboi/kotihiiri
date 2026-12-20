@@ -3,12 +3,12 @@
 // local time; a meeting without a start time is an all-day event. DTSTAMP is the meeting's own
 // date, not the build time, so a rebuild without new meetings writes the same bytes.
 import type { APIRoute } from 'astro';
-import { cities, meetingFiles, type City } from '../../lib/data';
+import { places, meetingFiles, type City } from '../../lib/data';
 import { calendarMeetings, calendarMonths } from '../../lib/notices';
 import { localePath } from '../../i18n';
 
 export function getStaticPaths() {
-  return cities().filter((c) => meetingFiles(c.id).length).map((c) => ({ params: { city: c.id }, props: { city: c } }));
+  return places().filter((c) => meetingFiles(c.id).length).map((c) => ({ params: { city: c.id }, props: { city: c } }));
 }
 
 const STAGE: Record<string, string> = { agenda: 'Esityslista', decisions: 'Päätöstiedote', minutes: 'Pöytäkirja' };
