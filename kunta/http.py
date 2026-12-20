@@ -308,8 +308,9 @@ class PoliteClient:
         # scripts/crawl_local.py runs
         return self.cache_dir / urlsplit(url).netloc.replace(":", "_") / digest[:2] / digest
 
-    def get(self, url: str) -> Response:
-        return self._request("GET", url)
+    def get(self, url: str, headers: dict[str, str] | None = None) -> Response:
+        """`headers`: extra request headers, e.g. an API key (never stored with the cache)."""
+        return self._request("GET", url, headers=headers)
 
     def download(self, url: str, dest: Path) -> int:
         """GET a large file straight to `dest` without holding it in memory. Same host, robots and
@@ -334,11 +335,14 @@ class PoliteClient:
                         size += len(chunk)
         return size
 
-    def post_json(self, url: str, body: object) -> Response:
+    def post_json(self, url: str, body: object, headers: dict[str, str] | None = None) -> Response:
         """POST a JSON query (PxWeb APIs). Same robots, rate and retry rules as `get`; never cached."""
-        return self._request("POST", url, body)
+        return self._request("POST", url, body, headers=headers)
 
-    def _request(self, method: str, url: str, body: object = None) -> Response:
+    def _request(
+        self, method: str, url: str, body: object = None, headers: dict[str, str] | None = None
+    ) -> Response:
+        extra = headers or {}
         parts = urlsplit(url)
         host = parts.netloc
         if self.allowed_hosts is not None and host not in self.allowed_hosts:
@@ -350,7 +354,7 @@ class PoliteClient:
             self.stats.skipped_robots.append(url)
             raise RobotsDisallowed(url)
 
-        headers: dict[str, str] = {}
+        headers = dict(extra)
         cache_path = self._cache_path(url) if method == "GET" else None
         known = self.validators.get(url, {})
         if cache_path and cache_path.exists():

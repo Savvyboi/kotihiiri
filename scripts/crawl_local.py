@@ -21,6 +21,8 @@ and one that does not fit continues next run. The site picks the data up on the 
     python scripts/crawl_local.py --no-push            # crawl and validate only; no R2, no git
     python scripts/crawl_local.py --briefs-only        # no crawl: AI briefs of new meetings, then push
 
+Every run that pushes also refreshes the wellbeing regions' purchase invoices (PLAN.md §23.4).
+
 AI briefs (PLAN.md §20): when OPENROUTER_API_KEY is set, every run ends with `kunta briefs` for the
 six cities and the registry municipalities crawled here, at most `--briefs-requests` requests (475,
 Savvas's daily allowance; four requests run at once, so 475 take two to three hours). Briefs of the six
@@ -126,6 +128,15 @@ def briefs(ok: list[str], cities: dict[str, bool], max_requests: int, use_r2: bo
     return targets
 
 
+def region_invoices() -> None:
+    """Purchase invoices of the wellbeing regions from avoindata.fi (PLAN.md §23.4), which answers
+    403 to GitHub's servers: last run's summaries from R2, `kunta region-data invoices`, and back."""
+    inc = ["--include", "*/invoices.json"]
+    r2("copy", f"{BUCKET}/data", "data", "--checksum", "--fast-list", *inc)
+    if kunta("region-data", "invoices") == 0:
+        r2("copy", "data", f"{BUCKET}/data", "--checksum", *inc)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("cities", nargs="*", help="slugs; default: every crawl_from: local municipality")
@@ -205,6 +216,8 @@ def main() -> int:
 
     print(f"ok: {' '.join(ok) or '-'}; failed: {' '.join(failed) or '-'}")
 
+    if not (a.briefs_only or a.no_push) and r2_ready():
+        region_invoices()
     briefed = [] if a.no_briefs else briefs(ok, cities, a.briefs_requests, use_r2)
     if a.no_push or not (ok or briefed):
         return 1 if failed else 0

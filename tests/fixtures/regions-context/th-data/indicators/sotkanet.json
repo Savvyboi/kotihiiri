@@ -1,0 +1,66 @@
+{
+ "source": "https://sotkanet.fi/sotkanet/fi/index",
+ "api": "https://sotkanet.fi/rest/1.1",
+ "license": "CC BY 4.0, Sotkanet / THL",
+ "fetched_at": "2026-12-14T10:34:56+00:00",
+ "indicators": [
+  {
+   "key": "gp_wait_7",
+   "id": 6411,
+   "topic": "access",
+   "title": {
+    "fi": "Perusterveydenhuollon avosairaanhoidon lääkärin kiireettömän käynnin odotusaika yli 7 pv hoidon tarpeen arvioinnista, % toteutuneista käynneistä",
+    "en": "Waiting time for elective outpatient medical visit (physician) in primary health care exceeds 7 days from assessment of the need for treatment, % appointments kept",
+    "sv": "Väntetiden för icke-brådskande läkarbesök inom primärvårdens öppna sjukvård är mer än 7 dagar från bedömning av vårdbehovet, % av genomförda besök"
+   },
+   "organization": "Terveyden ja hyvinvoinnin laitos (THL)",
+   "decimals": null,
+   "url": "https://sotkanet.fi/sotkanet/fi/taulukko?indicator=6411",
+   "data": {
+    "pirkanmaa": {
+     "2024": 38.4,
+     "2022": 40.6,
+     "2025": 45.8,
+     "2023": 46.6,
+     "2021": 40.8
+    },
+    "lappi": {
+     "2022": 38.6,
+     "2024": 39.5,
+     "2021": 43.1,
+     "2025": 48.6,
+     "2023": 45.3
+    }
+   }
+  },
+  {
+   "key": "nurse_wait_7",
+   "id": 6412,
+   "topic": "access",
+   "title": {
+    "fi": "Perusterveydenhuollon avosairaanhoidon sairaan-/terveydenhoitajan kiireettömän käynnin odotusaika yli 7 pv hoidon tarpeen arvioinnista, % toteutuneista käynneistä",
+    "en": "Waiting time for elective outpatient medical visit (nurses and health care nurses) in primary health care exceeds 7 days from assessment of the need for treatment, % appointments kept",
+    "sv": "Väntetiden för icke-brådskande besök hos sjukskötare / hälsovårdare inom primärvårdens öppna sjukvård är mer än 7 dagar från bedömning av vårdbehovet, % av genomförda besök"
+   },
+   "organization": "Terveyden ja hyvinvoinnin laitos (THL)",
+   "decimals": null,
+   "url": "https://sotkanet.fi/sotkanet/fi/taulukko?indicator=6412",
+   "data": {
+    "pirkanmaa": {
+     "2024": 10.0,
+     "2022": 13.1,
+     "2025": 9.4,
+     "2023": 13.9,
+     "2021": 7.4
+    },
+    "lappi": {
+     "2022": 7.3,
+     "2024": 10.2,
+     "2021": 7.2,
+     "2025": 13.2,
+     "2023": 11.1
+    }
+   }
+  }
+ ]
+}

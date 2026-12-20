@@ -21,11 +21,13 @@ from .config import (
     load_project,
     require_enabled,
 )
+from .regions.cli import app as region_data_app
 from .text import is_confidential
 from .validate import validate_city
 
 app = typer.Typer(no_args_is_help=True, help="Finnish city decisions scraper. See PLAN.md.")
 log = logging.getLogger("kunta")
+app.add_typer(region_data_app, name="region-data")  # region-only data, PLAN.md §23.4
 
 
 def _client(city: str):
