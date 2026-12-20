@@ -30,7 +30,7 @@ from typing import Any
 from rapidfuzz import fuzz
 
 from . import jsonio
-from .config import DATA_DIR
+from .config import DATA_DIR, load_place
 from .ids import slugify
 from .roster import council_body_id
 from .text import collapse_ws, nfc
@@ -50,7 +50,8 @@ _SINGLE = re.compile(
 # An item that lists the initiatives left at a meeting.
 _LIST = re.compile(r"jätety[tn]?\b.*aloitteet|^valtuustoaloitteet$|aloitteet ja kysymykset$", re.I)
 _INITIATIVE_WORD = re.compile(
-    r"\b(?:valtuusto|ryhmä)?aloit(?:e|teen|teeseen|teesta|teessa|teessaan|teet|teiden|teisiin)?\b", re.I
+    r"\b(?:alue)?(?:valtuusto|ryhmä)?aloit(?:e|teen|teeseen|eeseen|teesta|teessa|teessaan|teet|teiden|teisiin)?\b",
+    re.I,
 )
 # Bureaucratic tails on titles: "(Kv-asia)", "(Pöydälle 8.6.2026)", "(Palautettu 13.5.2024)".
 _TAIL_NOTE = re.compile(
@@ -59,13 +60,32 @@ _TAIL_NOTE = re.compile(
 _V_PREFIX = re.compile(r"^V\s+\d{1,2}\.\d{1,2}\.\d{4},?\s*")
 _OTHERS = (
     re.compile(
-        r"(\d+)\s+muu(?:ta|n|lle|t)?\s+(?:aloitteen\s+allekirjoittanee\w*\s+)?(?:kaupungin)?(?:vara)?valtuutet",
+        r"(\d+)\s+muu(?:ta|n|lle|t)?\s+(?:aloitteen\s+allekirjoittanee\w*\s+)?(?:kaupungin|alue)?(?:vara)?valtuutet",
         re.I,
     ),
-    re.compile(r"\bsekä\s+(\d+)\s+(?:kaupungin)?valtuutet", re.I),
+    re.compile(r"\bsekä\s+(\d+)\s+(?:kaupungin|alue)?valtuutet", re.I),
     re.compile(r"allekirjoittanee\w*\s+(\d+)\s+muu", re.I),
 )
 _GROUP_ADJ = {"vihreän": "Vihreä", "vihreiden": "Vihreiden"}
+# The words that start a council group's name: a party, in any case form or abbreviation.
+_PARTY_WORD = re.compile(
+    r"(?:keskust|kokoomu|vasemmisto|vasemmist|sdp|sd\b|sd:n|sosiaalidem|sosialidem|demar|perussuom|ps\b|"
+    r"kristilli|kd\b|kd:n|kd-|vihre|vihr\b|rkp|ruotsalai|svenska|liike|vapauden|sitoutumat|kesk\b|kok\b|"
+    r"vas\b|suomen|yhteis|kansallis|kansanpuolu|liberaali|piraatt|kokoomus-|kunnallis)",
+    re.I,
+)
+# Party abbreviations before the word: "Hanna Holma, kesk valtuustoryhmän puolesta" (Pirkanmaa).
+_GROUP_ABBR = {
+    "kesk": "Keskustan",
+    "kok": "Kokoomuksen",
+    "vas": "Vasemmistoliiton",
+    "sd": "SDP:n",
+    "sdp": "SDP:n",
+    "ps": "Perussuomalaisten",
+    "kd": "Kristillisdemokraattien",
+    "vihr": "Vihreä",
+    "rkp": "RKP:n",
+}
 # The sentence of an item's text that names the authors.
 _LEAD = re.compile(
     r"[^\n.]*?(?:valtuutet\w*|valtuustoryhm\w*)[^\n]*?"
@@ -109,6 +129,79 @@ _STOP = {
     "the",
     "x",
 }
+
+# --- wellbeing services counties (PLAN.md §23.5) ----------------------------------------------------
+# Regional councils file aluevaltuustoaloitteet the same way, but every county words its minutes
+# differently. These rules apply to places of kind `region` only, so the six cities' output stays.
+
+# Residents' and members' initiatives (hyvinvointialuealoite, jäsenaloite), questions to the board,
+# and the yearly reports and summaries of open initiatives.
+_SKIP_REGION = re.compile(
+    r"hyvinvointialuealoit|jäsenaloit|jäsenen aloit|toimenpidealoit|asukasaloit|kaavoitusaloit|"
+    r"kysymy|ry:n aloite|saamelaiskäräj|neuvoston aloit|raportti|raportoint|käsittelemättä|keskeneräi|"
+    r"selonteko|tilannekatsaus|vastaamatta|tehdyt toimenpiteet|tarkastuslautakunnan arvio|koonti|"
+    r"aloitteita koskeva|aloitteiden käsittely|aloitteet\s+(?:vuo|\d{4}|\d{1,2}/\d{4})|"
+    r"aloitteisiin|aloitteet\s+-|tehdyt aloitteet",
+    re.I,
+)
+# The council's list of initiatives left at a meeting, as the counties title it.
+_LIST_REGION = re.compile(
+    r"^(?:hyvinvointialueen\s+)?(?:alue)?valtuutettujen\s+(?:(?:alue)?valtuusto)?aloitteet$|"
+    r"^(?:saapuneet|uudet)\s+(?:(?:alue)?valtuusto)?aloitteet$|"
+    r"^(?:alue)?valtuustoaloitteet(?:\s+ja muut asiat)?"
+    r"(?:\s+\d{1,2}\.\d{1,2}\.\d{4})?$|^aloitteet$|muut asiat\s*/\s*aloitteet$|"
+    r"kysymyksiä, aloitteita|aloitteita, kysymyksiä",
+    re.I,
+)
+# Lines of a list item that explain the rules rather than name an initiative.
+_BOILERPLATE = re.compile(
+    r"hallint\w*säänn|oikeus tehdä|sähköisesti|lähetekeskustelu|on lähetettävä|lähetettävä aluehall|"
+    r"liitetään pöytäkirjaan|^liite\s*\d|poistui|saapui kokoukseen|^merkittiin|merkitsi\w* .*tiedoksi|"
+    r"päätti lähettää|talousarvio\w* aloitteet|annetaan puheenjohtajalle|kokouskutsussa",
+    re.I,
+)
+_INITIAL_NAME = re.compile(r"(?<![\w.])([A-ZÅÄÖ])\.?\s*([A-ZÅÄÖ][a-zåäöéü]+(?:-[A-ZÅÄÖ][a-zåäöéü]+)?)\b")
+_NUMBERED = re.compile(r"^(?:(?:\d{1,3}[.)]|[-–•])\s*)+")
+# Total signers, author included: "ja yhteensä 31 aluevaltuutetun", "allekirjoittanut 41 aluevaltuutettua".
+_TOTAL = (
+    re.compile(r"\byhteensä\s+(\d+)\s+(?:alue)?valtuutet", re.I),
+    re.compile(r"\ballekirjoittanut\s+(\d+)\s+(?:alue)?valtuutet", re.I),
+)
+_OTHERS_REGION = re.compile(
+    r"\bja\s+(\d+)\s+(?:muun\s+)?(?:alue)?valtuutetun\b|\b(\d+)\s+muuta\s+allekirjoitta", re.I
+)
+# The sentence of a county's item text that introduces the initiative.
+_LEAD_REGION = re.compile(
+    r"[^\n.]*?(?:valtuutet\w*|valtuustoryhm\w*)[^\n]*?(?:valtuustoaloit\w*|aloit\w*|esittä\w*|jättä\w*)[^\n]*",
+    re.I,
+)
+# A sentence on who filed the initiative, the authors after the word: "… jätettiin … valtuustoaloite
+# … (Keskustan aluevaltuustoryhmä ja allekirjoittaneet)".
+_LEAD_FILED = re.compile(r"[^\n]*?(?:jätet\w*|jätti\w*|tehnyt|tekemä\w*)[^\n]*?aloit[^\n]*", re.I)
+_MAKER = re.compile(
+    r"aloitteen\s+(?:tekijä|tekijät|tekijänä\s+oli|jättäjä|jättäjät|jätti)\s*:?\s*([^\n]{3,300})", re.I
+)
+_SIGNED = re.compile(r"(?:aloitteen\s+)?(?:ovat\s+)?allekirjoittaneet\s*:?\s*([^\n]+)", re.I)
+# Bureaucratic tails on county titles: "(lisäpykälä)", ", annettu AV 3.11.2025 § 57",
+# ", hyte-lautakunta 7.10.2026", case numbers, ", liitteenä;".
+_TAIL_REGION = re.compile(
+    r"\s*\((?:lisäpykälä|päätös korvattu)[^)]*\)?|,?\s*annettu\s+AV\b.*$|"
+    r",\s*(?:alue)?valtuustoaloitteen lähettäminen valmisteltavaksi$|"
+    r",\s*[\w-]*(?:lautakunta|hallitus|valtuusto)\s+\d{1,2}\.\d{1,2}\.\d{4}$|"
+    r",?\s*\d{1,2}\.\d{1,2}\.\d{4}(?:\s*§\s*\d+)?$|,?\s*[A-ZÄÖ]{3,}[/-]\d+[/-]\d{4}$|"
+    r"[.,;]?\s*(?:liitteenä|\(liite\s*\d+\))[;.]?(?:\s+ja)?$|\s*[-–]\s*vastine$|,?\s*ja\s+(?:viisi|\d+)\s+muuta.*$|"
+    r"\s*\+\s*muut allekirj.*$|\s*\(\d+\)$|:\s*esittelijä poisti asian.*$",
+    re.I,
+)
+_TOPIC_HEAD_REGION = re.compile(
+    r"^(?:[-–:,]\s*|\d{1,2}\.\d{1,2}\.\d{4}\s*[-–,:]?\s*|(?:alue)?(?:valtuusto)?aloite\b\s*[:,;-]?\s*|"
+    r"tehtyyn\s+|koskien\s+|lähettäminen\s+valmisteltavaksi\s*[,:]?\s*)+",
+    re.I,
+)
+# A separator before the authors that follow a topic: "Topic, Name, group", "Topic / Name", "Topic - Name".
+_TAIL_SEP = re.compile(r"\s*(?:,|/|;|\s[-–]\s|\()\s*")
+# Party names as authors: "Vasemmistoliiton valtuustoaloite", "SDP:n ja Vasemmistoliiton valtuustoaloitteen".
+_PARTY_AUTHORS = re.compile(r"^(?:[A-ZÅÄÖ][\w:-]*n)(?:\s*(?:,|ja)\s*[A-ZÅÄÖ][\w:-]*n)*$")
 
 
 # --- names -----------------------------------------------------------------------------------------
@@ -208,6 +301,17 @@ class Roster:
                 out.append(m)
         return out
 
+    def find_initials(self, text: str) -> list[Member]:
+        """Members printed as an initial and a surname: "Å Stenbacka", "P.Karppi", "S. Ala-Heikkilä"
+        (Pohjanmaa). A surname alone, or one that several members with that initial share, is no match."""
+        out: list[Member] = []
+        for m in _INITIAL_NAME.finditer(text):
+            initial, sur = m.group(1).casefold(), m.group(2).casefold()
+            cands = [mem for mem in self.by_surname.get(sur, []) if any(f[:1] == initial for f in mem.firsts)]
+            if len({c.person_id for c in cands}) == 1 and cands[0] not in out:
+                out.append(cands[0])
+        return out
+
     def _pair(self, a: str, b: str) -> Member | None:
         best: list[tuple[int, Member]] = []
         # Given name, then the surname in any case.
@@ -244,15 +348,21 @@ class Mention:
     author_text: str = ""
     source_url: str | None = None
     attachments: list[dict[str, str]] = field(default_factory=list)
+    signers: list[Member] = field(default_factory=list)  # all signers, where the minutes list them
 
 
-def _group_name(prefix: str) -> str:
+def _group_name(prefix: str, word: str = "valtuustoryhmä") -> str:
     words = prefix.split()
     if words and words[-1].casefold() in _GROUP_ADJ:
         words[-1] = _GROUP_ADJ[words[-1].casefold()]
+    elif words and words[-1].casefold().strip(".") in _GROUP_ABBR:
+        words[-1] = _GROUP_ABBR[words[-1].casefold().strip(".")]
     elif words and words[-1].endswith("isen"):
         words[-1] = words[-1][:-4] + "inen"
-    name = " ".join(words + ["valtuustoryhmä"])
+    if words and words[-1].endswith("-"):  # "RKP-valtuustoryhmä"
+        name = " ".join(words[:-1] + [words[-1] + word])
+    else:
+        name = " ".join(words + [word])
     return name[:1].upper() + name[1:]
 
 
@@ -261,11 +371,14 @@ def groups_in(text: str) -> list[str]:
     Tampereen valtuustoryhmä". A councillor named before the group ("Olli Kohosen ja Vasemmiston
     valtuustoryhmä") is left out of its name."""
     out: list[str] = []
-    for m in re.finditer(r"valtuustoryhm", text, re.I):
-        words = text[: m.start()].split()
+    for m in re.finditer(r"((?:\w+-)?)(alue)?valtuustoryhm", text, re.I):
+        words = [w.lstrip("(/") for w in text[: m.start()].split()] + ([m.group(1)] if m.group(1) else [])
+        word = "aluevaltuustoryhmä" if m.group(2) else "valtuustoryhmä"
         take: list[str] = []
         while words:
             w = words[-1]
+            if take and w.endswith(","):  # "Linda Lähdeniemi, keskustan valtuustoryhmä"
+                break
             if not take or w[:1].isupper() or (w == "ja" and len(words) > 1 and words[-2][:1].isupper()):
                 take.insert(0, words.pop())
                 if len(take) >= 5:
@@ -280,9 +393,16 @@ def groups_in(text: str) -> list[str]:
                 take = take[i + 1 :]
         while take and take[0] in _INTRO:
             take.pop(0)
+        # Start at the first party word: drops a name or place before it ("Hanna Holma Keskustan",
+        # "Kymenlaakson Vihreiden") and skips words that are no party ("käsittelyn jälkeen
+        # valtuustoryhmällä", "Tämän valtuustoryhmän").
+        start = next((i for i, w in enumerate(take) if _PARTY_WORD.match(w)), None)
+        if start is None:
+            continue
+        take = take[start:]
         if not take or take[-1] == "ja":
             continue
-        g = _group_name(" ".join(take))
+        g = _group_name(" ".join(take), word)
         if g not in out:
             out.append(g)
     return out
@@ -290,6 +410,7 @@ def groups_in(text: str) -> list[str]:
 
 _INTRO = {
     "Vastaus",
+    "Aluevaltuutettu",
     "Valtuutettu",
     "Varavaltuutettu",
     "Oulun",
@@ -363,6 +484,93 @@ def _lead(text: str) -> str:
     return (sent[: end.start()] if end else sent) + (" " + tail if tail else "")
 
 
+def _clean_tails_region(text: str) -> str:
+    prev = None
+    while prev != text:
+        prev, text = text, _TAIL_REGION.sub("", text).strip(" ,;")
+    return text
+
+
+def split_title_region(title: str, roster: Roster) -> tuple[str, str]:
+    """(author part, topic) of a county's initiative title or list entry. Besides the cities' forms:
+    "Names: Topic" (Etelä-Savo, Pohjois-Pohjanmaa, Satakunta), "Valtuustoaloite: Topic, Name, group"
+    and "Topic / Name" with the authors after the topic (Pirkanmaa, Lappi, Pohjanmaa), quoted topics
+    (Etelä-Savo, Vantaa-Kerava), and dated or numbered prefixes and tails (Päijät-Häme, Keski-Pohjanmaa)."""
+    t = _clean_tails_region(_NUMBERED.sub("", collapse_ws(nfc(title))))
+    # "Valtuustoaloite - Topic / Name": the dash after the word is not Tampere's dash before authors.
+    t = re.sub(r"^(?:alue)?valtuusto(?:aloite|laoite)\s*[-–:_]\s*", "", t, flags=re.I)
+    colon = re.match(r"^(.{3,600}?):\s+(\S.*)$", t)
+    quoted = re.search(_INITIATIVE_WORD.pattern + r"\s*:?\s*[„\"“”]([^\"“”„]{4,300})[”\"“]", t, re.I)
+    if (
+        colon
+        and not _INITIATIVE_WORD.fullmatch(colon.group(1).strip())
+        and (roster.find(colon.group(1)[:40]) or groups_in(colon.group(1)[:60]))
+    ):  # the prefix starts with the authors, not a topic that ends with them
+        author, topic = colon.group(1), colon.group(2)
+    elif quoted:
+        author, topic = (t[: quoted.start()] + " " + t[quoted.end() :]).strip(), quoted.group(1)
+    else:
+        author, topic = split_title(t)
+        if not topic and author:  # "Topic, Group, valtuustoaloite"
+            author, topic = "", author
+    prev = None
+    while prev != topic:
+        prev = topic
+        topic = _clean_tails_region(_TOPIC_HEAD_REGION.sub("", topic).strip(" \"”“'"))
+    if not roster.find(author) and not groups_in(author):
+        for sep in _TAIL_SEP.finditer(topic):
+            tail, head = topic[sep.start() :], topic[sep.end() :]
+            if sep.start() >= 8 and (
+                roster.find(head[:40]) or groups_in(head[:70]) or roster.find_initials(head[:40])
+            ):
+                author, topic = (author + " " + tail).strip(), topic[: sep.start()]
+                break
+    topic = topic.strip(" .,;:-–")
+    return author.strip(" :,;"), (topic[:1].upper() + topic[1:]) if topic else ""
+
+
+def others_in_region(text: str) -> int | None:
+    n = others_in(text)
+    if n is not None:
+        return n
+    for rx in _TOTAL:
+        m = rx.search(text)
+        if m and int(m.group(1)) > 1:
+            return int(m.group(1)) - 1
+    m = _OTHERS_REGION.search(text)
+    return int(m.group(1) or m.group(2)) if m else None
+
+
+def _lead_region(text: str, roster: Roster) -> str:
+    m = _MAKER.search(text)
+    if m:  # "Aloitteen tekijä: Tommi Lepojärvi ym." (Lappi)
+        return "Aloitteen tekijä: " + m.group(1)
+    leads = [
+        m.group(0)[:400]
+        for rx in (_LEAD_REGION, _LEAD_FILED)
+        for m in rx.finditer(text[:4000])
+        if not _BOILERPLATE.search(m.group(0))
+    ]
+    # The first sentence that names someone: "… jätettiin liitteenä oleva valtuustoaloite …
+    # (Keskustan aluevaltuustoryhmä ja allekirjoittaneet)" (Keski-Suomi).
+    return next((t for t in leads if roster.find(t) or groups_in(t)), leads[0] if leads else "")
+
+
+def signers_in_text(text: str, roster: Roster) -> list[Member]:
+    """Councillors listed as signers in a county's item text: "Aloitteen ovat allekirjoittaneet A, B
+    ja C" (Kanta-Häme), or a line of names alone at the start (Kymenlaakso)."""
+    m = _SIGNED.search(text)
+    if m:
+        found = roster.find(m.group(1))
+        if len(found) >= 2:
+            return found
+    for line in text.splitlines()[:6]:
+        found = roster.find(line)
+        if len(found) >= 3 and len(line) < 45 * len(found) + 40:
+            return found
+    return []
+
+
 def _item_text(item: dict[str, Any]) -> str:
     return "\n".join(s.get("text", "") for s in item.get("sections", []))
 
@@ -381,24 +589,56 @@ def _mention(
     date: str,
     kind: str,
     stage: str,
+    region: bool = False,
 ) -> Mention | None:
-    author_part, topic = split_title(title)
+    author_part, topic = split_title_region(title, roster) if region else split_title(title)
     if len(topic) < 4:
         return None
     after_title = r"(?:valtuutettu|varavaltuutettu|valtuutettujen|jäsen)"
+    if region:
+        after_title = r"(?:aluevaltuutettu|valtuutettu|varavaltuutettu|valtuutettujen|jäsen)"
+    count = others_in_region if region else others_in
     authors = roster.find(author_part, surname_only_after=after_title)
+    if region and not authors:
+        authors = roster.find_initials(author_part)
     groups = groups_in(author_part)
-    others = others_in(author_part)
+    others = count(author_part) if region else others_in(author_part)
+    if region and others is None:
+        others = count(title)
     if not authors and not groups:
         lead = _lead(lead_text)
+        if region and not (roster.find(lead) or groups_in(lead)):
+            lead = _lead_region(lead_text, roster)
         authors = roster.find(lead, surname_only_after=after_title)
         groups = groups_in(lead)
         if others is None:
-            others = others_in(lead)
-        if authors or groups:
+            others = count(lead)
+        if authors or groups or (region and lead.startswith("Aloitteen tekijä")):
             author_part = lead
     elif others is None:
-        others = others_in(_lead(lead_text))
+        others = count(_lead(lead_text))
+    signers: list[Member] = []
+    if region:
+        if not authors and not groups and _PARTY_AUTHORS.match(author_part.strip()):
+            # "Vasemmistoliiton valtuustoaloitteen …" (Keski-Pohjanmaa): the party's council group.
+            parts = [p.strip() for p in re.split(r",|\bja\b", author_part) if p.strip()]
+            if all(_PARTY_WORD.match(p) for p in parts):
+                groups = [_group_name(p) for p in parts]
+        if not authors and not groups:
+            # The initiative attached to the item, titled after its author (Satakunta, Pirkanmaa).
+            for a in item.get("attachments", []):
+                if _INITIATIVE_WORD.search(a.get("title", "")) and not re.search(
+                    r"vastau|vastine|lausun", a.get("title", ""), re.I
+                ):
+                    authors = roster.find(a["title"].replace("_", " "))
+                    if authors:
+                        author_part = a["title"]
+                        break
+        signers = signers_in_text(lead_text, roster)
+        if signers and not authors and not groups:
+            authors = signers[:1]
+        if signers and others is None:
+            others = len(signers) - 1
     atts = [
         {"title": collapse_ws(a["title"]), "url": a["url"]}
         for a in item.get("attachments", [])
@@ -419,6 +659,7 @@ def _mention(
         author_text=collapse_ws(author_part)[:200],
         source_url=item.get("source_url"),
         attachments=atts,
+        signers=signers if len(signers) >= 2 else [],
     )
 
 
@@ -467,6 +708,33 @@ def list_entries(text: str) -> Iterator[tuple[str, str | None]]:
     yield from flush()
 
 
+def list_entries_region(text: str) -> Iterator[tuple[str, str | None]]:
+    """(entry, date if the list says) for a county council's list of initiatives left at a meeting.
+    One initiative per line or numbered paragraph; lines that explain the rules are skipped, and a
+    line of several "Aloite …" entries (Pohjanmaa) is split. Whether an entry names its authors is
+    checked by the caller against the roster."""
+    date: str | None = None
+    for raw in text.splitlines():
+        pieces = re.split(r"(?<=[.:;])\s+(?=(?:alue|valtuusto)*aloite\b)", raw.strip(), flags=re.I)
+        carry = ""
+        for i, ln in enumerate(pieces):
+            ln = (carry + " " + ln).strip()
+            carry = ""
+            if not ln or len(ln) > 600 or _BOILERPLATE.search(ln):
+                continue
+            if ln.endswith(":") and i + 1 < len(pieces) and not _LIST_HEADER.search(ln):
+                # The authors before "Aloite …" on the same line: "Sanna Laine (sd.), Mika Flöjt
+                # (vihr.): Aloite …", "Mimmi Launiala jätti … seuraavan valtuustoaloitteen: Aloite …".
+                carry = ln
+                continue
+            if ln.endswith(":") or _LIST_HEADER.search(ln):
+                d = _DATE_FI.search(ln)
+                if d:
+                    date = f"{d.group(3)}-{int(d.group(2)):02d}-{int(d.group(1)):02d}"
+                continue
+            yield ln, date
+
+
 # --- one city ----------------------------------------------------------------------------------------
 
 
@@ -474,7 +742,40 @@ def _meeting_files(city: str, data_dir: Path) -> list[Path]:
     return sorted((data_dir / city / "meetings").glob("*/*.json"))
 
 
-def mentions(city: str, roster: Roster, data_dir: Path = DATA_DIR) -> list[Mention]:
+def _kind_region(title: str, item: dict[str, Any], kind_of_body: str | None, council: bool) -> str:
+    """How a county item handles an initiative. The council's own items are either the filing
+    ("lähetetään aluehallituksen valmisteltavaksi", often decided as "Hyväksyi.") or the answer; the
+    board's "Vastaus …" items are its proposed answer to the council, not the answer itself."""
+    low = title.lower()
+    answer_title = low.startswith(("vastaus", "vastine", "vastauksen")) or " vastine " in f" {low} "
+    proposal = "\n".join(
+        sec.get("text", "") for sec in item.get("sections", []) if sec.get("type") in ("proposal", "decision")
+    )
+    if council:
+        if answer_title or re.search(
+            r"vastau\w*\s+tiedoksi|loppuun|(?:annetun|antaman)\s+vastauksen|hyväksy\w*\s+vastauksen",
+            proposal,
+            re.I,
+        ):
+            return "answer"
+        return "filed"
+    if kind_of_body == "board":
+        # Some counties' boards answer an initiative themselves (Lappi), or report the answer to the
+        # council only in a yearly list of initiatives (Kainuu's koontiluettelo): that is the answer.
+        if answer_title and (
+            re.search(r"koontiluettelo", proposal, re.I)
+            or not re.search(
+                r"valtuustolle|valtuuston\s+(?:käsitel|hyväksy)|esittää\s+aluevaltuust", proposal, re.I
+            )
+        ):
+            return "board_answer"
+        return "board"
+    if answer_title and re.search(r"loppuun käsitel", proposal, re.I):
+        return "answer"
+    return "statement"
+
+
+def mentions(city: str, roster: Roster, data_dir: Path = DATA_DIR, *, region: bool = False) -> list[Mention]:
     council = council_body_id(city, data_dir)
     bodies = {b["id"]: b for b in jsonio.read(data_dir / city / "bodies.json")}
     out: list[Mention] = []
@@ -491,9 +792,21 @@ def mentions(city: str, roster: Roster, data_dir: Path = DATA_DIR) -> list[Menti
             if _SKIP.search(title):
                 continue
             text = _item_text(item)
-            if body_id == council and _LIST.search(title):
-                for entry, filed_on in list_entries(text):
-                    if _SKIP.search(entry):
+            is_list = body_id == council and (
+                _LIST.search(title) or (region and _LIST_REGION.search(_clean_tails_region(title)))
+            )
+            if region and re.search(r"poisti asian esityslistalta", title, re.I):
+                continue  # taken off the agenda: not handled at this meeting
+            if (
+                region
+                and not is_list
+                and (_SKIP_REGION.search(title) or _LIST_REGION.search(_clean_tails_region(title)))
+            ):
+                continue  # a summary of open initiatives on the board's list, not one initiative
+            if is_list:
+                entries = list_entries_region(text) if region else list_entries(text)
+                for entry, filed_on in entries:
+                    if _SKIP.search(entry) or (region and _SKIP_REGION.search(entry)):
                         continue
                     m = _mention(
                         roster,
@@ -504,7 +817,10 @@ def mentions(city: str, roster: Roster, data_dir: Path = DATA_DIR) -> list[Menti
                         date=filed_on or meeting["date"],
                         kind="filed",
                         stage=stage,
+                        region=region,
                     )
+                    if m is not None and region and not (m.authors or m.groups):
+                        m = None  # a line of the item's text that is not an initiative
                     if m is not None:
                         m.attachments = []
                         out.append(m)
@@ -512,7 +828,9 @@ def mentions(city: str, roster: Roster, data_dir: Path = DATA_DIR) -> list[Menti
             if not _SINGLE.search(title):
                 continue
             decision = _decision_text(item)
-            if body_id == council:
+            if region:
+                kind = _kind_region(title, item, kind_of_body, body_id == council)
+            elif body_id == council:
                 answer = (
                     not title.lower().startswith(("valtuutettu", "varavaltuutettu"))
                     or "vastaus" in title.lower()
@@ -535,6 +853,7 @@ def mentions(city: str, roster: Roster, data_dir: Path = DATA_DIR) -> list[Menti
                 date=meeting["date"],
                 kind=kind,
                 stage=stage,
+                region=region,
             )
             if m is None:
                 continue
@@ -544,11 +863,19 @@ def mentions(city: str, roster: Roster, data_dir: Path = DATA_DIR) -> list[Menti
     return out
 
 
+def _group_key(group: str) -> str:
+    """The party word of a group's name, so "Vihreä aluevaltuustoryhmä" and "Satakunnan Vihreiden
+    aluevaltuustoryhmä", or "Keskustan" and "Suomen Keskustan", are the same group."""
+    words = re.sub(r"(?:alue)?valtuustoryhmä$", "", group, flags=re.I).split()
+    return words[-1].casefold()[:5] if words else group.casefold()
+
+
 def _compatible(a: Mention, b: Mention) -> bool:
     ia, ib = {m.person_id for m in a.authors}, {m.person_id for m in b.authors}
     if ia and ib and not ia & ib:
         return False
-    return not (a.groups and b.groups and not set(a.groups) & set(b.groups) and not ia & ib)
+    ga, gb = {_group_key(g) for g in a.groups}, {_group_key(g) for g in b.groups}
+    return not (ga and gb and not ga & gb and not ia & ib)
 
 
 def _same_topic(ka: str, kb: str) -> bool:
@@ -601,7 +928,7 @@ def build_record(city: str, ms: list[Mention]) -> dict[str, Any]:
     groups: list[str] = []
     for m in ms:
         for g in m.groups:
-            if g not in groups:
+            if _group_key(g) not in {_group_key(h) for h in groups}:
                 groups.append(g)
     counts = [m.others for m in ms if m.others is not None]
     events = []
@@ -636,18 +963,31 @@ def build_record(city: str, ms: list[Mention]) -> dict[str, Any]:
         "events": events,
         "documents": attachments[:4],
     }
+    listed = next((m for m in ms if m.signers), None)
+    if listed is not None:
+        # Signers printed in the minutes themselves (some counties); a document's list wins.
+        rec["minutes_signers"] = [{"name": a.name, "person_id": a.person_id} for a in listed.signers]
+        rec["minutes_signers_source"] = listed.source_url
     if not authors and not groups:
         # Names the roster does not know (a deputy who never attended), as the minutes print them.
         texts = [m.author_text for m in [pick, *ms]]
-        rec["author_text"] = next((t for t in texts if re.search(r"valtuut|ym\.", t, re.I)), "")
+        rec["author_text"] = next((t for t in texts if re.search(r"valtuut|ym\.|tekijä", t, re.I)), "")
     rec["id"] = f"{city}/{ms[0].date[:4]}-{slugify(pick.topic)[:60].strip('-')}"
     return {k: v for k, v in rec.items() if v not in (None, "", [])}
 
 
-def build_city(city: str, data_dir: Path = DATA_DIR) -> dict[str, Any]:
+def is_region(city: str) -> bool:
+    place = load_place(city)
+    return bool(place and place.is_region)
+
+
+def build_city(city: str, data_dir: Path = DATA_DIR, *, region: bool | None = None) -> dict[str, Any]:
     roster = Roster.load(city, data_dir)
-    ms = mentions(city, roster, data_dir)
+    region = is_region(city) if region is None else region
+    ms = mentions(city, roster, data_dir, region=region)
     records = [build_record(city, c) for c in cluster(ms)]
+    for r in records:
+        apply_signers(r)
     # Unique, stable ids: a second initiative with the same topic and year gets a suffix.
     records.sort(key=lambda r: (r["id"], r["first_seen"], r["events"][0]["item_id"]))
     seen: dict[str, int] = {}
@@ -685,6 +1025,13 @@ def apply_signers(rec: dict[str, Any]) -> None:
             rec["signers"] = d["signers"]
             rec["signers_source"] = d["url"]
             return
+    if rec.get("minutes_signers"):
+        rec["signers"] = rec["minutes_signers"]
+        if rec.get("minutes_signers_source"):
+            rec["signers_source"] = rec["minutes_signers_source"]
+        else:
+            rec.pop("signers_source", None)
+        return
     rec.pop("signers", None)
     rec.pop("signers_source", None)
 

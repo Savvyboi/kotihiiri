@@ -49,12 +49,27 @@ def is_region(place: str, config_dir: Path = CONFIG_DIR) -> bool:
     return place in load_regions(config_dir)
 
 
+# Remote attendance printed into the name: "Mikkola/etänä Jaakko", "etänä Hannu Suutari /",
+# "(etäyhteydellä) Mari Valve", "Kim Ahonen/ Teams" (Kainuu, Pohjois-Pohjanmaa, Keski-Uusimaa).
+_REMOTE = re.compile(r"(?:^|(?<=[\s/]))\(?(?:etänä|etä|etäyhteydellä|teams)\)?(?=[\s/]|$)", re.I)
+
+
+def clean_name(raw: str) -> str:
+    """An attendee's name without a remote-attendance note or the slash around it."""
+    if not _REMOTE.search(raw):
+        return raw
+    return " ".join(_REMOTE.sub(" ", raw).replace("/", " ").split())
+
+
 def _region_roles(mf: dict) -> dict:
     rows = []
     for a in mf["meeting"].get("attendance", []):
         role = a.get("role_text", "")
         for rx, repl in _REGION_ROLE:
             role = rx.sub(repl, role)
+        ref = a.get("person_ref") or {}
+        if ref.get("raw") and clean_name(ref["raw"]) != ref["raw"]:
+            a = {**a, "person_ref": {**ref, "raw": clean_name(ref["raw"])}}
         rows.append({**a, "role_text": role.strip()})
     return {**mf, "meeting": {**mf["meeting"], "attendance": rows}}
 
@@ -77,7 +92,8 @@ def build(region: str, rows: list[PartyRow], data_dir: Path = DATA_DIR) -> Resul
     files = [jsonio.read(p) for p in sorted((data_dir / region / "meetings").glob("*/*.json"))]
     in_minutes: set[str] = set()  # every name printed in an attendance list or a ballot
     for mf in files:
-        roster.add_meeting(_region_roles(mf))
+        mf = _region_roles(mf)
+        roster.add_meeting(mf)
         in_minutes |= {_fold(name_key(a["person_ref"]["raw"])) for a in mf["meeting"].get("attendance", [])}
     # Roll-call voters
     deputies = {name_key(r.name) for r in rows if r.result == "deputy"}
