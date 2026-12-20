@@ -23,10 +23,14 @@ and one that does not fit continues next run. The site picks the data up on the 
 
 Every run that pushes also refreshes the wellbeing regions' purchase invoices (PLAN.md §23.4).
 
+The six cities and the wellbeing services counties also get their council initiatives (PLAN.md §21)
+after the roster; a county's go to R2 with the rest of its data.
+
 AI briefs (PLAN.md §20): when OPENROUTER_API_KEY is set, every run ends with `kunta briefs` for the
-six cities and the registry municipalities crawled here, at most `--briefs-requests` requests (475,
-Savvas's daily allowance; four requests run at once, so 475 take two to three hours). Briefs of the six
-cities are committed with the data; those of registry municipalities go to R2 next to their
+six cities, then the 21 wellbeing services counties (their meetings and briefs fetched from R2), then
+the registry municipalities crawled here, at most `--briefs-requests` requests (475, Savvas's daily
+allowance; four requests run at once, so 475 take two to three hours). Briefs of the six cities are
+committed with the data; those of the counties and registry municipalities go to R2 next to their
 meetings. Without the key the step is skipped.
 
 Registry municipalities need rclone with an `r2` remote for the kotihiiri-data bucket, e.g. the same
@@ -111,14 +115,32 @@ def r2(*args: str) -> int:
 SIX = {"helsinki", "espoo", "tampere", "vantaa", "oulu", "turku"}
 
 
+def regions() -> list[str]:
+    """The wellbeing services counties (config/regions.yaml, PLAN.md §23), enabled ones only."""
+    sys.path.insert(0, str(ROOT))
+    from kunta.config import load_places
+
+    return [slug for slug, c in load_places(kind="region").items() if c.enabled]
+
+
 def briefs(ok: list[str], cities: dict[str, bool], max_requests: int, use_r2: bool) -> list[str]:
-    """AI briefs of new meetings (PLAN.md §20) for the six cities in git and the registry
-    municipalities crawled in this run. Returns the municipalities whose briefs should be stored."""
+    """AI briefs of new meetings (PLAN.md §20) for the six cities in git, then the wellbeing
+    services counties, then the registry municipalities crawled in this run, all in one daily
+    budget (`kunta briefs` queues them in that order). The counties' meetings and briefs come from
+    R2 when this run did not crawl them. Returns the places whose briefs should be stored."""
     if not os.environ.get("OPENROUTER_API_KEY"):
         print("OPENROUTER_API_KEY not set; skipping AI briefs", file=sys.stderr)
         return []
     targets = sorted(c for c in SIX if (ROOT / "data" / c / "meetings").is_dir())
-    targets += [c for c in ok if not cities[c] and use_r2]
+    if use_r2:
+        for c in regions():
+            if c not in ok:
+                ignore_locally(c)
+                inc = ["--include", "meetings/**", "--include", "briefs/**", "--include", "bodies.json"]
+                r2("copy", f"{BUCKET}/data/{c}", f"data/{c}", "--checksum", "--fast-list", *inc)
+            if (ROOT / "data" / c / "meetings").is_dir():
+                targets.append(c)
+        targets += [c for c in ok if not cities[c] and c not in targets]
     if not targets:
         return []
     kunta("briefs", "--city", ",".join(targets), "--max-requests", str(max_requests))
@@ -188,9 +210,9 @@ def main() -> int:
             failed.append(city)
             continue
         kunta("people", "--city", city)
-        # Council initiatives from the minutes, then signers from their documents (PLAN.md §21).
-        six = ("helsinki", "espoo", "tampere", "vantaa", "oulu", "turku")
-        if city in six and kunta("council-initiatives", "--cities", city) == 0:
+        # Council initiatives from the minutes, then signers from their documents (PLAN.md §21),
+        # for the six cities and the wellbeing services counties.
+        if (city in SIX or city in regions()) and kunta("council-initiatives", "--cities", city) == 0:
             kunta("council-signers", "--city", city, "--max-docs", "60")
         if kunta("validate", "--city", city) != 0:
             print(f"{city}: validation failed; left out", file=sys.stderr)
@@ -218,7 +240,9 @@ def main() -> int:
 
     if not (a.briefs_only or a.no_push) and r2_ready():
         region_invoices()
-    briefed = [] if a.no_briefs else briefs(ok, cities, a.briefs_requests, use_r2)
+    # Briefs of the counties need R2 even on a run that crawled no registry municipality.
+    briefs_r2 = use_r2 or (not a.no_push and r2_ready())
+    briefed = [] if a.no_briefs else briefs(ok, cities, a.briefs_requests, briefs_r2)
     if a.no_push or not (ok or briefed):
         return 1 if failed else 0
 

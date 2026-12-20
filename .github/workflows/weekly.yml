@@ -141,6 +141,9 @@ jobs:
           start=$(date +%s)
           ok=""
           failed=""
+          # Council initiatives run for the six cities and the wellbeing services counties (§21, §23).
+          initiatives=" helsinki espoo tampere vantaa oulu turku $(python -c \
+            "from kunta.config import load_places; print(' '.join(load_places(kind='region')))") "
           for c in ${CITIES//,/ }; do
             left=$(( 300 - ( $(date +%s) - start ) / 60 ))
             if [ "$left" -lt 10 ]; then echo "::warning::out of time before $c; it continues next run"; break; fi
@@ -154,10 +157,10 @@ jobs:
             # Speech transcripts of new council meetings (M6; only Helsinki publishes them as text).
             [ "$code" = 0 ] && [ "$c" = helsinki ] && kunta speeches --city helsinki
             # Council initiatives from the minutes, then signers from the initiative documents (§21).
-            case "$c" in helsinki|espoo|tampere|vantaa|oulu|turku)
+            if [[ "$initiatives" == *" $c "* ]]; then
               [ "$code" = 0 ] && kunta council-initiatives --cities "$c" \
-                && kunta council-signers --city "$c" --max-docs 60 ;;
-            esac
+                && kunta council-signers --city "$c" --max-docs 60
+            fi
             if [ "$code" = 0 ] && kunta validate --city "$c"; then
               ok="$ok $c"
             else

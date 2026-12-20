@@ -45,7 +45,7 @@ from typing import Any
 import httpx
 
 from . import jsonio
-from .config import DATA_DIR, load_cities
+from .config import DATA_DIR, load_cities, load_places
 from .text import collapse_ws, is_confidential, strip_pii
 
 log = logging.getLogger("kunta.briefs")
@@ -576,8 +576,10 @@ def _meeting_files(city: str, data_dir: Path) -> Iterable[Path]:
 def find_pending(
     cities: list[str], data_dir: Path = DATA_DIR, *, since: str = "2025-01-01", agendas: bool = False
 ) -> list[Pending]:
-    """Meetings whose brief is missing or out of date, newest first, the six cities first."""
+    """Meetings whose brief is missing or out of date, newest first: the six cities, then the
+    wellbeing services counties (PLAN.md §23), then the registry municipalities."""
     cfg = load_cities()
+    regions = load_places(kind="region")
     out: list[Pending] = []
     for city in cities:
         rank = int(cfg[city].extra.get("rank", 99)) if city in cfg else 99
@@ -593,7 +595,9 @@ def find_pending(
             if have.get(m["id"], {}).get("input_sha256") == sha:
                 continue
             out.append(Pending(city, path, m["id"], m["date"], rank, sha))
-    out.sort(key=lambda p: (p.rank > 6, _neg_date(p.date), p.meeting_id))
+    out.sort(
+        key=lambda p: (0 if p.rank <= 6 else 1 if p.city in regions else 2, _neg_date(p.date), p.meeting_id)
+    )
     return out
 
 
@@ -602,7 +606,7 @@ def _neg_date(d: str) -> int:
 
 
 def _names(city: str, data_dir: Path) -> tuple[dict[str, str], str, str]:
-    cfg = load_cities().get(city)
+    cfg = load_places(kind="all").get(city)
     bodies_file = data_dir / city / "bodies.json"
     bodies = {b["id"]: b["name_fi"] for b in jsonio.read(bodies_file)} if bodies_file.exists() else {}
     lang = str(cfg.extra.get("lang", "fi")) if cfg else "fi"

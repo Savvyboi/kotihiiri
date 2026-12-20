@@ -249,10 +249,11 @@ def validate(city: str | None = typer.Option(None, "--city")) -> None:
 @app.command()
 def export(out: str | None = typer.Option(None, "--out", help="default build/exports")) -> None:
     """Write one CSV and one Parquet file per table plus all.zip and manifest.json (PLAN.md §13
-    /data/), from the committed data of the enabled cities, with takedowns applied."""
+    /data/), from the data of the enabled municipalities and wellbeing services counties present in
+    data/, with takedowns applied."""
     from .export import collect, write
 
-    cities = [c for c, cfg in load_cities().items() if cfg.enabled and (DATA_DIR / c).exists()]
+    cities = [c for c, cfg in load_places(kind="all").items() if cfg.enabled and (DATA_DIR / c).exists()]
     out_dir = Path(out) if out else ROOT / "build" / "exports"
     manifest = write(collect(cities), out_dir)
     for table, t in manifest["tables"].items():
@@ -367,12 +368,20 @@ def audit(
 
 @app.command("council-initiatives")
 def council_initiatives(
-    cities: str = typer.Option("helsinki,espoo,tampere,vantaa,oulu,turku", "--cities"),
+    cities: str = typer.Option(
+        "helsinki,espoo,tampere,vantaa,oulu,turku",
+        "--cities",
+        help="comma-separated slugs; `regions` for the wellbeing services counties, `all` for both",
+    ),
 ) -> None:
     """Council initiatives (valtuustoaloitteet) from stored minutes → data/{city}/council_initiatives.json:
-    authors, how many others signed, and every item that handled them. Makes no requests (PLAN.md §21)."""
+    authors, how many others signed, and every item that handled them. Makes no requests (PLAN.md §21).
+    Wellbeing services counties' aluevaltuustoaloitteet are read with their own rules (§23)."""
     from .council_initiatives import run
 
+    six = "helsinki,espoo,tampere,vantaa,oulu,turku"
+    regions = ",".join(load_places(kind="region"))
+    cities = {"regions": regions, "all": f"{six},{regions}"}.get(cities.strip(), cities)
     for city, (n, changed) in run([c.strip() for c in cities.split(",") if c.strip()]).items():
         typer.echo(f"{city}: {n} council initiatives, changed={changed}")
 

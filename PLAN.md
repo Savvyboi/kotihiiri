@@ -966,3 +966,13 @@ municipalities and a municipality page to its region.
   deputies (matched to people.json, 2758 of 2762) and supporters ≥ 1 500 €; no occupation. Bootstrapped from
   Terveyshamsteri's data branch (`kunta region-data import-terveyshamsteri`). Sotkanet `/rest/1.1/` and
   avoindata.fi's package search and `/data/dataset/` joined `robots_exceptions` (Savvas, 2026-12-20).
+- 2026-12-20 (features stream): the six-city pipelines run for the counties. `kunta council-initiatives`
+  (`--cities regions|all`) reads aluevaltuustoaloitteet with county rules (`region=True`: list items,
+  "Names: Topic", initials "Å Stenbacka", agenda removals, Kainuu's koontiluettelo answers): 921
+  initiatives in 21 counties, 10 spot-checked by hand against the minutes; council groups now match
+  across spellings ("Vihreä"/"Satakunnan Vihreiden", which also folds 5 duplicates in Helsinki
+  and Oulu). Weekly (`weekly.yml`, `crawl_local.py`) runs initiatives and `council-signers` for the
+  counties after `kunta people`; `region_people` drops remote-attendance notes from names
+  ("Mikkola/etänä Jaakko"). `kunta briefs` queues six cities, then counties, then registry
+  municipalities in one budget; `briefs.yml` and `crawl_local.py` fetch the counties' meetings and briefs
+  from R2 and sync briefs back. `kunta export` includes the counties.
