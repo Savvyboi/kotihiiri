@@ -3,7 +3,7 @@
 // initiatives filed or answered, and municipal initiatives published or sent. Built from the data
 // alone, never from the build time, so a rebuild without new data writes the same bytes; what is
 // "today" or "upcoming" is decided in the reader's browser.
-import { bodies, bodyName, cities, itemUrl, meetingFiles, meetingUrl, voteOutcome, type MeetingFile } from './data';
+import { bodies, bodyName, placesOf, itemUrl, meetingFiles, meetingUrl, voteOutcome, type MeetingFile, type PlaceKind } from './data';
 import { meetingBrief, summaryVariants } from './briefs';
 import { councilInitiatives, councilInitiativesUrl, initiativeAnchor, signerCount } from './councilInitiatives';
 import { initiatives, initiativeUrl } from './initiatives';
@@ -126,8 +126,8 @@ export function cityBoard(cityId: string, locale: string, days = 42, max = 240):
 }
 
 /** The board of every followed municipality: the last `days` days up to the newest notice. */
-export function nationalBoard(locale: string, days = 14, max = 900): Notice[] {
-  const all = cities().filter((c) => c.enabled).flatMap((c) => cityNotices(c.id, locale));
+export function nationalBoard(locale: string, days = 14, max = 900, kind: PlaceKind = 'municipality'): Notice[] {
+  const all = placesOf(kind).filter((c) => c.enabled).flatMap((c) => cityNotices(c.id, locale));
   if (!all.length) return [];
   const newest = all.reduce((d, n) => (n.date > d ? n.date : d), '');
   const from = daysBefore(newest, days);

@@ -33,7 +33,7 @@ jobs:
       - run: python scripts/fetch_municipality_map.py
       - name: Commit map
         run: |
-          git add site/src/data/municipality-map.json
+          git add site/src/data/municipality-map.json site/src/data/region-municipalities.json site/src/data/region-map.json
           if git diff --cached --quiet; then echo "No changes."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

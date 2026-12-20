@@ -6,20 +6,20 @@ import GlossaryTerm from '../../../../../components/GlossaryTerm.astro';
 import AiBrief from '../../../../../components/AiBrief.astro';
 import { itemVariants, meetingBrief, summaryVariants } from '../../../../../lib/briefs';
 import { localized, useI18n, type Locale } from '../../../../../i18n';
-import { cities, meetingFiles, bodyName, bodySlug, meetingSegment, itemUrl, cityName, decisionText, type AgendaItem, type City, type MeetingFile } from '../../../../../lib/data';
+import { places, meetingFiles, bodyName, bodySlug, meetingSegment, itemUrl, cityName, decisionText, type AgendaItem, type City, type MeetingFile } from '../../../../../lib/data';
 import { decisionOutcome, leadText, isProcedural } from '../../../../../lib/structure';
 import { displayName, findPerson, personUrl } from '../../../../../lib/people';
 import { absUrl, bodyLd, metaText, publisherRef } from '../../../../../lib/seo';
 
 export function getStaticPaths() {
-  return localized(cities().flatMap((city) => meetingFiles(city.id).map((file) => ({
+  return localized(places().flatMap((city) => meetingFiles(city.id).map((file) => ({
     params: { city: city.id, body: bodySlug(file.meeting.body_id), meeting: meetingSegment(file.meeting.id) },
     props: { city, file },
   }))));
 }
 interface Props { city: City; file: MeetingFile; locale: Locale }
 const { city, file, locale } = Astro.props;
-const { t, shared, date: fmt } = useI18n(locale);
+const { t, shared, date: fmt } = useI18n(locale, city.kind);
 const { meeting, items } = file;
 const body = bodyName(meeting.body_id);
 const date = fmt(meeting.date);

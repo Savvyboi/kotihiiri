@@ -1274,3 +1274,21 @@ a.cs-card:hover { border-color: var(--c-link); }
   .notice::before { width: 8px; }
   .cal-chip { background: #fff; border: 1px solid #000; border-left-width: 4px; }
 }
+
+/* The kunnat / alueet switch (LevelSwitch.astro, PLAN.md §23.6): two links joined like the theme
+   buttons; the current level is filled with ink. Header, sidebar and the home page's colour field. */
+.level-switch { display: inline-flex; flex: none; }
+.level-switch a { display: inline-flex; align-items: center; min-height: 40px; padding: .3rem .7rem; font-weight: 650; font-size: .9rem; color: var(--c-text); text-decoration: none; border: 1px solid var(--c-border); border-radius: var(--radius); background: var(--c-bg); }
+.level-switch a + a { margin-left: -1px; }
+.level-switch a:hover { border-color: var(--c-text); position: relative; }
+.level-switch a[aria-current] { background: var(--c-text); color: var(--c-bg); border-color: var(--c-text); position: relative; }
+.level-switch a:focus-visible { position: relative; z-index: 1; }
+.level-switch .ls-short { display: none; }
+.ls-hero { margin: 1rem 0 .4rem; }
+.ls-hero a { min-height: 44px; font-size: 1rem; padding-inline: 1rem; background: transparent; color: inherit; border-color: currentColor; }
+.ls-hero a[aria-current] { background: var(--c-bg); color: var(--c-text); border-color: var(--c-bg); }
+.ls-menu { display: flex; margin: 0 0 .6rem; padding: 0 .6rem; }
+.ls-menu a { flex: 1; justify-content: center; min-height: 36px; font-size: .85rem; padding-inline: .4rem; }
+@media (max-width: 74.99em) { .ls-header .ls-long { display: none; } .ls-header .ls-short { display: inline; } }
+@media (max-width: 40em) { .ls-header { display: none; } }
+@media (min-width: 75em) { .ls-menu { display: none; } }

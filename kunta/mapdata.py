@@ -35,12 +35,13 @@ def capabilities_layers(xml: str) -> list[str]:
     return sorted(set(re.findall(r"<(?:wfs:)?Name>([^<]+)</(?:wfs:)?Name>", xml)))
 
 
-def newest_layer(layers: Iterable[str], scale: str) -> tuple[str, int]:
-    """Newest `tilastointialueet:kunta{scale}_{year}` layer, e.g. scale `4500k`."""
-    pat = re.compile(rf"^(?:tilastointialueet:)?kunta{scale}_(\d{{4}})$")
+def newest_layer(layers: Iterable[str], scale: str, prefix: str = "kunta") -> tuple[str, int]:
+    """Newest `tilastointialueet:{prefix}{scale}_{year}` layer, e.g. scale `4500k`; prefix `kunta`
+    (municipalities) or `hyvinvointialue` (wellbeing services counties, PLAN.md §23.6)."""
+    pat = re.compile(rf"^(?:tilastointialueet:)?{prefix}{scale}_(\d{{4}})$")
     found = sorted((int(m.group(1)), name) for name in layers if (m := pat.match(name)))
     if not found:
-        raise ValueError(f"no kunta{scale} layer in the WFS capabilities")
+        raise ValueError(f"no {prefix}{scale} layer in the WFS capabilities")
     year, name = found[-1]
     return (name if ":" in name else f"tilastointialueet:{name}"), year
 
@@ -246,3 +247,98 @@ def build_map(
             "municipalities": rows(inset["features"], labels=True),
         }
     return result
+
+
+# ---- Wellbeing services counties (PLAN.md §23.6) ---------------------------------------------------
+# Statistics Finland's `hyvinvointialue{scale}_{year}` layers hold the 21 counties plus Helsinki
+# (which organises the services itself) and Åland. Which municipality belongs to which county is
+# read from the same geometry: the county polygon that holds the municipality's label point.
+
+REGION_CODE_KEYS = ("hyvinvointialue", "hyvinvointialue_koodi", "kood", "koodi")
+
+
+def _contains(rings: list[list[list[float]]], x: float, y: float) -> bool:
+    return _inside_dist(x, y, rings) > 0
+
+
+def region_membership(region_fc: dict, country_fc: dict, regions: dict[str, dict], *, year: int, layer: str) -> dict:
+    """site/src/data/region-municipalities.json from the county and municipality layers.
+
+    `regions` is config/regions.yaml's `regions` mapping (matched on name_fi / name_sv). Raises if a
+    county finds no polygon or a municipality falls in none, so a reform can't silently drop one.
+    """
+    by_name: dict[str, str] = {}
+    for rid, r in regions.items():
+        for key in ("name_fi", "name_sv", "short_fi", "short_sv"):
+            if r.get(key):
+                by_name[fold(r[key])] = rid
+    polys: list[tuple[str, list[list[list[float]]]]] = []
+    seen: set[str] = set()
+    for f in region_fc["features"]:
+        p = f["properties"]
+        names = [str(p.get(k) or "") for k in ("nimi", "namn", "name")]
+        rid = next((by_name[fold(n)] for n in names if n and fold(n) in by_name), None)
+        if rid is None:
+            joined = " ".join(names).casefold()
+            if "helsin" in joined:
+                rid = "@helsinki"
+            elif "ahvenanmaa" in joined or "åland" in joined:
+                rid = "@aland"
+            else:
+                raise ValueError(f"unknown county in {layer}: {names}")
+        seen.add(rid)
+        for poly in _polygons(f["geometry"]):
+            polys.append((rid, poly))
+    missing = sorted(set(regions) - seen)
+    if missing:
+        raise ValueError("no county boundary for: " + ", ".join(missing))
+    out: dict[str, list[str]] = {rid: [] for rid in sorted(regions)}
+    self_: list[str] = []
+    aland: list[str] = []
+    for f in sorted(country_fc["features"], key=lambda f: f["properties"]["kunta"]):
+        code = f["properties"]["kunta"]
+        x, y = label_point(f["geometry"])
+        rid = next((r for r, poly in polys if _contains(poly, x, y)), None)
+        if rid is None:
+            raise ValueError(f"municipality {code} lies in no county")
+        (self_ if rid == "@helsinki" else aland if rid == "@aland" else out[rid]).append(code)
+    return {
+        "_comment": "Kunta -> hyvinvointialue (PLAN.md §23.6), written by scripts/fetch_municipality_map.py "
+        "from Statistics Finland's county boundaries (municipality label point in county polygon).",
+        "aland": aland,
+        "generated": layer,
+        "regions": out,
+        "self": {"helsinki": self_},
+        "source": SOURCE_NAME.replace("kuntajako", "hyvinvointialueet"),
+        "source_url": WFS,
+        "year": year,
+    }
+
+
+def region_map(region_fc: dict, country_fc: dict, membership: dict, *, year: int, layer: str) -> dict:
+    """site/src/data/region-map.json: one SVG outline per county in the municipality map's frame,
+    keyed by our region id (from `membership`), for the alueet level of /kartta/."""
+    feats = country_fc["features"]
+    minx, _miny, _maxx, maxy = _bounds(feats)
+    origin = (int(minx // UNIT_M * UNIT_M), int(-(-maxy // UNIT_M) * UNIT_M))
+    code_to_region = {c: r for r, codes in membership["regions"].items() for c in codes}
+    code_to_region.update({c: "helsinki" for c in membership["self"]["helsinki"]})
+    muni_points = {
+        f["properties"]["kunta"]: label_point(f["geometry"]) for f in feats if f["properties"]["kunta"] in code_to_region
+    }
+    rows = []
+    for f in region_fc["features"]:
+        rings = [ring for poly in _polygons(f["geometry"]) for ring in poly]
+        rid = next((code_to_region[c] for c, (x, y) in muni_points.items() if _contains(rings, x, y)), None)
+        if rid is None:
+            continue  # Åland: drawn from the municipality layer
+        rows.append({"id": rid, "d": svg_path(f["geometry"], origin)})
+    return {
+        "source": SOURCE_NAME.replace("kuntajako", "hyvinvointialueet"),
+        "source_url": WFS,
+        "licence": LICENCE,
+        "year": year,
+        "layer": layer,
+        "unit_m": UNIT_M,
+        "regions": sorted(rows, key=lambda r: r["id"]),
+    }

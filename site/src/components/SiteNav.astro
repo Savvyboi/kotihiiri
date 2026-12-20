@@ -5,13 +5,18 @@
 // drawer from the Valikko button (public/nav.js). Groups are <details>, so the menu works without
 // JavaScript; nav.js remembers which ones the reader shut (localStorage). Icons are one cached
 // sprite (/nav-icons.svg). Every label goes through <T>, so shared item pages translate it too.
-import { assetPath, localePath, t, type Key, type Locale } from '../i18n';
+import { assetPath, localePath, placeKey, t, type Key, type Locale } from '../i18n';
 import { majorCities, cityName } from '../lib/data';
+import { hasTwin, levelPath, type Level } from '../lib/level';
+import LevelSwitch from './LevelSwitch.astro';
 import { cityImages } from '../lib/images';
 import type { NavIcon } from '../lib/navIcons';
 import T from './T.astro';
-interface Props { locale: Locale; rest: string; city?: string }
-const { locale, rest, city } = Astro.props;
+interface Props { locale: Locale; rest: string; city?: string; level?: Level }
+const { locale, rest, city, level = 'municipality' } = Astro.props;
+// At the alueet level the listings that exist at both levels lead to their /alueet/ versions (PLAN.md §23.6).
+const sk = (k: Key): Key => (level === 'region' ? placeKey(k, 'region') : k);
+const lv = (href: string) => (level === 'region' && hasTwin(href.split('#')[0]) ? levelPath(href, 'region') : href);
 type Row = { href: string; key: Key; sub?: Key; icon?: NavIcon; arms?: string; label?: string; match?: string };
 const sprite = assetPath('/nav-icons.svg');
 const groups: { id: string; key: Key; icon: NavIcon; rows: Row[] }[] = [
@@ -37,6 +42,7 @@ const groups: { id: string; key: Key; icon: NavIcon; rows: Row[] }[] = [
       arms: cityImages(c.id).arms ? assetPath(`/images/cities/${c.id}-arms.svg`) : undefined, icon: 'pin',
     })),
     { href: '/#kunnat', key: 'nav.allMunicipalities', sub: 'nav.sub.allMunicipalities', icon: 'grid', match: '' },
+    { href: '/alueet/#alueet', key: 'nav.allRegions', sub: 'nav.sub.allRegions', icon: 'map', match: '' },
   ] },
   { id: 'data', key: 'nav.g.data', icon: 'database', rows: [
     { href: '/data/', key: 'nav.data', sub: 'nav.sub.data', icon: 'database' },
@@ -51,7 +57,8 @@ const top: Row[] = [
   { href: '/haku/', key: 'nav.search', sub: 'nav.sub.search', icon: 'search' },
 ];
 // The page is the row's own page ("page"), or one under it ("true"); city pages mark their city.
-const current = (r: Row) => {
+const current = (r0: Row) => {
+  const r = { ...r0, href: lv(r0.href) };
   const m = r.match ?? r.href;
   if (rest === r.href || (r.href === '/' && rest === '/')) return 'page';
   if (m && m !== '/' && rest.startsWith(m)) return 'true';
@@ -67,10 +74,11 @@ const ic = (name: NavIcon) => `${sprite}#${name}`;
       <svg class="ic" aria-hidden="true"><use href={ic('close')} /></svg><span class="visually-hidden"><T k="nav.closeMenu" locale={locale} /></span>
     </button>
   </div>
+  <LevelSwitch locale={locale} rest={rest} level={level} variant="menu" />
   <nav class="sb-nav">
     <ul class="sb-rows">
       <li data-pin-row hidden><a href={localePath('/', locale)} data-pin-link><svg aria-hidden="true"><use href={ic('pin')} /></svg><b data-t="pin.label">{t('pin.label', {}, locale)}</b><small data-pin-name></small></a></li>
-      {top.map((r) => <li><a href={localePath(r.href, locale)} aria-current={current(r)} aria-keyshortcuts={r.href === '/haku/' ? 'Control+K' : undefined} data-search-link={r.href === '/haku/' ? '' : undefined}><svg aria-hidden="true"><use href={ic(r.icon!)} /></svg><b data-t={r.key}>{t(r.key, {}, locale)}</b>{r.sub && <small data-t={r.sub}>{t(r.sub, {}, locale)}</small>}</a></li>)}
+      {top.map((r) => <li><a href={localePath(lv(r.href), locale)} aria-current={current(r)} aria-keyshortcuts={r.href === '/haku/' ? 'Control+K' : undefined} data-search-link={r.href === '/haku/' ? '' : undefined}><svg aria-hidden="true"><use href={ic(r.icon!)} /></svg><b data-t={r.key}>{t(r.key, {}, locale)}</b>{r.sub && <small data-t={sk(r.sub)}>{t(sk(r.sub), {}, locale)}</small>}</a></li>)}
     </ul>
     {groups.map((g) => (
       <details class="sb-group" open data-group={g.id}>
@@ -80,7 +88,7 @@ const ic = (name: NavIcon) => `${sprite}#${name}`;
           <svg class="ic sb-chev" aria-hidden="true"><use href={ic('chevron')} /></svg>
         </summary>
         <ul class="sb-rows">
-          {g.rows.map((r) => <li><a href={localePath(r.href, locale)} aria-current={current(r)}>{r.arms ? <img src={r.arms} alt="" width="20" height="20" loading="lazy" decoding="async" /> : <svg aria-hidden="true"><use href={ic(r.icon!)} /></svg>}{r.label ? <b>{r.label}</b> : <b data-t={r.key}>{t(r.key, {}, locale)}</b>}{r.sub && <small data-t={r.sub}>{t(r.sub, {}, locale)}</small>}</a></li>)}
+          {g.rows.map((r) => <li><a href={localePath(lv(r.href), locale)} aria-current={current(r)}>{r.arms ? <img src={r.arms} alt="" width="20" height="20" loading="lazy" decoding="async" /> : <svg aria-hidden="true"><use href={ic(r.icon!)} /></svg>}{r.label ? <b>{r.label}</b> : <b data-t={r.key}>{t(r.key, {}, locale)}</b>}{r.sub && <small data-t={sk(r.sub)}>{t(sk(r.sub), {}, locale)}</small>}</a></li>)}
         </ul>
       </details>
     ))}

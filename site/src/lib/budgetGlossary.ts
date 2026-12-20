@@ -197,6 +197,16 @@ export const EXPLAIN: Record<string, Text> = {
     sv: 'Kommunens arbetsinsats omräknad till heltidsanställda per år.',
     en: 'The municipality’s workforce as full-time equivalents for the year.',
   },
+  'valtion-rahoitus': {
+    fi: 'Hyvinvointialueilla ei ole verotusoikeutta: valtio rahoittaa niiden sosiaali- ja terveyspalvelut ja pelastustoimen. Rahoitus lasketaan asukasmäärän, palvelutarpeen ja olosuhteiden mukaan. Se on alueen ylivoimaisesti suurin tulo.',
+    sv: 'Välfärdsområdena har ingen beskattningsrätt: staten finansierar deras social- och hälsovård och räddningsväsende. Finansieringen beräknas utifrån invånarantal, servicebehov och förhållanden. Den är områdets i särklass största inkomst.',
+    en: 'Wellbeing services counties cannot levy taxes: the state funds their health and social services and rescue services, by population, need for services and local conditions. It is by far a county’s largest source of money.',
+  },
+  'kertynyt-ylijaama-alijaama': {
+    fi: 'Aiempien vuosien yli- ja alijäämät yhteensä. Hyvinvointialueen on katettava alijäämänsä laissa säädetyssä ajassa; muuten valtiovarainministeriö voi aloittaa arviointimenettelyn.',
+    sv: 'Tidigare års över- och underskott sammanlagt. Ett välfärdsområde måste täcka sitt underskott inom den tid lagen anger; annars kan finansministeriet inleda ett bedömningsförfarande.',
+    en: 'Surpluses and deficits of earlier years added up. A county must cover its deficit within the time the law sets, or the Ministry of Finance can start an assessment procedure.',
+  },
   tuloveroprosentti: {
     fi: 'Kunnallisveroprosentti, jonka kunta perii asukkaidensa ansiotuloista.',
     sv: 'Kommunalskattesatsen som kommunen tar ut på invånarnas förvärvsinkomster.',
@@ -261,3 +271,114 @@ export const FAQ: { q: Text; a: Text }[] = [
     },
   },
 ];
+
+/** Questions residents ask about a wellbeing services county's budget (PLAN.md §23). */
+export const REGION_FAQ: { q: Text; a: Text }[] = [
+  {
+    q: { fi: 'Mistä hyvinvointialue saa rahansa?', sv: 'Varifrån får välfärdsområdet sina pengar?', en: 'Where does a wellbeing services county get its money?' },
+    a: {
+      fi: 'Pääosin valtiolta. Hyvinvointialueet eivät voi kerätä veroja, joten valtio rahoittaa sosiaali- ja terveyspalvelut ja pelastustoimen laskennallisesti asukasmäärän, palvelutarpeen ja olosuhteiden mukaan. Loput tulevat asiakasmaksuista, myynneistä ja tuista.',
+      sv: 'Mest från staten. Välfärdsområdena kan inte ta ut skatt, så staten finansierar social- och hälsovården och räddningsväsendet kalkylmässigt efter invånarantal, servicebehov och förhållanden. Resten kommer från klientavgifter, försäljning och bidrag.',
+      en: 'Mostly from the state. Counties cannot levy taxes, so the state funds health, social and rescue services by a formula based on population, need for services and local conditions. The rest comes from client fees, sales and grants.',
+    },
+  },
+  {
+    q: { fi: 'Mitä alijäämän kattaminen tarkoittaa?', sv: 'Vad innebär det att täcka underskottet?', en: 'What does covering the deficit mean?' },
+    a: {
+      fi: 'Hyvinvointialueen on katettava taseeseen kertynyt alijäämä laissa säädetyssä määräajassa. Jos se ei onnistu, valtiovarainministeriö voi aloittaa arviointimenettelyn. Siksi talousarvion tulos ja kertynyt alijäämä kertovat, joutuuko alue sopeuttamaan palvelujaan.',
+      sv: 'Ett välfärdsområde måste täcka det underskott som ackumulerats i balansräkningen inom den tid lagen anger. Lyckas det inte kan finansministeriet inleda ett bedömningsförfarande. Därför visar budgetens resultat och det ackumulerade underskottet om området måste anpassa sina tjänster.',
+      en: 'A county must cover the deficit accumulated on its balance sheet within the time set by law. If it cannot, the Ministry of Finance can start an assessment procedure. The budget result and the accumulated deficit therefore show whether a county must cut back its services.',
+    },
+  },
+  {
+    q: { fi: 'Onko talousarvio sama kuin toteutunut talous?', sv: 'Är budgeten samma sak som utfallet?', en: 'Is the budget what was actually spent?' },
+    a: {
+      fi: 'Ei. Nämä ovat aluevaltuuston hyväksymiä arvioita. Toteutuneet luvut ovat alempana osiossa "Toteutunut talous": tilinpäätökset, viimeisin osavuosikatsaus ja alueen oma ennuste.',
+      sv: 'Nej. Detta är uppskattningar som områdesfullmäktige godkänt. Utfallet finns längre ner under "Utfall": bokslut, den senaste delårsrapporten och områdets egen prognos.',
+      en: 'No. These are estimates approved by the regional council. Actual figures are further down under "Actual figures": financial statements, the latest interim report and the county’s own forecast.',
+    },
+  },
+  {
+    q: { fi: 'Mistä luvut tulevat ja voinko käyttää niitä?', sv: 'Var kommer siffrorna ifrån och får jag använda dem?', en: 'Where do the figures come from, and can I reuse them?' },
+    a: {
+      fi: 'Luvut ovat Valtiokonttorin kuntien ja hyvinvointialueiden taloustietopalvelusta, johon alue itse ilmoittaa talousarvionsa (HTAS), ennusteensa ja tilinpäätöksensä. Asukasluku on Tilastokeskuksesta. Ne ovat avointa dataa (CC BY 4.0).',
+      sv: 'Siffrorna kommer från Statskontorets ekonomiska informationstjänst för kommuner och välfärdsområden, dit området själv rapporterar sin budget (HTAS), prognos och bokslut. Invånarantalet kommer från Statistikcentralen. De är öppna data (CC BY 4.0).',
+      en: 'They come from the State Treasury’s finance service for municipalities and counties, to which each county reports its budget (HTAS), forecast and financial statements. Population is from Statistics Finland. They are open data (CC BY 4.0).',
+    },
+  },
+];
+
+/** The lines whose municipal explanation does not fit a wellbeing services county (PLAN.md §23.4);
+ * the rest of EXPLAIN reads the same for both. */
+export const REGION_EXPLAIN: Record<string, Text> = {
+  toimintatulot: {
+    fi: 'Tulot, jotka hyvinvointialue saa omasta toiminnastaan: asiakasmaksut, myynnit, saadut tuet ja vuokrat. Valtion rahoitus ei kuulu tähän.',
+    sv: 'Inkomster som välfärdsområdet får av sin egen verksamhet: klientavgifter, försäljning, bidrag och hyror. Den statliga finansieringen ingår inte.',
+    en: 'Income from the county’s own operations: client fees, sales, grants and rents. State funding is not included.',
+  },
+  myyntitulot: {
+    fi: 'Palveluista, joita alue myy muille: esimerkiksi erikoissairaanhoito toisille alueille, ensihoito ja palvelut kunnille.',
+    sv: 'Tjänster som området säljer till andra: till exempel specialiserad sjukvård åt andra områden, prehospital akutsjukvård och tjänster åt kommuner.',
+    en: 'Services the county sells to others, such as specialist care for other counties, emergency care and services for municipalities.',
+  },
+  maksutulot: {
+    fi: 'Asiakasmaksut: esimerkiksi terveyskeskus- ja poliklinikkamaksut, hoitopäivämaksut sekä kotihoidon ja asumispalvelujen maksut.',
+    sv: 'Klientavgifter: till exempel avgifter för hälsocentral- och poliklinikbesök, vårddagsavgifter och avgifter för hemvård och boendeservice.',
+    en: 'Client fees, such as health centre and outpatient fees, inpatient day fees, and fees for home care and housing services.',
+  },
+  'muut-toimintatulot': {
+    fi: 'Enimmäkseen vuokratuloja alueen hallinnoimista tiloista sekä muita pieniä eriä.',
+    sv: 'Mest hyresinkomster från lokaler som området förvaltar samt andra små poster.',
+    en: 'Mostly rent from premises the county manages, and other small items.',
+  },
+  toimintamenot: {
+    fi: 'Kaikki sosiaali- ja terveyspalvelujen ja pelastustoimen pyörittämisen kulut vuoden aikana: palkat, ostetut palvelut, tarvikkeet, avustukset ja vuokrat.',
+    sv: 'Alla kostnader för social- och hälsovården och räddningsväsendet under året: löner, köpta tjänster, material, understöd och hyror.',
+    en: 'All the costs of running health, social and rescue services for the year: wages, purchased services, supplies, grants and rents.',
+  },
+  henkilostomenot: {
+    fi: 'Alueen työntekijöiden palkat ja niiden sivukulut. Suurin osa menee hoitajille, lääkäreille ja sosiaalityöhön.',
+    sv: 'Lönerna till områdets anställda och lönebikostnaderna. Det mesta går till vårdare, läkare och socialt arbete.',
+    en: 'Wages of the county’s staff and the costs on top of them. Most goes to nurses, doctors and social work.',
+  },
+  'palvelujen-ostot': {
+    fi: 'Palvelut, jotka alue ostaa yrityksiltä, järjestöiltä tai toisilta alueilta, esimerkiksi yksityiset hoivakodit, lääkärivuokraus, yliopistosairaalan hoito ja palvelusetelit.',
+    sv: 'Tjänster som området köper av företag, organisationer eller andra områden, till exempel privata omsorgshem, hyrläkare, vård på universitetssjukhus och servicesedlar.',
+    en: 'Services the county buys from companies, charities or other counties, such as private care homes, agency doctors, university hospital care and service vouchers.',
+  },
+  avustukset: {
+    fi: 'Alueen maksamat tuet kotitalouksille ja yhteisöille, esimerkiksi omaishoidon tuki, toimeentulotuen täydentävä osa ja järjestöjen avustukset.',
+    sv: 'Stöd som området betalar till hushåll och sammanslutningar, till exempel stöd för närståendevård, kompletterande utkomststöd och understöd till organisationer.',
+    en: 'Support the county pays to households and organisations, such as informal carer’s allowance, supplementary social assistance and grants to charities.',
+  },
+  'muut-toimintamenot': {
+    fi: 'Enimmäkseen vuokrat, joita alue maksaa käyttämistään tiloista (usein kunnille), sekä muita pieniä eriä.',
+    sv: 'Mest hyror som området betalar för lokalerna det använder (ofta till kommunerna) samt andra små poster.',
+    en: 'Mostly rent the county pays for the premises it uses (often to the municipalities), and other small items.',
+  },
+  'rahoitustulot-ja-menot': {
+    fi: 'Korkotulot ja muut rahoitustuotot miinus korkomenot.',
+    sv: 'Ränteintäkter och andra finansiella intäkter minus räntekostnader.',
+    en: 'Interest and other financial income minus interest paid.',
+  },
+  vuosikate: {
+    fi: 'Mitä tuloista jää käteen, kun käyttömenot on maksettu. Tällä rahoitetaan investoinnit ja lainojen lyhennykset. Alueen talous on terveellä pohjalla, kun vuosikate riittää poistoihin.',
+    sv: 'Det som blir kvar av inkomsterna när driftsutgifterna är betalda. Det finansierar investeringar och amorteringar. Områdets ekonomi är sund när årsbidraget täcker avskrivningarna.',
+    en: 'What is left of income after running costs. It pays for investment and loan repayments. A county’s finances are sound when it covers depreciation.',
+  },
+  'tilikauden-tulos': {
+    fi: 'Lopullinen yli- tai alijäämä. Hyvinvointialueen on katettava taseeseen kertynyt alijäämä laissa säädetyssä ajassa, tai valtiovarainministeriö voi aloittaa arviointimenettelyn.',
+    sv: 'Det slutliga över- eller underskottet. Ett välfärdsområde måste täcka det ackumulerade underskottet inom lagstadgad tid, annars kan finansministeriet inleda ett bedömningsförfarande.',
+    en: 'The final surplus or deficit. A county must cover an accumulated deficit within the time set by law, or the Ministry of Finance can start an assessment procedure.',
+  },
+  'lainakanta-31-12': {
+    fi: 'Hyvinvointialueen lainat vuoden lopussa. Alue voi lainata vain valtioneuvoston myöntämän lainanottovaltuuden verran.',
+    sv: 'Välfärdsområdets lån vid årets slut. Området får låna högst så mycket som statsrådets lånefullmakt tillåter.',
+    en: 'The county’s loans at year end. A county may borrow only up to the authorisation the Government grants it.',
+  },
+  henkilotyovuodet: {
+    fi: 'Alueen työpanos kokoaikaisiksi vuosityöntekijöiksi muunnettuna.',
+    sv: 'Områdets arbetsinsats omräknad till heltidsanställda per år.',
+    en: 'The county’s workforce as full-time equivalents for the year.',
+  },
+};

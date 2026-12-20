@@ -8,47 +8,59 @@ import { nationalBoard } from '../../lib/notices';
 import { assetPath, sharedPath, localeParams, useI18n, type Key, type Locale } from '../../i18n';
 import { cityImages } from '../../lib/images';
 import { TOPICS, topicRows } from '../../lib/topics';
-import { cities, majorCities, otherMunicipalities, cityName, cityStats, disabledKey, recentVotes } from '../../lib/data';
+import { cities, majorCities, otherMunicipalities, cityName, cityStats, disabledKey, recentVotes, regions, city as placeById } from '../../lib/data';
+import { levelParams, type Level } from '../../lib/level';
+import { regionMembers } from '../../lib/regions';
+import LevelSwitch from '../../components/LevelSwitch.astro';
+import RegionMap from '../../components/RegionMap.astro';
 import { absUrl, ORG_ID, SITE_ID } from '../../lib/seo';
 import { monthly, pulse } from '../../lib/pulse';
 
+// Two levels (PLAN.md §23.6): the municipalities' home at / and the wellbeing services counties'
+// at /alueet/, the same layout with the same parts.
 export function getStaticPaths() {
-  return localeParams().map(({ lang, locale }) => ({ params: { lang }, props: { locale } }));
+  return levelParams();
 }
-interface Props { locale: Locale }
-const { locale } = Astro.props;
-const { t, path, num } = useI18n(locale);
-const others = otherMunicipalities().filter((c) => c.enabled);
+interface Props { locale: Locale; level: Level }
+const { locale, level } = Astro.props;
+const R = level === 'region';
+const levelPath = (p: string) => (R ? `/alueet${p}` : p);
+const { t, path, num } = useI18n(locale, level);
+const others = R ? [...regions()].sort((a, b) => a.name_fi.localeCompare(b.name_fi, 'fi')) : otherMunicipalities().filter((c) => c.enabled);
 // Municipalities not followed yet, in their own folded section, grouped by why (§18.1).
-const notYet = cities().filter((c) => !c.enabled);
+const notYet = R ? [] : cities().filter((c) => !c.enabled);
 const reasons = (['city.disabled', 'city.noAdapter', 'city.coming'] as const)
   .map((k) => ({ k, list: notYet.filter((c) => disabledKey(c) === k).sort((a, b) => a.rank - b.rank) }))
   .filter((g) => g.list.length);
 
-const enabled = cities().filter((c) => c.enabled);
+const enabled = (R ? regions() : cities()).filter((c) => c.enabled);
+// The ledger: the six largest cities, or the six most populous counties.
+const ledgerPlaces = R ? [...regions()].sort((a, b) => (b.population ?? 0) - (a.population ?? 0)).slice(0, 6) : majorCities().filter((c) => c.enabled);
 const votes = enabled.flatMap((c) => recentVotes(c.id, 3).map((row) => ({ row, city: c.id })))
   .sort((a, b) => b.row.meeting.date.localeCompare(a.row.meeting.date)).slice(0, 6);
 const totals = enabled.map((c) => cityStats(c.id)).reduce((s, x) => ({
   meetings: s.meetings + x.meetings, items: s.items + x.items, votes: s.votes + x.votes,
 }), { meetings: 0, items: 0, votes: 0 });
 // A strip of the noticeboard: the newest notices other than single votes, up to six, without their points.
-const notices = nationalBoard(locale, 3).filter((n) => n.kind !== 'vote').slice(0, 6);
-const byTopic = topicRows();
+const notices = nationalBoard(locale, 3, 900, level).filter((n) => n.kind !== 'vote').slice(0, 6);
+const byTopic = R ? new Map() : topicRows();
 // Sparklines under the headline numbers: the last 12 months, and the three pulse feeds.
-const mon = monthly(12);
+const mon = monthly(12, level);
 const spark = (vals: number[]) => {
   const max = Math.max(1, ...vals), W = 96, H = 22;
   return vals.map((v, i) => `${((i / Math.max(1, vals.length - 1)) * W).toFixed(1)},${(H - (v / max) * (H - 2) - 1).toFixed(1)}`).join(' ');
 };
 const monthLabel = (k: string) => k ? `${Number(k.slice(5))}/${k.slice(0, 4)}` : '';
 const sparkLabel = (vals: number[]) => t('home.sparkLabel', { from: monthLabel(mon.months[0]), to: monthLabel(mon.months.at(-1) ?? ''), list: vals.map((v) => num(v)).join(', ') });
-const feeds = pulse();
-const cityNameOf = (id: string) => { const c = cities().find((x) => x.id === id); return c ? cityName(c, locale) : id; };
+const feeds = pulse(level);
+const cityNameOf = (id: string) => { const c = placeById(id); return c ? cityName(c, locale) : id; };
 const { date } = useI18n(locale);
 const topics = TOPICS.map((tp) => ({ id: tp.id, n: byTopic.get(tp.id)?.length ?? 0 }))
   .filter((x) => x.n && x.id !== 'ilmoitusasiat').sort((a, b) => b.n - a.n);
 // Who publishes the site and what it is, for search engines and answer engines (schema.org).
 const home = absUrl(locale === 'fi' ? '/' : `/${locale}/`);
+const title = R ? t('rhome.title') : t('home.title');
+const lead = R ? t('rhome.lead') : t('home.lead');
 const jsonld = [
   {
     '@type': 'Organization', '@id': ORG_ID(), name: t('site.name'), url: absUrl('/'), logo: absUrl('/logo-512.png'),
@@ -67,21 +79,22 @@ const jsonld = [
   },
 ];
 ---
-<Base locale={locale} feed="/syote.xml" description={t('home.lead')} jsonld={jsonld}>
+<Base locale={locale} feed="/syote.xml" title={R ? t('rhome.title') : undefined} description={lead} jsonld={R ? undefined : jsonld}>
   <section class="hero">
     <div class="wrap">
       <p class="eyebrow">{t('site.name')}</p>
-      <h1>{t('home.title')}</h1>
-      <p class="lead">{t('home.lead')}</p>
+      <h1>{title}</h1>
+      <p class="lead">{lead}</p>
+      <LevelSwitch locale={locale} rest={R ? '/alueet/' : '/'} variant="hero" />
       <form class="hero-search" action={path('/haku/')} method="get" role="search">
         <label for="hero-q" class="visually-hidden">{t('search.placeholder')}</label>
         <input id="hero-q" name="q" type="search" placeholder={t('home.searchPlaceholder')} autocomplete="off" />
         <button type="submit">{t('home.searchButton')}</button>
       </form>
       <ul class="stats">
-        <li><b>{num(enabled.length)}</b> {t('home.stats.munis')}</li>
+        <li><b>{num(enabled.length)}</b> {t(R ? 'rhome.stats.regions' : 'home.stats.munis')}</li>
         {([['meetings', totals.meetings, mon.meetings], ['items', totals.items, mon.items], ['votes', totals.votes, mon.votes]] as const).map(([k, total, series]) => (
-          <li><b>{k === 'votes' ? <a href={path('/aanestykset/')}>{num(total)}</a> : num(total)}</b> {t(`home.stats.${k}`)}
+          <li><b>{k === 'votes' ? <a href={path(levelPath('/aanestykset/'))}>{num(total)}</a> : num(total)}</b> {t(`home.stats.${k}`)}
             {series.some((v) => v > 0) && <svg class="spark" viewBox="0 0 96 22" role="img" aria-label={sparkLabel(series)}><polyline points={spark(series)} /></svg>}</li>
         ))}
       </ul>
@@ -95,12 +108,12 @@ const jsonld = [
         {feeds.closest.length > 0 && <div>
           <h3>{t('home.pulse.closest')}</h3>
           <ol class="pulse-list">{feeds.closest.map((r) => <li><a href={sharedPath(r.u, locale)}>{r.t}</a><span class="small muted">{cityNameOf(r.c)} · {date(r.d)} · <b class="pl-score">{t('vote.jaa')} {r.j} – {r.e} {t('vote.ei')}</b></span></li>)}</ol>
-          <p class="small"><a href={path('/aanestykset/?jarjestys=close')}>{t('home.pulse.more')}</a></p>
+          <p class="small"><a href={path(levelPath('/aanestykset/?jarjestys=close'))}>{t('home.pulse.more')}</a></p>
         </div>}
         {feeds.split.length > 0 && <div>
           <h3>{t('home.pulse.split')}</h3>
           <ol class="pulse-list">{feeds.split.map((r) => <li><a href={sharedPath(r.u, locale)}>{r.t}</a><span class="small muted">{cityNameOf(r.c)} · {r.b} · {date(r.d)}</span></li>)}</ol>
-          <p class="small"><a href={path('/aanestykset/?rajaus=hajallaan')}>{t('home.pulse.more')}</a></p>
+          <p class="small"><a href={path(levelPath('/aanestykset/?rajaus=hajallaan'))}>{t('home.pulse.more')}</a></p>
         </div>}
         {feeds.initiatives.length > 0 && <div>
           <h3>{t('home.pulse.initiatives')}</h3>
@@ -110,39 +123,39 @@ const jsonld = [
       </div>
     </section>
 
-    <HomeLedger cities={majorCities().filter((c) => c.enabled)} locale={locale} />
+    <HomeLedger cities={ledgerPlaces} locale={locale} lead={R ? t('rhome.ledgerLead') : undefined} title={t('home.ledger')} />
 
     {notices.length > 0 && (
       <section class="home-notices" aria-labelledby="home-nb-h">
         <div class="ledger-head">
           <h2 id="home-nb-h">{t('notice.homeTitle')}</h2>
-          <a href={path('/ilmoitustaulu/')}>{t('notice.homeAll')}</a>
+          <a href={path(levelPath('/ilmoitustaulu/'))}>{t('notice.homeAll')}</a>
         </div>
         <Noticeboard notices={notices} locale={locale} showCity filter={false} level={3} compact />
       </section>
     )}
 
-    <section id="kunnat" class="municipalities">
-      <h2>{t('home.municipalities')}</h2>
+    <section id={R ? 'alueet' : 'kunnat'} class="municipalities">
+      <h2>{R ? t('rhome.list') : t('home.municipalities')}</h2>
       <div class="muni-layout">
-        <MunicipalityMap locale={locale} compact skipTo="kuntahaku" skipLabel={t('map.skipHome')} />
+        {R ? <RegionMap locale={locale} compact skipTo="kuntahaku" skipLabel={t('map.skipHome')} /> : <MunicipalityMap locale={locale} compact skipTo="kuntahaku" skipLabel={t('map.skipHome')} />}
         <div class="muni-col">
-      <p class="muted">{t('home.municipalitiesLead')}</p>
-      <label class="filter"><span class="visually-hidden">{t('home.filter')}</span>
-        <input type="search" id="kuntahaku" placeholder={t('home.filter')} data-muni-filter autocomplete="off" aria-describedby="kuntahaku-status" /></label>
-      <p class="small muted muni-status" id="kuntahaku-status" role="status" aria-live="polite" data-muni-status data-tpl={t('home.shown', { n: '{n}' })} data-none={t('home.noMatch')}></p>
+      <p class="muted">{R ? t('rhome.helsinki') : t('home.municipalitiesLead')}</p>
+      <label class="filter"><span class="visually-hidden">{R ? t('rhome.filter') : t('home.filter')}</span>
+        <input type="search" id="kuntahaku" placeholder={R ? t('rhome.filter') : t('home.filter')} data-muni-filter autocomplete="off" aria-describedby="kuntahaku-status" /></label>
+      <p class="small muted muni-status" id="kuntahaku-status" role="status" aria-live="polite" data-muni-status data-tpl={R ? t('rhome.shown', { n: '{n}' }) : t('home.shown', { n: '{n}' })} data-none={t('home.noMatch')}></p>
       <ul class="muni-list" data-muni-list>
         {others.map((c) => {
           const s = cityStats(c.id);
           const arms = cityImages(c.id).arms;
           const name = cityName(c, locale);
           return (
-            <li data-name={[c.name_fi, c.name_sv].filter(Boolean).join(' ').toLowerCase()}>
+            <li data-name={[c.name_fi, c.name_sv, c.full_fi, ...(R ? regionMembers(c.id).map((m) => m.name) : [])].filter(Boolean).join(' ').toLowerCase()}>
               {arms
                 ? <img class="muni-arms" src={assetPath(`/images/cities/${arms.files[0]}`)} alt="" width="28" height="32" loading="lazy" decoding="async" />
                 : <span class="muni-arms none" aria-hidden="true">{name.slice(0, 1)}</span>}
               <span class="muni-name"><a href={path(`/${c.id}/`)}>{name}</a>
-                {c.population ? <span class="small muted"><span class="visually-hidden">, </span>{`${num(c.population)} ${t('common.inhabitants')}`}</span> : null}</span>
+                {c.population ? <span class="small muted"><span class="visually-hidden">, </span>{`${num(c.population)} ${t('common.inhabitants')}`}{R ? ` · ${t('rhome.members', { n: regionMembers(c.id).length })}` : ''}</span> : null}</span>
               <span class="visually-hidden">, </span>
               <span class="muni-stats small muted">
                 <span>{`${num(s.meetings)} ${t('city.stats.meetings')}`}</span>
@@ -175,7 +188,7 @@ const jsonld = [
     {votes.length
       ? <div class="grid vote-grid">{votes.map(({ row, city }) => <VoteCard row={row} showCity={city} locale={locale} />)}</div>
       : <p class="empty">{t('city.empty')}</p>}
-    <p><a href={path('/aanestykset/')}>{t('home.allVotes')}</a></p>
+    <p><a href={path(levelPath('/aanestykset/'))}>{t('home.allVotes')}</a></p>
 
     {topics.length > 0 && <section>
       <h2>{t('home.topics')}</h2>

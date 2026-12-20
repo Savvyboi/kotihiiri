@@ -5,11 +5,11 @@
 // A filter (public/enhance.js, form[data-row-filter]) narrows the rows to the council and board or
 // to meetings with votes; without JavaScript every row shows.
 import { useI18n, type Key, type Locale } from '../i18n';
-import { bodies, bodyName, itemUrl, meetingFiles, meetingUrl, voteOutcome } from '../lib/data';
+import { bodies, bodyName, itemUrl, meetingFiles, meetingUrl, voteOutcome, city as placeById } from '../lib/data';
 import { meetingPoints } from '../lib/notices';
 interface Props { city: string; locale: Locale; limit?: number }
 const { city, locale, limit = 12 } = Astro.props;
-const { t, path, num, shared } = useI18n(locale);
+const { t, path, num, shared } = useI18n(locale, placeById(city)?.kind);
 const files = meetingFiles(city);
 const rows = files.slice(0, limit);
 const kindOf = new Map(bodies(city).map((b) => [b.id, b.kind]));

@@ -9,15 +9,18 @@ import PinNote from '../../components/PinNote.astro';
 import { assetPath, localeParams, localePath, sharedPath, useI18n, type Key, type Locale } from '../../i18n';
 import { city as cityRec, cityName } from '../../lib/data';
 import { flaggedVotesRows } from '../../lib/voteFlags';
+import { levelParams, type Level } from '../../lib/level';
 
+// Two levels, municipalities here and wellbeing services counties under /alueet/ (PLAN.md §23.6).
 export function getStaticPaths() {
-  return localeParams().map(({ lang, locale }) => ({ params: { lang }, props: { locale } }));
+  return levelParams();
 }
-interface Props { locale: Locale }
-const { locale } = Astro.props;
+interface Props { locale: Locale; level: Level }
+const { locale, level } = Astro.props;
+const R = level === 'region';
 const { t, date, num } = useI18n(locale);
 
-const rows = flaggedVotesRows();
+const rows = flaggedVotesRows(level);
 const FIRST = 100;
 const muniCounts = new Map<string, number>();
 for (const r of rows) muniCounts.set(r.c, (muniCounts.get(r.c) ?? 0) + 1);
@@ -52,15 +55,15 @@ const i18n = {
 const csvHead = ['date', 'municipality', 'body', 'body_kind', 'item', 'url', 'jaa', 'ei', 'tyhja', 'poissa', 'jaa_label', 'ei_label', 'named_ballots', 'needs_review'];
 const lang = locale;
 const dateTpl = t('common.date');
-const json = assetPath('/aanestykset.json');
+const json = assetPath(R ? '/alueet/aanestykset.json' : '/aanestykset.json');
 const prefix = localePath('/').replace(/\/$/, '');
 const fiPath = (u: string) => sharedPath(u, locale);
 ---
-<Base title={t('allVotes.title')} locale={locale}>
+<Base title={R ? t('rlist.votes.title') : t('allVotes.title')} locale={locale}>
   <section class="hero">
     <div class="wrap">
-      <h1>{t('allVotes.title')}</h1>
-      <p class="lead">{t('allVotes.lead')}</p>
+      <h1>{R ? t('rlist.votes.title') : t('allVotes.title')}</h1>
+      <p class="lead">{R ? t('rlist.votes.lead') : t('allVotes.lead')}</p>
       <ul class="stats">
         <li><b>{num(rows.length)}</b> {t('allVotes.stat.votes')}</li>
         <li><b>{num(muniCounts.size)}</b> {t('allVotes.stat.munis')}</li>
@@ -73,7 +76,7 @@ const fiPath = (u: string) => sharedPath(u, locale);
     <p class="small muted" style="margin-top:1rem">{t('allVotes.note')}</p>
     <PinNote locale={locale} />
     <form class="vote-filters" aria-label={t('votes.filters')} hidden data-filters>
-      <label>{t('allVotes.muni')}
+      <label>{R ? t('rlist.region') : t('allVotes.muni')}
         <select name="kunta">
           <option value="">{t('votes.all')}</option>
           {munis.map((m) => <option value={m.id}>{m.name} ({m.n})</option>)}
@@ -106,7 +109,7 @@ const fiPath = (u: string) => sharedPath(u, locale);
       <div class="table-scroll">
         <table class="all-votes">
           <thead><tr>
-            <th>{t('allVotes.col.date')}</th><th>{t('allVotes.muni')}</th><th>{t('votes.body')}</th>
+            <th>{t('allVotes.col.date')}</th><th>{R ? t('rlist.region') : t('allVotes.muni')}</th><th>{t('votes.body')}</th>
             <th>{t('allVotes.col.item')}</th><th class="num">{t('vote.result')}</th>
           </tr></thead>
           <tbody data-rows>

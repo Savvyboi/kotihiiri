@@ -4,8 +4,8 @@
 import { t, localePath, assetPath, formatNumber, useI18n, type Key, type Locale } from '../i18n';
 import { bodyName, cityName, cityStats, itemUrl, meetingFiles, meetingUrl, recentVotes, voteOutcome, type City } from '../lib/data';
 import { cityImages } from '../lib/images';
-interface Props { cities: City[]; locale: Locale }
-const { cities, locale } = Astro.props;
+interface Props { cities: City[]; locale: Locale; lead?: string; title?: string }
+const { cities, locale, lead, title } = Astro.props;
 const { date, shared } = useI18n(locale);
 const short = new Intl.DateTimeFormat(locale === 'fi' ? 'fi-FI' : locale === 'sv' ? 'sv-FI' : 'en-GB', { day: 'numeric', month: 'numeric', timeZone: 'UTC' });
 const day = (d: string) => short.format(new Date(`${d}T12:00:00Z`));
@@ -16,8 +16,8 @@ const rows = cities.map((c) => {
 });
 ---
 <section class="home-ledger" aria-labelledby="hl-h">
-  <div class="ledger-head"><h2 id="hl-h">{t('home.ledger', {}, locale)}</h2></div>
-  <p class="muted ledger-lead">{t('home.ledgerLead', {}, locale)}</p>
+  <div class="ledger-head"><h2 id="hl-h">{title ?? t('home.ledger', {}, locale)}</h2></div>
+  <p class="muted ledger-lead">{lead ?? t('home.ledgerLead', {}, locale)}</p>
   {rows.map(({ c, s, arms, meetings, vote, outcome }) => (
     <article class="hl-row" data-city={c.id}>
       <a class="hl-city" href={localePath(`/${c.id}/`, locale)}>

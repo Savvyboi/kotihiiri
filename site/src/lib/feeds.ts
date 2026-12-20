@@ -1,7 +1,7 @@
 // RSS feeds of new agenda items (PLAN.md build log 2026-10-18): one for every followed
 // municipality, one per municipality and one per topic. Output depends only on the data, never on
 // the build time, so a rebuild without new meetings writes the same bytes.
-import { bodyName, cities, city, itemUrl, meetingFiles, type AgendaItem, type Meeting } from './data';
+import { bodyName, places as cities, city, itemUrl, meetingFiles, type AgendaItem, type Meeting } from './data';
 import { FORMALITY, itemTopics } from './topics';
 import { localePath } from '../i18n';
 
@@ -11,7 +11,7 @@ export interface FeedEntry { date: string; city: string; item: AgendaItem; meeti
 
 let cache: FeedEntry[] | undefined;
 
-/** Every agenda item of every followed municipality except meeting formalities, newest first. */
+/** Every agenda item of every followed place (municipalities and wellbeing services counties) except meeting formalities, newest first. */
 export function feedEntries(): FeedEntry[] {
   if (cache) return cache;
   const out: FeedEntry[] = [];

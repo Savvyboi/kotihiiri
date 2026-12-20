@@ -11,7 +11,7 @@ const { t } = useI18n(locale);
 const bundle = assetPath('/pagefind/');
 const strings = { placeholder: t('search.placeholder'), zero_results: t('search.zero'), missing: t('search.missing'), hits: t('search.hitsTitle', { q: '{q}' }), year: t('search.hitsYear', { n: '{n}', y: '{y}' }) };
 // Pagefind shows filter keys as they are in the index (city, body, year): give them the page's language.
-const filterNames = { city: t('search.filter.city'), body: t('search.filter.body'), year: t('search.filter.year') };
+const filterNames = { city: t('search.filter.city'), body: t('search.filter.body'), year: t('search.filter.year'), taso: t('level.label') };
 const lang = locale;
 ---
 <Base title={t('search.title')} locale={locale} noindex>
@@ -55,6 +55,10 @@ const lang = locale;
         // /haku/?q=… opens with that search (the site's SearchAction in its JSON-LD).
         const q = new URLSearchParams(location.search).get('q');
         if (q) ui.triggerSearch(q);
+        // The kunnat / alueet level (PLAN.md §23.6): ?taso=alueet or the reader's last pick narrows the search.
+        let taso = new URLSearchParams(location.search).get('taso');
+        try { taso = taso || localStorage.getItem('kotihiiri-taso'); } catch (e) {}
+        if (taso === 'alueet' || taso === 'kunnat') ui.triggerFilters({ taso: [taso === 'alueet' ? 'Hyvinvointialueet' : 'Kunnat'] });
         // Hits over time: Pagefind counts the matches per "year" filter; draw them as bars above the results.
         const pf = await import(`${bundle}pagefind.js`);
         const box = document.querySelector('[data-hits]');

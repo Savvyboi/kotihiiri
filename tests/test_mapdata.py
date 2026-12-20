@@ -109,3 +109,39 @@ def test_inset_rows_have_labels() -> None:
     helsinki = next(r for r in data["inset"]["municipalities"] if r["code"] == "091")
     assert helsinki["label"] == [2850, 70]  # the square's centre
     assert "label" not in data["municipalities"][0]
+
+
+def test_region_membership_and_outlines():
+    from kunta.mapdata import region_map, region_membership
+
+    country = {
+        "type": "FeatureCollection",
+        "features": [
+            feature("091", "Helsinki", "Helsingfors", square(380_000, 6_670_000)),
+            feature("049", "Espoo", "Esbo", square(370_000, 6_670_000)),
+            feature("235", "Kauniainen", "Grankulla", square(360_000, 6_670_000)),
+            feature("478", "Maarianhamina - Mariehamn", "Mariehamn", square(100_000, 6_680_000, 2_000)),
+        ],
+    }
+
+    def county(nimi: str, geometry: dict) -> dict:
+        return {"type": "Feature", "properties": {"hyvinvointialue": "x", "nimi": nimi, "namn": ""}, "geometry": geometry}
+
+    counties = {
+        "type": "FeatureCollection",
+        "features": [
+            county("Helsinki", square(380_000, 6_670_000)),
+            county("Länsi-Uudenmaan hyvinvointialue", square(360_000, 6_670_000, 20_000)),
+            county("Ahvenanmaa", square(100_000, 6_680_000, 2_000)),
+        ],
+    }
+    regions = {"lansi-uusimaa": {"name_fi": "Länsi-Uudenmaan hyvinvointialue"}}
+    m = region_membership(counties, country, regions, year=2026, layer="hyvinvointialue4500k_2026")
+    assert m["regions"] == {"lansi-uusimaa": ["049", "235"]}
+    assert m["self"] == {"helsinki": ["091"]}
+    assert m["aland"] == ["478"]
+    out = region_map(counties, country, m, year=2026, layer="hyvinvointialue4500k_2026")
+    assert [r["id"] for r in out["regions"]] == ["helsinki", "lansi-uusimaa"]
+
+    with pytest.raises(ValueError):
+        region_membership(counties, country, {**regions, "pirkanmaa": {"name_fi": "Pirkanmaan hyvinvointialue"}}, year=2026, layer="x")

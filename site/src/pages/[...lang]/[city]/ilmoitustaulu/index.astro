@@ -6,15 +6,15 @@ import CityHero from '../../../../components/CityHero.astro';
 import CityTabs from '../../../../components/CityTabs.astro';
 import Noticeboard from '../../../../components/Noticeboard.astro';
 import { localized, useI18n, type Locale } from '../../../../i18n';
-import { cities, cityName, meetingFiles, type City } from '../../../../lib/data';
+import { places, cityName, meetingFiles, type City } from '../../../../lib/data';
 import { cityBoard } from '../../../../lib/notices';
 
 export function getStaticPaths() {
-  return localized(cities().filter((c) => meetingFiles(c.id).length).map((city) => ({ params: { city: city.id }, props: { city } })));
+  return localized(places().filter((c) => meetingFiles(c.id).length).map((city) => ({ params: { city: city.id }, props: { city } })));
 }
 interface Props { city: City; locale: Locale }
 const { city, locale } = Astro.props;
-const { t, path, num } = useI18n(locale);
+const { t, path, num } = useI18n(locale, city.kind);
 const name = cityName(city, locale);
 const DAYS = 42;
 const notices = cityBoard(city.id, locale, DAYS);

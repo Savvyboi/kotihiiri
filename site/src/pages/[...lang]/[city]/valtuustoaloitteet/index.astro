@@ -7,16 +7,16 @@ import CityHero from '../../../../components/CityHero.astro';
 import CityTabs from '../../../../components/CityTabs.astro';
 import PartyChip from '../../../../components/PartyChip.astro';
 import { localized, sharedPath, useI18n, type Key, type Locale } from '../../../../i18n';
-import { bodyName, cities, cityName, type City } from '../../../../lib/data';
+import { bodyName, places, cityName, type City } from '../../../../lib/data';
 import { personGroup, personUrl, speaker } from '../../../../lib/people';
 import { councilInitiatives, eventItemPath, initiativeAnchor, type CouncilSigner } from '../../../../lib/councilInitiatives';
 
 export function getStaticPaths() {
-  return localized(cities().filter((c) => councilInitiatives(c.id).length > 0).map((city) => ({ params: { city: city.id }, props: { city } })));
+  return localized(places().filter((c) => councilInitiatives(c.id).length > 0).map((city) => ({ params: { city: city.id }, props: { city } })));
 }
 interface Props { city: City; locale: Locale }
 const { city, locale } = Astro.props;
-const { t, date, num } = useI18n(locale);
+const { t, date, num } = useI18n(locale, city.kind);
 const list = councilInitiatives(city.id);
 const name = cityName(city, locale);
 const answered = list.filter((x) => x.status === 'answered').length;

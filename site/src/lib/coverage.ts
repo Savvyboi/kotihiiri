@@ -1,6 +1,6 @@
 // What we hold for each followed municipality (/tietoa/ coverage matrix): which kinds of data
 // exist, how many, and from when to when. Everything here is counted from the files at build time.
-import { cities, meetingFiles, peopleFile, speeches, type City } from './data';
+import { places as cities, meetingFiles, peopleFile, speeches, type City } from './data';
 import { cityBriefs } from './briefs';
 import { budget } from './budget';
 import { serviceData } from './services';
