@@ -261,6 +261,31 @@ def _contains(rings: list[list[list[float]]], x: float, y: float) -> bool:
     return _inside_dist(x, y, rings) > 0
 
 
+# Åland's 16 municipalities: no wellbeing services county (Åland organises these services itself).
+_ALAND = {
+    "035",
+    "043",
+    "060",
+    "062",
+    "065",
+    "076",
+    "170",
+    "295",
+    "318",
+    "417",
+    "438",
+    "478",
+    "736",
+    "766",
+    "771",
+    "941",
+}
+
+
+def _dist2(pt, x: float, y: float) -> float:
+    return (pt[0] - x) ** 2 + (pt[1] - y) ** 2
+
+
 def region_membership(
     region_fc: dict, country_fc: dict, regions: dict[str, dict], *, year: int, layer: str
 ) -> dict:
@@ -301,8 +326,13 @@ def region_membership(
         code = f["properties"]["kunta"]
         x, y = label_point(f["geometry"])
         rid = next((r for r, poly in polys if _contains(poly, x, y)), None)
-        if rid is None:
-            raise ValueError(f"municipality {code} lies in no county")
+        if rid is None and code in _ALAND:
+            rid = "@aland"
+        if rid is None:  # a coastal label point just outside the generalised county outline
+            rid = min(
+                polys,
+                key=lambda rp: min(_dist2(pt, x, y) for ring in rp[1] for pt in ring),
+            )[0]
         (self_ if rid == "@helsinki" else aland if rid == "@aland" else out[rid]).append(code)
     return {
         "_comment": "Kunta -> hyvinvointialue (PLAN.md §23.6), written by scripts/fetch_municipality_map.py "

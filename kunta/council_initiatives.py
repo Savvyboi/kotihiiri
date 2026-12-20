@@ -863,10 +863,37 @@ def mentions(city: str, roster: Roster, data_dir: Path = DATA_DIR, *, region: bo
     return out
 
 
+# Party words to one id each, so spellings of one party's group share a key and two parties never do.
+# Generic words ("Suomen", "yhteis-", "kansallis-") are left out on purpose.
+_PARTY_CANON = [
+    (re.compile(p, re.I), c)
+    for p, c in [
+        (r"keskust|kesk\b", "kesk"),
+        (r"kokoomu|kok\b", "kok"),
+        (r"vasemmist|vas\b", "vas"),
+        (r"sdp|sd\b|sd:n|sosiaalidem|sosialidem|demar", "sdp"),
+        (r"perussuom|ps\b", "ps"),
+        (r"kristilli|kd\b|kd:n|kd-", "kd"),
+        (r"vihre|vihr\b", "vihr"),
+        (r"rkp|ruotsalai|svenska|kansanpuolu", "rkp"),
+        (r"liike", "liik"),
+        (r"vapauden", "vapaus"),
+        (r"sitoutumat", "sit"),
+        (r"liberaali", "lib"),
+        (r"piraatt", "pir"),
+    ]
+]
+
+
 def _group_key(group: str) -> str:
     """The party word of a group's name, so "Vihreä aluevaltuustoryhmä" and "Satakunnan Vihreiden
     aluevaltuustoryhmä", or "Keskustan" and "Suomen Keskustan", are the same group."""
     words = re.sub(r"(?:alue)?valtuustoryhmä$", "", group, flags=re.I).split()
+    # The party word, not the last word: "Vasemmistoliiton Tampereen valtuustoryhmä" and
+    # "Kokoomuksen ja RKP:n Tampereen valtuustoryhmä" must not share the key "tampe".
+    party = sorted({c for w in words for pat, c in _PARTY_CANON if pat.match(w)})
+    if party:
+        return "+".join(party)
     return words[-1].casefold()[:5] if words else group.casefold()
 
 
@@ -925,11 +952,15 @@ def build_record(city: str, ms: list[Mention]) -> dict[str, Any]:
         for a in m.authors:
             if a not in authors:
                 authors.append(a)
-    groups: list[str] = []
+    # One name per group, the longest spelling seen ("Ruotsalaisen kansanpuolueen" over
+    # "Kansanpuolueen" when a statement printed the first word in lower case).
+    by_key: dict[str, str] = {}
     for m in ms:
         for g in m.groups:
-            if _group_key(g) not in {_group_key(h) for h in groups}:
-                groups.append(g)
+            k = _group_key(g)
+            if k not in by_key or len(g) > len(by_key[k]):
+                by_key[k] = g
+    groups = list(by_key.values())
     counts = [m.others for m in ms if m.others is not None]
     events = []
     seen: set[str] = set()

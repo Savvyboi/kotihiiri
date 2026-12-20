@@ -32,6 +32,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from kunta import jsonio  # noqa: E402
 from kunta.bodies import default_included, guess_kind, overrides  # noqa: E402
 from kunta.ids import item_id, meeting_file_path, meeting_id, slugify  # noqa: E402
+from kunta.imported import prune_imported  # noqa: E402
 from kunta.models import (  # noqa: E402
     AgendaItem,
     Attachment,
@@ -510,6 +511,7 @@ def import_region(src: Path, out: Path, region: str, cfg: dict) -> dict[str, Any
             {b["id"]: b for b in jsonio.read(bpath) if b.get("source_ids", {}).get("import") != MARK}
         )
     jsonio.write(bpath, [merged[k] for k in sorted(merged)])
+    stats["dropped_duplicates"] = len(prune_imported(region, out))
     stats["bodies"] = sum(1 for b in merged.values() if b.get("included", True))
     # election data for `kunta people`
     epath = src / "elections" / "2025" / f"{region}.json"

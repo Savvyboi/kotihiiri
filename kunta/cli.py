@@ -129,6 +129,10 @@ def crawl(
     )
     for url in report.needs_refetch:
         typer.echo(f"  needs_refetch: {url}")
+    from .imported import prune_imported
+
+    for path in prune_imported(city):
+        typer.echo(f"  dropped imported duplicate: {path.relative_to(DATA_DIR)}")
     if report.alarms:
         for a in report.alarms:
             typer.secho(f"  LAYOUT ALARM: {a}", fg=typer.colors.RED, err=True)
