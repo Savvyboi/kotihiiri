@@ -71,7 +71,8 @@ jobs:
           for c in $git_cities $r2_cities; do
             if [[ " $r2_cities " == *" $c "* ]]; then
               rclone copy "r2:kotihiiri-data/data/$c" "data/$c" --checksum --s3-no-check-bucket --fast-list \
-                --include "meetings/**" --include bodies.json --include people.json
+                --include "meetings/**" --include bodies.json --include people.json \
+                --include "aluevaalit-*.json"
             fi
             if kunta people --city "$c" && kunta validate --city "$c"; then
               ok="$ok $c"
@@ -88,7 +89,8 @@ jobs:
         run: |
           for c in $(cat ok.txt); do
             if [[ " $r2 " == *" $c "* ]]; then
-              rclone copy "data/$c/people.json" "r2:kotihiiri-data/data/$c/" --checksum --s3-no-check-bucket
+              rclone copy "data/$c" "r2:kotihiiri-data/data/$c/" --checksum --s3-no-check-bucket \
+                --include people.json --include "aluevaalit-*.json"
             fi
           done
       - name: Commit people.json
