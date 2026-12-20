@@ -1,8 +1,7 @@
 {
-  "input_sha256": "d21b9081828570923766c4de7da6e267fa91d4343a65bff35eb8a5b989863cac",
+  "input_sha256": "e43da16c08844f7d5ca44d17d4447208045d58959ba4e67a582598926a19a0b6",
   "lang": "fi",
   "meetings": [
-    "tampere/kaupunginvaltuusto/2026-11-16",
     "tampere/yhdyskuntalautakunta/2026-11-17",
     "tampere/kaupunginhallitus/2026-11-23",
     "tampere/tarkastuslautakunta/2026-11-24",
@@ -22,31 +21,32 @@
     "tampere/yhdyskuntalautakunnan-alueellisen-ymparistoterveydenhuollon-jaosto/2026-12-10",
     "tampere/kaupunginhallitus/2026-12-14",
     "tampere/tarkastuslautakunta/2026-12-15",
-    "tampere/yhdyskuntalautakunta/2026-12-15"
+    "tampere/yhdyskuntalautakunta/2026-12-15",
+    "tampere/elinvoima-ja-osaamislautakunta/2026-12-16"
   ],
   "model": "nvidia/nemotron-3.5-super-vl:free",
-  "period_end": "2026-12-15",
-  "period_start": "2026-11-15",
+  "period_end": "2026-12-16",
+  "period_start": "2026-11-16",
   "points": [
     {
-      "meeting_id": "tampere/kaupunginvaltuusto/2026-11-16",
+      "meeting_id": "tampere/kaupunginvaltuusto/2026-12-07",
       "text": {
-        "en": "The City Council approved the 2027 budget and financial plan 2027–2030 on 16.11.2026.",
-        "fi": "Kaupunginvaltuusto hyväksyi vuoden 2027 talousarvion ja taloussuunnitelman 2027–2030 16.11.2026.",
-        "sv": "Stadsfullmäktige godkände budgeten för 2027 och finansplanen 2027–2030 den 16.11.2026."
+        "en": "The city council approved budget changes on 7 December 2026. The result for the financial year is -70.1 million euros.",
+        "fi": "Kaupunginvaltuusto hyväksyi muutokset vuoden talousarvioon 7.12.2026. Tilikauden tulos on -70,1 miljoonaa euroa.",
+        "sv": "Stadsfullmäktige godkände ändringar i budgeten 7 december 2026. Resultatet för räkenskapsåret är -70,1 miljoner euro."
       },
       "title": {
-        "en": "2027 budget approved",
-        "fi": "Talousarvio 2027 hyväksyttiin",
-        "sv": "Budget 2027 godkänd"
+        "en": "Budget 2026 changed",
+        "fi": "Talousarvio 2026 muutettiin",
+        "sv": "Budget 2026 ändrades"
       }
     },
     {
       "meeting_id": "tampere/kaupunginvaltuusto/2026-12-07",
       "text": {
-        "en": "The Council approved the sale of plot 837-132-881-51 to the Pirkanmaa wellbeing region for EUR 3,000,000 on 7.12.2026.",
-        "fi": "Valtuusto hyväksyi tontin 837-132-881-51 myynnin Pirkanmaan hyvinvointialueelle 3 000 000 eurolla 7.12.2026.",
-        "sv": "Fullmäktige godkände försäljningen av tomten 837-132-881-51 till Pirkanmaan hyvinvointialue för 3 000 000 euro den 7.12.2026."
+        "en": "The council approved the sale of plot 837-132-881-51 to the Pirkanmaa Wellbeing Region for EUR 3,000,000.",
+        "fi": "Valtuusto hyväksyi tontin 837-132-881-51 myynnin Pirkanmaan hyvinvointialueelle 3 000 000 eurolla.",
+        "sv": "Fullmäktige godkände försäljningen av tomten 837-132-881-51 till Pirkanmas välfärdsområde för 3 000 000 euro."
       },
       "title": {
         "en": "Plot sold to wellbeing region",
@@ -55,11 +55,24 @@
       }
     },
     {
+      "meeting_id": "tampere/kasvatus-ja-opetuslautakunta/2026-12-01",
+      "text": {
+        "en": "Kasvatus- ja opetuslautakunta approved changes to the basic education curriculum from 2 December 2026. The Bahá'í religion syllabus is removed.",
+        "fi": "Kasvatus- ja opetuslautakunta hyväksyi perusopetuksen opetussuunnitelman muutokset 2.12.2026 alkaen. Bahá'í-uskonnon oppimäärä poistetaan.",
+        "sv": "Kasvatus- ja opetuslautakunta godkände ändringar i grundskolans läroplan från och med 2 december 2026. Bahá'í-religionens lärokurs tas bort."
+      },
+      "title": {
+        "en": "School curriculum changes",
+        "fi": "Koulujen opetussuunnitelma muuttuu",
+        "sv": "Skolornas läroplan ändras"
+      }
+    },
+    {
       "meeting_id": "tampere/kaupunginhallitus/2026-11-23",
       "text": {
-        "en": "The City Board abolished several positions in group administration from 1.12.2026 on 23.11.2026.",
-        "fi": "Kaupunginhallitus lakkautti useita virkoja konsernihallinnossa 1.12.2026 alkaen 23.11.2026.",
-        "sv": "Stadsstyrelsen avskaffade flera tjänster i koncernförvaltningen från 1.12.2026 den 23.11.2026."
+        "en": "The city board abolished several positions in group administration from 1 December 2026.",
+        "fi": "Kaupunginhallitus lakkautti useita virkoja konsernihallinnossa 1.12.2026 alkaen.",
+        "sv": "Stadsstyrelsen avskaffade flera tjänster i koncernförvaltningen från och med 1 december 2026."
       },
       "title": {
         "en": "Positions abolished in group administration",
@@ -68,49 +81,36 @@
       }
     },
     {
-      "meeting_id": "tampere/kasvatus-ja-opetuslautakunta/2026-12-01",
+      "meeting_id": "tampere/tampereen-kaupunkiseudun-joukkoliikennelautakunta/2026-12-09",
       "text": {
-        "en": "The Education and Culture Committee created ten special class teacher posts and one special education teacher post from 1.8.2027 on 1.12.2026.",
-        "fi": "Kasvatus- ja opetuslautakunta perusti kymmenen erityisluokanopettajan ja yhden erityisopettajan viran 1.8.2027 alkaen 1.12.2026.",
-        "sv": "Utbildnings- och kulturutskottet inrättade tio specialklasslärartjänster och en speciallärartjänst från 1.8.2027 den 1.12.2026."
+        "en": "The transport committee approved Nyssen's route plan for 2028 phase 1 and Pali service continuation until 30 June 2029.",
+        "fi": "Joukkoliikennelautakunta hyväksyi Nyssen linjastosuunnitelman 2028 vaiheen 1 ja Pali-liikenteen jatkamisen 30.6.2029 asti.",
+        "sv": "Joukkoliikennelautakunta godkände Nyssens linjeplan för 2028 etapp 1 och Pali-trafikens fortsättning till 30.6.2029."
       },
       "title": {
-        "en": "New teacher positions created",
-        "fi": "Uusia opettajien virkoja perustetaan",
-        "sv": "Nya lärartjänster inrättas"
+        "en": "Public transport network renewed",
+        "fi": "Joukkoliikenteen linjasto uudistuu",
+        "sv": "Kollektivtrafikens linjenät förnyas"
       }
     },
     {
       "meeting_id": "tampere/alueellinen-jatehuoltolautakunta/2026-12-08",
       "text": {
-        "en": "The Regional Waste Management Board approved waste charges from 1.1.2027 on 8.12.2026.",
-        "fi": "Alueellinen jätehuoltolautakunta hyväksyi jätetaksat voimaan 1.1.2027 8.12.2026.",
-        "sv": "Regionala avfallsnämnden godkände avfallstaxorna från 1.1.2027 den 8.12.2026."
+        "en": "The regional waste management committee approved new waste charges that enter into force on 1 January 2027.",
+        "fi": "Alueellinen jätehuoltolautakunta hyväksyi uudet jätetaksat, jotka tulevat voimaan 1.1.2027.",
+        "sv": "Alueellinen jätehuoltolautakunta godkände nya avfallstaxor som träder i kraft 1.1.2027."
       },
       "title": {
-        "en": "Waste charges change at year start",
-        "fi": "Jätetaksat muuttuvat vuoden alussa",
-        "sv": "Avfallstaxorna ändras vid årsskiftet"
-      }
-    },
-    {
-      "meeting_id": "tampere/tampereen-kaupunkiseudun-joukkoliikennelautakunta/2026-12-09",
-      "text": {
-        "en": "The Regional Transport Committee approved Nyssen line plan 2028 phase 1 on 9.12.2026.",
-        "fi": "Kaupunkiseudun joukkoliikennelautakunta hyväksyi Nyssen linjastosuunnitelman 2028 vaiheen 1 9.12.2026.",
-        "sv": "Trafiknämnden för stadsregionen godkände Nyssens linjeplan 2028 etapp 1 den 9.12.2026."
-      },
-      "title": {
-        "en": "Public transport network planned to 2028",
-        "fi": "Joukkoliikenteen linjasto suunnitellaan vuoteen 2028",
-        "sv": "Kollektivtrafikens linjenät planeras till 2028"
+        "en": "New waste charges from 2027",
+        "fi": "Jätetaksat voimaan 1.1.2027",
+        "sv": "Avfallstaxor i kraft 1.1.2027"
       }
     }
   ],
   "prompt": 6,
   "summary": {
-    "en": "Recent decisions concerned the budget, planning, school staff and waste charges. The plot sale and public transport plans also advanced.",
-    "fi": "Viime viikoilla päätettiin talousarviosta, kaavoituksesta, koulujen henkilöstöstä ja jätemaksuista. Myös tontin myynti ja joukkoliikenteen suunnitelmat etenivät.",
-    "sv": "Under de senaste veckorna fattades beslut om budget, planläggning, skolpersonal och avfallstaxor. Även tomtförsäljning och kollektivtrafikplaner framskred."
+    "en": "In recent weeks, decisions were made on the budget, zoning, schools and waste charges. The city council changed the budget and approved the sale of a plot. The school curriculum and staff change at the turn of the year.",
+    "fi": "Viime viikoilla päätettiin talousarviosta, kaavoituksesta, kouluista ja jätemaksuista. Kaupunginvaltuusto muutti talousarviota ja hyväksyi tontin myynnin. Koulujen opetussuunnitelma ja henkilöstö muuttuvat vuoden alussa.",
+    "sv": "Under de senaste veckorna fattades beslut om budget, planläggning, skolor och avfallsavgifter. Stadsfullmäktige ändrade budgeten och godkände tomförsäljningen. Skolornas läroplan och personalen förändras vid årsskiftet."
   }
 }
