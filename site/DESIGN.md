@@ -9,9 +9,10 @@ first, then in `src/styles/`.
    10 px zip at about three quarters of the width, and a darker field beyond it. No gradients, no
    shading, no texture. Below the field the page is plain paper and ink, read like a printed
    register.
-2. **Colour.** The field is cadmium red `#c4221b` on national pages and the city's own colour on
-   city pages (`themes.css`). The zip is white nationally (yellow at night) and the city's second
-   colour on city pages (`--c-accent` as `--c-zip`). On city pages the city photo sits in the
+2. **Colour.** Since 2026-12-21 every colour comes from the koti look ([KOTI.md](KOTI.md)): the
+   field is the municipality's own colour (Suomi's lake blue `#1d4a80` on national pages), the zip
+   its second colour (`--c-accent` as `--c-zip`). The cadmium-red national field and the city
+   colours of `themes.css` are gone. On city pages the city photo sits in the
    darker field beyond the zip. Paper is white `#fff`, ink a warm black `#1c0b09`, a warm grey band
    (`--c-surface2`) under the city row. Vote colours stay green (jaa) and red (ei) and always come
    with their numbers and words.
@@ -49,19 +50,23 @@ introduce a list carry its count on the right over a 2 px ink rule (`.section-he
 cards are links. Filter bars (`form[data-row-filter]`) sit between two 1 px rules.
 
 **Accessibility (added 2026-12-07).** Target WCAG 2.2 AA; the statement is `/saavutettavuus/`.
-Three themes, light, dark and high contrast: the header buttons pick one (localStorage), else the
-system decides (`prefers-color-scheme`, `prefers-contrast: more`). High-contrast colours are written
+Themes (since 2026-12-21): koti light, dark and soft from the header buttons (localStorage), else
+the system decides (`prefers-color-scheme`; `prefers-contrast: more` gives high contrast,
+`prefers-contrast: less` soft). High-contrast colours are written
 once in `@media (prefers-contrast: more)` and `postcss.config.mjs` scopes them like the dark ones.
 Vote bars are decorative (`aria-hidden`) and carry a pattern per choice (ei hatched, tyhjä dotted);
 the numbers and words always sit beside them. Every vote has a plain-language "Mitä tapahtui?"
 sentence (`src/lib/votePlain.ts`) linking to the glossary `/sanasto/` (`src/lib/glossary.ts`).
 Targets are at least 24 × 24 px; `prefers-reduced-motion` turns transitions off.
 
-**Koti theme (added 2026-12-10).** A fourth theme button, Koti / Hem / Local: the colours, a drawing
-along the foot of the page header and the pattern of section rules follow the municipality being
-read, from its architecture, cityscape and nature. The six cities are drawn by hand; the other
-municipalities get a palette from their coat of arms' colour and one of six landscapes. Light or
-dark follows the system. Details, palettes and sources: [KOTI.md](KOTI.md).
+**Koti theme (added 2026-12-10; the only look since 2026-12-21).** The colours, a drawing along
+the foot of the page header and the pattern of section rules follow the municipality being read,
+from its architecture, cityscape and nature. The six cities are drawn by hand; the other
+municipalities get a palette from their coat of arms' colour and one of six landscapes. At
+Savvas's request (2026-12-21) koti became the main theme and the old light, dark and high-contrast
+buttons went: the header now offers koti light, dark and soft (low contrast). High contrast stays
+for readers whose system asks for more contrast, without a button. Details, palettes and sources:
+[KOTI.md](KOTI.md).
 
 **Sidebar menu (added 2026-12-17).** At Savvas's request the header's eleven links and city band
 became a "Reddit-style" sidebar like vahtikissa.fi's (`SiteNav.astro`, `public/nav.js`): each row

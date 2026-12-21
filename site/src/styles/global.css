@@ -1,9 +1,17 @@
-/* Look: "Vir Heroicus", after Barnett Newman's colour-field paintings (see site/DESIGN.md). Pages
-   open on a flat field of one colour (cadmium red nationally, the city's own colour on city pages)
-   cut by a narrow vertical "zip". White paper and warm ink below; square corners, rules instead of
-   shadows, a heavy grotesque for headings and figures. Light and dark themes: the system setting,
-   or the reader's pick from the header button (postcss.config.mjs). */
+/* Look: koti (site/KOTI.md) on the "Vir Heroicus" layout (site/DESIGN.md). Pages open on a flat
+   field of the municipality's colour cut by a narrow vertical "zip" in its second colour, a drawing
+   of the place along its foot; paper and ink below. Square corners, rules instead of shadows, a
+   heavy grotesque for headings and figures. Themes: koti light, dark and soft (low contrast), whose
+   colours come from /koti/<id>.css (src/lib/koti.ts), and high contrast from the system's "more
+   contrast" setting (below); the system decides or the reader picks (postcss.config.mjs).
+   The colours here are the fallback should /koti/<id>.css not load: Suomi's lake blue. */
 :root {
+  --c-primary: #1d4a80;
+  --c-on-primary: #ffffff;
+  --c-accent: #f2efe4;
+  --c-zip: var(--c-accent);
+  --c-tint: #e5ecf5;
+  --c-link: #1d4f8f;
   --c-bg: #ffffff;
   --c-surface: #ffffff;
   --c-surface2: #f6f1ec;
@@ -30,7 +38,7 @@
   :root {
     --c-bg: #151010; --c-surface: #1d1716; --c-surface2: #241c1a; --c-text: #f7ece8; --c-muted: #c3aba6;
     --c-border: #3a2e2b; --c-rule: #f7ece8; --c-poissa: #4a403d; --c-jaa: #5fd39a; --c-ei: #ff8a7e;
-    --c-or: #e8c25a; --c-on-vote: #151010;
+    --c-or: #e8c25a; --c-on-vote: #151010; --c-tint: #16243a; --c-link: #9fc3f2;
     --c-field-deep: color-mix(in srgb, var(--c-primary) 70%, black);
   }
 }
@@ -225,9 +233,9 @@ p { margin: 0 0 1em; }
 }
 
 .lang-switch ul { display: flex; gap: .15rem; list-style: none; margin: 0; padding: 0; }
-.lang-switch a { color: inherit; text-decoration: none; padding: .3rem .45rem; font-size: .82rem; font-weight: 650; opacity: .75; }
-.lang-switch a[aria-current="true"] { opacity: 1; box-shadow: inset 0 -2px currentColor; }
-.lang-switch a:hover { opacity: 1; background: var(--c-border); }
+.lang-switch a { color: var(--c-muted); text-decoration: none; padding: .3rem .45rem; font-size: .82rem; font-weight: 650; }
+.lang-switch a[aria-current="true"] { color: var(--c-text); box-shadow: inset 0 -2px currentColor; }
+.lang-switch a:hover { color: var(--c-text); background: var(--c-border); }
 
 .city-tabs ul, .year-tabs ul { display: flex; gap: .3rem; list-style: none; margin: 1.2rem 0 0; padding: 0; flex-wrap: wrap; border-bottom: 1px solid var(--c-border); }
 .city-tabs a, .year-tabs a { display: block; padding: .55rem .9rem; text-decoration: none; color: var(--c-muted); font-weight: 650; border-bottom: 3px solid transparent; margin-bottom: -1px; }

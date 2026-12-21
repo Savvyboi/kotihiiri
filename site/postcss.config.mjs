@@ -1,14 +1,15 @@
-// Light, dark and high-contrast themes (site/DESIGN.md). Stylesheets write their dark colours
-// once, inside `@media (prefers-color-scheme: dark)`, and their high-contrast colours once, inside
-// `@media (prefers-contrast: more)`. This plugin makes the header's theme buttons able to override
-// the system settings: each such block applies only when the reader has not picked another theme
-// (`<html data-theme="light|dark|contrast">`), and a copy outside the media query applies whenever
-// they picked that theme. Without JavaScript nothing sets data-theme and the system settings
-// decide, as before. The koti theme (src/lib/koti.ts) follows the system's light or dark setting,
-// so dark blocks still apply under it; high-contrast ones do not.
+// Themes (site/DESIGN.md, site/KOTI.md): koti light, dark and soft (low contrast), whose colours
+// come from /koti/<id>.css (src/lib/koti.ts), plus high contrast for readers whose system asks for
+// more contrast. Stylesheets write their dark rules once, inside `@media (prefers-color-scheme:
+// dark)`, and their high-contrast rules once, inside `@media (prefers-contrast: more)`. This plugin
+// makes the header's theme buttons able to override the system settings: each such block applies
+// only when the reader has not picked another theme (`<html data-theme="light|dark|soft">`), and a
+// copy outside the media query applies whenever data-theme names it ("contrast" is set only from
+// the system setting, Base.astro). Without JavaScript nothing sets data-theme and the system
+// settings decide. Soft is built on the light rules, so dark blocks do not apply under it.
 const THEMES = [
-  { query: /prefers-color-scheme:\s*dark/, name: 'dark', others: ['light', 'contrast'] },
-  { query: /prefers-contrast:\s*more/, name: 'contrast', others: ['light', 'dark', 'koti'] },
+  { query: /prefers-color-scheme:\s*dark/, name: 'dark', others: ['light', 'soft', 'contrast'] },
+  { query: /prefers-contrast:\s*more/, name: 'contrast', others: ['light', 'dark', 'soft'] },
 ];
 
 // `:root` and `[data-city=…]` name the <html> element itself (data-city is set there), so the

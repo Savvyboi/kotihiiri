@@ -50,28 +50,24 @@
   }
 
   // ---- Theme buttons --------------------------------------------------------------------------
-  // Light, dark, high contrast or koti (the municipality's own colours; src/lib/koti.ts). The pick
-  // is remembered in this browser only (localStorage, no cookie); until then the system decides.
+  // Light, dark or soft (low contrast), all in the municipality's own koti colours (src/lib/koti.ts).
+  // The pick is remembered in this browser only (localStorage, no cookie); until then the system
+  // decides, and its "more contrast" setting gives the high-contrast colours (no button: Base.astro).
   const group = document.querySelector('[data-theme-switch]');
   if (group) {
     const dark = matchMedia('(prefers-color-scheme: dark)');
     const more = matchMedia('(prefers-contrast: more)');
-    const now = () => root.dataset.theme || (more.matches ? 'contrast' : dark.matches ? 'dark' : 'light');
+    const less = matchMedia('(prefers-contrast: less)');
+    const now = () => root.dataset.theme || (dark.matches ? 'dark' : 'light');
+    const system = () => { if (more.matches) root.dataset.theme = 'contrast'; else if (less.matches) root.dataset.theme = 'soft'; else delete root.dataset.theme; };
     const btns = [...group.querySelectorAll('[data-theme-set]')];
     const sync = () => btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.themeSet === now())));
     group.hidden = false;
     sync();
     dark.addEventListener('change', sync);
-    more.addEventListener('change', () => {
-      if (!store.get('kotihiiri-theme')) { if (more.matches) root.dataset.theme = 'contrast'; else delete root.dataset.theme; }
-      sync();
-    });
+    const picked = () => ['light', 'dark', 'soft'].includes(store.get('kotihiiri-theme'));
+    [more, less].forEach((q) => q.addEventListener('change', () => { if (!picked()) system(); sync(); }));
     btns.forEach((b) => b.addEventListener('click', () => {
-      if (b.dataset.themeSet === 'koti' && !document.querySelector('link[data-koti]')) {
-        const l = document.createElement('link');
-        l.rel = 'stylesheet'; l.href = root.dataset.kotiHref; l.dataset.koti = '';
-        document.head.appendChild(l);
-      }
       root.dataset.theme = b.dataset.themeSet;
       store.set('kotihiiri-theme', b.dataset.themeSet);
       sync();

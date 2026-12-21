@@ -1,12 +1,12 @@
 ---
 // A bare page for an <iframe> on another site (/embed/…): the chart alone, a title, and a source
 // line that links back. No header, menu or footer; noindex, so search engines send people to the
-// full page instead. Light and dark follow the embedding reader's system setting.
+// full page instead. Light and dark follow the embedding reader's system setting; the colours
+// are the national koti ones (/koti/suomi.css).
 import '@fontsource-variable/schibsted-grotesk';
 import '@fontsource-variable/source-sans-3';
 import '../styles/global.css';
-import '../styles/themes.css';
-import { t, type Locale } from '../i18n';
+import { t, assetPath, type Locale } from '../i18n';
 import { absUrl } from '../lib/seo';
 
 interface Props { title: string; locale: Locale; source: string }
@@ -23,6 +23,8 @@ const full = absUrl(`${locale === 'fi' ? '' : `/${locale}`}${source}`);
     <base target="_top" />
     <title>{title} · {t('site.name', {}, locale)}</title>
     <link rel="canonical" href={full} />
+    {/* The national koti colours, light or dark by the reader's system (src/lib/koti.ts). */}
+    <link rel="stylesheet" href={assetPath('/koti/suomi.css')} />
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body class="embed-body">

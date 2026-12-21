@@ -2,7 +2,6 @@
 import '@fontsource-variable/schibsted-grotesk';
 import '@fontsource-variable/source-sans-3';
 import '../styles/global.css';
-import '../styles/themes.css';
 import '../styles/koti.css';
 // The Latin faces every page uses: preloaded so the browser fetches them with the stylesheet
 // instead of after it (same hashed files the @font-face rules point to).
@@ -17,7 +16,7 @@ import SiteNav from '../components/SiteNav.astro';
 import LevelSwitch from '../components/LevelSwitch.astro';
 import { LEVEL_PAGES, REGION_SEGMENT, pathLevel, type Level } from '../lib/level';
 import { cityImages } from '../lib/images';
-import { KOTI_IDS } from '../lib/koti';
+import { KOTI_IDS, koti } from '../lib/koti';
 import { absUrl, canonicalOrigin, ldJson, metaText, OG_LOCALE } from '../lib/seo';
 
 interface Props {
@@ -74,19 +73,25 @@ const robots = noindex || is404 || !isCanonicalBuild ? 'noindex, follow' : undef
 const photo = city ? cityImages(city).photo?.files.find((f) => f.endsWith('-photo-1920.jpg')) : undefined;
 const image = absUrl(Astro.props.image ?? (photo ? `/images/cities/${photo}` : '/og.png'));
 const ogTitle = title ?? `${t('site.name', {}, locale)} · ${t('home.title', {}, locale)}`;
-// The koti theme's colours for this page (src/lib/koti.ts): the municipality's own, else Suomi's.
+// The page's colours, light, dark and soft (src/lib/koti.ts, site/KOTI.md): the municipality's own,
+// else Suomi's (national pages, the wellbeing services counties).
+const kotiPage = koti(city && KOTI_IDS.includes(city) ? city : 'suomi');
+const kotiBg = { light: kotiPage.light.bg, dark: kotiPage.dark.bg };
 const kotiHref = assetPath(`/koti/${city && KOTI_IDS.includes(city) ? city : 'suomi'}.css`);
 const ld = (Array.isArray(jsonld) ? jsonld : jsonld ? [jsonld] : []).map((o) => ({ '@context': 'https://schema.org', ...o }));
 ---
 <!doctype html>
-<html lang={locale} data-city={city} data-koti-href={kotiHref}>
+<html lang={locale} data-city={city}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    {/* The reader's theme pick from the header button, before the first paint (no flash). The koti
-         theme also needs this municipality's colours: a render-blocking stylesheet, so the page
-         does not paint first in the ordinary colours. */}
-    <script is:inline>(() => { const r = document.documentElement; let v = null; try { v = localStorage.getItem('kotihiiri-theme'); } catch (e) {} if (v === 'light' || v === 'dark' || v === 'contrast' || v === 'koti') r.dataset.theme = v; else if (matchMedia('(prefers-contrast: more)').matches) r.dataset.theme = 'contrast'; if (v === 'koti') { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = r.dataset.kotiHref; l.setAttribute('blocking', 'render'); l.dataset.koti = ''; document.head.appendChild(l); } })();</script>
+    {/* The reader's theme pick from the header buttons, before the first paint (no flash): light,
+         dark or soft (low contrast). With no pick the system decides: "more contrast" gives the
+         high-contrast colours, "less contrast" the soft theme, else light or dark. An older pick
+         ("koti", "contrast") from before koti became the only look falls back to the system. */}
+    <script is:inline>(() => { const r = document.documentElement; let v = null; try { v = localStorage.getItem('kotihiiri-theme'); } catch (e) {} if (v === 'light' || v === 'dark' || v === 'soft') r.dataset.theme = v; else if (matchMedia('(prefers-contrast: more)').matches) r.dataset.theme = 'contrast'; else if (matchMedia('(prefers-contrast: less)').matches) r.dataset.theme = 'soft'; })();</script>
+    {/* This municipality's colours and drawings: small, cached, render-blocking like the main CSS. */}
+    <link rel="stylesheet" href={kotiHref} />
     {/* "Oma kunta" (public/nav.js): a pinned municipality opens the national list pages filtered to
          it, by giving the address its ?kunta= before the page's own filter script reads it. */}
     <script is:inline set:html={levelScript} />
@@ -101,8 +106,8 @@ const ld = (Array.isArray(jsonld) ? jsonld : jsonld ? [jsonld] : []).map((o) => 
     <link rel="apple-touch-icon" href={assetPath('/apple-touch-icon.png')} />
     <link rel="manifest" href={assetPath('/site.webmanifest')} />
     {/* Browser and installed-app title bar: the header's own background (--c-bg), light or dark. */}
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#151010" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content={kotiBg.light} media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content={kotiBg.dark} media="(prefers-color-scheme: dark)" />
     <link rel="preload" href={sourceSansLatin} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={headLatin} as="font" type="font/woff2" crossorigin />
     {robots && <meta name="robots" content={robots} />}
