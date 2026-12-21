@@ -38,7 +38,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 345
     outputs:
-      committed: ${{ steps.run.outputs.committed }}
+      written: ${{ steps.save.outputs.written }}
     env:
       OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
       MAX_REQUESTS: ${{ inputs.max_requests || '475' }}
@@ -73,18 +73,20 @@ jobs:
               && [ -d "data/$c/meetings" ] && regions="$regions $c"
           done
           echo "REGIONS=$regions" >> "$GITHUB_ENV"
-      - name: Write briefs in rounds, committing after each
-        id: run
+      - name: Write briefs in rounds, saving after each
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           six=$(for c in helsinki espoo tampere vantaa oulu turku; do [ -d "data/$c/meetings" ] && printf '%s ' "$c"; done)
+          echo "SIX=$six" >> "$GITHUB_ENV"
           cities=$(echo $six $REGIONS | tr ' ' ',')
           left=$MAX_REQUESTS
           start=$(date +%s)
-          committed=false
+          touch .briefs-start
           while [ "$left" -gt 0 ]; do
-            minutes=$(( 320 - ($(date +%s) - start) / 60 ))
+            # 310 of the job's 345 minutes: a meeting under way stops at its next request once
+            # --max-minutes is up, which leaves time for the save step below.
+            minutes=$(( 310 - ($(date +%s) - start) / 60 ))
             [ "$minutes" -lt 15 ] && { echo "Out of time; the rest waits for the next run."; break; }
             round=$(( left < 175 ? left : 175 ))
             kunta briefs --city "$cities" --max-requests "$round" --workers "$WORKERS" \
@@ -92,30 +94,29 @@ jobs:
             grep -q "^briefs:" round.log || { echo "::error::kunta briefs failed (see above)"; exit 1; }
             used=$(grep -oP 'requests=\K[0-9]+' round.log | tail -1)
             left=$(( left - ${used:-$round} ))
-            # The counties' briefs go to R2 (never git), after every round like the commits.
-            for c in $REGIONS; do
-              [ -d "data/$c/briefs" ] && rclone sync "data/$c/briefs" "r2:kotihiiri-data/data/$c/briefs" \
-                --checksum --s3-no-check-bucket --fast-list
-            done
-            for c in $six; do git add -A "data/$c/briefs" 2>/dev/null || true; done
-            if ! git diff --cached --quiet; then
-              git commit -q -m "data: AI briefs $(date -u +%F)"
-              for i in 1 2 3; do
-                git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break
-                git rebase --abort 2>/dev/null || true
-                sleep 10
-              done
-              committed=true
-            fi
+            bash scripts/save_briefs.sh
             grep -q "stopped: daily limit" round.log && { echo "OpenRouter's daily limit reached."; break; }
             grep -q "still_pending=0 " round.log && grep -q "digests_pending=0" round.log && { echo "Backlog done."; break; }
             [ "${used:-0}" -eq 0 ] && break
           done
-          echo "committed=$committed" >> "$GITHUB_OUTPUT"
+      # Also when the step above fails or the job is cancelled or times out: the counties' briefs
+      # live only on this runner until they are synced to R2 (2026-12-21: a run cancelled at the
+      # time limit lost a whole round of them).
+      - name: Save what was written
+        id: save
+        if: always()
+        run: |
+          [ -e .briefs-start ] || exit 0
+          bash scripts/save_briefs.sh
+          # Deploy when anything new was written: the six cities' briefs in git, or the
+          # counties' in R2 (pages.yml copies those from R2 when it builds).
+          new=$(find data -path '*/briefs/*.json' -newer .briefs-start | head -1)
+          echo "written=$([ -n "$new" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
 
   # A push made with GITHUB_TOKEN does not start pages.yml, so the new briefs are deployed here.
   deploy:
     needs: briefs
-    if: ${{ needs.briefs.outputs.committed == 'true' && github.ref == 'refs/heads/main' }}
+    # always(): briefs saved by a run that was cancelled at the time limit still go live.
+    if: ${{ always() && needs.briefs.outputs.written == 'true' && github.ref == 'refs/heads/main' }}
     uses: ./.github/workflows/pages.yml
     secrets: inherit # R2 credentials for the kotihiiri-site upload

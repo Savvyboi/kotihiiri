@@ -40,11 +40,11 @@ VOTE = {
 }
 
 
-def _meeting(tmp_path, items, stage="minutes", date="2026-11-18"):
+def _meeting(tmp_path, items, stage="minutes", date="2026-11-18", city="helsinki", body="kaupunginvaltuusto"):
     file = {
         "meeting": {
-            "id": f"helsinki/kaupunginvaltuusto/{date}",
-            "body_id": "helsinki/kaupunginvaltuusto",
+            "id": f"{city}/{body}/{date}",
+            "body_id": f"{city}/{body}",
             "date": date,
             "stage": stage,
             "source_url": "https://example.invalid/",
@@ -54,11 +54,11 @@ def _meeting(tmp_path, items, stage="minutes", date="2026-11-18"):
         },
         "items": items,
     }
-    path = tmp_path / "helsinki" / "meetings" / date[:4] / f"kaupunginvaltuusto--{date}.json"
+    path = tmp_path / city / "meetings" / date[:4] / f"{body}--{date}.json"
     jsonio.write(path, file)
     jsonio.write(
-        tmp_path / "helsinki" / "bodies.json",
-        [{"id": "helsinki/kaupunginvaltuusto", "name_fi": "Kaupunginvaltuusto", "kind": "council"}],
+        tmp_path / city / "bodies.json",
+        [{"id": f"{city}/{body}", "name_fi": body.capitalize(), "kind": "council"}],
     )
     return path
 
@@ -455,3 +455,85 @@ def test_prompt_asks_for_base_form_names_and_plain_vote_sentences(tmp_path):
         b.load_briefs("helsinki", tmp_path)["helsinki/kaupunginvaltuusto/2026-11-18"]["prompt"]
         == b.PROMPT_VERSION
     )
+
+
+def test_county_meetings_get_county_wording_and_official_names(tmp_path):
+    """A wellbeing services county (PLAN.md §23) is briefed like a municipality, but the prompts say
+    what it is and give its bodies' official Swedish and English names."""
+    for d in ("2026-11-04", "2026-11-18"):
+        _meeting(tmp_path, [_item(3, "Palveluverkko 2027")], date=d, city="pirkanmaa", body="aluevaltuusto")
+    _meeting(tmp_path, [_item(3, "Talousarvio 2027")])
+    api = FakeAPI([ANSWER, ANSWER, ANSWER, _digest_answer()])
+    report = b.run(["helsinki", "pirkanmaa"], _client(api), data_dir=tmp_path, max_requests=8)
+    assert report.written == 3 and report.digests == 1
+
+    by_place = {m["messages"][1]["content"].split(" –")[0]: m["messages"][1]["content"] for m in api.sent[:3]}
+    county = by_place["Pirkanmaan hyvinvointialue"]
+    assert "Aluevaltuusto, kokous 2026-11" in county
+    assert "on hyvinvointialue, ei kunta" in county
+    assert "Birkalands välfärdsområde = Pirkanmaa wellbeing services county" in county
+    assert "aluevaltuusto = områdesfullmäktige = regional council" in county
+    assert "hyvinvointialue" not in by_place["Helsinki"]  # municipalities' prompts unchanged
+    assert "kuntien ja hyvinvointialueiden" in api.sent[0]["messages"][0]["content"]
+
+    digest = api.sent[3]["messages"][1]["content"]
+    assert digest.startswith("Pirkanmaan hyvinvointialue: hyvinvointialueen toimielinten kokoukset")
+    assert "alueen asukkaalle" in digest and "kuntalaiselle" not in digest
+    assert "regional board" in digest
+    assert (
+        b.load_briefs("pirkanmaa", tmp_path)["pirkanmaa/aluevaltuusto/2026-11-18"]["prompt"]
+        == b.PROMPT_VERSION
+    )
+
+
+def test_a_meeting_past_the_deadline_waits_for_the_next_run(tmp_path, monkeypatch):
+    """A split meeting stops at its next request once the run's time is up: it is left pending,
+    not failed, so the job ends in time to save what it wrote (2026-12-21)."""
+    _meeting(tmp_path, [_item(n, f"Asia {n}") for n in range(3, 8)])
+    monkeypatch.setattr(b, "CHUNK_ITEMS", 2)  # three parts, then a summary
+    clock = iter([0.0, 0.0] + [10_000.0] * 50)
+    monkeypatch.setattr(b.time, "monotonic", lambda: next(clock))
+    api = FakeAPI([ANSWER] * 4)
+    report = b.run(["helsinki"], _client(api), data_dir=tmp_path, max_minutes=1, workers=1)
+    assert report.written == 0 and report.failed == [] and report.pending == 1
+    assert report.stopped == "time" and len(api.sent) == 1
+
+
+@pytest.mark.parametrize(
+    "title",
+    [
+        "Aluevaltuuston kokouksen avaus",
+        "Kokouksen työjärjestyksen hyväksyminen",
+        "Kokouksen työjärjestyksen hyväksyminen ja pöytäkirjantarkastajien valinta",
+        "Kokouksen pöytäkirjantarkastajat",
+        "Läsnäolijoiden, laillisuuden ja päätösvaltaisuuden toteaminen",
+        "Muistion tarkastus",
+        "Valiokuntamuistion tarkastaminen",
+        "Tiedoksi",
+        "Tiedoksiantoasiat 9.12.2026",
+        "Tiedoksisaatettavat asiat",
+        "Tiedoksi annettavat asiat",
+        "Seuraava kokous",
+        "Seuraavan kokouksen ajankohta",
+        "Vakiopykälät_pöytäkirja_Hallitus",
+        "Ei julkinen",
+        "Godkännande av arbetsordningen samt val av protokolljusterare",
+        "Nästa möte",
+    ],
+)
+def test_county_formalities_are_procedural(title):
+    assert b.is_procedural(title)
+
+
+@pytest.mark.parametrize(
+    "title",
+    [
+        "Muut asiat",  # often carries a decision
+        "Aluevaltuuston kokousaikataulu 2027",
+        "Aluehallitukselle tiedoksi annettavat lausuntopyynnöt ja lausunnot",
+        "Hyvinvointialuejohtajan ajankohtaiskatsaus",
+        "Tarkastuslautakunnan arviointikertomus vuodelta 2025",
+    ],
+)
+def test_county_substantive_titles_are_not_procedural(title):
+    assert not b.is_procedural(title)
