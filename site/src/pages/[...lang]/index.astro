@@ -131,7 +131,7 @@ const jsonld = [
           <h2 id="home-nb-h">{t('notice.homeTitle')}</h2>
           <a href={path(levelPath('/ilmoitustaulu/'))}>{t('notice.homeAll')}</a>
         </div>
-        <Noticeboard notices={notices} locale={locale} showCity filter={false} level={3} compact />
+        <Noticeboard notices={notices} locale={locale} showCity filter={false} level={3} compact kind={level} />
       </section>
     )}
 

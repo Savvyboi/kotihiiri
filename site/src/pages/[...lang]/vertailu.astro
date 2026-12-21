@@ -19,7 +19,7 @@ interface Props { locale: Locale; level: Level }
 const { locale, level } = Astro.props;
 const R = level === 'region';
 const both = compareFor(level, locale, (id) => regionMembers(id).length);
-const { t, path, num } = useI18n(locale);
+const { t, path, num } = useI18n(locale, level);
 
 const cols = both.cols.map((c) => ({
   ...c,

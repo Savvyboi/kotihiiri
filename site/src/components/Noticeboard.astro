@@ -9,11 +9,11 @@ import { useI18n, type Key, type Locale } from '../i18n';
 import { city as cityRec, cityName } from '../lib/data';
 import { byDay, NOTICE_GROUP, type Notice, type NoticeGroup } from '../lib/notices';
 /** `level`: the heading level of a day; each notice's title is one below it. */
-interface Props { notices: Notice[]; locale: Locale; showCity?: boolean; filter?: boolean; level?: 2 | 3; compact?: boolean }
-const { notices, locale, showCity = false, filter = true, level = 2, compact = false } = Astro.props;
+interface Props { notices: Notice[]; locale: Locale; showCity?: boolean; filter?: boolean; level?: 2 | 3; compact?: boolean; kind?: string }
+const { notices, locale, showCity = false, filter = true, level = 2, compact = false, kind } = Astro.props;
 const DayH = level === 3 ? 'h3' : 'h2';
 const CardH = level === 3 ? 'h4' : 'h3';
-const { t, path, shared, num } = useI18n(locale);
+const { t, path, shared, num } = useI18n(locale, kind); // kind 'region': county wording
 const days = byDay(notices);
 const tag = locale === 'fi' ? 'fi-FI' : locale === 'sv' ? 'sv-FI' : 'en-GB';
 const weekday = new Intl.DateTimeFormat(tag, { weekday: 'long', timeZone: 'UTC' });

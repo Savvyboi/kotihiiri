@@ -33,8 +33,14 @@ export function pulse(kind: PlaceKind = 'municipality') {
   const newest = rows.reduce((a, r) => (r.d > a ? r.d : a), '');
   const since = newest ? new Date(Date.parse(newest) - 120 * 864e5).toISOString().slice(0, 10) : '';
   const recent = rows.filter((r) => r.d >= since && r.j + r.e > 0);
-  const closest = [...recent].sort((a, b) => Math.abs(a.j - a.e) - Math.abs(b.j - b.e) || b.d.localeCompare(a.d)).slice(0, 5);
-  const split = rows.filter((r) => r.sp).sort((a, b) => b.d.localeCompare(a.d)).slice(0, 5);
+  // One line per agenda item: an item with several votes (amendments, a motion to send it back) would
+  // otherwise fill the list with the same title.
+  const onePerItem = <T extends { u: string }>(list: T[]) => {
+    const seen = new Set<string>();
+    return list.filter((r) => !seen.has(r.u) && seen.add(r.u));
+  };
+  const closest = onePerItem([...recent].sort((a, b) => Math.abs(a.j - a.e) - Math.abs(b.j - b.e) || b.d.localeCompare(a.d))).slice(0, 5);
+  const split = onePerItem(rows.filter((r) => r.sp).sort((a, b) => b.d.localeCompare(a.d))).slice(0, 5);
   // Residents' initiatives (kuntalaisaloite.fi) are municipal only.
   const initiatives = kind === 'municipality' ? allInitiativeRows().slice(0, 5) : [];
   return { closest, split, initiatives };

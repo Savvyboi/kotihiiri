@@ -310,6 +310,19 @@ def test_vote_report_blocks_with_parties():
     assert tp.parse_vote_report(doc("3265564"))[0].groups["Naima el Issaoui"] == "sdp"
 
 
+def test_vote_report_group_tally_after_the_voters_is_not_read_as_voters():
+    # Vantaa 19.10.2026 § 13: "JAA=POHJA, EI=PALAUTUS" and the group tally printed below the voters.
+    lines = [
+        "Vote name: JAA=POHJA, EI=PALAUTUS", "Agenda name: § 13 Vastaus aloitteeseen",
+        "Votes: 3", "JAA 2", "EI 1", "Tyhjää 0", "Individual Voting Results",
+        "JAA", "Riku Aalto sdp", "Marja Ahava kok", "EI", "Tanja Aidanjuuri ps",
+        "Group Voting Results", "kok", "JAA 1", "EI 0", "Tyhjää 0", "ps", "JAA 0", "EI 1", "Tyhjää 0",
+    ]  # fmt: skip
+    (v,) = tp.parse_vote_report(lines)
+    assert (v.jaa_label, v.ei_label) == ("POHJA", "PALAUTUS")
+    assert v.ballots == [("Riku Aalto", "jaa"), ("Marja Ahava", "jaa"), ("Tanja Aidanjuuri", "ei")]
+
+
 def test_council_item_votes_from_the_report_only_for_this_meeting():
     a, _, refs = council_items("2025-11-17", "160586")
     item = a.fetch_item(refs[9])

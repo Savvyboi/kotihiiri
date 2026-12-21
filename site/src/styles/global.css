@@ -387,6 +387,8 @@ details summary:hover { color: var(--c-link); }
 .meta { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; font-size: .92rem; color: var(--c-muted); margin: 0 0 1rem; padding: 0; list-style: none; }
 
 .two-col { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; }
+/* Grid items default to their content's min width, so a wide table would widen the page instead of scrolling. */
+.two-col > * { min-width: 0; }
 @media (max-width: 860px) { .two-col { grid-template-columns: 1fr; } }
 
 .site-footer { border-top: 2px solid var(--c-rule); padding: 1.6rem 0 2.4rem; font-size: .9rem; color: var(--c-muted); }
@@ -404,7 +406,9 @@ details summary:hover { color: var(--c-link); }
 .nowrap { white-space: nowrap; }
 h1 .pchip { font-size: .45em; vertical-align: .35em; }
 .speeches details.speech { margin: .4rem 0; }
-.speech summary .excerpt { display: block; font-weight: 400; margin-top: .2rem; }
+.speech > summary { flex-wrap: wrap; row-gap: 0; }
+/* The excerpt takes its own line under the speaker: squeezed beside the name it pushed the row past a phone's width. */
+.speech summary .excerpt { display: block; flex: 1 0 100%; min-width: 0; font-weight: 400; margin-top: .2rem; }
 .speech .prose p { margin: 0 0 .7rem; }
 .speech[open] summary .excerpt { display: none; }
 

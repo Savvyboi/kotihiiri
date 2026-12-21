@@ -16,7 +16,7 @@ export function getStaticPaths() {
 interface Props { locale: Locale; level: Level }
 const { locale, level } = Astro.props;
 const R = level === 'region';
-const { t, num, path } = useI18n(locale);
+const { t, num, path } = useI18n(locale, level);
 const view = partyView(level);
 const pct = (a: number, b: number) => (b ? Math.round((100 * a) / b) : undefined);
 const stats = view.stats.filter((s) => s.seats || s.positions)
