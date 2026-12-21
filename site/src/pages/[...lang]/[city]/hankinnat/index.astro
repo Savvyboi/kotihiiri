@@ -22,6 +22,9 @@ const eur = (n: number) => `${num(Math.round(n))} €`;
 const open = list.filter((n) => n.status === 'open').length;
 const awarded = list.filter((n) => n.status === 'awarded');
 const awardedSum = awarded.reduce((s, n) => s + (n.awarded ?? 0), 0);
+// TED notices (used until a Hilma key is set) carry no status or winner: leave those out, not 0.
+const hasStatus = list.some((n) => n.status);
+const hasWinners = list.some((n) => (n.winners ?? []).length > 0);
 const mil = (n: number) => new Intl.NumberFormat({ fi: 'fi-FI', sv: 'sv-FI', en: 'en-GB' }[locale], { maximumFractionDigits: 1 }).format(n / 1e6);
 const title = (n: (typeof list)[number]) => (locale === 'sv' && n.title_sv) || n.title;
 ---
@@ -29,8 +32,8 @@ const title = (n: (typeof list)[number]) => (locale === 'sv' && n.title_sv) || n
   <CityHero city={city} locale={locale}>
     <ul class="stats">
       <li><b>{num(list.length)}</b>{t('proc.stat.notices')}</li>
-      <li><b>{num(open)}</b>{t('proc.stat.open')}</li>
-      <li><b>{num(awarded.length)}</b>{t('proc.stat.awarded')}</li>
+      {hasStatus && <li><b>{num(open)}</b>{t('proc.stat.open')}</li>}
+      {hasStatus && <li><b>{num(awarded.length)}</b>{t('proc.stat.awarded')}</li>}
       {awardedSum > 0 && <li><b>{t('book.mil', { v: mil(awardedSum) })}</b>{t('proc.stat.value')}</li>}
     </ul>
   </CityHero>
@@ -42,8 +45,8 @@ const title = (n: (typeof list)[number]) => (locale === 'sv' && n.title_sv) || n
       <table class="budget-table proc-table" id="hankinnat" data-sortable={t('table.sort')} data-filterable={t('proc.filter')}>
         <caption class="visually-hidden">{t('proc.title')}: {name}</caption>
         <thead><tr>
-          <th scope="col">{t('proc.col.date')}</th><th scope="col">{t('proc.col.title')}</th><th scope="col">{t('proc.col.status')}</th>
-          <th scope="col">{t('proc.col.winner')}</th><th scope="col" class="num">{t('proc.col.value')}</th>
+          <th scope="col">{t('proc.col.date')}</th><th scope="col">{t('proc.col.title')}</th>{hasStatus && <th scope="col">{t('proc.col.status')}</th>}
+          {hasWinners && <th scope="col">{t('proc.col.winner')}</th>}<th scope="col" class="num">{t('proc.col.value')}</th>
         </tr></thead>
         <tbody>
           {list.map((n) => (
@@ -53,8 +56,8 @@ const title = (n: (typeof list)[number]) => (locale === 'sv' && n.title_sv) || n
                 {n.status === 'open' && n.deadline && <><br /><span class="small muted">{t('proc.deadline', { date: date(n.deadline.slice(0, 10)) })}</span></>}
                 {(n.items?.length ?? 0) > 0 && <><br /><span class="small">{t('proc.items')}: {n.items!.map((id, i) => <>{i > 0 && ', '}<a href={shared(itemUrl({ id } as Parameters<typeof itemUrl>[0]))}>{id.split('/')[2]}</a></>)}</span></>}
               </td>
-              <td><span class:list={['badge', { 'proc-open': n.status === 'open' }]}>{t(`proc.status.${n.status ?? 'other'}` as Key)}</span></td>
-              <td class="small">{(n.winners ?? []).map(winnerName).join(', ')}</td>
+              {hasStatus && <td><span class:list={['badge', { 'proc-open': n.status === 'open' }]}>{t(`proc.status.${n.status ?? 'other'}` as Key)}</span></td>}
+              {hasWinners && <td class="small">{(n.winners ?? []).map(winnerName).join(', ')}</td>}
               <td class="num nowrap" data-sort={String(n.awarded ?? n.value ?? 0)}>{n.awarded ? eur(n.awarded) : n.value ? eur(n.value) : '–'}</td>
             </tr>
           ))}
