@@ -49,13 +49,15 @@ const pinScript = `(() => { const r = document.documentElement; r.classList.add(
 // The level this page belongs to (PLAN.md §23.6): /alueet/… listings and region pages are 'region'.
 const level: Level = cityRec ? cityRec.kind : pathLevel(rest);
 // ?taso=alueet|kunnat on a listing that exists at both levels opens that level (and remembers it);
-// without it, the level the reader last picked with the switch (localStorage) is opened. Clicking a
-// switch link stores the pick before the browser follows it.
+// without it, a reader who last picked alueet with the switch (localStorage) and arrives from outside
+// the site at a municipal listing gets its alueet twin. An /alueet/ URL and links within the site are
+// never redirected, so shared links open what they name. Clicking a switch link stores the pick.
 const levelScript = `(() => { try { const b = ${pinBase}; const twins = ${JSON.stringify(LEVEL_PAGES)}; const seg = ${JSON.stringify(REGION_SEGMENT)}; const K = 'kotihiiri-taso';
 let p = location.pathname; if (b && p.startsWith(b)) p = p.slice(b.length); const m = p.match(/^\\/(sv|en)(?=\\/)/); const pre = m ? m[0] : ''; p = p.slice(pre.length);
 const isR = p === '/' + seg + '/' || p.startsWith('/' + seg + '/'); const base = isR ? (p === '/' + seg + '/' ? '/' : p.slice(seg.length + 1)) : p;
 const q = new URLSearchParams(location.search); const want = q.get('taso'); if (want === 'alueet' || want === 'kunnat') localStorage.setItem(K, want);
-const pick = want || localStorage.getItem(K);
+const ext = !document.referrer || new URL(document.referrer).origin !== location.origin;
+const pick = want || (ext && !isR && localStorage.getItem(K) === 'alueet' ? 'alueet' : null);
 if (twins.includes(base) && (pick === 'alueet' || pick === 'kunnat') && (pick === 'alueet') !== isR) { q.delete('taso'); const s = q.toString(); location.replace(b + pre + (pick === 'alueet' ? (base === '/' ? '/' + seg + '/' : '/' + seg + base) : base) + (s ? '?' + s : '') + location.hash); }
 document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('[data-level-set]'); if (a) try { localStorage.setItem(K, a.dataset.levelSet); } catch (x) {} });
 } catch (e) {} })();`;
