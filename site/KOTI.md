@@ -1,5 +1,22 @@
 # Koti / hem: a theme that changes with the municipality
 
+**2026-12-21: koti is the site's look.** At Savvas's request koti became the main (and only) theme.
+Every page links its municipality's `/koti/<id>.css` (else Suomi's), and the header's theme buttons
+are now **Vaalea / Ljust / Light**, **Tumma / Mörkt / Dark** and **Pehmeä / Mjukt / Soft**, all
+in koti colours. The old light, dark and cadmium-red city colours (`themes.css`) are gone. With no
+pick the system decides light or dark; its "less contrast" setting picks soft, and its "more
+contrast" setting still gives the black-and-white high-contrast colours of `global.css`, which have
+no button any more.
+
+**Soft (low contrast)** is derived from each light palette by `softColours()` in `src/lib/koti.ts`:
+a greyer paper (the palette's own band colour toward warm grey), a lighter panel, ink eased toward
+the paper until body text is about 7:1, muted text, links and vote colours about 4.7–5:1, rules
+3.6:1, and a field mixed toward grey only as far as white text on it stays at AA even at 75 % opacity
+(the header's lead and notes are dimmed white), the zip lightened to 3.2:1 against it. It is for readers who find black on white glaring (light sensitivity, migraine, some dyslexic
+readers). Every pair is still checked against AA by `npm run check:koti`.
+
+The text below is the original 2026-12-10 design, when koti was a fourth theme button.
+
 Added 2026-12-10 at Savvas's request: a fourth theme beside light, dark and high contrast, called
 **Koti** in Finnish, **Hem** in Swedish and **Local** in English. Its colours and drawings follow
 the municipality being read, taken from that place's architecture, cityscape and nature. Light or
@@ -119,7 +136,7 @@ corrections are one line each in `KOTI_PLACES`.
 
 ## Accessibility
 
-- `npm run check:koti` checks 97 palettes × light and dark × 21 pairs: text, muted text, links and
+- `npm run check:koti` checks 97 palettes × light, dark and soft × 21 pairs: text, muted text, links and
   vote colours on paper, panels and tints at 4.5:1; white on the field at 4.5:1; the zip against
   the field and rules against paper at 3:1. All pass.
 - Drawings and rule patterns are CSS backgrounds and carry no information.

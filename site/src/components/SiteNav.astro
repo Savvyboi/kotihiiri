@@ -96,7 +96,7 @@ const ic = (name: NavIcon) => `${sprite}#${name}`;
   <div class="sb-settings">
     <p class="sb-label"><svg class="ic" aria-hidden="true"><use href={ic('palette')} /></svg> <T k="nav.g.settings" locale={locale} /></p>
     <div class="theme-switch" role="group" aria-label={t('theme.label', {}, locale)} data-i18n-aria="theme.label" data-theme-switch hidden>
-      {(['light', 'dark', 'contrast', 'koti'] as const).map((th) => (
+      {(['light', 'dark', 'soft'] as const).map((th) => (
         <button type="button" data-theme-set={th} aria-pressed="false"><T k={`theme.${th}`} locale={locale} /></button>
       ))}
     </div>

@@ -25,6 +25,9 @@ export interface Koti {
   /** The idea in a few words, Finnish (shown nowhere yet; documentation and tests). */
   idea: string;
   light: Colours; dark: Colours;
+  /** Low contrast ("pehmeä"): the light palette on a greyer paper with softer ink and a calmer
+   *  field. Derived from `light` by softColours(); still AA for every checked pair. */
+  soft: Colours;
   /** Hero band drawing (600 × 60 tile) and the rule under section titles (tile × 8). */
   skyline: Skyline; rule: Rule;
   radius: string;
@@ -236,7 +239,7 @@ const RULES: Record<string, Rule> = {
 const VOTE_LIGHT = { jaa: '#24784a', ei: '#b5202d' };
 const VOTE_DARK = { jaa: '#5fd39a', ei: '#ff8a7e' };
 
-const CITIES: Koti[] = [
+const CITIES: Omit<Koti, 'soft'>[] = [
   {
     id: 'helsinki', idea: 'Graniitti, kupari ja meri', skyline: SKYLINES.helsinki, rule: RULES.aallot, radius: '2px',
     light: { primary: '#134a70', onPrimary: '#ffffff', accent: '#8fd1bd', bg: '#fbfaf7', surface: '#ffffff', surface2: '#eeece6', tint: '#e5eef4', text: '#16202a', muted: '#535e69', border: '#d9d5cc', rule: '#16202a', link: '#0f4f86', ...VOTE_LIGHT },
@@ -329,14 +332,61 @@ const NEUTRAL_DARK = { text: '#eef1f3', muted: '#aab2ba', rule: '#eef1f3', onPri
 
 function generated(id: string, tincture: Tincture, landscape: Landscape): Koti {
   const L = LANDSCAPES[landscape], T = TINCTURES[tincture];
+  const light: Colours = { ...NEUTRAL_LIGHT, ...L.light, ...T.light, accent: L.accent };
   return {
     id, idea: LANDMARKS[id]?.idea ?? L.idea, skyline: LANDMARKS[id] ?? SKYLINES[landscape], rule: L.rule, radius: '0',
-    light: { ...NEUTRAL_LIGHT, ...L.light, ...T.light, accent: L.accent },
+    light, soft: softColours(light),
     dark: { ...NEUTRAL_DARK, ...L.dark, ...T.dark, primary: T.light.primary, accent: L.accent },
   };
 }
 
-const BY_ID = new Map(CITIES.map((c) => [c.id, c]));
+// ---------------------------------------------------------------- the low-contrast palette
+/** The mix of `from` toward `to` that is nearest `to` while still at least `min`:1 against every
+ *  colour in `on` (binary search; `from` itself must pass). */
+function toward(from: string, to: string, on: string[], min: number) {
+  const ok = (c: string) => on.every((b) => contrast(c, b) >= min);
+  if (!ok(from)) return from;
+  let lo = 0, hi = 1;
+  for (let i = 0; i < 20; i++) { const m = (lo + hi) / 2; if (ok(mix(from, to, m))) lo = m; else hi = m; }
+  return mix(from, to, Math.floor(lo * 1000) / 1000);
+}
+/** The least mix of `from` toward `to` that reaches `min`:1 against `on` (`to` itself must). */
+function until(from: string, to: string, on: string, min: number) {
+  if (contrast(from, on) >= min) return from;
+  let lo = 0, hi = 1;
+  for (let i = 0; i < 20; i++) { const m = (lo + hi) / 2; if (contrast(mix(from, to, m), on) >= min) hi = m; else lo = m; }
+  return mix(from, to, Math.ceil(hi * 1000) / 1000);
+}
+/** Low contrast: greyer paper (the light palette's surface2 toward warm grey), ink and links
+ *  eased toward the paper until text sits near 7:1 and secondary text near 4.8:1 (AA is 4.5:1),
+ *  a field mixed toward grey while white on it, even at 75 % opacity, stays at AA. Readers who find black on white glaring
+ *  (light sensitivity, some dyslexic readers) are who it is for. */
+export function softColours(c: Colours): Colours {
+  const bg = mix(c.surface2, '#cfcac1', 0.32);
+  const surface = mix(bg, '#ffffff', 0.38);
+  const surface2 = mix(bg, c.text, 0.05);
+  const tint = mix(c.tint, bg, 0.55);
+  const papers = [bg, surface, surface2, tint];
+  // Header text is sometimes white at 75–90 % opacity (lead, eyebrow, notes): keep even 75 % at AA.
+  const fieldOk = (f: string) => contrast(mix(c.onPrimary, f, 0.25), f) >= 4.6;
+  let lo = 0, hi = 1;
+  for (let i = 0; i < 20; i++) { const m = (lo + hi) / 2; if (fieldOk(mix(c.primary, '#8a8a8a', m))) lo = m; else hi = m; }
+  const primary = mix(c.primary, '#8a8a8a', Math.floor(lo * 1000) / 1000);
+  return {
+    primary, onPrimary: c.onPrimary,
+    accent: until(c.accent, '#ffffff', primary, 3.2),
+    bg, surface, surface2, tint,
+    text: toward(c.text, bg, papers, 7.2),
+    muted: toward(c.muted, bg, papers, 4.8),
+    border: mix(bg, c.text, 0.14),
+    rule: toward(c.rule, bg, [bg, surface], 3.6),
+    link: toward(c.link, bg, papers, 4.9),
+    jaa: toward('#1d6a40', bg, papers, 4.7),
+    ei: toward('#a11b27', bg, papers, 4.7),
+  };
+}
+
+const BY_ID = new Map<string, Koti>(CITIES.map((c) => [c.id, { ...c, soft: softColours(c.light) }]));
 /** Every id with a koti stylesheet: the six cities, "suomi", and KOTI_PLACES. */
 export const KOTI_IDS = [...BY_ID.keys(), ...Object.keys(KOTI_PLACES)];
 
@@ -378,17 +428,36 @@ function vars(k: Koti, c: Colours, dark: boolean) {
   ].join(';');
 }
 
-// Specificity: the dark city colours in themes.css are (0,4,0) after the theme plugin scopes them;
-// four :root and the attribute (0,5,0) win over them whatever order the stylesheets load in.
-const SEL = ':root:root:root:root[data-theme="koti"]';
+// Which palette applies (postcss.config.mjs and Base.astro set data-theme): the reader's pick from
+// the header buttons (light, dark, soft), else the system (light or dark; "less contrast" picks
+// soft before the first paint). Readers whose system asks for more contrast get the high-contrast
+// colours of global.css instead (data-theme="contrast", set only from that system setting), so
+// nothing here applies to them; without JavaScript the same holds through the media query.
+// Specificity: the dark colours in global.css and the components are at most (0,4,0) after the
+// theme plugin scopes them; four :root and an attribute (0,5,0) win whatever order the stylesheets
+// load in.
+const R4 = ':root:root:root:root';
+const UNPICKED = `${R4}:not([data-theme])`;
 
-/** The stylesheet served at /koti/<id>.css. */
+/** The six cities' own fields where a page shows them side by side (the home page ledger). */
+function cityFields(sel: string, mode: 'light' | 'dark' | 'soft') {
+  return CITIES.filter((c) => c.id !== 'suomi').map((c) => {
+    const k = BY_ID.get(c.id)!, f = k[mode];
+    return `${sel} [data-city="${c.id}"]{--c-primary:${f.primary};--c-on-primary:${f.onPrimary};--c-accent:${f.accent};--c-zip:${f.accent};--c-field-deep:${fieldDeep(f, mode === 'dark')}}`;
+  }).join('\n');
+}
+function block(k: Koti, mode: 'light' | 'dark' | 'soft', sel: string) {
+  const scheme = mode === 'dark' ? 'dark' : 'light';
+  return `${sel}{${vars(k, k[mode], mode === 'dark')};color-scheme:${scheme}}\n${cityFields(sel, mode)}\n`;
+}
+
+/** The stylesheet served at /koti/<id>.css, linked from every page of that municipality. */
 export function kotiCss(id: string): string {
   const k = koti(id);
   return `/* Kotihiiri, koti theme: ${k.id}, "${k.idea}". Generated by src/lib/koti.ts. */\n`
-    + `${SEL}{${vars(k, k.light, false)};color-scheme:light}\n`
-    + `@media (prefers-color-scheme: dark){${SEL}{${vars(k, k.dark, true)};color-scheme:dark}}\n`
-    // The six cities' own fields where a page shows them side by side (the home page ledger).
-    + CITIES.filter((c) => c.id !== 'suomi').map((c) =>
-      `${SEL} [data-city="${c.id}"]{--c-primary:${c.light.primary};--c-on-primary:${c.light.onPrimary};--c-accent:${c.light.accent};--c-zip:${c.light.accent};--c-field-deep:${fieldDeep(c.light, false)}}`).join('\n') + '\n';
+    + `@media not (prefers-contrast: more){\n${block(k, 'light', UNPICKED)}`
+    + `@media (prefers-color-scheme: dark){\n${block(k, 'dark', UNPICKED)}}\n}\n`
+    + block(k, 'light', `${R4}[data-theme="light"]`)
+    + block(k, 'dark', `${R4}[data-theme="dark"]`)
+    + block(k, 'soft', `${R4}[data-theme="soft"]`);
 }

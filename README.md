@@ -70,8 +70,8 @@ JavaScript they stay in Finnish.
 
 ### City themes
 
-Each city page sets `data-city` on `<html>`; colours are CSS custom properties in
-`site/src/styles/themes.css`. Coats of arms and hero photos come from Wikimedia Commons:
+Each city page sets `data-city` on `<html>`; its colours and header drawing are the koti look
+(`site/KOTI.md`, `site/src/lib/koti.ts`), served per municipality as `/koti/<id>.css`. Coats of arms and hero photos come from Wikimedia Commons:
 `config/images.yaml` names them, `.github/workflows/city-images.yml` runs
 `scripts/fetch_city_images.py` on the branch that changes the config and commits the files to
 `site/public/images/cities/` with source, author and licence in `site/src/data/city-images.json`
