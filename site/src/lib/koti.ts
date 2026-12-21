@@ -390,11 +390,16 @@ const BY_ID = new Map<string, Koti>(CITIES.map((c) => [c.id, { ...c, soft: softC
 /** Every id with a koti stylesheet: the six cities, "suomi", and KOTI_PLACES. */
 export const KOTI_IDS = [...BY_ID.keys(), ...Object.keys(KOTI_PLACES)];
 
+// Built once per municipality: every page's layout asks (Base.astro), tens of thousands of times a build.
+const MADE = new Map<string, Koti>();
 export function koti(id: string | undefined): Koti {
   const own = BY_ID.get(id ?? 'suomi');
   if (own) return own;
   const place = id ? KOTI_PLACES[id] : undefined;
-  return place ? generated(id!, ...place) : BY_ID.get('suomi')!;
+  if (!place) return BY_ID.get('suomi')!;
+  let k = MADE.get(id!);
+  if (!k) MADE.set(id!, (k = generated(id!, ...place)));
+  return k;
 }
 
 // ---------------------------------------------------------------- CSS
