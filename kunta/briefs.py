@@ -45,7 +45,7 @@ from typing import Any
 import httpx
 
 from . import jsonio
-from .config import DATA_DIR, load_cities, load_places
+from .config import DATA_DIR, CityConfig, load_cities, load_places
 from .text import collapse_ws, is_confidential, strip_pii
 
 log = logging.getLogger("kunta.briefs")
@@ -60,7 +60,8 @@ DEFAULT_MODELS = ("nvidia/nemotron-3.5-super-vl:free",)
 # 4: formalities left out, no "what it means" claims of the model's own, official place names (same day)
 # 6: readability: lead with the main decision, short paragraphs and sentences, no "kokoontui"
 #    openers or noted-for-information filler; digest points get a headline (Savvas, 2026-12-15)
-PROMPT_VERSION = 6
+# 7: wellbeing services counties get their own wording and official sv/en names (PLAN.md §23.5)
+PROMPT_VERSION = 7
 # The prompt is not part of input_sha256 from v5 on: briefs written with an earlier prompt are kept
 # and only new or changed meetings get the new one (Savvas, 2026-11-30).
 INPUT_VERSION = 4
@@ -102,8 +103,28 @@ _PROCEDURAL = re.compile(
 )
 
 
+# The same formalities in the wellbeing services counties' minutes (PLAN.md §23), whole titles only,
+# with an optional date ("Tiedoksiantoasiat 9.12.2026"): a body's name before "kokouksen", committees'
+# "muistio" for minutes, notices under many spellings, the next meeting's date, Pirkanmaa's
+# "Ei julkinen" placeholder, Vakka-Suomi style "Vakiopykälät". Counted on the 2,327 imported county
+# meetings on 2026-12-21; "Muut asiat" stays, as it often carries a decision.
+_PROCEDURAL_WHOLE = re.compile(
+    r"^\s*(?:(?:[\w-]+\s+)?kokouksen\s+(?:avaus|avaaminen|työjärjestyksen\s+hyväksyminen.*|"
+    r"pöytäkirjantarkastajat|pöytäkirjan\s*tarkastajien\s+valinta|päättäminen)|"
+    r"läsnäolijoiden,?\s+laillisuuden\s+ja\s+päätösvaltaisuuden\s+toteaminen|"
+    r"(?:valiokunta)?muistion\s+tarkast(?:us|aminen)|"
+    r"tiedoksi|tiedoksi\s*(?:saatettavat|annettavat|saatetut|merkittävät)\s+asiat|tiedoksi(?:anto|saatettavat|annettavat)\s*asiat|"
+    r"seuraava\s+kokous|seuraavat\s+kokoukset|seuraavan\s+kokouksen\s+(?:ajankohta|valmistelu)|"
+    r"muut\s+asiat\s+ja\s+kokouksen\s+päättäminen|vakiopykälät.*|ei\s+julkinen|"
+    r"godkännande\s+av\s+arbetsordning(?:en)?.*|utseende\s+av\s+protokolljusterare|"
+    r"avslutande\s+av\s+sammanträdet|nästa\s+möte)"
+    r"(?:\s+\d{1,2}\.\d{1,2}\.\d{4})?\s*$",
+    re.IGNORECASE,
+)
+
+
 def is_procedural(title: str) -> bool:
-    return bool(_PROCEDURAL.match(title)) or is_confidential(title)
+    return bool(_PROCEDURAL.match(title) or _PROCEDURAL_WHOLE.match(title)) or is_confidential(title)
 
 
 # ---------------------------------------------------------------------------------------------- input
@@ -182,7 +203,8 @@ def chunks(items: list[dict[str, Any]], limit: int | None = None) -> list[list[d
 # --------------------------------------------------------------------------------------------- prompt
 
 SYSTEM = """Olet kunnallispolitiikkaa seuraavan kansalaispalvelun toimittaja. Kirjoitat lyhyitä, \
-selkeitä ja puolueettomia tiivistelmiä kunnan toimielinten pöytäkirjoista tavalliselle lukijalle.
+selkeitä ja puolueettomia tiivistelmiä kuntien ja hyvinvointialueiden toimielinten pöytäkirjoista \
+tavalliselle lukijalle.
 
 Oikeellisuus ennen kaikkea:
 - Kerro vain se, mikä lähteessä lukee. Älä arvaa, älä lisää taustatietoa äläkä arvioi päätöksiä. \
@@ -258,6 +280,26 @@ def _source_note(lang: str) -> str:
     return " Lähdeteksti on ruotsiksi; kirjoita silti kaikki kolme kieltä." if lang == "sv" else ""
 
 
+def place_note(cfg: CityConfig | None) -> str:
+    """Prompt text for a wellbeing services county (PLAN.md §23): what it is, and the official
+    Swedish and English names of the county and its bodies, so a summary does not call the county
+    a city or its regional council a "City Council". Empty for a municipality."""
+    if cfg is None or not cfg.is_region:
+        return ""
+    short = str(cfg.extra.get("short_fi") or cfg.name_fi)
+    sv = cfg.name_sv or cfg.name_fi
+    return (
+        f" {cfg.name_fi} on hyvinvointialue, ei kunta: se järjestää alueensa sosiaali- ja "
+        "terveyspalvelut sekä pelastustoimen. Älä kutsu sitä kaupungiksi tai kunnaksi. Käytä "
+        f"virallisia nimiä: {cfg.name_fi} = {sv} = {short} wellbeing services county; "
+        "hyvinvointialue = välfärdsområde = wellbeing services county; aluevaltuusto = "
+        "områdesfullmäktige = regional council; aluehallitus = områdesstyrelse = regional board; "
+        "aluevaltuutettu = områdesfullmäktigeledamot = regional councillor; hyvinvointialuejohtaja = "
+        "välfärdsområdesdirektör = county director. Älä käytä sanoja City Council, City Board, "
+        "stadsfullmäktige tai stadsstyrelse."
+    )
+
+
 def messages(
     meeting: dict[str, Any],
     body_name: str,
@@ -267,6 +309,7 @@ def messages(
     *,
     with_summary: bool,
     too_short: int | None = None,
+    note: str = "",
 ) -> list[dict[str, str]]:
     stage = _STAGE.get(meeting.get("stage", ""), "pöytäkirja")
     ask = (
@@ -286,7 +329,7 @@ def messages(
         )
     user = (
         f"{city_name} – {body_name}, kokous {meeting['date']} ({stage}).\n"
-        f"{ask}{_source_note(lang)} Käytä asioiden ja äänestysten numeroita (ordinal) "
+        f"{ask}{_source_note(lang)}{note} Käytä asioiden ja äänestysten numeroita (ordinal) "
         "täsmälleen sellaisina kuin ne on annettu. "
         "Jos asia on rutiininomainen, kirjoita yksi lyhyt virke.\n\n"
         f"Vastausmuoto:\n{SCHEMA}\n\n" + "\n\n".join(item_block(i) for i in items)
@@ -295,14 +338,19 @@ def messages(
 
 
 def summary_messages(
-    meeting: dict[str, Any], body_name: str, city_name: str, item_briefs: list[tuple[str, str]], lang: str
+    meeting: dict[str, Any],
+    body_name: str,
+    city_name: str,
+    item_briefs: list[tuple[str, str]],
+    lang: str,
+    note: str = "",
 ) -> list[dict[str, str]]:
     """Second pass for meetings too long for one request: summary from the item briefs."""
     listing = "\n".join(f"- {title}: {brief}" for title, brief in item_briefs)
     user = (
         f"{city_name} – {body_name}, kokous {meeting['date']}. Alla on kokouksen asiat tiivistelminä. "
         "Kirjoita kokoukselle tiivistelmä (vähintään 70 ja enintään 200 sanaa) ja enintään 4 nostoa, "
-        f"kolmella kielellä. Säilytä nimet ja se, kuka päätti ja kuka vain esitti. {SUMMARY_STYLE}\n\n"
+        f"kolmella kielellä. Säilytä nimet ja se, kuka päätti ja kuka vain esitti. {SUMMARY_STYLE}{note}\n\n"
         'Vastausmuoto:\n{"summary": {"fi": "...", "sv": "...", "en": "..."}, '
         '"highlights": {"fi": ["..."], "sv": ["..."], "en": ["..."]}}\n\n' + listing
     )
@@ -605,12 +653,13 @@ def _neg_date(d: str) -> int:
     return -dt.date.fromisoformat(d).toordinal()
 
 
-def _names(city: str, data_dir: Path) -> tuple[dict[str, str], str, str]:
+def _names(city: str, data_dir: Path) -> tuple[dict[str, str], str, str, str]:
+    """(body names, place name, minutes' language, place_note) for the prompts."""
     cfg = load_places(kind="all").get(city)
     bodies_file = data_dir / city / "bodies.json"
     bodies = {b["id"]: b["name_fi"] for b in jsonio.read(bodies_file)} if bodies_file.exists() else {}
     lang = str(cfg.extra.get("lang", "fi")) if cfg else "fi"
-    return bodies, (cfg.name_fi if cfg else city), lang
+    return bodies, (cfg.name_fi if cfg else city), lang, place_note(cfg)
 
 
 def _ask(client: OpenRouter, msgs: list[dict[str, str]], retry: bool = True) -> tuple[dict[str, Any], str]:
@@ -625,8 +674,22 @@ def _ask(client: OpenRouter, msgs: list[dict[str, str]], retry: bool = True) -> 
         return parse_json(content), model
 
 
-def brief_meeting(client: OpenRouter, file: dict[str, Any], body_name: str, city_name: str, lang: str):
-    """The brief entry for one meeting (without input_sha256). Raises ModelError/DailyLimit.
+class OutOfTime(RuntimeError):
+    """The run's deadline passed in the middle of a meeting; it waits for the next run."""
+
+
+def brief_meeting(
+    client: OpenRouter,
+    file: dict[str, Any],
+    body_name: str,
+    city_name: str,
+    lang: str,
+    *,
+    note: str = "",
+    deadline: float | None = None,
+):
+    """The brief entry for one meeting (without input_sha256). Raises ModelError/DailyLimit, or
+    OutOfTime when `deadline` (time.monotonic()) passes before the meeting's last request.
 
     A part whose answer is not valid JSON (usually an answer cut short: three languages for many
     long items) is split in two and sent again, down to single items; the meeting summary then
@@ -639,10 +702,17 @@ def brief_meeting(client: OpenRouter, file: dict[str, Any], body_name: str, city
     summary: dict[str, str] = {}
     hl: dict[str, list[str]] = {}
     model = ""
+    sent = 0
     while queue:
+        # The run stops starting meetings at the deadline; one already started stops at its next
+        # request, so a long split meeting can't run past the job's time limit (2026-12-21: a run
+        # was cancelled mid-round and the counties' briefs of that round never reached R2).
+        if sent and deadline and time.monotonic() > deadline:
+            raise OutOfTime(meeting["id"])
+        sent += 1
         part = queue.pop(0)
         single = not split
-        msgs = messages(meeting, body_name, city_name, part, lang, with_summary=single)
+        msgs = messages(meeting, body_name, city_name, part, lang, with_summary=single, note=note)
         try:
             answer, model = _ask(client, msgs, retry=len(part) == 1)
         except ValueError as exc:
@@ -660,7 +730,9 @@ def brief_meeting(client: OpenRouter, file: dict[str, Any], body_name: str, city
             short = words(summary.get(lang, ""))
             if summary and short < MIN_WORDS and len(items) >= 2:
                 # Once more, asking for the 70-word minimum; the longer summary wins.
-                msgs = messages(meeting, body_name, city_name, part, lang, with_summary=True, too_short=short)
+                msgs = messages(
+                    meeting, body_name, city_name, part, lang, with_summary=True, too_short=short, note=note
+                )
                 try:
                     again, model2 = _ask(client, msgs)
                 except (ModelError, ValueError) as exc:
@@ -674,7 +746,9 @@ def brief_meeting(client: OpenRouter, file: dict[str, Any], body_name: str, city
         listing = [
             (titles[k], v["brief"][lang]) for k, v in sorted(entries.items(), key=lambda kv: int(kv[0]))
         ]
-        answer, model = _ask(client, summary_messages(meeting, body_name, city_name, listing, lang))
+        if deadline and time.monotonic() > deadline:
+            raise OutOfTime(meeting["id"])
+        answer, model = _ask(client, summary_messages(meeting, body_name, city_name, listing, lang, note))
         summary, hl = summary_of(answer, lang), highlights(answer, lang)
     if not summary and not entries:
         raise ModelError("empty answer")
@@ -797,14 +871,22 @@ def digest_sha(rows: list[dict[str, Any]]) -> str:
     return h.hexdigest()
 
 
-def digest_messages(city_name: str, rows: list[dict[str, Any]], start: str, end: str, lang: str):
+def digest_messages(
+    city_name: str, rows: list[dict[str, Any]], start: str, end: str, lang: str, note: str = ""
+):
     listing = "\n\n".join(
         f"[{n}] {r['date']} {r['body']}: {r['summary']}" + "".join(f"\n  - {h}" for h in r["highlights"])
         for n, r in enumerate(rows, 1)
     )
+    # A county (note set) is not a municipality: its residents, and what it decides, read differently.
+    whose, reader, where = (
+        ("hyvinvointialueen", "alueen asukkaalle", "hyvinvointialueella")
+        if note
+        else ("kunnan", "kuntalaiselle", "kunnassa")
+    )
     user = (
-        f"{city_name}: kunnan toimielinten kokoukset {start}–{end} tiivistelminä. "
-        "Kirjoita kuntalaiselle katsaus siitä, mitä kunnassa on viime viikkoina päätetty ja mikä muuttuu.\n"
+        f"{city_name}: {whose} toimielinten kokoukset {start}–{end} tiivistelminä. "
+        f"Kirjoita {reader} katsaus siitä, mitä {where} on viime viikkoina päätetty ja mikä muuttuu.\n"
         "- summary: johdanto, 2–3 lyhyttä virkettä ja enintään 60 sanaa. Kerro, mistä aiheista viime "
         "viikkoina päätettiin (esimerkiksi talousarvio, kaavoitus, koulut). Älä luettele yksittäisiä "
         "päätöksiä, lukuja tai kaavanumeroita: ne tulevat nostoihin.\n"
@@ -816,7 +898,7 @@ def digest_messages(city_name: str, rows: list[dict[str, Any]], start: str, end:
         "toista otsikkoa tekstissä sellaisenaan. Merkitse nostoon sen kokouksen numero, josta se on.\n"
         "Jätä rutiiniasiat pois. Säilytä tiivistelmien nimet ja se, mikä toimielin päätti ja mikä vain "
         "esitti asiaa toiselle toimielimelle. Kirjoita kaikki tekstit kolmella kielellä (fi, sv, en)."
-        f"{_source_note(lang)}\n\n"
+        f"{_source_note(lang)}{note}\n\n"
         'Vastausmuoto:\n{"summary": {"fi": "...", "sv": "...", "en": "..."}, '
         '"points": [{"title": {"fi": "...", "sv": "...", "en": "..."}, '
         '"text": {"fi": "...", "sv": "...", "en": "..."}, "meeting": 3}]}\n\n' + listing
@@ -824,8 +906,10 @@ def digest_messages(city_name: str, rows: list[dict[str, Any]], start: str, end:
     return [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}]
 
 
-def brief_digest(client: OpenRouter, city_name: str, rows, start: str, end: str, lang: str) -> dict[str, Any]:
-    answer, model = _ask(client, digest_messages(city_name, rows, start, end, lang))
+def brief_digest(
+    client: OpenRouter, city_name: str, rows, start: str, end: str, lang: str, note: str = ""
+) -> dict[str, Any]:
+    answer, model = _ask(client, digest_messages(city_name, rows, start, end, lang, note))
     summary = texts(answer.get("summary"), DIGEST_SUMMARY_CHARS, lang, paragraphs=True)
     points = []
     for p in answer.get("points") or []:
@@ -925,6 +1009,10 @@ def _meetings(pending, client, report, data_dir, names, limit, deadline, workers
             report.stopped = report.stopped or f"daily limit ({exc})"
             left.append(p)
             return
+        except OutOfTime:
+            report.stopped = report.stopped or "time"
+            left.append(p)
+            return
         except (ModelError, ValueError) as exc:
             log.warning("%s: %s", p.meeting_id, exc)
             report.failed.append(p.meeting_id)
@@ -948,9 +1036,12 @@ def _meetings(pending, client, report, data_dir, names, limit, deadline, workers
                     left.append(p)
                     continue
                 planned = max(planned, client.requests) + need
-                bodies, city_name, lang = names[p.city]
+                bodies, city_name, lang, note = names[p.city]
                 body = bodies.get(file["meeting"]["body_id"], file["meeting"]["body_id"].split("/")[1])
-                running[pool.submit(brief_meeting, client, file, body, city_name, lang)] = p
+                fut = pool.submit(
+                    brief_meeting, client, file, body, city_name, lang, note=note, deadline=deadline
+                )
+                running[fut] = p
             if report.stopped:
                 left.extend(queue)
                 queue = []
@@ -968,9 +1059,9 @@ def digests(cities, client, report, data_dir, names, max_requests, deadline) -> 
         if client.requests + 1 > max_requests or (deadline and time.monotonic() > deadline):
             report.digests_pending += 1
             continue
-        _, city_name, lang = names.get(city) or _names(city, data_dir)
+        _, city_name, lang, note = names.get(city) or _names(city, data_dir)
         try:
-            entry = brief_digest(client, city_name, rows, start, end, lang)
+            entry = brief_digest(client, city_name, rows, start, end, lang, note)
         except DailyLimit as exc:
             report.stopped = f"daily limit ({exc})"
             return
