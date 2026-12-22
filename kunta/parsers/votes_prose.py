@@ -126,12 +126,14 @@ PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     # Swedish: "motförslaget fick 6 röster (…) och beredningen 2 röster (…)"
     ("named_sv", re.compile(LABEL + r"\s+(?:fick\s+)?(?P<n>\d+)\s+röster" + NAMES, re.I)),
     # "9 JAA-ääntä (…)", "1 tyhjä ääni", "4 JAA -ääntä", "1 TYHJÄ (…)"
-    ("choice", re.compile(r"(?P<n>\d+)\s*(?:kpl\s*)?" + CHOICE + r"\b" + AAN + NAMES, re.I)),
+    # The count and its choice share a line: in "JAA ääniä annettiin 52\nEI ääniä annettiin 7"
+    # (Etelä-Karjala) "52\nEI" is not a count of Ei votes.
+    ("choice", re.compile(r"(?P<n>\d+)[ \t]*(?:kpl[ \t]*)?" + CHOICE + r"\b" + AAN + NAMES, re.I)),
     # A table row: "JAA 7", "Jaa-äänet: 11", "EI-ääniä 4 kpl"
     (
         "choice",
         re.compile(
-            r"(?m)^\s*(?P<c>JAA|EI|TYHJÄ|TYHJIÄ|Jaa|Ei|Tyhjä)(?:\s*-?\s*ään\w*)?\s*[:=]?\s*(?P<n>\d+)\b(?:\s*kpl)?"
+            r"(?m)^\s*(?P<c>JAA|EI|TYHJÄ|TYHJIÄ|Jaa|Ei|Tyhjä|Tyhjiä|Tyhjää)(?:\s*-?\s*ään\w*)?\s*[:=]?\s*(?P<n>\d+)\b(?:\s*kpl)?"
             + NAMES
         ),
     ),
@@ -140,12 +142,18 @@ PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     (
         "choice",
         re.compile(
-            r"\b(?P<c>JAA|EI|TYHJIÄ|Jaa|Ei|Tyhjiä)\s*-?\s*(?P<aan>ään\w*)\s+(?:tuli\s+|annettiin\s+)?(?P<n>\d+)\b(?:\s*kpl)?"
-            + NAMES
+            r"\b(?P<c>JAA|EI|TYHJIÄ|Jaa|Ei|Tyhjiä)\s*-?\s*(?P<aan>ään\w*)[ \t]+"
+            r"(?:tuli\s+|annettiin\s+)?(?P<n>\d+)\b(?:\s*kpl)?" + NAMES
         ),
     ),
+    # "Jaa-ääniä 10, ei-ääniä 2" (Etelä-Karjala)
+    ("choice", re.compile(r"\b(?P<c>jaa|ei)-(?P<aan>ään\w*)[ \t]+(?P<n>\d+)\b")),
     # Päijät-Häme: "annettiin JAA ääniä 60, EI ääniä 7 ja TYHJÄ 2"
-    ("choice", re.compile(r"\bja\s+(?P<c>TYHJÄ|TYHJIÄ|TYHJÄÄ)\s+(?P<n>\d+)\b" + NAMES)),
+    # Etelä-Karjala: "Jaa-ääniä 10, ei-ääniä 2, tyhjä 1"
+    (
+        "choice",
+        re.compile(r"(?:\bja|,)\s+(?P<c>TYHJÄ|TYHJIÄ|TYHJÄÄ|tyhjä|tyhjiä|tyhjää)\s+(?P<n>\d+)\b" + NAMES),
+    ),
     # Bare results.
     ("pair", re.compile(r"\btasan\s+(?P<a>\d+)\s*-\s*(?P<b>\d+)\b", re.I)),
     (
@@ -175,6 +183,19 @@ PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ),
     # "JAA äänestivät Saara Huhmarniemi ja Sanni Jäppinen."
     ("voters", re.compile(r"\b(?P<c>JAA|EI|TYHJÄÄ)\s+äänestivät\s+(?P<names>[^.\n]+)")),
+    # Etelä-Karjala's roll call, one name a line: "JAA äänen antoivat:\nJani Naskali\nAnna Helminen\n…"
+    (
+        "voters_list",
+        re.compile(
+            r"\b(?P<c>JAA|EI|TYHJÄÄ)[ -]?äänen\s+antoivat:?[ \t]*\n"
+            r"(?P<names>(?:[A-ZÅÄÖ][\w'-]*(?:[ -][\w'-]+){1,3}(?:\n|\Z))+)"
+        ),
+    ),
+    # "Taina Paananen antoi tyhjän äänen."
+    (
+        "voters_tyhja",
+        re.compile(r"(?m)^(?P<names>[A-ZÅÄÖ][\w'-]*(?:[ -][\w'-]+){1,3})\s+antoi(?:vat)?\s+tyhjän\s+äänen"),
+    ),
     # Voting proposal: what Jaa and Ei mean.
     (
         "proposal",
@@ -186,6 +207,19 @@ PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     (
         "proposal",
         re.compile(r"(?P<jaa>[^.;:,]{3,160}?)\s+on\s+JAA\s+ja\s+(?P<ei>[^.;:]{3,160}?)\s+on\s+EI\b", re.S),
+    ),
+    # "asian käsittelyn jatkamista äänestävät JAA ja asian palauttamisesta … äänestävät EI"
+    (
+        "proposal",
+        re.compile(
+            r"(?P<jaa>[^.;:,]{3,160}?)\s+äänestävät\s+JAA\s+ja\s+(?P<ei>[^.;:]{3,160}?)\s+äänestävät\s+EI\b",
+            re.S,
+        ),
+    ),
+    # "asian käsittelyn jatkaminen = JAA ja asian palauttaminen uudelleen valmisteluun = EI"
+    (
+        "proposal",
+        re.compile(r"(?P<jaa>[^.;:,=]{3,160}?)\s*=\s*JAA\s+ja\s+(?P<ei>[^.;:=]{3,160}?)\s*=\s*EI\b", re.S),
     ),
     (
         "proposal",
@@ -205,7 +239,7 @@ _CONNECTOR = re.compile(
 
 
 def _clean_label(raw: str) -> str:
-    label = _CONNECTOR.sub("", raw.strip()).strip(" -")
+    label = _CONNECTOR.sub("", re.sub(r"\s+", " ", raw).strip()).strip(" -")
     return (label[:1].upper() + label[1:]) if label and len(label) <= 160 else ""
 
 
@@ -353,10 +387,13 @@ def parse(lines: list[str], *, item_url: str) -> list[VoteEvent]:
     pending: dict[Choice, str] = {}
     first_seen: dict[str, int] = {}  # sentence text -> where it first occurs
 
+    # A roll call printed before its counts ("JAA äänen antoivat: …", Etelä-Karjala) waits for them.
+    pending_names: dict[Choice, list[str]] = {}
+
     def new_vote() -> _Vote:
-        nonlocal pending
-        v = _Vote(labels=dict(pending))
-        pending = {}
+        nonlocal pending, pending_names
+        v = _Vote(labels=dict(pending), names=dict(pending_names))
+        pending, pending_names = {}, {}
         votes.append(v)
         return v
 
@@ -417,6 +454,9 @@ def parse(lines: list[str], *, item_url: str) -> list[VoteEvent]:
             if cur is not None and ch not in cur.counts:
                 cur.counts[ch] = n
                 note(cur, ev)
+        elif ev.kind in ("voters_list", "voters_tyhja"):
+            ch = Choice.tyhja if ev.kind == "voters_tyhja" else CHOICES[m.group("c").lower()]
+            pending_names[ch] = split_names(m.group("names").strip().replace("\n", ", "))
         elif ev.kind == "voters":
             ch = CHOICES[m.group("c").lower()]
             names = split_names(m.group("names"))
