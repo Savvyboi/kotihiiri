@@ -150,7 +150,7 @@ jobs:
       # full build (123k indexed pages, measured 2026-12-22). The runner has 16 GB of RAM and a 3 GB
       # swapfile, so that peak filled both (the 00:45 UTC deploy on 2026-12-22 lost its runner there).
       # 16 GB more swap on the runner's spare disk (about 80 GB free) turns the peak into a short slow
-      # patch instead of a dead runner.
+      # patch instead of a dead runner (tested: swap peaked at 6.5 GB with the 12 GB cap below).
       - name: Add swap
         run: |
           sudo fallocate -l 16G /swapfile-build
@@ -172,7 +172,7 @@ jobs:
            done) &
           # Astro prints one line per page (166k of them): GitHub keeps only the first ~23 MB of a log
           # once a runner is lost, which ended the last such logs inside page generation and hid where
-          # the runner really stopped. Keep every other line.
+          # the runner really stopped. Drop those lines and keep the rest.
           # The build runs in its own cgroup capped at 12 GB of RAM: past that the kernel moves the build's
           # own pages to swap, so the runner's agent keeps the last 4 GB and stays in touch with GitHub.
           sudo -E systemd-run --quiet --scope -p MemoryHigh=12G --uid="$(id -u)" --gid="$(id -g)" -- \
