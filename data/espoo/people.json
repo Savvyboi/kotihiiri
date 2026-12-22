@@ -1217,14 +1217,6 @@
       "start": "2025-06-09"
     },
     {
-      "body_id": "espoo/valtuusto",
-      "end": "2025-06-09",
-      "person_id": "espoo/isto-liina",
-      "role": "member",
-      "source": "attendance",
-      "start": "2025-06-09"
-    },
-    {
       "body_id": "espoo/liikunta-ja-hyvinvointilautakunta",
       "end": "2026-10-22",
       "person_id": "espoo/jakobsson-charlotta",
@@ -1831,30 +1823,6 @@
       "role": "deputy",
       "source": "attendance",
       "start": "2025-10-15"
-    },
-    {
-      "body_id": "espoo/kasvun-ja-oppimisen-lautakunta",
-      "end": "2025-04-15",
-      "person_id": "espoo/koponen-noora",
-      "role": "chair",
-      "source": "attendance",
-      "start": "2025-04-15"
-    },
-    {
-      "body_id": "espoo/kasvun-ja-oppimisen-lautakunta",
-      "end": "2025-06-04",
-      "person_id": "espoo/koponen-noora",
-      "role": "vice_chair",
-      "source": "attendance",
-      "start": "2025-01-15"
-    },
-    {
-      "body_id": "espoo/valtuusto",
-      "end": "2025-06-09",
-      "person_id": "espoo/koponen-noora",
-      "role": "member",
-      "source": "attendance",
-      "start": "2025-01-20"
     },
     {
       "body_id": "espoo/kulttuurilautakunta",
@@ -2986,11 +2954,19 @@
     },
     {
       "body_id": "espoo/kasvun-ja-oppimisen-lautakunta",
+      "end": "2025-04-15",
+      "person_id": "espoo/peltoniemi-noora",
+      "role": "chair",
+      "source": "attendance",
+      "start": "2025-04-15"
+    },
+    {
+      "body_id": "espoo/kasvun-ja-oppimisen-lautakunta",
       "end": "2026-11-25",
       "person_id": "espoo/peltoniemi-noora",
       "role": "vice_chair",
       "source": "attendance",
-      "start": "2025-08-20"
+      "start": "2025-01-15"
     },
     {
       "body_id": "espoo/valtuusto",
@@ -2998,7 +2974,7 @@
       "person_id": "espoo/peltoniemi-noora",
       "role": "member",
       "source": "attendance",
-      "start": "2025-08-18"
+      "start": "2025-01-20"
     },
     {
       "body_id": "espoo/namnden-svenska-rum",
@@ -3966,7 +3942,7 @@
       "person_id": "espoo/taussi-liina",
       "role": "member",
       "source": "attendance",
-      "start": "2025-08-18"
+      "start": "2025-06-09"
     },
     {
       "body_id": "espoo/kasvun-ja-oppimisen-lautakunnan-nuorisoasiainjaosto",
@@ -5837,23 +5813,6 @@
     },
     {
       "aliases": [
-        "Isto Liina"
-      ],
-      "city": "espoo",
-      "election": {
-        "party": "PS",
-        "result": "elected",
-        "source": "statfin-kvaa-2025",
-        "votes": 422,
-        "year": 2025
-      },
-      "id": "espoo/isto-liina",
-      "name": "Liina Isto",
-      "party": "PS",
-      "sort_name": "Isto Liina"
-    },
-    {
-      "aliases": [
         "Jakobsson Charlotta"
       ],
       "city": "espoo",
@@ -6431,23 +6390,6 @@
       "name": "Kalle Konttinen",
       "party": "SDP",
       "sort_name": "Konttinen Kalle"
-    },
-    {
-      "aliases": [
-        "Koponen Noora"
-      ],
-      "city": "espoo",
-      "election": {
-        "party": "VIHR",
-        "result": "elected",
-        "source": "statfin-kvaa-2025",
-        "votes": 1369,
-        "year": 2025
-      },
-      "id": "espoo/koponen-noora",
-      "name": "Noora Koponen",
-      "party": "VIHR",
-      "sort_name": "Koponen Noora"
     },
     {
       "aliases": [
@@ -7719,11 +7661,20 @@
     },
     {
       "aliases": [
+        "Koponen Noora",
         "Peltoniemi Noora"
       ],
       "city": "espoo",
+      "election": {
+        "party": "VIHR",
+        "result": "elected",
+        "source": "statfin-kvaa-2025",
+        "votes": 1369,
+        "year": 2025
+      },
       "id": "espoo/peltoniemi-noora",
       "name": "Noora Peltoniemi",
+      "party": "VIHR",
       "sort_name": "Peltoniemi Noora"
     },
     {
@@ -8729,11 +8680,20 @@
     },
     {
       "aliases": [
+        "Isto Liina",
         "Taussi Liina"
       ],
       "city": "espoo",
+      "election": {
+        "party": "PS",
+        "result": "elected",
+        "source": "statfin-kvaa-2025",
+        "votes": 422,
+        "year": 2025
+      },
       "id": "espoo/taussi-liina",
       "name": "Liina Taussi",
+      "party": "PS",
       "sort_name": "Taussi Liina"
     },
     {

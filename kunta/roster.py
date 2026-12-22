@@ -169,7 +169,10 @@ class Roster:
                     p.see(m["body_id"], "member", date, b["group_text"])
 
     def add_parties(
-        self, rows: Iterable[PartyRow], overrides: dict[str, str] | None = None
+        self,
+        rows: Iterable[PartyRow],
+        overrides: dict[str, str] | None = None,
+        renamed: Iterable[str] = (),
     ) -> tuple[int, list[str]]:
         """Attach each person's 2025 candidacy (party, result, votes). Persons are never created
         here (§8 step 6). A name is matched on its order-insensitive key; failing that, on a unique
@@ -179,7 +182,8 @@ class Roster:
         take one candidacy ("Bibani Gashaw", "Gashaw Kaisa Bibani"): they are one person printed
         differently. `overrides` maps a printed name to its candidate's name in the list, for forms
         no rule can join ("Kauste Mika" → "Kauste Mikki", or "Kemppainen Hannu / KESK" where two
-        candidates share a name; config/people_overrides/, §8 source 5).
+        candidates share a name; config/people_overrides/, §8 source 5). A `renamed` printed name
+        (also in `overrides`) is a councillor's name since the election: the joined person keeps it.
         Returns (matched, names of this term's councillors left without a party)."""
         rows = list(rows)
         by_key: dict[str, list[PartyRow]] = {}
@@ -223,6 +227,7 @@ class Roster:
         # the minutes print the candidate's own form elsewhere ("Korhola-Dunderfelt Eija-Riitta"
         # and "Korhola Eija-Riitta", a typo like "Sillapää Minttu"): one person, not two. Forms
         # joined only by the rules above stay apart ("Laitinen Pekka J." may be a namesake).
+        now = {_fold(name_key(n)): n for n in renamed}
         by_row: dict[int, list[str]] = {}
         for key, row in exact.items():
             by_row.setdefault(id(row), []).append(key)
@@ -230,7 +235,7 @@ class Roster:
             if len(keys) < 2 or not any(k in forced for k in keys):
                 continue
             row = exact[keys[0]]
-            keep = max(
+            keep = next((k for k in keys if k in now), None) or max(
                 keys, key=lambda k: (_fold(name_key(row.name)) == k, sum(self.people[k].names.values()), k)
             )
             for k in keys:
@@ -244,7 +249,9 @@ class Roster:
             matched += 1
             # The candidate list prints "Sukunimi Etunimi"; some minutes print first names first,
             # so take the surname from the list.
-            if key in forced or (key in exact and _fold(name_key(row.name)) == _fold(key)):
+            if key in now:
+                p.surname, p.first = split_name(now[key])
+            elif key in forced or (key in exact and _fold(name_key(row.name)) == _fold(key)):
                 p.surname, p.first = split_name(row.name)
             elif key in near and row.surname:
                 surname = set(name_key(row.surname).split())
@@ -325,13 +332,25 @@ def council_body_id(city: str, data_dir: Path = DATA_DIR) -> str | None:
     return next((c for c in councils if "kysely" not in c), councils[0] if councils else None)
 
 
-def load_overrides(city: str, config_dir: Path = CONFIG_DIR) -> dict[str, str]:
-    """config/people_overrides/{city}.yaml: `candidates: {printed name: candidate name}`."""
+def _override_file(city: str, config_dir: Path) -> dict:
     path = config_dir / "people_overrides" / f"{city}.yaml"
-    if not path.exists():
-        return {}
-    raw = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
-    return {str(k): str(v) for k, v in (raw.get("candidates") or {}).items()}
+    return (yaml.safe_load(path.read_text(encoding="utf-8")) or {}) if path.exists() else {}
+
+
+def load_overrides(city: str, config_dir: Path = CONFIG_DIR) -> dict[str, str]:
+    """config/people_overrides/{city}.yaml: `candidates: {printed name: candidate name}`, and
+    `renamed: {current printed name: candidate name}` for a councillor who changed their name
+    after the election (see load_renamed)."""
+    raw = _override_file(city, config_dir)
+    out = {str(k): str(v) for k, v in (raw.get("candidates") or {}).items()}
+    out.update({str(k): str(v) for k, v in (raw.get("renamed") or {}).items()})
+    return out
+
+
+def load_renamed(city: str, config_dir: Path = CONFIG_DIR) -> list[str]:
+    """The printed names under `renamed:`: the person they join keeps this name, not the one on the
+    candidate list ("Peltoniemi Noora", who ran as "Koponen Noora")."""
+    return [str(k) for k in (_override_file(city, config_dir).get("renamed") or {})]
 
 
 def build(city: str, council_id: str | None, data_dir: Path = DATA_DIR) -> Roster:

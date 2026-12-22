@@ -168,7 +168,7 @@ def people(city: str = typer.Option(..., "--city")) -> None:
     from .people import name_key
     from .people_sources import statfin
     from .region_people import is_region
-    from .roster import PartyRow, build, council_body_id, load_overrides
+    from .roster import PartyRow, build, council_body_id, load_overrides, load_renamed
 
     if is_region(city):  # wellbeing services county (PLAN.md §23.4)
         _region_people(city)
@@ -192,7 +192,9 @@ def people(city: str = typer.Option(..., "--city")) -> None:
             # Keep last week's parties rather than dropping them when Statistics Finland is down.
             log.warning("statfin unavailable (%s); reusing the parties in %s", exc, out)
             rows = statfin.rows_from_people(jsonio.read(out)) if out.exists() else []
-    matched, missing = roster.add_parties(rows, load_overrides(city) if rows else None)
+    matched, missing = roster.add_parties(
+        rows, load_overrides(city) if rows else None, load_renamed(city) if rows else ()
+    )
     changed = jsonio.write(out, roster.to_json())
     elected = sum(r.result == "elected" for r in rows)
     found = len(
