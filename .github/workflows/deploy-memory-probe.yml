@@ -1,4 +1,4 @@
-# Temporary: measures memory and disk during the r2 site build, without uploading anything.
+# Temporary (run 2): measures memory and disk during the r2 site build, without uploading anything.
 name: deploy-memory-probe
 
 on:
@@ -48,25 +48,25 @@ jobs:
           cache-dependency-path: site/package-lock.json
       - run: npm ci
         working-directory: site
-      - name: Build with a memory sampler
+      - name: Add swap
+        run: |
+          sudo fallocate -l 16G /swapfile-build
+          sudo chmod 600 /swapfile-build
+          sudo mkswap /swapfile-build
+          sudo swapon /swapfile-build
+          free -m
+      # Logs memory and swap every 30 seconds, so that a deploy that loses its runner again shows how
+      # close it came and in which step.
+      - name: Build
         working-directory: site
         env:
           SITE_URL: https://example.invalid
           BASE_PATH: /
         run: |
-          (while true; do
-             m=$(free -m | awk '/Mem:/{print "used="$3" avail="$7} /Swap:/{print "swap="$3}' | tr '\n' ' ')
-             d=$(df -m / | awk 'NR==2{print "disk_free="$4"M"}')
-             top=$(ps -eo rss=,comm= --sort=-rss | head -3 | awk '{printf "%s:%dM ", $2, $1/1024}')
-             echo "SAMPLE $(date +%T) $m $d $top"
-             sleep 5
+          (while sleep 30; do
+             echo "memory $(date +%T): $(free -m | awk '/Mem:/{printf "used %d MB, available %d MB", $3, $7} /Swap:/{printf ", swap used %d of %d MB", $3, $2}')," \
+                  "top: $(ps -eo rss=,comm= --sort=-rss | head -1 | awk '{printf "%s %d MB", $2, $1/1024}')"
            done) &
-          sampler=$!
-          T='/usr/bin/time -f TIME_%C_maxrss_KB=%M_elapsed=%e'
-          $T npx astro build 2>&1 | grep -vE '├─|└─' 
-          $T node scripts/sitemaps.mjs
-          $T node scripts/sw.mjs
-          du -sh dist; df -h /
-          $T npx pagefind --site dist
-          du -sh dist dist/pagefind; df -h /
-          kill $sampler
+          npm run build
+          kill $!
+      - run: du -sh site/dist; free -m
