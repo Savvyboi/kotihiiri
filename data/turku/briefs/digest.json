@@ -1,11 +1,7 @@
 {
-  "input_sha256": "4198d8d96e62854f95e5b5616ca5233f6b178115521964fd0613d4b9ce13a630",
+  "input_sha256": "c1bf1a9a34bce55c283da67a311c047452902c87ab186e27744f94c04804d239",
   "lang": "fi",
   "meetings": [
-    "turku/kaupunginvaltuusto/2026-11-16",
-    "turku/kaupunkiymparistolautakunta/2026-11-17",
-    "turku/suomenkielinen-lasten-ja-nuorten-palveluiden-lautakunta/2026-11-17",
-    "turku/tarkastuslautakunta/2026-11-17",
     "turku/kulttuurilautakunta/2026-11-18",
     "turku/turun-kaupunkiseudun-joukkoliikennelautakunta/2026-11-18",
     "turku/hyvinvoinnin-yhteisvaikuttava-toimikunta/2026-11-19",
@@ -18,6 +14,7 @@
     "turku/kaupunkiymparistolautakunta/2026-12-01",
     "turku/suomenkielinen-lasten-ja-nuorten-palveluiden-lautakunta/2026-12-01",
     "turku/rakennus-ja-lupalautakunta/2026-12-03",
+    "turku/kaupunginhallituksen-konsernijaosto/2026-12-07",
     "turku/kaupunginhallitus/2026-12-07",
     "turku/kaupunkiymparistolautakunta/2026-12-08",
     "turku/liikuntalautakunta/2026-12-08",
@@ -26,95 +23,98 @@
     "turku/ruotsinkielinen-lasten-ja-nuorten-palveluiden-lautakunta/2026-12-10",
     "turku/kaupunginhallituksen-rakentamis-ja-tilajaosto/2026-12-14",
     "turku/kaupunginvaltuusto/2026-12-14",
-    "turku/suomenkielinen-lasten-ja-nuorten-palveluiden-lautakunta/2026-12-15"
+    "turku/kaupunkiymparistolautakunta/2026-12-15",
+    "turku/suomenkielinen-lasten-ja-nuorten-palveluiden-lautakunta/2026-12-15",
+    "turku/kaupunginhallitus/2026-12-17",
+    "turku/rakennus-ja-lupalautakunta/2026-12-17"
   ],
   "model": "nvidia/nemotron-3.5-super-vl:free",
-  "period_end": "2026-12-15",
-  "period_start": "2026-11-15",
+  "period_end": "2026-12-17",
+  "period_start": "2026-11-17",
   "points": [
     {
-      "meeting_id": "turku/kaupunginvaltuusto/2026-11-16",
+      "meeting_id": "turku/kaupunginhallitus/2026-12-17",
       "text": {
-        "en": "The City Council set the 2027 tax rate at 7.1 percent in its meeting on 16.11.2026.",
-        "fi": "Kaupunginvaltuusto asetti vuoden 2027 tuloveroprosentiksi 7,1 prosenttia kokouksessaan 16.11.2026.",
-        "sv": "Stadsfullmäktige fastställde skattesatsen för 2027 till 7,1 procent i mötet 16.11.2026."
+        "en": "The City Board approved the 2027 action plan and appropriation allocations on 17 Dec 2026. Borrowing is limited to EUR 270 million and the minimum cash reserve target is EUR 30 million.",
+        "fi": "Kaupunginhallitus hyväksyi vuoden 2027 toimintasuunnitelman ja määrärahajaot 17.12.2026. Lainaa nostetaan enintään 270 miljoonaa euroa ja kassavarannon minimitavoite on 30 miljoonaa euroa.",
+        "sv": "Stadsstyrelsen godkände åtgärdsplanen för 2027 och anslagsfördelningen 17.12.2026. Lån tas upp med högst 270 miljoner euro och kontantreservens minimimål är 30 miljoner euro."
       },
       "title": {
-        "en": "Tax rate 7.1 percent for 2027",
-        "fi": "Tuloveroprosentti 7,1 % vuodelle 2027",
-        "sv": "Skattesats 7,1 procent för 2027"
-      }
-    },
-    {
-      "meeting_id": "turku/kaupunginvaltuusto/2026-11-16",
-      "text": {
-        "en": "The City Council approved a new administrative regulation that enters into force on 1.1.2027.",
-        "fi": "Kaupunginvaltuusto hyväksyi uuden hallintosäännön, joka tulee voimaan 1.1.2027.",
-        "sv": "Stadsfullmäktige godkände en ny förvaltningsregel som träder i kraft 1.1.2027."
-      },
-      "title": {
-        "en": "New administrative regulation enters into force 1.1.2027",
-        "fi": "Uusi hallintosääntö voimaan 1.1.2027",
-        "sv": "Ny förvaltningsregel träder i kraft 1.1.2027"
+        "en": "Action plan and budget 2027 approved",
+        "fi": "Toimintasuunnitelma ja talousarvio 2027 hyväksyttiin",
+        "sv": "Åtgärdsplan och budget 2027 godkända"
       }
     },
     {
       "meeting_id": "turku/kaupunginvaltuusto/2026-12-14",
       "text": {
-        "en": "The City Council approved the Varissuo service network plan on 14.12.2026. A new early childhood and pre-primary education building will be built on the old school's plot.",
-        "fi": "Kaupunginvaltuusto hyväksyi Varissuon palveluverkkosuunnitelman 14.12.2026. Vanhan koulun tontille rakennetaan uusi varhaiskasvatuksen ja esiopetuksen rakennus.",
-        "sv": "Stadsfullmäktige godkände servicenätverksplanen för Varissuo 14.12.2026. På den gamla skolans tomt byggs en ny byggnad för småbarnspedagogik och förskola."
+        "en": "City Council approved Varissuo service network plan on 14 Dec 2026. A new early childhood and pre-school building will be built on the old school plot. Comprehensive school starts under one-school model August 2028.",
+        "fi": "Kaupunginvaltuusto hyväksyi Varissuon palveluverkkosuunnitelman 14.12.2026. Vanhan koulun tontille rakennetaan uusi varhaiskasvatuksen ja esiopetuksen rakennus. Perusopetus alkaa yhden koulun mallilla elokuussa 2028.",
+        "sv": "Stadsfullmäktige godkände Varissuos servicenätsplan 14.12.2026. På gamla skolans tomt byggs en ny byggnad för småbarnspedagogik och förskola. Grundskolan startar enligt en skolmodell i augusti 2028."
       },
       "title": {
-        "en": "Varissuo service network and new school",
-        "fi": "Varissuon palveluverkko ja uusi koulu",
-        "sv": "Servicenätverk och ny skola i Varissuo"
-      }
-    },
-    {
-      "meeting_id": "turku/kaupunginvaltuusto/2026-12-14",
-      "text": {
-        "en": "The City Council approved a new building regulation on 14.12.2026. It enters into force on 1.2.2027.",
-        "fi": "Kaupunginvaltuusto hyväksyi uuden rakennusjärjestyksen 14.12.2026. Se tulee voimaan 1.2.2027.",
-        "sv": "Stadsfullmäktige godkände en ny byggnadsordning 14.12.2026. Den träder i kraft 1.2.2027."
-      },
-      "title": {
-        "en": "New building regulation enters into force 1.2.2027",
-        "fi": "Uusi rakennusjärjestys voimaan 1.2.2027",
-        "sv": "Ny byggnadsordning träder i kraft 1.2.2027"
+        "en": "Varissuo service network and school approved",
+        "fi": "Varissuon palveluverkko ja koulu hyväksyttiin",
+        "sv": "Varissuos servicenät och skola godkändes"
       }
     },
     {
       "meeting_id": "turku/turun-kaupunkiseudun-joukkoliikennelautakunta/2026-12-09",
       "text": {
-        "en": "The Transport Committee approved new discount criteria and ticket prices on 9.12.2026. An adult ticket costs EUR 2.40 and a child's ticket EUR 1.20 from 4.1.2027.",
-        "fi": "Joukkoliikennelautakunta hyväksyi uudet alennusperusteet ja lippuhinnat 9.12.2026. Aikuisen lippu maksaa 2,40 euroa ja lapsen 1,20 euroa 4.1.2027 alkaen.",
-        "sv": "Trafiknämnden godkände nya rabattgrunder och biljettpriser 9.12.2026. En vuxens biljett kostar 2,40 euro och ett barns 1,20 euro från och med 4.1.2027."
+        "en": "The Transport Committee approved new discount principles and ticket prices from 4 Jan 2027. Adult ticket costs EUR 2.40 and child ticket EUR 1.20.",
+        "fi": "Joukkoliikennelautakunta hyväksyi uudet alennusperusteet ja lippuhinnat 4.1.2027 alkaen. Aikuisen lippu maksaa 2,40 euroa ja lapsen 1,20 euroa.",
+        "sv": "Trafiknämnden godkände nya rabattgrunder och biljettpriser från 4.1.2027. Vuxenbiljett kostar 2,40 euro och barnbiljett 1,20 euro."
       },
       "title": {
         "en": "Föli ticket prices and discounts change",
         "fi": "Fölin lippuhinnat ja alennukset muuttuvat",
-        "sv": "Fölis biljettpriser och rabatter ändras"
+        "sv": "Föli-biljettpriser och rabatter ändras"
       }
     },
     {
-      "meeting_id": "turku/suomenkielinen-lasten-ja-nuorten-palveluiden-lautakunta/2026-12-15",
+      "meeting_id": "turku/lounais-suomen-jatehuoltolautakunta/2026-11-26",
       "text": {
-        "en": "The Children and Youth Services Committee decided to establish two new daycare centers on 15.12.2026. Elinanpuisto daycare center will have 84 and Pihlajaniemi daycare center 168 early childhood education places.",
-        "fi": "Lasten ja nuorten palveluiden lautakunta päätti perustaa kaksi uutta päiväkotia 15.12.2026. Elinanpuiston päiväkotiin tulee 84 ja Pihlajaniemen päiväkotiin 168 varhaiskasvatuspaikkaa.",
-        "sv": "Nämnden för barn- och ungdomstjänster beslutade grunda två nya daghem 15.12.2026. Elinanpuistons daghem får 84 och Pihlajaniemens daghem 168 småbarnspedagogikplatser."
+        "en": "The Waste Management Committee approved the 2027 waste charges unanimously. Biowaste container emptying fees fall by about 39 percent and the mixed waste reception fee rises by EUR 1 per tonne.",
+        "fi": "Jätehuoltolautakunta hyväksyi vuoden 2027 jätetaksat yksimielisesti. Biojäteastioiden tyhjennysmaksut laskevat noin 39 prosenttia ja sekajätteen vastaanottomaksu nousee yhdellä eurolla tonnilta.",
+        "sv": "Avfallsnämnden godkände år 2027 avfallstaxor enhälligt. Avgifterna för tömning av bioavfallskärl sänks med cirka 39 procent och mottagningsavgiften för blandat avfall höjs med en euro per ton."
       },
       "title": {
-        "en": "Two new daycare centers in Turku",
-        "fi": "Kaksi uutta päiväkotia Turkuun",
-        "sv": "Två nya daghem i Turku"
+        "en": "Waste charges change on 1 Jan 2027",
+        "fi": "Jätemaksut muuttuvat 1.1.2027",
+        "sv": "Avfallsavgifterna ändras 1.1.2027"
+      }
+    },
+    {
+      "meeting_id": "turku/kulttuurilautakunta/2026-12-09",
+      "text": {
+        "en": "The Culture Committee approved the 2027 action plan and service plans on 9 Dec 2026. External net expenditure is EUR 38.60 million, EUR 5.17 million more than in 2026.",
+        "fi": "Kulttuurilautakunta hyväksyi vuoden 2027 toimintasuunnitelman ja palvelusuunnitelmat 9.12.2026. Ulkoinen nettomeno on 38,60 miljoonaa euroa, mikä on 5,17 miljoonaa euroa enemmän kuin vuonna 2026.",
+        "sv": "Kulturnämnden godkände åtgärdsplanen och tjänsteplanerna för 2027 den 9.12.2026. De externa nettoutgifterna är 38,60 miljoner euro, vilket är 5,17 miljoner euro mer än 2026."
+      },
+      "title": {
+        "en": "Culture Committee action plan 2027 approved",
+        "fi": "Kulttuurilautakunnan toimintasuunnitelma hyväksyttiin",
+        "sv": "Kulturnämndens åtgärdsplan för 2027 godkänd"
+      }
+    },
+    {
+      "meeting_id": "turku/liikuntalautakunta/2026-12-08",
+      "text": {
+        "en": "The Sports Committee distributed EUR 2,227,022.75 in sports facilities grants on 8 Dec 2026. The subsidy level is 70 percent of approved costs.",
+        "fi": "Liikuntalautakunta jakoi liikuntaolosuhteiden avustusta 2 227 022,75 euroa 8.12.2026. Tukitaso on 70 prosenttia hyväksytyistä kustannuksista.",
+        "sv": "Idrottsnämnden delade ut stöd till motionsförhållanden på 2 227 022,75 euro den 8.12.2026. Stödnivån är 70 procent av godkända kostnader."
+      },
+      "title": {
+        "en": "Sports facilities grants EUR 2.2 million",
+        "fi": "Liikuntaolosuhteiden avustus 2,2 miljoonaa euroa",
+        "sv": "Stöd till motionsförhållanden 2,2 miljoner euro"
       }
     }
   ],
-  "prompt": 6,
+  "prompt": 7,
   "summary": {
-    "en": "The City Council and committees recently decided on taxes, administration, schools, transport and early childhood education. New decisions were also made on construction and daycare centers. Changes enter into force at the turn of the year 2027.",
-    "fi": "Kaupunginvaltuusto ja lautakunnat päättivät viime viikoilla veroista, hallinnosta, kouluista, liikenteestä ja varhaiskasvatuksesta. Uusia päätöksiä tehtiin myös rakentamisesta ja päiväkodeista. Muutokset tulevat voimaan vuoden 2027 alussa.",
-    "sv": "Stadsfullmäktige och nämnder beslutade nyligen om skatter, förvaltning, skolor, trafik och småbarnspedagogik. Nya beslut fattades också om byggande och daghem. Förändringarna träder i kraft vid årsskiftet 2027."
+    "en": "The City Council and City Board have decided on finances, services and construction. Public transport and waste charges change at the turn of the year. Decisions have also been made on culture and sports services.",
+    "fi": "Kaupunginvaltuusto ja kaupunginhallitus ovat päättäneet taloudesta, palveluista ja rakentamisesta. Joukkoliikenteen ja jätemaksujen hinnat muuttuvat vuoden alussa. Myös kulttuuri- ja liikuntapalveluihin on tehty päätöksiä.",
+    "sv": "Stadsfullmäktige och stadsstyrelsen har beslutat om ekonomi, service och byggande. Priserna för kollektivtrafik och avfall ändras vid årsskiftet. Även kultur- och idrottstjänster har beslutats."
   }
 }
