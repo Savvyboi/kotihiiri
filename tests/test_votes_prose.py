@@ -237,3 +237,65 @@ def test_lowercase_name_particle():
     )
     assert names(v, Choice.jaa) == ["Lintula", "van Schevikhoven", "Virtanen"]
     assert not v.needs_review
+
+
+def test_etela_karjala_counts_one_a_line():
+    # aluevaltuusto 11.11.2025 § 115: "52\nEI" is not 52 Ei votes.
+    (v,) = parse(
+        [
+            "Puheenjohtaja ilmoitti, että suoritettavassa äänestyksessä",
+            "asian käsittelyn jatkaminen = JAA ja asian palauttaminen uudelleen valmisteluun = EI.",
+            "Järjestettiin nimenhuutoäänestys.",
+            "JAA ääniä annettiin 54",
+            "EI ääniä annettiin 3",
+            "Tyhjiä 1",
+            "Yhteensä 58 ääntä.",
+        ],
+        item_url="x",
+    )
+    assert (v.counts.jaa, v.counts.ei, v.counts.tyhja) == (54, 3, 1)
+    assert (v.jaa_label, v.ei_label) == (
+        "Asian käsittelyn jatkaminen",
+        "Asian palauttaminen uudelleen valmisteluun",
+    )
+
+
+def test_etela_karjala_roll_call_before_the_counts():
+    # aluehallitus 3.11.2025 § 285: the names come first, one a line, then the counts.
+    (v,) = parse(
+        [
+            "Puheenjohtaja ilmoitti, että suoritettavassa äänestyksessä esittelijän kokouksessa tekemä",
+            "muutettu esitys=JAA ja vastaesitys = EI.",
+            "Järjestettiin nimenhuutoäänestys.",
+            "JAA äänen antoivat:",
+            "Jani Naskali",
+            "Anna Helminen",
+            "EI äänen antoivat:",
+            "Vesa Örmark",
+            "Taina Paananen antoi tyhjän äänen.",
+            "Jaa-ääniä 2, ei-ääniä 1, tyhjä 1. Puheenjohtaja totesi annetun äänestystuloksen: JAA-äänet",
+            "2, EI-äänet 1, Tyhjä 1 sekä totesi esityksen tulleen päätökseksi.",
+        ],
+        item_url="x",
+    )
+    assert (v.counts.jaa, v.counts.ei, v.counts.tyhja) == (2, 1, 1)
+    assert (v.jaa_label, v.ei_label) == ("Esittelijän kokouksessa tekemä muutettu esitys", "Vastaesitys")
+    assert [(b.choice, b.person_ref.raw) for b in v.ballots] == [
+        (Choice.jaa, "Jani Naskali"),
+        (Choice.jaa, "Anna Helminen"),
+        (Choice.ei, "Vesa Örmark"),
+        (Choice.tyhja, "Taina Paananen"),
+    ]
+
+
+def test_etela_karjala_proposal_with_aanestavat():
+    (v,) = parse(
+        [
+            "Puheenjohtaja ilmoitti, että suoritettavassa äänestyksessä asian käsittelyn jatkamista äänestävät"
+            " JAA ja asian palauttamisesta uudelleen valmisteluun äänestävät EI. Järjestettiin"
+            " nimenhuutoäänestys. JAA-ääniä annettiin 56 ja EI-ääniä 2, äänestystulos on pöytäkirjan liitteenä."
+        ],
+        item_url="x",
+    )
+    assert (v.counts.jaa, v.counts.ei) == (56, 2)
+    assert v.jaa_label == "Asian käsittelyn jatkamista"
