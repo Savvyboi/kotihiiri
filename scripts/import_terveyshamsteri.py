@@ -296,6 +296,18 @@ def _preparers(raw: str | None) -> list[str]:
     return out
 
 
+def own_handling(sections: list[Section]) -> list[Section]:
+    """The sections of the meeting's own handling. Some sites (Etelä-Karjala's M-Files) print the
+    earlier bodies' handlings above it, each ending in its own Päätös, without marking them: a vote
+    told in the aluehallitus's Päätös is not the council's. The own handling is the one ending in the
+    last Päätös. Only items that say so ("Aiempi käsittely: Aluehallitus §285"): elsewhere several
+    Päätös parts can all be the meeting's own."""
+    if not any(s.text.startswith("Aiempi käsittely") for s in sections):
+        return sections
+    ends = [i for i, s in enumerate(sections) if s.type == SectionType.decision]
+    return sections[ends[-2] + 1 :] if len(ends) > 1 else sections
+
+
 def convert_item(
     mid: str, ordinal: int, th: dict, stage: Stage, meeting_url: str, date: dt.date | None = None
 ) -> AgendaItem:
@@ -320,9 +332,20 @@ def convert_item(
     votes: list[VoteEvent] = []
     if final:
         votes = [convert_vote(i, v, url) for i, v in enumerate(th.get("votes") or [], 1)]
-        if not votes:  # Kotihiiri's own reading of the minutes text (§7.7)
-            prose = [s.text for s in sections if s.type in (SectionType.deliberation, SectionType.decision)]
-            votes = votes_prose.parse(prose, item_url=url)
+        # Kotihiiri's own reading of the minutes text (§7.7)
+        text = [
+            s.text
+            for s in own_handling(sections)
+            if s.type in (SectionType.deliberation, SectionType.decision)
+        ]
+        prose = votes_prose.parse(text, item_url=url) if text else []
+        if not votes:
+            votes = prose
+        # Terveyshamsteri gives the counts; the text may also say what Jaa and Ei were and who voted
+        # how. Taken only from a reading with the very same counts.
+        for v, p in zip(votes, prose, strict=False):
+            if v is not p and v.counts == p.counts and not (v.jaa_label or v.ei_label or v.ballots):
+                v.jaa_label, v.ei_label, v.ballots = p.jaa_label, p.ei_label, p.ballots
     number = (th.get("number") or "").strip()
     source_ids = {"pdf": th["pdf_url"]} if th.get("pdf_url") else {}
     return AgendaItem(

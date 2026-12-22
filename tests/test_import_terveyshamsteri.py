@@ -7,7 +7,7 @@ from kunta.models import Body, MeetingFile, PeopleFile
 from kunta.people_sources import aluevaalit
 from kunta.region_people import build, load_regions
 from kunta.validate import validate_city
-from scripts.import_terveyshamsteri import convert_sections, import_region
+from scripts.import_terveyshamsteri import convert_item, convert_sections, import_region
 
 SRC = Path(__file__).parent / "fixtures" / "regions-import"
 
@@ -116,3 +116,47 @@ def test_sections_drop_contacts_and_appeal():
     )
     assert case == "PPHVADno-2025-1"
     assert [(s.type, s.heading) for s in sections] == [("proposal", "Päätösesitys"), ("decision", "Päätös")]
+
+
+def test_earlier_handlings_vote_is_not_the_councils():
+    # Etelä-Karjala, aluevaltuusto 11.11.2025 § 110: the aluehallitus's roll call (10–2–1) is printed
+    # above the council's own handling, which only says "Hyväksyttiin".
+    th = {
+        "number": "110",
+        "title": "Ensihoidon palvelutasopäätös vuosille 2026-2027",
+        "sections": [
+            {
+                "heading": "Asian tausta",
+                "text": "Aiempi käsittely: Aluehallitus §285\nEnsihoidon palvelutaso.",
+            },
+            {"heading": "Esitys", "text": "Aluehallitus päättää esittää aluevaltuustolle."},
+            {
+                "heading": "Päätös",
+                "text": "Puheenjohtaja ilmoitti, että äänestyksessä esitys = JAA ja vastaesitys = EI.\n"
+                "Järjestettiin nimenhuutoäänestys.\nJaa-ääniä 10, ei-ääniä 2, tyhjä 1.",
+            },
+            {"heading": "Esitys", "text": "Aluevaltuusto päättää hyväksyä palvelutasopäätöksen."},
+            {"heading": "Päätös", "text": "Hyväksyttiin."},
+        ],
+    }
+    item = convert_item("m", 1, th, "minutes", "https://example.invalid/m")
+    assert item.votes == []
+
+
+def test_text_gives_labels_and_names_to_counts_from_terveyshamsteri():
+    th = {
+        "number": "285",
+        "title": "Ensihoidon palvelutasopäätös",
+        "sections": [
+            {
+                "heading": "Päätös",
+                "text": "Puheenjohtaja ilmoitti, että äänestyksessä esitys = JAA ja vastaesitys = EI.\n"
+                "Järjestettiin nimenhuutoäänestys.\nJAA äänen antoivat:\nJani Naskali\nEI äänen antoivat:\n"
+                "Vesa Örmark\nJaa-ääniä 1, ei-ääniä 1.",
+            }
+        ],
+        "votes": [{"counts": {"jaa": 1, "ei": 1, "tyhja": 0}}],
+    }
+    (v,) = convert_item("m", 1, th, "minutes", "https://example.invalid/m").votes
+    assert (v.jaa_label, v.ei_label) == ("Esitys", "Vastaesitys")
+    assert [b.person_ref.raw for b in v.ballots] == ["Jani Naskali", "Vesa Örmark"]
