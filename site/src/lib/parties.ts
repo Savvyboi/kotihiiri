@@ -35,7 +35,7 @@ export const PARTY_COLOURS: Record<Party, string> = {
   ps: '#f5c800',
   kesk: '#349a2b',
   vihr: '#61bf1a',
-  vas: '#f00a64',
+  vas: '#e60a60', // #f00a64 darkened so white numbers on it reach 4.5:1 (WCAG AA)
   rkp: '#f6c75a',
   kd: '#2b67c9',
   liik: '#b40078',

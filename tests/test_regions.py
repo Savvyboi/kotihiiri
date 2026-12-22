@@ -248,6 +248,40 @@ def test_dynasty_region_pages():
     assert not kb.default_included("Yksilöasiainjaosto", "pohjanmaa")
 
 
+def test_dynasty_item_with_the_whole_case_in_its_text():
+    # Kanta-Häme prints every handling of the case in the item text, each earlier one opened by a
+    # "Body date § n" line; only the last, unheaded one is this meeting's (aluehallitus 7.12.2026).
+    paras = [
+        "Aluehallitus 20.10.2025 § 345", "Selostus", "Vanha selostus.",
+        "Hyvinvointialuejohtajan päätösesitys", "Aluehallitus päättää esittää aluevaltuustolle.",
+        "Käsittely", "Äänestyksessä annettiin 49 JAA-ääntä ja 10 EI-ääntä.",
+        "Päätös", "Aluehallitus päätti palauttaa asian.", "Täytäntöönpano", "päätösote / Etunimi Sukunimi",
+        "Muutoksenhaku", "Ei muutoksenhakuoikeutta", "Elämänkaarilautakunta 21.10.2026 § 75",
+        "päätösesitys", "Lautakunta päättää merkitä tiedoksi.", "Päätös", "Lautakunta päätti palauttaa.",
+        "Muutoksenhaku", "Ei muutoksenhakuoikeutta",
+        "Selostus", "Uusi selostus.", "Toimivallan peruste", "Hallintosääntö 9.3 § 2 kohta",
+        "Hyvinvointialuejohtajan päätösesitys", "Aluehallitus päättää hyväksyä suunnitelman.",
+        "Päätös", "Aluehallitus hyväksyi päätösesityksen.", "Täytäntöönpano", "Päätösesitys / aluevaltuusto",
+        "Muutoksenhaku", "Ei muutoksenhakuoikeutta",
+    ]  # fmt: skip
+    html = '<div class="data-part meetingitem">' + "".join(f"<p>{p}</p>" for p in paras) + "</div>"
+    with dynasty.base_url("https://esimerkki.oncloudos.com"):
+        page = dynasty.parse_item(html)
+    current = [(s.type, s.text) for s in page.sections if s.type != "history"]
+    assert current == [
+        ("background", "Uusi selostus."),
+        ("background", "Hallintosääntö 9.3 § 2 kohta"),
+        ("proposal", "Aluehallitus päättää hyväksyä suunnitelman."),
+        ("decision", "Aluehallitus hyväksyi päätösesityksen."),
+    ]
+    history = [s for s in page.sections if s.type == "history"]
+    assert [s.heading for s in history] == [
+        "Aluehallitus 20.10.2025 § 345",
+        "Elämänkaarilautakunta 21.10.2026 § 75",
+    ]
+    assert "49 JAA-ääntä" in history[0].text and not page.deliberation_lines
+
+
 def test_cloudnc_region_pages():
     with casem.base_url("https://esimerkki.cloudnc.fi"):
         bodies = casem.parse_bodies(_read("cloudnc/bodies.html"))

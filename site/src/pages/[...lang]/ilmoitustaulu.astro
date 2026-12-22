@@ -14,7 +14,7 @@ export function getStaticPaths() {
 interface Props { locale: Locale; level: Level }
 const { locale, level } = Astro.props;
 const R = level === 'region';
-const { t, num } = useI18n(locale);
+const { t, num } = useI18n(locale, level);
 const DAYS = 14;
 const notices = nationalBoard(locale, DAYS, 900, level);
 const lead = R ? t('rlist.notice.lead') : t('notice.lead');
@@ -32,6 +32,6 @@ const lead = R ? t('rlist.notice.lead') : t('notice.lead');
       <p class="muted">{t('notice.range', { n: num(DAYS) })}</p>
       <span class="count">{t('notice.shown', { n: num(notices.length) })}</span>
     </div>
-    <Noticeboard notices={notices} locale={locale} showCity />
+    <Noticeboard notices={notices} locale={locale} showCity kind={level} />
   </div>
 </Base>

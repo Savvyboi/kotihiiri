@@ -164,7 +164,8 @@ function voteRoster(cityId: string): CouncilRoster | undefined {
 /**
  * Members of a body this term from the attendance lists on its minutes. On the council, members
  * are those present at half of the meetings or more (deputies who took over a seat included),
- * plus anyone elected in 2025 who attended one of the last three meetings; on other bodies, those
+ * plus anyone elected in 2025 who attended one of the last three meetings, with stand-ins capped at
+ * the seats elected councillors have left; on other bodies, those
  * the minutes list as member, chair or vice-chair.
  * Everyone else who attended is a deputy. Seats are counted per party.
  */
@@ -192,8 +193,14 @@ export function attendanceRoster(cityId: string, bodyId: string): CouncilRoster 
     }
   }
   if (!people.size) return undefined;
+  // The council has as many seats as the 2025 election filled. Where we know who was elected, a
+  // deputy who stood in at half of the meetings only counts as a councillor in a seat an elected
+  // councillor has left; otherwise a council with few meetings so far listed more councillors than
+  // it has seats (Satakunta: 77 for 69 seats).
+  const electedTotal = isCouncil ? peopleFile(cityId).persons.filter((p) => p.election?.result === 'elected').length : 0;
   const members: PersonRow[] = [];
   const deputies: PersonRow[] = [];
+  const standIns: PersonRow[] = [];
   for (const p of people.values()) {
     const seen = present.get(p.id) ?? 0;
     const group = personGroup(p);
@@ -201,11 +208,20 @@ export function attendanceRoster(cityId: string, bodyId: string): CouncilRoster 
     // A councillor who attended under half the meetings and none of the last three has left the
     // seat (or is on long leave); they are listed with the deputies.
     const recent = (last.get(p.id) ?? '') >= meetings[Math.min(2, meetings.length - 1)].meeting.date;
+    const elected = p.election?.result === 'elected';
     const member = isCouncil
-      ? seen * 2 >= meetings.length || (p.election?.result === 'elected' && recent)
+      ? seen * 2 >= meetings.length || (elected && recent)
       : seated.has(p.id);
-    (member ? members : deputies).push(row);
+    (member && isCouncil && electedTotal && !elected ? standIns : member ? members : deputies).push(row);
   }
+  // Stand-ins with the most meetings fill the seats left by elected councillors.
+  standIns.sort((a, b) => b.seen - a.seen || a.name.localeCompare(b.name, 'fi'));
+  // Only where the election data covers most of the council: with few names matched, every stand-in
+  // stays a councillor as before.
+  const covered = members.length >= 0.75 * (members.length + standIns.length);
+  const free = covered ? Math.max(0, electedTotal - members.length) : standIns.length;
+  members.push(...standIns.slice(0, free));
+  deputies.push(...standIns.slice(free));
   const counts = new Map<string, Seats>();
   for (const m of members) {
     const g = m.group ?? '';

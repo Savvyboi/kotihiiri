@@ -29,6 +29,6 @@ const notices = cityBoard(city.id, locale, DAYS);
       <p class="muted">{t('notice.range', { n: num(DAYS) })}</p>
       <a href={path(`/${city.id}/kalenteri/`)}>{t('notice.calendar')}</a>
     </div>
-    <Noticeboard notices={notices} locale={locale} />
+    <Noticeboard notices={notices} locale={locale} kind={city.kind} />
   </div>
 </Base>

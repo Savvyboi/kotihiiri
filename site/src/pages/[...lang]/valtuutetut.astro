@@ -20,7 +20,7 @@ export function getStaticPaths() {
 interface Props { locale: Locale; level: Level }
 const { locale, level } = Astro.props;
 const R = level === 'region';
-const { t, num } = useI18n(locale);
+const { t, num } = useI18n(locale, level);
 
 const rows = councillorRows(level);
 const FIRST = 100;

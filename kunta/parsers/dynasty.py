@@ -271,6 +271,9 @@ SECTION_HEADINGS: dict[str, SectionType | str | None] = {
     "pöytäkirjalausuma": SectionType.statement, "pöytäkirjalausumat": SectionType.statement,
     "eriävä mielipide": SectionType.dissent, "eriävät mielipiteet": SectionType.dissent,
     "tiedoksi": SectionType.other,
+    # Kanta-Häme names the proposal after its maker and prints who carries the decision out.
+    "päätösesitys": P, "hyvinvointialuejohtajan päätösesitys": P, "aluehallituksen päätösesitys": P,
+    "esittelijän päätösesitys": P, "toimivallan peruste": BG, "täytäntöönpano": None,
     "päätöshistoria": "history", "aikaisempi käsittely": "history",
     "liitteet": "attachments", "oheismateriaali": "attachments_supp",
     "muutoksenhaku": None, "muutoksenhakuohje": None, "valitusosoitus": None,
@@ -379,6 +382,14 @@ def parse_item(html: str) -> ItemPage:
     expect_presenter = False
     expect_title = False
     attachment_rows: list[tuple[str, str]] = []  # (mode, row text)
+    # Some sites (Kanta-Häme) print the whole case in one item text, each earlier handling opened by
+    # a "Aluehallitus 20.10.2025 § 345" line of its own (at the top, or after the previous
+    # handling's "Muutoksenhaku"), with no "Päätöshistoria" heading. Each handling's sections are
+    # kept apart and all but this meeting's become history, so their proposals, decisions and votes
+    # are not read as this meeting's.
+    handlings: list[tuple[str | None, list[Section], list[str]]] = []
+    handling_head: str | None = None
+    handling_over = False  # this handling's "Muutoksenhaku" has been seen
 
     def close_section() -> None:
         nonlocal lines
@@ -405,6 +416,16 @@ def parse_item(html: str) -> ItemPage:
         if b.kind != "table" and CHROME.search(text):
             continue
         key = _heading_key(text) if b.kind != "table" else ""
+
+        if b.kind != "table" and mode in ("header", "drop") and HISTORY_HEAD.match(text):
+            close_section()
+            if page.sections or handling_head is not None:
+                handlings.append((handling_head, page.sections, page.deliberation_lines))
+                page.sections, page.deliberation_lines = [], []
+            handling_head, handling_over = text, False
+            if mode != "header":
+                mode = "drop"
+            continue
 
         if mode == "header":
             if b.kind == "table":
@@ -443,6 +464,13 @@ def parse_item(html: str) -> ItemPage:
             close_section()
             heading = text
             role = SECTION_HEADINGS.get(key, P)
+            if key == "muutoksenhaku" and (handlings or handling_head is not None):
+                handling_over = True
+            elif handling_over and isinstance(role, SectionType):
+                # The handling after the last headed one starts without a line of its own.
+                handlings.append((handling_head, page.sections, page.deliberation_lines))
+                page.sections, page.deliberation_lines = [], []
+                handling_head, handling_over = None, False
             expect_presenter = key == "päätösehdotus esittelijä"
             if expect_presenter:
                 heading = "Päätösehdotus"
@@ -479,9 +507,34 @@ def parse_item(html: str) -> ItemPage:
     close_section()
     if mode == "history":
         close_history()
+    if handlings:
+        handlings.append((handling_head, page.sections, page.deliberation_lines))
+        page.sections, page.deliberation_lines = _current_handling(handlings, page.pykala, history)
     page.sections.extend(history)
     page.attachments = _part_attachments(parts) or _attachments(attachment_rows, links)
     return page
+
+
+def _current_handling(
+    handlings: list[tuple[str | None, list[Section], list[str]]], pykala: int | None, history: list[Section]
+) -> tuple[list[Section], list[str]]:
+    """This meeting's sections out of an item text that holds several handlings; the others go to
+    `history`, each under its "Body date § n" line. This meeting's handling is the one whose § is
+    the item's, else the one printed without such a line, else the last."""
+
+    def pk(head: str | None) -> int | None:
+        m = HISTORY_HEAD.match(head or "")
+        return int(m.group(3)) if m else None
+
+    pick = next((i for i, (h, _, _) in enumerate(handlings) if pykala is not None and pk(h) == pykala), None)
+    if pick is None:
+        pick = next((i for i, (h, ss, _) in enumerate(handlings) if h is None and ss), len(handlings) - 1)
+    for i, (head, sections, _) in enumerate(handlings):
+        if i == pick or not sections:
+            continue
+        text = "\n\n".join(f"{s.heading}\n\n{s.text}" if s.heading else s.text for s in sections)
+        history.append(Section(type=SectionType.history, heading=head, text=text))
+    return handlings[pick][1], handlings[pick][2]
 
 
 def _part_attachments(parts: list[tuple[str, list[Link]]]) -> list[Attachment]:

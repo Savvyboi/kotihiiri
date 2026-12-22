@@ -371,6 +371,11 @@ export const REGION_EXPLAIN: Record<string, Text> = {
     sv: 'Det slutliga över- eller underskottet. Ett välfärdsområde måste täcka det ackumulerade underskottet inom lagstadgad tid, annars kan finansministeriet inleda ett bedömningsförfarande.',
     en: 'The final surplus or deficit. A county must cover an accumulated deficit within the time set by law, or the Ministry of Finance can start an assessment procedure.',
   },
+  'tilikauden-ylijaama-alijaama': {
+    fi: 'Lopullinen yli- tai alijäämä. Hyvinvointialueen on katettava taseeseen kertynyt alijäämä laissa säädetyssä ajassa, tai valtiovarainministeriö voi aloittaa arviointimenettelyn.',
+    sv: 'Slutligt överskott eller underskott. Ett välfärdsområde måste täcka det ackumulerade underskottet inom lagstadgad tid, annars kan finansministeriet inleda ett bedömningsförfarande.',
+    en: 'The final surplus or deficit. A county must cover an accumulated deficit within the time set by law, or the Ministry of Finance can start an assessment procedure.',
+  },
   'lainakanta-31-12': {
     fi: 'Hyvinvointialueen lainat vuoden lopussa. Alue voi lainata vain valtioneuvoston myöntämän lainanottovaltuuden verran.',
     sv: 'Välfärdsområdets lån vid årets slut. Området får låna högst så mycket som statsrådets lånefullmakt tillåter.',

@@ -2066,6 +2066,7 @@ CHOICES = {
     "poissa": Choice.poissa,
 }
 PARTY = re.compile(r"^(?P<name>.+?)\s+(?P<party>[a-zåäö][a-zåäö.]{0,7})$")
+GROUP_LINE = re.compile(r"^[a-zåäö][a-zåäö.]{0,7}$")
 
 
 @dataclass
@@ -2084,7 +2085,8 @@ def parse_vote_report(lines: list[str]) -> list[ReportVote]:
         if not line or line.startswith("--- page "):
             continue
         if m := VOTE_NAME.match(line):
-            cur = ReportVote(jaa_label=m.group("jaa").strip(), ei_label=m.group("ei").strip())
+            # "JAA=POHJA, EI=PALAUTUS": the comma between the two is not part of the label.
+            cur = ReportVote(jaa_label=m.group("jaa").strip(" ,;"), ei_label=m.group("ei").strip(" ,;"))
             votes.append(cur)
             state, choice = "head", None
             continue
@@ -2108,6 +2110,12 @@ def parse_vote_report(lines: list[str]) -> list[ReportVote]:
         if state == "groups":
             if line.startswith("Individual Voting Results"):
                 state = "voters"
+            continue
+        if line.startswith("Group Voting Results"):  # printed after the voters in some reports
+            state = "groups"
+            continue
+        # A group's tally ("kok", "JAA 18", "EI 0") without its heading is never a voter.
+        if TOTAL_ROW.match(line) or GROUP_LINE.match(line):
             continue
         if m := CHOICE_HEAD.match(line):
             choice = CHOICES.get(m.group(1).lower())
