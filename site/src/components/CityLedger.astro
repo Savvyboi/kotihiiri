@@ -4,6 +4,7 @@
 // the score in large figures, so a reader sees what happened without opening each meeting.
 // A filter (public/enhance.js, form[data-row-filter]) narrows the rows to the council and board or
 // to meetings with votes; without JavaScript every row shows.
+import { balanceQuotes } from '../lib/votePlain';
 import { useI18n, type Key, type Locale } from '../i18n';
 import { bodies, bodyName, itemUrl, meetingFiles, meetingUrl, voteOutcome, city as placeById } from '../lib/data';
 import { meetingPoints } from '../lib/notices';
@@ -18,7 +19,7 @@ const weekday = new Intl.DateTimeFormat(tag, { weekday: 'long', timeZone: 'UTC' 
 const month = new Intl.DateTimeFormat(tag, { month: 'long', year: 'numeric', timeZone: 'UTC' });
 const day = (d: string) => String(Number(d.slice(8, 10)));
 const noon = (d: string) => new Date(`${d}T12:00:00Z`);
-const clip = (s: string, n = 120) => (s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s);
+const clip = (s: string, n = 120) => balanceQuotes(s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s);
 const view = rows.map((mf) => {
   const votes = [...mf.items].sort((a, b) => a.ordinal - b.ordinal)
     .flatMap((item) => item.votes.map((vote) => ({ item, vote, outcome: voteOutcome(vote) })));
@@ -43,10 +44,10 @@ const view = rows.map((mf) => {
     <div data-ledger-rows>
       {view.map(({ mf, votes, main, points }) => (
         <article class="ledger-row" data-kind={main ? 'main' : 'other'} data-votes={votes.length ? '1' : undefined}>
-          <p class="ledger-date"><time datetime={mf.meeting.date}><b>{day(mf.meeting.date)}</b><span>{weekday.format(noon(mf.meeting.date))}</span><span>{month.format(noon(mf.meeting.date))}</span></time></p>
+          <p class="ledger-date"><time datetime={mf.meeting.date}><b>{day(mf.meeting.date)}</b>{' '}<span>{weekday.format(noon(mf.meeting.date))}</span>{' '}<span>{month.format(noon(mf.meeting.date))}</span></time></p>
           <div class="ledger-main">
             <h3><a href={path(meetingUrl(mf.meeting))}>{bodyName(mf.meeting.body_id)}</a></h3>
-            <p class="ledger-meta small muted">{`${t(`meeting.stage.${mf.meeting.stage}` as Key)} · ${num(mf.items.length)} ${t('city.stats.items')}`}</p>
+            <p class="ledger-meta small muted">{`${t(`meeting.stage.${mf.meeting.stage}` as Key)} · ${num(mf.items.length)} ${t('city.stats.items', { n: mf.items.length })}`}</p>
             {points.length > 0 && <ul>{points.map((p) => <li lang={p.lang}>{p.text}</li>)}</ul>}
           </div>
           <div class="ledger-votes">
@@ -54,7 +55,7 @@ const view = rows.map((mf) => {
               <>
                 <a class="ledger-vote" href={shared(itemUrl(votes[0].item))} data-shared>
                   <span class="lv-title">{clip(votes[0].item.title, 70)}</span>
-                  <span class="lv-score" aria-hidden="true"><b class="jaa">{votes[0].vote.counts.jaa}</b>–<b class="ei">{votes[0].vote.counts.ei}</b></span><span class="visually-hidden">{t('vote.summary', votes[0].vote.counts)}.</span>
+                  <span class="lv-score" aria-hidden="true"><b class="jaa">{votes[0].vote.counts.jaa}</b>–<b class="ei">{votes[0].vote.counts.ei}</b></span>{' '}<span class="visually-hidden">{t('vote.summary', votes[0].vote.counts)}.</span>
                   <span class="lv-won">{t(`vote.won.${votes[0].outcome}` as Key)}</span>
                 </a>
                 {votes.length > 1 && <p class="small muted">{t('ledger.moreVotes', { n: num(votes.length - 1) })}</p>}

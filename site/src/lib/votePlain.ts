@@ -56,6 +56,16 @@ export function voteKind(v: Pick<VoteEvent, 'jaa_label' | 'ei_label'>): { kind: 
   return { kind: 'plain' };
 }
 
+/** Close a quotation the minutes' label leaves open ('Hiltunen: "Lautakunta päättää…'), so a
+ * clipped label never ends inside quotes. */
+export function balanceQuotes(s: string): string {
+  const straight = (s.match(/"/g) ?? []).length;
+  const open = (s.match(/[“„]/g) ?? []).length, close = (s.match(/”/g) ?? []).length;
+  if (straight % 2 === 1) return `${s}"`;
+  if (open > close || (open === 0 && close % 2 === 1)) return `${s}”`;
+  return s;
+}
+
 /** The sentence for one vote. `side` of a procedural kind is the side that proposed the procedure
  * (sending back, tabling, the ponsi, rejecting), or for 'amend' the original proposal. */
 export function votePlain(v: VoteEvent): Plain | undefined {
@@ -70,6 +80,6 @@ export function votePlain(v: VoteEvent): Plain | undefined {
     case 'ponsi': return { key: won ? 'vote.plain.ponsi.yes' : 'vote.plain.ponsi.no', vars: { choice: `@vote.${outcome}` }, term: 'toivomusponsi' };
     case 'reject': return { key: won ? 'vote.plain.reject.yes' : 'vote.plain.reject.no', vars: { choice: `@vote.${outcome}` }, term: 'hylkays' };
     case 'amend': return { key: won ? 'vote.plain.amend.base' : 'vote.plain.amend.change', vars: { choice: `@vote.${outcome}` }, term: 'vastaehdotus' };
-    default: return label?.replace(/[\s\-–—•.,;:]/g, '') ? { key: 'vote.plain.plain', vars: { choice: `@vote.${outcome}`, label: label.replace(/^[\s\-–—•]+/, '').replace(/[\s.,;:]+$/, '') } } : undefined;
+    default: return label?.replace(/[\s\-–—•.,;:]/g, '') ? { key: 'vote.plain.plain', vars: { choice: `@vote.${outcome}`, label: balanceQuotes(label.replace(/^[\s\-–—•]+/, '').replace(/[\s.,;:]+$/, '')) } } : undefined;
   }
 }

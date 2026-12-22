@@ -31,7 +31,7 @@ const detail = (s: MapShape): string => {
   if (!c) return t('map.notListed');
   if (!c.enabled) return t(disabledKey(c));
   const st = cityStats(c.id);
-  return [`${num(st.meetings)} ${t('city.stats.meetings')}`, st.votes ? `${num(st.votes)} ${t('home.stats.votes')}` : '']
+  return [`${num(st.meetings)} ${t('city.stats.meetings', { n: st.meetings })}`, st.votes ? `${num(st.votes)} ${t('home.stats.votes', { n: st.votes })}` : '']
     .filter(Boolean).join(' · ');
 };
 const name = (s: MapShape) => {
@@ -168,7 +168,7 @@ const labelX = (s: MapShape) => {
 {MAP && !skipTo && <span id="kartta-ohi" tabindex="-1"></span>}
 {MAP && (
   <p class="small muted map-source">
-    {t('map.source', { year: MAP.year })} <a href="https://stat.fi/org/avoindata/paikkatietoaineistot/tilastoalueet.html">Tilastokeskus</a>, {MAP.licence}.
+    {t('map.source', { year: MAP.year })} <a href="https://stat.fi/org/avoindata/paikkatietoaineistot/tilastoalueet.html">{t('map.sourceName')}</a>, {MAP.licence}.
     {!compact && <>{' '}<a href={path('/#kunnat')}>{t('map.list')}</a></>}
   </p>
 )}

@@ -24,6 +24,15 @@ const FIRST = 100;
 const today = new Date().toISOString().slice(0, 10);
 const upcoming = rows.filter((r) => r.s === 'agenda' && r.d >= today)
   .sort((a, b) => a.d.localeCompare(b.d) || a.h.localeCompare(b.h) || a.c.localeCompare(b.c)).slice(0, 30);
+// When a meeting counts as over, in Helsinki time ("2026-12-22 19:00"): three hours after it starts,
+// or at the end of its day without a start time. The page is rebuilt weekly, so a small script hides
+// meetings that are over by the time someone reads it.
+const until = (r: (typeof rows)[number]) => {
+  const m = r.h.match(/^(\d{1,2})[.:](\d{2})/);
+  if (!m) return `${r.d} 23:59`;
+  const h = Number(m[1]) + 3;
+  return h > 23 ? `${r.d} 23:59` : `${r.d} ${String(h).padStart(2, '0')}:${m[2]}`;
+};
 const muniIds = [...new Set(rows.map((r) => r.c))];
 const munis = muniIds.map((id) => ({ id, name: cityName(cityRec(id)!, locale) })).sort((a, b) => a.name.localeCompare(b.name, locale));
 const names = Object.fromEntries(munis.map((m) => [m.id, m.name]));
@@ -47,14 +56,26 @@ const prefix = localePath('/').replace(/\/$/, '');
   <div class="wrap">
     <h2>{t('meetings.upcoming')}</h2>
     {upcoming.length ? (
-      <ul class="list">
+      <ul class="list" data-upcoming>
         {upcoming.map((r) => (
-          <li><span class="date">{date(r.d)}{r.h ? `\u00a0${r.h}` : ''}</span>
+          <li data-until={until(r)}><span class="date">{date(r.d)}{r.h ? `\u00a0${r.h}` : ''}</span>
             <span><a href={path(r.u)}>{names[r.c]}: {r.b}</a>
             {r.n > 0 && <span class="small muted"> · {t('topics.count', { n: num(r.n) })}</span>}</span></li>
         ))}
       </ul>
-    ) : <p class="muted">{t('meetings.noUpcoming')}</p>}
+    ) : null}
+    <p class="muted" hidden={upcoming.length > 0} data-no-upcoming>{t('meetings.noUpcoming')}</p>
+    <script is:inline>
+      (() => {
+        const list = document.querySelector('[data-upcoming]');
+        if (!list) return;
+        // "YYYY-MM-DD HH:MM" in Helsinki time; sv-SE formats dates that way.
+        const now = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Helsinki', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date());
+        let left = 0;
+        for (const li of list.children) { const over = li.dataset.until < now; li.hidden = over; if (!over) left++; }
+        if (!left) { list.hidden = true; document.querySelector('[data-no-upcoming]').hidden = false; }
+      })();
+    </script>
 
     <h2>{t('meetings.all')}</h2>
     <PinNote locale={locale} />

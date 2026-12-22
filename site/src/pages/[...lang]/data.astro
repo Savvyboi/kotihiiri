@@ -6,6 +6,7 @@ import SqlExplorer from '../../components/SqlExplorer.astro';
 import { assetPath, localeParams, useI18n, type Key, type Locale } from '../../i18n';
 import { exportManifest, fileSize } from '../../lib/exports';
 import { absUrl, publisherRef } from '../../lib/seo';
+import { otherMunicipalities } from '../../lib/data';
 
 export function getStaticPaths() {
   return localeParams().map(({ lang, locale }) => ({ params: { lang }, props: { locale } }));
@@ -23,7 +24,7 @@ const size = (bytes: number) => fileSize(bytes, nf);
 const download = (p: string, format: string, name: string) => ({ '@type': 'DataDownload', name, contentUrl: absUrl(p), encodingFormat: format });
 const jsonld = {
   '@type': 'Dataset', '@id': absUrl('/data/#dataset'), url: absUrl(locale === 'fi' ? '/data/' : `/${locale}/data/`),
-  name: `${t('site.name')}: ${t('data.title')}`, description: `${t('home.lead')} ${t('data.lead')}`,
+  name: `${t('site.name')}: ${t('data.title')}`, description: `${t('home.lead', { others: otherMunicipalities().filter((c) => c.enabled).length })} ${t('data.lead')}`,
   license: 'https://creativecommons.org/licenses/by/4.0/', isAccessibleForFree: true,
   creator: publisherRef(), publisher: publisherRef(), inLanguage: ['fi', 'sv'],
   keywords: ['kunnanvaltuusto', 'kaupunginvaltuusto', 'pöytäkirjat', 'äänestykset', 'päätökset', 'Finland', 'municipal council', 'votes', 'minutes'],

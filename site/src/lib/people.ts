@@ -3,7 +3,7 @@
 // seats. Espoo and Tampere print names only, in votes and on attendance lists; there the roster
 // comes from the attendance lists and the party from the 2025 election, both in
 // data/{city}/people.json (`kunta people`). Names are joined on an order-insensitive key.
-import { allVotes, councilBody, feature, meetingFiles, peopleFile, speeches, type AgendaItem, type Ballot, type Choice, type Meeting, type Motion, type Person, type PersonRef, type Speech, type VoteRow } from './data';
+import { allVotes, councilBody, feature, meetingFiles, peopleFile, speeches, type AgendaItem, type Attendance, type Ballot, type Choice, type Meeting, type Motion, type Person, type PersonRef, type Speech, type VoteRow } from './data';
 import { partyOf, PARTY_ORDER, type Party } from './parties';
 
 /** Start of the 2025–2029 council term (PLAN.md §5.2 Term; per-city check pending, S7). */
@@ -186,7 +186,7 @@ export function attendanceRoster(cityId: string, bodyId: string): CouncilRoster 
       const p = findPerson(cityId, a.person_ref.raw);
       if (!p || !onBody.has(p.id)) continue;
       people.set(p.id, p);
-      if (a.present) {
+      if (attended(a)) {
         present.set(p.id, (present.get(p.id) ?? 0) + 1);
         if (meeting.date > (last.get(p.id) ?? '')) last.set(p.id, meeting.date);
       }
@@ -293,6 +293,51 @@ export interface PersonRecord {
   attendance: Map<string, { present: number; listed: number }>;
 }
 
+/** Whether an attendance line means the person was there. Some minutes (Oulu) list absent members
+ * with the role "poissa", which the parser stores as present. */
+export const attended = (a: Attendance) => a.present && !/^poissa\b/i.test((a.role_text ?? '').trim());
+
+/**
+ * Attendance per person at the minutes-stage meetings of a body (on or after `since`) whose minutes
+ * list who was there. For a seated member (member, chair or vice chair) every such meeting from the
+ * first one that lists them until their seat ends counts, so a meeting that leaves them off counts as
+ * missed: Espoo prints only those present, which made everyone 100 %. Deputies and others count
+ * only the meetings that list them.
+ */
+export function bodyAttendance(cityId: string, bodyId: string, since = ''): Map<string, { present: number; listed: number }> {
+  const meetings = meetingFiles(cityId).filter((f) => f.meeting.body_id === bodyId && f.meeting.stage === 'minutes'
+    && f.meeting.date >= since && f.meeting.attendance.length).map((f) => f.meeting)
+    .sort((a, b) => a.date.localeCompare(b.date));
+  const seatEnd = new Map<string, string>();
+  for (const m of peopleFile(cityId).memberships) {
+    if (m.body_id !== bodyId || !['member', 'chair', 'vice_chair'].includes(m.role)) continue;
+    const end = m.end ?? '9999';
+    if (end > (seatEnd.get(m.person_id) ?? '')) seatEnd.set(m.person_id, end);
+  }
+  const first = new Map<string, string>();
+  const present = new Map<string, number>();
+  const listed = new Map<string, number>();
+  for (const meeting of meetings) {
+    const seen = new Map<string, boolean>();
+    for (const a of meeting.attendance) {
+      const p = findPerson(cityId, a.person_ref.raw);
+      if (p) seen.set(p.id, (seen.get(p.id) ?? false) || attended(a));
+    }
+    for (const [id, here] of seen) {
+      if (!first.has(id)) first.set(id, meeting.date);
+      listed.set(id, (listed.get(id) ?? 0) + 1);
+      if (here) present.set(id, (present.get(id) ?? 0) + 1);
+    }
+  }
+  const out = new Map<string, { present: number; listed: number }>();
+  for (const [id, from] of first) {
+    const end = seatEnd.get(id);
+    const n = end ? meetings.filter((m) => m.date >= from && m.date <= end).length : 0;
+    out.set(id, { present: present.get(id) ?? 0, listed: Math.max(n, listed.get(id) ?? 0) });
+  }
+  return out;
+}
+
 const records = new Map<string, Map<string, PersonRecord>>();
 /** Votes, motions and attendance per person id, from every minutes-stage meeting of a city. */
 export function personRecords(cityId: string): Map<string, PersonRecord> {
@@ -317,21 +362,16 @@ export function personRecords(cityId: string): Map<string, PersonRecord> {
   }
   for (const { meeting, items } of meetingFiles(cityId)) {
     if (meeting.stage !== 'minutes') continue;
-    for (const a of meeting.attendance) {
-      const p = findPerson(cityId, a.person_ref.raw);
-      if (!p) continue;
-      const att = rec(p.id).attendance;
-      const c = att.get(meeting.body_id) ?? { present: 0, listed: 0 };
-      c.listed += 1;
-      if (a.present) c.present += 1;
-      att.set(meeting.body_id, c);
-    }
     for (const item of items) {
       for (const motion of item.motions) {
         const p = findPerson(cityId, motion.proposer_ref.raw);
         if (p) rec(p.id).motions.push({ item, meeting, motion });
       }
     }
+  }
+  const bodyIds = new Set(meetingFiles(cityId).filter((f) => f.meeting.stage === 'minutes').map((f) => f.meeting.body_id));
+  for (const bodyId of bodyIds) {
+    for (const [id, c] of bodyAttendance(cityId, bodyId)) rec(id).attendance.set(bodyId, c);
   }
   if (feature('SPEECHES_BY_PERSON')) {
     const meetings = new Map(meetingFiles(cityId).map((mf) => [mf.meeting.id, mf]));

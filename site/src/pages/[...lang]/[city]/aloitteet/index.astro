@@ -24,7 +24,7 @@ const excerpt = (s: string) => (s.length > MAX ? `${s.slice(0, s.lastIndexOf(' '
 <Base title={`${t('initiatives.cityTitle')}: ${name}`} city={city.id} locale={locale}>
   <CityHero city={city} locale={locale}>
     <ul class="stats">
-      <li><b>{num(list.length)}</b>{t('initiatives.stat.total')}</li>
+      <li><b>{num(list.length)}</b>{t('initiatives.stat.total', { n: list.length })}</li>
       <li><b>{num(sent)}</b>{t('initiatives.stat.sent')}</li>
     </ul>
   </CityHero>

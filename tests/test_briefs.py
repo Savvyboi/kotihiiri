@@ -537,3 +537,43 @@ def test_county_formalities_are_procedural(title):
 )
 def test_county_substantive_titles_are_not_procedural(title):
     assert not b.is_procedural(title)
+
+
+def test_proposers_read_first_last(tmp_path):
+    """Minutes print "Yrttiaho Johannes"; the prompt gets "Johannes Yrttiaho" so the model inflects
+    the surname (site audit 2026-12-22)."""
+    (tmp_path / "turku").mkdir()
+    (tmp_path / "turku" / "people.json").write_text(
+        '{"persons": [{"id": "turku/yrttiaho-johannes", "name": "Johannes Yrttiaho", '
+        '"sort_name": "Yrttiaho Johannes", "aliases": []}], "memberships": []}'
+    )
+    names = b.display_names("turku", tmp_path)
+    file = {
+        "meeting": {},
+        "items": [
+            {
+                "ordinal": 1,
+                "title": "x",
+                "motions": [
+                    {"kind": "counter", "proposer_ref": {"raw": "Yrttiaho Johannes"}, "text": "t"},
+                    {"kind": "counter", "proposer_ref": {"raw": "Tuntematon Nimi"}, "text": "t"},
+                ],
+                "votes": [],
+            }
+        ],
+    }
+    out = b.with_display_names(file, names)
+    assert "Johannes Yrttiaho" in b.item_block(out["items"][0])
+    assert "Tuntematon Nimi" in b.item_block(out["items"][0])
+    assert file["items"][0]["motions"][0]["proposer_ref"]["raw"] == "Yrttiaho Johannes"
+
+
+def test_fix_terms():
+    assert b.fix_terms("Ja tarkoitti esitystä, ja Ja voitti äänin 8–5.", "fi") == (
+        "Jaa tarkoitti esitystä, ja Jaa voitti äänin 8–5."
+    )
+    assert b.fix_terms("Tulosbudjatti 2027 hyväksytty", "fi") == "Tulosbudjetti 2027 hyväksytty"
+    assert b.fix_terms("Ja meant the proposal and Ei the counter-proposal.", "en") == (
+        "Yes meant the proposal and No the counter-proposal."
+    )
+    assert b.fix_terms("Ja betydde förslaget.", "sv") == "Ja betydde förslaget."

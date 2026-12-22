@@ -19,6 +19,24 @@ export interface MeetingBrief {
 /** One language's version of a brief. */
 export interface Variant { lang: string; text: string; highlights?: string[] }
 
+/**
+ * Wording the models get wrong often enough to fix on the way in (kunta/briefs.py fix_terms does the
+ * same for new briefs): Finnish "Ja tarkoitti" for "Jaa tarkoitti", the English texts leaving the
+ * options in Finnish ("Ja meant", "Ei won"), and "Tulosbudjatti".
+ */
+export function fixTerms(text: string, lang: string): string {
+  let s = text.replace(/\b([Tt])ulosbudjat(ti|in|ista|issa|ia)\b/g, '$1ulosbudjet$2');
+  if (lang === 'fi') s = s.replace(/\bJa(?=(-puoli|-ääni|\s+(tarkoitti|voitti|sai|\d)))/g, 'Jaa');
+  if (lang === 'en') s = s.replace(/\bJaa?\b(?!-)/g, 'Yes').replace(/\bEi\b(?!-)/g, 'No');
+  return s;
+}
+const fixLeaf = (key: string, v: unknown) => {
+  if (key !== 'fi' && key !== 'en') return v;
+  if (typeof v === 'string') return fixTerms(v, key);
+  if (Array.isArray(v)) return v.map((x) => (typeof x === 'string' ? fixTerms(x, key) : x));
+  return v;
+};
+
 const cache = new Map<string, Map<string, MeetingBrief>>();
 
 export function cityBriefs(cityId: string): Map<string, MeetingBrief> {
@@ -28,7 +46,7 @@ export function cityBriefs(cityId: string): Map<string, MeetingBrief> {
   const dir = path.join(DATA_DIR, cityId, 'briefs');
   if (fs.existsSync(dir)) {
     for (const f of fs.readdirSync(dir).filter((n) => /^\d{4}\.json$/.test(n)).sort()) {
-      const data = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')) as Record<string, MeetingBrief>;
+      const data = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'), fixLeaf) as Record<string, MeetingBrief>;
       for (const [id, b] of Object.entries(data)) m.set(id, b);
     }
   }
@@ -101,7 +119,7 @@ export interface CityDigest {
 
 export function cityDigest(cityId: string): CityDigest | undefined {
   const p = path.join(DATA_DIR, cityId, 'briefs', 'digest.json');
-  return fs.existsSync(p) ? (JSON.parse(fs.readFileSync(p, 'utf8')) as CityDigest) : undefined;
+  return fs.existsSync(p) ? (JSON.parse(fs.readFileSync(p, 'utf8'), fixLeaf) as CityDigest) : undefined;
 }
 
 /** The digest in one language: summary and points for `locale`, falling back like the briefs. */

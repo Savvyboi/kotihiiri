@@ -56,8 +56,8 @@ const src = (i: number) => locale === 'sv' ? `https://www.kuntalaisaloite.fi/sv/
       <p class="lead">{t('initiatives.lead')}</p>
       {rows.length > 0 && (
         <ul class="stats">
-          <li><b>{num(rows.length)}</b>{t('initiatives.stat.total')}</li>
-          <li><b>{num(munis.length)}</b>{t('initiatives.stat.munis')}</li>
+          <li><b>{num(rows.length)}</b>{t('initiatives.stat.total', { n: rows.length })}</li>
+          <li><b>{num(munis.length)}</b>{t('initiatives.stat.munis', { n: munis.length })}</li>
           <li><b>{num(sent)}</b>{t('initiatives.stat.sent')}</li>
           <li><b>{num(lastYear)}</b>{t('initiatives.stat.year')}</li>
         </ul>

@@ -39,10 +39,10 @@ const description = city.enabled ? t('seo.cityDesc', { city: name, meetings: num
   <CityHero city={city} locale={locale}>
     {city.enabled ? (
       <ul class="stats">
-        <li><b>{num(s.meetings)}</b>{t('city.stats.meetings')}</li>
-        <li><b>{num(s.items)}</b>{t('city.stats.items')}</li>
-        <li><b>{num(s.votes)}</b>{t('city.stats.votes')}</li>
-        <li><b>{num(s.bodies)}</b>{t('city.stats.bodies')}</li>
+        <li><b>{num(s.meetings)}</b>{t('city.stats.meetings', { n: s.meetings })}</li>
+        <li><b>{num(s.items)}</b>{t('city.stats.items', { n: s.items })}</li>
+        <li><b>{num(s.votes)}</b>{t('city.stats.votes', { n: s.votes })}</li>
+        <li><b>{num(s.bodies)}</b>{t('city.stats.bodies', { n: s.bodies })}</li>
       </ul>
     ) : <p class="lead"><span class="badge">{t(disabledKey(city))}</span> {t(`${disabledKey(city)}Long`)}</p>}
     {city.enabled && city.kind === 'municipality' && city.rank > 6 && <p class="small">{t('city.scopeCouncilBoard')}</p>}

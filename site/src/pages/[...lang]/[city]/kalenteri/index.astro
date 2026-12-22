@@ -121,7 +121,7 @@ const MAX_CHIPS = 3;
                         <span class="cal-row-time">{m.time ? (m.end ? `${m.time}–${m.end}` : m.time) : <span class="muted small">{t('cal.noTime')}</span>}</span>
                         <span class="cal-row-main">
                           <a href={path(m.href)}>{m.body}</a>
-                          <span class="small muted">{[t(`meeting.stage.${m.stage}` as Key), `${num(m.items)} ${t('city.stats.items')}`, m.votes ? `${num(m.votes)} ${t('city.stats.votes')}` : '', m.location ?? ''].filter(Boolean).join(' · ')}</span>
+                          <span class="small muted">{[t(`meeting.stage.${m.stage}` as Key), `${num(m.items)} ${t('city.stats.items', { n: m.items })}`, m.votes ? `${num(m.votes)} ${t('city.stats.votes', { n: m.votes })}` : '', m.location ?? ''].filter(Boolean).join(' · ')}</span>
                         </span>
                       </li>
                     ))}

@@ -49,8 +49,9 @@ const presetTest: Record<string, (r: (typeof rows)[number]) => boolean> = {
 };
 const presets = PRESETS.map((p) => ({ ...p, n: rows.filter(presetTest[p.id]).length })).filter((p) => p.n > 0);
 const i18n = {
-  shown: t('allVotes.shown', { n: '{n}' }), jaa: t('vote.jaa'), ei: t('vote.ei'),
-  tyhja: t('vote.tyhja').toLowerCase(), review: t('allVotes.review'), named: t('allVotes.named'),
+  shown: t('allVotes.shown', { n: '{n}' }), shown1: t('allVotes.shown.one'), jaa: t('vote.jaa'), ei: t('vote.ei'),
+  blank: t('vote.blankCount', { n: '{n}' }), blank1: t('vote.blankCount.one'),
+  review: t('allVotes.review'), named: t('allVotes.named'),
 };
 const csvHead = ['date', 'municipality', 'body', 'body_kind', 'item', 'url', 'jaa', 'ei', 'tyhja', 'poissa', 'jaa_label', 'ei_label', 'named_ballots', 'needs_review'];
 const lang = locale;
@@ -65,8 +66,8 @@ const fiPath = (u: string) => sharedPath(u, locale);
       <h1>{R ? t('rlist.votes.title') : t('allVotes.title')}</h1>
       <p class="lead">{R ? t('rlist.votes.lead') : t('allVotes.lead')}</p>
       <ul class="stats">
-        <li><b>{num(rows.length)}</b> {t('allVotes.stat.votes')}</li>
-        <li><b>{num(muniCounts.size)}</b> {t('allVotes.stat.munis')}</li>
+        <li><b>{num(rows.length)}</b> {t('allVotes.stat.votes', { n: rows.length })}</li>
+        <li><b>{num(muniCounts.size)}</b> {t('allVotes.stat.munis', { n: muniCounts.size })}</li>
         <li><b>{num(withNames)}</b> {t('allVotes.stat.named')}</li>
         <li><b>{num(close)}</b> {t('allVotes.stat.close')}</li>
       </ul>
@@ -104,6 +105,7 @@ const fiPath = (u: string) => sharedPath(u, locale);
       <span class="small muted">{t('allVotes.presets')}:</span>
       {presets.map((p) => <button type="button" aria-pressed="false" data-preset={p.id}>{t(p.k)} <span class="muted">{num(p.n)}</span></button>)}
     </div>}
+    <p class="small muted av-legend">{t('allVotes.legend')}</p>
     <p class="small muted" aria-live="polite" data-count>{t('allVotes.shown', { n: num(rows.length) })}</p>
     {rows.length === 0 ? <p class="empty">{t('votes.none')}</p> : (
       <div class="table-scroll">
@@ -119,9 +121,9 @@ const fiPath = (u: string) => sharedPath(u, locale);
                 <td><a href={fiPath(r.u)} data-shared>{r.t}</a>
                   {(r.jl || r.el) && <span class="small muted av-sides">{t('vote.jaa')}: {r.jl || '–'} · {t('vote.ei')}: {r.el || '–'}</span>}</td>
                 <td class="num"><span class="mini-bar" aria-hidden="true">{(['j', 'e', 'ty'] as const).map((c) => r[c] > 0 && <i class={c} style={`width:${((r[c] / (r.j + r.e + r.ty + r.p || 1)) * 100).toFixed(1)}%`} />)}</span><span class:list={['av-score', r.j > r.e ? 'jaa' : r.e > r.j ? 'ei' : 'tie']}><b class="jaa">{r.j}</b>–<b class="ei">{r.e}</b></span>
-                  {r.ty > 0 && <span class="small muted"> · {r.ty} {i18n.tyhja}</span>}
-                  {r.n > 0 && <span class="small muted av-flag" title={i18n.named}>●</span>}
-                  {r.r === 1 && <span class="small av-flag review" title={i18n.review}>!</span>}</td>
+                  {r.ty > 0 && <span class="small muted"> · {t('vote.blankCount', { n: r.ty })}</span>}
+                  {r.n > 0 && <span class="small muted av-flag" role="img" title={i18n.named} aria-label={i18n.named}>●</span>}
+                  {r.r === 1 && <span class="small av-flag review" role="img" title={i18n.review} aria-label={i18n.review}>!</span>}</td>
               </tr>
             ))}
           </tbody>
@@ -130,7 +132,6 @@ const fiPath = (u: string) => sharedPath(u, locale);
     )}
     <p class="empty" hidden data-nomatch>{t('votes.noMatch')}</p>
     <Pager locale={locale} />
-    <p class="small muted">{t('allVotes.legend')}</p>
   </div>
   <script is:inline define:vars={{ json, prefix, dateTpl, i18n, names, kindNames, lang, csvHead, FIRST }}>
     (async () => {
@@ -172,15 +173,15 @@ const fiPath = (u: string) => sharedPath(u, locale);
         + `<td><a href="${esc(href(r.u))}">${esc(r.t)}</a>`
         + (r.jl || r.el ? `<span class="small muted av-sides">${i18n.jaa}: ${esc(r.jl || '–')} · ${i18n.ei}: ${esc(r.el || '–')}</span>` : '')
         + `</td><td class="num">${bar(r)}<span class="av-score ${r.j > r.e ? 'jaa' : r.e > r.j ? 'ei' : 'tie'}"><b class="jaa">${r.j}</b>–<b class="ei">${r.e}</b></span>`
-        + (r.ty ? `<span class="small muted"> · ${r.ty} ${i18n.tyhja}</span>` : '')
-        + (r.n ? `<span class="small muted av-flag" title="${esc(i18n.named)}">●</span>` : '')
-        + (r.r ? `<span class="small av-flag review" title="${esc(i18n.review)}">!</span>` : '') + '</td></tr>';
+        + (r.ty ? `<span class="small muted"> · ${(r.ty === 1 ? i18n.blank1 : i18n.blank).replace('{n}', r.ty)}</span>` : '')
+        + (r.n ? `<span class="small muted av-flag" role="img" title="${esc(i18n.named)}" aria-label="${esc(i18n.named)}">●</span>` : '')
+        + (r.r ? `<span class="small av-flag review" role="img" title="${esc(i18n.review)}" aria-label="${esc(i18n.review)}">!</span>` : '') + '</td></tr>';
       const render = () => {
         page = Math.min(page, Math.max(1, Math.ceil(current.length / FIRST)));
         body.innerHTML = current.slice((page - 1) * FIRST, page * FIRST).map(row).join('');
         pager.update(current.length, FIRST, page);
         document.querySelector('[data-nomatch]').hidden = current.length > 0;
-        document.querySelector('[data-count]').textContent = i18n.shown.replace('{n}', nf.format(current.length));
+        document.querySelector('[data-count]').textContent = (current.length === 1 ? i18n.shown1 : i18n.shown).replace('{n}', nf.format(current.length));
       };
       const apply = () => {
         const v = Object.fromEntries(keys.map((k) => [k, form.elements[k].value.trim()]));

@@ -24,8 +24,14 @@ export function placeKey(key: Key, kind?: string): Key {
   return key;
 }
 
-/** Translate `key` for `locale`, filling `{name}` placeholders from `vars`. */
+/** Translate `key` for `locale`, filling `{name}` placeholders from `vars`. With `vars.n` equal to 1
+ * the singular `key.one` is used when it exists. */
 export function t(key: Key, vars: Record<string, string | number> = {}, locale: Locale = DEFAULT_LOCALE as Locale): string {
+  // A count of one takes the singular form where the dictionaries have one: "1 äänestys", "1 vote".
+  if (vars.n === 1 || vars.n === '1') {
+    const one = `${key}.one`;
+    if (one in DICTS.fi) key = one as Key;
+  }
   const template = DICTS[locale][key] ?? DICTS.fi[key] ?? key;
   return template.replace(/\{(\w+)\}/g, (_, name) => String(vars[name] ?? `{${name}}`));
 }

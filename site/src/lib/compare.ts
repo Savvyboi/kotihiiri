@@ -4,7 +4,7 @@
 import type { Locale } from '../i18n';
 import { cities, cityName, cityStats, regions, regionPopulation, type City, type PlaceKind } from './data';
 import { indicatorFile } from './regions';
-import { SUMMARY, budget, budgetItems, budgetYears, population, summaryFor, value } from './budget';
+import { SUMMARY, budget, budgetItems, defaultBudgetYear, population, summaryFor, value } from './budget';
 import { councillorRows } from './councillors';
 import { initiativeFile } from './initiatives';
 
@@ -47,7 +47,7 @@ function split(label: string) {
 }
 
 export function budgetYear(): number | undefined {
-  return budgetYears(cities().map((c) => c.id))[0];
+  return defaultBudgetYear(cities().map((c) => c.id));
 }
 
 export function compareColumns(locale: Locale): Column[] {
@@ -146,7 +146,7 @@ export function countryValues(): Record<string, number | null> {
 const REGION_INITIAL = new Set(['pop', 'over64', 'b:statefunding', 'b:expenses', 'b:margin', 'meetings', 'votes']);
 
 export function regionBudgetYear(): number | undefined {
-  return budgetYears(regions().map((c) => c.id))[0];
+  return defaultBudgetYear(regions().map((c) => c.id));
 }
 
 /** The newest year any county has for an indicator. */
