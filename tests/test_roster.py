@@ -325,3 +325,19 @@ def test_override_merges_a_printed_form_into_its_candidate():
     )
     (m,) = out["memberships"]
     assert (m["start"], m["end"]) == ("2025-09-01", "2026-02-04")
+
+
+def test_renamed_councillor_keeps_the_current_name():
+    """Espoo: "Koponen Noora" ran and was elected in 2025, then the minutes print "Peltoniemi Noora"
+    (site audit 2026-12-22)."""
+    r = Roster("x", "x/valtuusto")
+    r.add_meeting(_meeting("x/valtuusto", "2025-06-09", [("Koponen Noora", "valtuutettu", True)]))
+    r.add_meeting(_meeting("x/valtuusto", "2025-09-15", [("Peltoniemi Noora", "valtuutettu", True)]))
+    rows = [PartyRow("Koponen Noora", "VIHR", "elected", "t", 1369, surname="Koponen", first="Noora")]
+    assert r.add_parties(rows, {"Peltoniemi Noora": "Koponen Noora"}, ["Peltoniemi Noora"]) == (1, [])
+    out = r.to_json()
+    (p,) = out["persons"]
+    assert (p["id"], p["name"], p["party"]) == ("x/peltoniemi-noora", "Noora Peltoniemi", "VIHR")
+    assert p["aliases"] == ["Koponen Noora", "Peltoniemi Noora"]
+    (m,) = out["memberships"]
+    assert (m["start"], m["end"]) == ("2025-06-09", "2025-09-15")
