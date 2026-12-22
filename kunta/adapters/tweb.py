@@ -57,6 +57,10 @@ class TwebAdapter:
     def configure(self, extra: dict) -> None:
         # Some self-hosted installs serve every script under /ktwebbin/dbisa.dll/ (§18.1).
         self._dll_only = bool(extra.get("tweb_dll_paths"))
+        # Some *.tweb.fi installs (Janakkala) answer 403 under /ktwebbin/dbisa.dll/, and a 403 stops
+        # a robots-override host for the run (§2.1 rule 1b): ask for the plain path from the start.
+        if extra.get("tweb_plain_minutes"):
+            self._minutes_list = MINUTES_LIST_PLAIN
 
     @property
     def _link_base(self) -> str:
@@ -107,15 +111,19 @@ class TwebAdapter:
         resp = self._fetch(url)
         if resp.content[:5] == b"%PDF-" or "pdf" in resp.content_type.lower():
             cover = tp.parse_cover([ln for page in pdf_pages(resp.content, max_pages) for ln in page])
-            if not cover.participants:  # names in columns (Kangasala, Varkaus): read by position
-                # each page's rows apart: "Asiat" at the top of page 2 must not end page 1's grid
-                columns = tp.parse_cover_columns(
-                    [
-                        (top + 1000 * i, x0, x1, text)
-                        for i, page in enumerate(pdf_words(resp.content, max_pages))
-                        for top, x0, x1, text in page
-                    ]
-                )
+            # Names in columns (Kangasala, Varkaus, Kaarina, Rauma's council since late 2026): read
+            # by position. The text lines of a grid can still match a few entries (Kaarina's two
+            # names without a comma, Rauma's lines that run two columns together), so the grid wins
+            # when it finds far more people.
+            # each page's rows apart: "Asiat" at the top of page 2 must not end page 1's grid
+            columns = tp.parse_cover_columns(
+                [
+                    (top + 1000 * i, x0, x1, text)
+                    for i, page in enumerate(pdf_words(resp.content, max_pages))
+                    for top, x0, x1, text in page
+                ]
+            )
+            if len(columns.participants) > 2 * len(cover.participants):
                 cover.participants = columns.participants
             return cover
         html = tp.decode(resp.content)

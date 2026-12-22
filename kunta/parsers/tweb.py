@@ -511,17 +511,37 @@ def parse_cover_table(lines: list[str]) -> Cover:
 # "Poissa", "Varavaltuutetut", "Muut osallistujat"); a cell is a run of words with small gaps,
 # "Surname First[, note]"; a cell of "klo …" or a time continues the note of the last person in
 # its column; a lowercase cell to the right of a person is that person's role.
+#
+# Kaarina prints "Surname, First" in three columns that start inside the label margin, splits its
+# labels over two lines ("Saapuvilla olleet" / "varajäsenet") and repeats the page header.
+# Rauma's council cover (since late 2026) has "OSALLISTUJAT" and then two columns, "Surname First"
+# with no role for the councillors, then the deputies "Name (Marttisen tilalla)", then the others
+# with a role ("Poikela Esko, kaupunginjohtaja") and without one; ", poissa" is absent; marks
+# "1)" point at footnotes "1) saapui kokoukseen klo 17.02" at the bottom of the second column.
 COLUMN_LABELS = [
-    (re.compile(r"^(?:Saapuvilla|Valtuutetut|Jäsenet|Läsnä)"), "jäsen", True),
+    (re.compile(r"^(?:Saapuvilla|Valtuutetut|Jäsenet|Läsnä|OSALLISTUJAT)"), "jäsen", True),
     (re.compile(r"^Poissa"), "jäsen", False),
     (re.compile(r"^(?:Puheenjohtajan|Varavaltuutetut|Varajäsenet)"), "varajäsen", True),
     (re.compile(r"^(?:Muut|Palvelukeskusten|Viranhaltijat|Asiantuntijat)"), "muu osallistuja", True),
 ]
-COLUMN_END = re.compile(r"^(?:Kokouksen|Laillisuus|Allekirjoitukset|Käsitellyt|Pöytäkirjan|Asiat)\b")
+COLUMN_END = re.compile(
+    r"^(?:Kokouksen|Laillisuus|Allekirjoitukset|ALLEKIRJOITUKSET|Käsitellyt|Pöytäkirjan|Asiat)\b"
+)
 COLUMN_PERSON = re.compile(
     r"^(?P<name>[A-ZÅÄÖ][\wÅÄÖåäö'’-]+(?:\s+[A-ZÅÄÖ][\wÅÄÖåäö'’-]+){1,2}?)(?:,?\s+(?P<rest>.*))?$"
 )
+# "Aaltonen, Mikko[, …]" (Kaarina, Seinäjoki): the comma after the surname goes
+SURNAME_COMMA = re.compile(
+    r"^(?P<sur>[A-ZÅÄÖ][\wÅÄÖåäö'’-]+),\s+(?P<first>[A-ZÅÄÖ][\wÅÄÖåäö'’-]+(?:\s+[A-ZÅÄÖ][\wåäö'’-]+)?)"
+    r"(?=\s*(?:,|$))"
+)
+FOOTNOTE_DEF = re.compile(r"^(\d{1,2})\)\s+(\S.*)$")
+SUBSTITUTE = re.compile(r"^\((?P<whom>[^()]*\btilalla)\)$")
 LABEL_X = 150  # the label column ends before this
+
+
+def _surname_comma(text: str) -> str:
+    return SURNAME_COMMA.sub(lambda m: f"{m.group('sur')} {m.group('first')}", text, count=1)
 
 
 def _cells(row: list[tuple[float, float, float, str]]) -> list[tuple[float, str]]:
@@ -536,6 +556,19 @@ def _cells(row: list[tuple[float, float, float, str]]) -> list[tuple[float, str]
     return cells
 
 
+def _label(text: str) -> tuple[str, bool] | None | bool:
+    """A cell at the left margin as a label: its group, True for a label that changes nothing,
+    None when it is not a label but a person (Kaarina's and Rauma's grids start in the margin)."""
+    for rx, role, present in COLUMN_LABELS:
+        if rx.match(text):
+            return role, present
+    if text[:1].islower():  # the second line of "Saapuvilla olleet" / "varajäsenet"
+        return ("varajäsen", True) if re.match(r"^vara(?:jäsen|valtuutet)", text) else True
+    if text.isupper() or not COLUMN_PERSON.match(_surname_comma(text)):
+        return True
+    return None
+
+
 def parse_cover_columns(words: list[tuple[float, float, float, str]]) -> Cover:
     cover = Cover()
     rows: dict[int, list[tuple[float, float, float, str]]] = {}
@@ -544,6 +577,10 @@ def parse_cover_columns(words: list[tuple[float, float, float, str]]) -> Cover:
     group: tuple[str, bool] | None = None
     seen: set[str] = set()
     last_in_column: dict[int, Participant] = {}
+    listed = False  # Rauma's OSALLISTUJAT list
+    others_in: set[int] = set()  # columns where the others (officials) have begun
+    marks: list[tuple[Participant, list[str]]] = []
+    footnotes: dict[str, str] = {}
     for key in sorted(rows):
         cells = _cells(rows[key])
         if cells and cells[0][0] < LABEL_X:
@@ -552,16 +589,20 @@ def parse_cover_columns(words: list[tuple[float, float, float, str]]) -> Cover:
                 if cover.participants:
                     break
                 continue
-            for rx, role, present in COLUMN_LABELS:
-                if rx.match(label):
-                    group, last_in_column = (role, present), {}
-                    break
-            cells = cells[1:]
+            hit = _label(label)
+            if hit is not None:
+                if isinstance(hit, tuple):
+                    group, last_in_column = hit, {}
+                    listed = label.startswith("OSALLISTUJAT")
+                cells = cells[1:]
         if group is None:
             continue
         left: Participant | None = None
         for x0, text in cells:
             band = round(x0 / 40)
+            if listed and (f := FOOTNOTE_DEF.match(text)):
+                footnotes[f.group(1)] = f.group(2)
+                continue
             if re.match(r"^(?:klo\b|\d|§)", text):  # "klo 15.04", "15.10", "klo 18.01–18.03 § 68"
                 p = last_in_column.get(band)
                 if p is not None:
@@ -571,12 +612,32 @@ def parse_cover_columns(words: list[tuple[float, float, float, str]]) -> Cover:
                 if left is not None and left.role == group[0]:
                     left.role = text.rstrip(",")
                 continue
+            if text.isupper():  # a repeated page header, "KAARINAN KAUPUNKI"
+                continue
+            refs: list[str] = []
+            if listed and (fm := FOOTNOTE_MARKS.search(text)):
+                refs = re.findall(r"\d{1,2}", fm.group(0))
+                text = text[: fm.start()].strip(" ,")
+            text = _surname_comma(text)
             m = COLUMN_PERSON.match(text)
             if not m:
                 continue
             name, rest = m.group("name"), (m.group("rest") or "").strip()
             role, note, present = group[0], None, group[1]
-            if rest:
+            if listed:
+                comma = text[len(name) : len(name) + 1] == ","
+                if rest == "poissa":
+                    present = False
+                elif s := SUBSTITUTE.match(rest):
+                    role, note = "varajäsen", s.group("whom")
+                elif rest and comma:
+                    role = rest
+                    others_in.add(band)
+                elif rest:
+                    note = rest
+                if band in others_in and role == group[0]:
+                    role = "muu osallistuja"
+            elif rest:
                 if re.match(r"^poissa\b", rest):
                     note = rest  # "Kosunen Antti, poissa" in the list of those present: away for a while
                 elif re.match(r"^(?:saapui|poistui|paikalla|klo)\b", rest):
@@ -592,6 +653,11 @@ def parse_cover_columns(words: list[tuple[float, float, float, str]]) -> Cover:
             p = Participant(name=name, role=role, present=present, note=note)
             cover.participants.append(p)
             last_in_column[band] = left = p
+            if refs:
+                marks.append((p, refs))
+    for p, refs in marks:
+        extra = "; ".join(footnotes[r] for r in refs if r in footnotes)
+        p.note = "; ".join(filter(None, [p.note, extra])) or None
     return cover
 
 
@@ -754,8 +820,56 @@ def _section_values(node) -> list[str]:
     return [clean(v) for v in lines if clean(v)]
 
 
+# Seinäjoki: "Päätöksentekijät" is a two-column table headed "Valtuutetut | varavaltuutetut", one
+# row a seat. The left cell is the councillor, "Surname, First[, poissa[ § 111]]"; the right cell
+# is the deputy who sat in, "Kuivinen Mikko, 1.varajäsen[, paikalla § 111 ajan]", or a note on the
+# councillor, "poistui klo 18.56 § 114 käsittelyn jälkeen". "poissa" alone is absent; "poissa
+# § 111" is away for that item only.
+SEAT_HEADS = {("valtuutetut", "varavaltuutetut"), ("jäsenet", "varajäsenet")}
+SEAT_DEPUTY = re.compile(
+    r"^(?P<name>[A-ZÅÄÖ][^,]*?)\s*,\s*(?:\d\.\s*)?(?:varajäsen|varavaltuutettu)\.?(?:\s*,\s*(?P<note>.*))?$"
+)
+
+
+def _seat_rows(node) -> list[Participant] | None:
+    tables = [node] if node.tag == "table" else node.css("table")
+    for table in tables:
+        rows = [[clean(td.text(deep=True)) for td in tr.css("td, th")] for tr in table.css("tr")]
+        if not rows or tuple(c.lower() for c in rows[0][:2]) not in SEAT_HEADS:
+            continue
+        out: list[Participant] = []
+        deputies: dict[str, Participant] = {}
+        for cells in rows[1:]:
+            left, right = (cells + ["", ""])[:2]
+            person = None
+            if left:
+                name, _, rest = _surname_comma(left).partition(",")
+                rest = rest.strip()
+                if re.match(r"^[A-ZÅÄÖ]", name.strip()):
+                    person = Participant(
+                        name=name.strip(), role="jäsen", present=rest != "poissa", note=rest or None
+                    )
+                    if rest == "poissa":
+                        person.note = None
+                    out.append(person)
+            if not right:
+                continue
+            if d := SEAT_DEPUTY.match(right):
+                name, note = d.group("name").strip(), (d.group("note") or "").strip() or None
+                if name in deputies:
+                    seen = deputies[name]
+                    seen.note = "; ".join(filter(None, [seen.note, note])) or None
+                else:
+                    deputies[name] = Participant(name=name, role="varajäsen", present=True, note=note)
+            elif person is not None and right[:1].islower():
+                person.note = "; ".join(filter(None, [person.note, right]))
+        return out + list(deputies.values())
+    return None
+
+
 def parse_cover_sections(html: str) -> Cover:
     cover = Cover()
+    seated: set[str] = set()  # the people of a seat table
     for h2 in HTMLParser(html).css("h2"):
         heading = clean(h2.text(deep=True)).strip("{} ").lower()  # "{Sammanträdesplats}"
         # the <p> under the heading; a table in it closes the <p>, so read up to the next <h2>
@@ -763,6 +877,11 @@ def parse_cover_sections(html: str) -> Cover:
         node = h2.next
         while node is not None and node.tag not in ("h2", "h1"):
             if node.tag != "-text":
+                if heading in SECTION_GROUPS and (seats := _seat_rows(node)) is not None:
+                    cover.participants += seats
+                    seated |= {p.name for p in seats}
+                    node = node.next
+                    continue
                 values += _section_values(node)
                 if values and node.tag == "p" and not node.css("table"):
                     break
@@ -815,6 +934,13 @@ def parse_cover_sections(html: str) -> Cover:
                 if how:
                     note = " ".join(filter(None, ["etänä", note]))
                 cover.participants.append(Participant(name=name, role=role, present=here, note=note))
+    # Seinäjoki lists the absent councillors again under "Poissa": keep each person once. With a
+    # seat table every councillor is in it, so anyone else under "Poissa" is an absent official.
+    for p in cover.participants:
+        if seated and p.name not in seated and p.role == "jäsen":
+            p.role = "muu osallistuja"
+    seen: set[str] = set()
+    cover.participants = [p for p in cover.participants if not (p.name in seen or seen.add(p.name))]
     return cover
 
 
