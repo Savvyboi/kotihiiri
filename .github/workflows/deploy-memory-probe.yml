@@ -1,4 +1,4 @@
-# Temporary (run 2): measures memory and disk during the r2 site build, without uploading anything.
+# Temporary (run 3): measures memory and disk during the r2 site build, without uploading anything.
 name: deploy-memory-probe
 
 on:
@@ -67,6 +67,9 @@ jobs:
              echo "memory $(date +%T): $(free -m | awk '/Mem:/{printf "used %d MB, available %d MB", $3, $7} /Swap:/{printf ", swap used %d of %d MB", $3, $2}')," \
                   "top: $(ps -eo rss=,comm= --sort=-rss | head -1 | awk '{printf "%s %d MB", $2, $1/1024}')"
            done) &
-          npm run build
+          # Astro prints one line per page (166k of them): GitHub keeps only the first ~23 MB of a log
+          # once a runner is lost, which ended the last such logs inside page generation and hid where
+          # the runner really stopped. Keep every other line.
+          npm run build 2>&1 | grep --line-buffered -vE '(├─|└─) '
           kill $!
       - run: du -sh site/dist; free -m

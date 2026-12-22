@@ -170,7 +170,10 @@ jobs:
              echo "memory $(date +%T): $(free -m | awk '/Mem:/{printf "used %d MB, available %d MB", $3, $7} /Swap:/{printf ", swap used %d of %d MB", $3, $2}')," \
                   "top: $(ps -eo rss=,comm= --sort=-rss | head -1 | awk '{printf "%s %d MB", $2, $1/1024}')"
            done) &
-          npm run build
+          # Astro prints one line per page (166k of them): GitHub keeps only the first ~23 MB of a log
+          # once a runner is lost, which ended the last such logs inside page generation and hid where
+          # the runner really stopped. Keep every other line.
+          npm run build 2>&1 | grep --line-buffered -vE '(├─|└─) '
           kill $!
       # A broken build must not empty the bucket through sync's deletes.
       - name: Sanity check
