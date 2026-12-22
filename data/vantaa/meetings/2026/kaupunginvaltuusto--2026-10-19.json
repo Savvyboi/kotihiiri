@@ -790,18 +790,6 @@
               }
             },
             {
-              "choice": "ei",
-              "person_ref": {
-                "raw": "EI 0"
-              }
-            },
-            {
-              "choice": "ei",
-              "person_ref": {
-                "raw": "Tyhjää 0"
-              }
-            },
-            {
               "choice": "jaa",
               "group_text": "sdp",
               "person_ref": {
@@ -849,210 +837,6 @@
               "person_ref": {
                 "raw": "Gashaw Kaisa Bibani"
               }
-            },
-            {
-              "choice": "jaa",
-              "person_ref": {
-                "raw": "Group Voting Results"
-              }
-            },
-            {
-              "choice": "jaa",
-              "person_ref": {
-                "raw": "kd"
-              }
-            },
-            {
-              "choice": "jaa",
-              "person_ref": {
-                "raw": "JAA 2"
-              }
-            },
-            {
-              "choice": "jaa",
-              "person_ref": {
-                "raw": "EI 0"
-              }
-            },
-            {
-              "choice": "jaa",
-              "person_ref": {
-                "raw": "Tyhjää 0"
-              }
-            },
-            {
-              "choice": "jaa",
-              "person_ref": {
-                "raw": "kesk"
-              }
-            },
-            {
-              "choice": "jaa",
-              "person_ref": {
-                "raw": "JAA 3"
-              }
-            },
-            {
-              "choice": "jaa",
-              "person_ref": {
-                "raw": "EI 0"
-              }
-            },
-            {
-              "choice": "jaa",
-              "person_ref": {
-                "raw": "Tyhjää 0"
-              }
-            },
-            {
-              "choice": "jaa",
-              "person_ref": {
-                "raw": "kok"
-              }
-            },
-            {
-              "choice": "jaa",
-              "person_ref": {
-                "raw": "JAA 18"
-              }
-            },
-            {
-              "choice": "jaa",
-              "person_ref": {
-                "raw": "EI 0"
-              }
-            },
-            {
-              "choice": "jaa",
-              "person_ref": {
-                "raw": "Tyhjää 0"
-              }
-            },
-            {
-              "choice": "jaa",
-              "person_ref": {
-                "raw": "ps"
-              }
-            },
-            {
-              "choice": "jaa",
-              "person_ref": {
-                "raw": "JAA 0"
-              }
-            },
-            {
-              "choice": "jaa",
-              "person_ref": {
-                "raw": "EI 7"
-              }
-            },
-            {
-              "choice": "jaa",
-              "person_ref": {
-                "raw": "Tyhjää 0"
-              }
-            },
-            {
-              "choice": "jaa",
-              "person_ref": {
-                "raw": "rkp"
-              }
-            },
-            {
-              "choice": "jaa",
-              "person_ref": {
-                "raw": "JAA 2"
-              }
-            },
-            {
-              "choice": "jaa",
-              "person_ref": {
-                "raw": "EI 0"
-              }
-            },
-            {
-              "choice": "jaa",
-              "person_ref": {
-                "raw": "Tyhjää 0"
-              }
-            },
-            {
-              "choice": "jaa",
-              "person_ref": {
-                "raw": "sdp"
-              }
-            },
-            {
-              "choice": "jaa",
-              "person_ref": {
-                "raw": "JAA 18"
-              }
-            },
-            {
-              "choice": "jaa",
-              "person_ref": {
-                "raw": "EI 0"
-              }
-            },
-            {
-              "choice": "jaa",
-              "person_ref": {
-                "raw": "Tyhjää 0"
-              }
-            },
-            {
-              "choice": "jaa",
-              "person_ref": {
-                "raw": "Poissa 1"
-              }
-            },
-            {
-              "choice": "jaa",
-              "person_ref": {
-                "raw": "vas"
-              }
-            },
-            {
-              "choice": "jaa",
-              "person_ref": {
-                "raw": "JAA 5"
-              }
-            },
-            {
-              "choice": "jaa",
-              "person_ref": {
-                "raw": "EI 0"
-              }
-            },
-            {
-              "choice": "jaa",
-              "person_ref": {
-                "raw": "Tyhjää 0"
-              }
-            },
-            {
-              "choice": "jaa",
-              "person_ref": {
-                "raw": "vihr"
-              }
-            },
-            {
-              "choice": "jaa",
-              "person_ref": {
-                "raw": "JAA 8"
-              }
-            },
-            {
-              "choice": "jaa",
-              "person_ref": {
-                "raw": "EI 0"
-              }
-            },
-            {
-              "choice": "jaa",
-              "person_ref": {
-                "raw": "Tyhjää 0"
-              }
             }
           ],
           "counts": {
@@ -1062,11 +846,11 @@
             "tyhja": 0
           },
           "ei_label": "PALAUTUS",
-          "jaa_label": "POHJA,",
+          "jaa_label": "POHJA",
           "needs_review": true,
           "ordinal": 1,
           "result_text": "äänestyksessä annettiin 56 JAA-ääntä ja 7 EI-ääntä. Yksi valtuutettu oli poissa äänestyksestä.",
-          "review_reason": "jaa: 41 names vs 56 in the PDF totals; ei: 11 names vs 7 in the PDF totals; poissa: 0 names vs 1 in the PDF totals; unparsed voter lines: Patrik Borg kok, Funda Demiri vas, Antero Eerola vas, Tarja Eklund sdp, Naima el Issaoui sdp, Soile Eriksson sdp, Reija Friman vihr, Heli Hakala kok, Anu Hall sdp, Jorma Hentilä kesk, Mari Hynninen sd",
+          "review_reason": "jaa: 7 names vs 56 in the PDF totals; ei: 9 names vs 7 in the PDF totals; poissa: 0 names vs 1 in the PDF totals; unparsed voter lines: Patrik Borg kok, Funda Demiri vas, Antero Eerola vas, Tarja Eklund sdp, Naima el Issaoui sdp, Soile Eriksson sdp, Reija Friman vihr, Heli Hakala kok, Anu Hall sdp, Jorma Hentilä kesk, Mari Hynninen sd",
           "source": "pdf",
           "source_url": "https://paatokset.vantaa.fi/ktwebscr/fileshow?doctype=3&docid=3482274&version=1"
         }

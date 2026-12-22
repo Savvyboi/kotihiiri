@@ -188,11 +188,21 @@
         }
       ],
       "case_number": "VD/426/00.01.01.00/2026",
-      "content_sha256": "cc8f0bb614fb6b07f0fe99c13bfb53320d78381ded68180225d348f5c55cfc5d",
+      "content_sha256": "a4bf901d1bd5e16a3d4c2263ed8822222c392cb460dd9e0a67a11e0a7e269a61",
       "disqualified": [],
       "id": "vantaa/kaupunginhallitus/2026-01-26/6",
       "meeting_id": "vantaa/kaupunginhallitus/2026-01-26",
-      "motions": [],
+      "motions": [
+        {
+          "kind": "counter_proposal",
+          "outcome": "rejected",
+          "proposer_ref": {
+            "raw": "Funda Demiri"
+          },
+          "seconder_refs": [],
+          "text": "muutosesityksen, jossa valtuutettujen aloitteiden käsittely pidettäisiin voimassaolevan mallin mukaisena. Esitys"
+        }
+      ],
       "ordinal": 6,
       "preparers": [],
       "pykala": 6,
@@ -306,7 +316,7 @@
         }
       ],
       "case_number": "VD/352/00.04.03/2026",
-      "content_sha256": "de900efdb8ec07091ece5ec4aa75c169c156f1b925c64192c19c21d188060a96",
+      "content_sha256": "dd9e3e56a61ab02331e13b4eff600182ce1758504e77a0bc073821d8aa78e645",
       "disqualified": [],
       "id": "vantaa/kaupunginhallitus/2026-01-26/8",
       "meeting_id": "vantaa/kaupunginhallitus/2026-01-26",
@@ -318,7 +328,7 @@
             "raw": "Funda Demiri"
           },
           "seconder_refs": [],
-          "text": "Lausunnosta poistetaan: “Vantaan kaupungin näkökulmasta yhteiskuntatietoedellytyksen lisääminen kansalaisuuden saamisen ehtona on periaatteessa hyvä asia, ja voi parhaimmillaan vahvistaa henkilön osallisuutta sekä hänen sitoutumistaan suomalaisen yhteiskunnan perusarvoihin. Yhteiskuntatietoedellytys voi myös vahvistaa kansalaisuuden merkitystä yhteiskunnan aktiivisena jäsenyytenä.” Poistetun osan tilalle lisätään: ”Vantaan kaupunki suhtautuu varauksellisesti kansalaisuustestin käyttöönottoa osana kansalaisuuden saamisen ehtoja. Kaupunki katsoo, että kansalaisuustesti muodostaisi mahdollisesti uuden hallinnollisen, taloudellisen ja sosiaalisen kynnyksen kansalaisuuden hakemiselle ilman riittävää näyttöä siitä, että se edistäisi kotoutumista tai yhteiskuntaan kiinnittymistä.”"
+          "text": "Lausunnosta poistetaan: Vantaan kaupungin näkökulmasta yhteiskuntatietoedellytyksen lisääminen kansalaisuuden saamisen ehtona on periaatteessa hyvä asia, ja voi parhaimmillaan vahvistaa henkilön osallisuutta sekä hänen sitoutumistaan suomalaisen yhteiskunnan perusarvoihin. Yhteiskuntatietoedellytys voi myös vahvistaa kansalaisuuden merkitystä yhteiskunnan aktiivisena jäsenyytenä. Poistetun osan tilalle lisätään: Vantaan kaupunki suhtautuu varauksellisesti kansalaisuustestin käyttöönottoa osana kansalaisuuden saamisen ehtoja. Kaupunki katsoo, että kansalaisuustesti muodostaisi mahdollisesti uuden hallinnollisen, taloudellisen ja sosiaalisen kynnyksen kansalaisuuden hakemiselle ilman riittävää näyttöä siitä, että se edistäisi kotoutumista tai yhteiskuntaan kiinnittymistä."
         }
       ],
       "ordinal": 8,
@@ -513,22 +523,23 @@
         }
       ],
       "case_number": "VD/7701/11.01.05.04/2025",
-      "content_sha256": "7f1be51d274f94278b234983445265fbed3f7409d532dfa6b2ae89c6397d3846",
+      "content_sha256": "d0362751aea7c9e91d3a99ba92ae869f8492a43dccadec628ada070d22f14755",
       "disqualified": [],
       "id": "vantaa/kaupunginhallitus/2026-01-26/12",
       "meeting_id": "vantaa/kaupunginhallitus/2026-01-26",
       "motions": [
         {
           "kind": "counter_proposal",
+          "outcome": "rejected",
           "proposer_ref": {
             "raw": "Eve Rämö"
           },
           "seconder_refs": [
             {
-              "raw": "Funda Demirin"
+              "raw": "Funda Demiri"
             }
           ],
-          "text": "Kaikkien liitteiden osalta kohta: ”alueella on sallittu lain mukainen metsästys” korvataan virkkeellä: ”Luonnonsuojelualueella ei sallita metsästystä”."
+          "text": "Kaikkien liitteiden osalta kohta: alueella on sallittu lain mukainen metsästys korvataan virkkeellä: Luonnonsuojelualueella ei sallita metsästystä."
         }
       ],
       "ordinal": 12,
@@ -1485,12 +1496,13 @@
       "motions": [
         {
           "kind": "send_back",
+          "outcome": "rejected",
           "proposer_ref": {
             "raw": "Eve Rämö"
           },
           "seconder_refs": [
             {
-              "raw": "Hanna Valtasen"
+              "raw": "Hanna Valtanen"
             }
           ],
           "text": "asian palauttamista valmisteluun."

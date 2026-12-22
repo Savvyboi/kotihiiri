@@ -138,24 +138,26 @@
       "motions": [
         {
           "kind": "send_back",
+          "outcome": "rejected",
           "proposer_ref": {
             "raw": "Suvi Karhu"
           },
           "seconder_refs": [
             {
-              "raw": "Niilo Kärjen"
+              "raw": "Niilo Kärje"
             }
           ],
           "text": "asian palautusta valmisteluun."
         },
         {
           "kind": "counter_proposal",
+          "outcome": "rejected",
           "proposer_ref": {
             "raw": "Suvi Karhu"
           },
           "seconder_refs": [
             {
-              "raw": "Pekka Virkamäen"
+              "raw": "Pekka Virkamäki"
             }
           ],
           "text": "asian hylkäämistä."
@@ -702,7 +704,7 @@
             "tyhja": 0
           },
           "ei_label": "PALAUTUS",
-          "jaa_label": "POHJA,",
+          "jaa_label": "POHJA",
           "needs_review": false,
           "ordinal": 1,
           "result_text": "Äänestyksessä annettiin 50 jaa-ääntä, 17 ei-ääntä. Puheenjohtaja totesi asian käsittelyn jatkuvan.",
@@ -1194,7 +1196,7 @@
             "tyhja": 0
           },
           "ei_label": "HYLKÄYS",
-          "jaa_label": "POHJA,",
+          "jaa_label": "POHJA",
           "needs_review": true,
           "ordinal": 2,
           "result_text": "Äänestyksessä annettiin 54 jaa-ääntä, 12 ei-ääntä. Puheenjohtaja totesi kaupunginhallituksen pohjaesityksen tulleen hyväksytyksi.",
@@ -1842,12 +1844,13 @@
       "motions": [
         {
           "kind": "send_back",
+          "outcome": "rejected",
           "proposer_ref": {
             "raw": "Funda Demiri"
           },
           "seconder_refs": [
             {
-              "raw": "Chau Nguyenin"
+              "raw": "Chau Nguyeni"
             }
           ],
           "text": "asian palauttamista valmisteluun."
@@ -2363,7 +2366,7 @@
             "tyhja": 0
           },
           "ei_label": "PALAUTUS",
-          "jaa_label": "POHJA,",
+          "jaa_label": "POHJA",
           "needs_review": false,
           "ordinal": 1,
           "result_text": "Äänestyksessä annettiin 57 jaa-ääntä ja 7 ei-ääntä. Puheenjohtaja totesi asian käsittelyn jatkuvan.",

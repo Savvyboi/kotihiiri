@@ -97,12 +97,13 @@
       "motions": [
         {
           "kind": "counter_proposal",
+          "outcome": "rejected",
           "proposer_ref": {
             "raw": "Kai-Ari Lundell"
           },
           "seconder_refs": [
             {
-              "raw": "Janne Hartikaisen"
+              "raw": "Janne Hartikainen"
             }
           ],
           "text": "seuraavaa muutosta: Hallintosäännön 22 luku 2 § 1 momentti: Hallintosäännön 21 luvun 2 §:ssä tarkoitettu valtuustoryhmä voi tehdä ryhmäaloitteen. Ryhmäaloite on aloite, joka otsikoidaan ryhmäaloitteeksi. Ryhmäaloitteen jättää puheenjohtajalle valtuustoryhmän puheenjohtaja tai varapuheenjohtaja. Valtuustoryhmä voi tehdä kuusi kahdeksan ryhmäaloitetta valtuustokauden aikana."
@@ -629,7 +630,7 @@
             "tyhja": 0
           },
           "ei_label": "MUUTOS",
-          "jaa_label": "POHJA,",
+          "jaa_label": "POHJA",
           "needs_review": false,
           "ordinal": 1,
           "result_text": "Äänestyksessä annettiin 52 jaa-ääntä ja 15 ei-ääntä. Puheenjohtaja totesi muutosesityksen tulleen hylätyksi.",
@@ -679,12 +680,13 @@
       "motions": [
         {
           "kind": "counter_proposal",
+          "outcome": "rejected",
           "proposer_ref": {
             "raw": "Juha Suoniemi"
           },
           "seconder_refs": [
             {
-              "raw": "Juha Järän"
+              "raw": "Juha Järä"
             }
           ],
           "text": "asian hylkäämistä."
@@ -1211,7 +1213,7 @@
             "tyhja": 1
           },
           "ei_label": "HYLKÄYS",
-          "jaa_label": "POHJA,",
+          "jaa_label": "POHJA",
           "needs_review": false,
           "ordinal": 1,
           "result_text": "Äänestyksessä annettiin 63 jaa-ääntä, 3 ei-ääntä ja 1 tyhjä ääni. Puheenjohtaja totesi hylkäysesityksen tulleen hylätyksi.",
@@ -1256,12 +1258,13 @@
       "motions": [
         {
           "kind": "send_back",
+          "outcome": "rejected",
           "proposer_ref": {
             "raw": "Jorma Hentilä"
           },
           "seconder_refs": [
             {
-              "raw": "Tuomas Vanhasen"
+              "raw": "Tuomas Vanhanen"
             }
           ],
           "text": "asian palauttamista valmisteluun."
@@ -1788,7 +1791,7 @@
             "tyhja": 0
           },
           "ei_label": "PALAUTUS",
-          "jaa_label": "POHJA,",
+          "jaa_label": "POHJA",
           "needs_review": false,
           "ordinal": 1,
           "result_text": "Äänestyksessä annettiin 45 jaa-ääntä ja 22 ei-ääntä. Puheenjohtaja totesi asian käsittelyn jatkuvan.",
@@ -2223,7 +2226,7 @@
         }
       ],
       "case_number": "VD/2359/00.02.00.03/2025",
-      "content_sha256": "e8d9c3f395d6853b32b283d6ee23b41dc7aa23f7f807a78bfd944e79f08c1cf3",
+      "content_sha256": "4d391df4f98bb84451b44a3b91dbc50c5f7849a48c361f11e86f15f7b6ff51c6",
       "disqualified": [],
       "id": "vantaa/kaupunginvaltuusto/2026-02-23/12",
       "meeting_id": "vantaa/kaupunginvaltuusto/2026-02-23",
@@ -2242,13 +2245,28 @@
           "type": "history"
         },
         {
-          "heading": "Kaupunginjohtajan esitys",
-          "text": "Päätetään\na) antaa Minna Räsäselle ja 38 muulle aloitteen allekirjoittaneelle valtuutetulle toimialan esityksen mukainen kaupunginhallituksen vastaus, ja\nb) esittää kaupunginvaltuustolle merkittäväksi kaupunginhallituksen vastaus tiedoksi.",
+          "heading": "Kaupunginhallitus 20.10.2025 § 15",
+          "text": "Kaupunginjohtajan esitys:\nPäätetään\na) antaa Minna Räsäselle ja 38 muulle aloitteen allekirjoittaneelle valtuutetulle toimialan esityksen mukainen kaupunginhallituksen vastaus, ja\nb) esittää kaupunginvaltuustolle merkittäväksi kaupunginhallituksen vastaus tiedoksi.\nPäätös:\nPäätettiin palauttaa asia valmisteluun.",
+          "type": "history"
+        },
+        {
+          "heading": "Kaupunginhallitus 12.1.2026 § 10",
+          "text": "Kaupunginjohtajan esitys:\nPäätetään\na) antaa Minna Räsäselle ja 38 muulle aloitteen allekirjoittaneelle valtuutetulle toimialan esityksen mukainen kaupunginhallituksen vastaus, ja\nb) esittää kaupunginvaltuustolle merkittäväksi kaupunginhallituksen vastaus tiedoksi.\nPäätös:\nHyväksyttiin esitys.",
+          "type": "history"
+        },
+        {
+          "heading": "Kaupunginvaltuusto 26.1.2026 § 17",
+          "text": "Kaupunginhallituksen esitys:\nPäätetään merkitä kaupunginhallituksen vastaus tiedoksi.\nPäätös:\nPäätettiin jättää asia pöydälle seuraavaan kokoukseen.",
+          "type": "history"
+        },
+        {
+          "heading": "Kaupunginhallituksen esitys",
+          "text": "Päätetään merkitä kaupunginhallituksen vastaus tiedoksi.",
           "type": "proposal"
         },
         {
           "heading": "Päätös",
-          "text": "Päätettiin palauttaa asia valmisteluun.",
+          "text": "Hyväksyttiin esitys.",
           "type": "decision"
         }
       ],
@@ -2270,7 +2288,7 @@
         }
       ],
       "case_number": "VD/3391/00.02.00.03/2025",
-      "content_sha256": "3a4b1a741e5ebbf4441ec2068c653676ebed162542ef2c8912a61d7fb12753d3",
+      "content_sha256": "794e3770225b257da2a30b0e3649e596e77d83016b718c0395fd6918d444b3ee",
       "disqualified": [],
       "id": "vantaa/kaupunginvaltuusto/2026-02-23/13",
       "meeting_id": "vantaa/kaupunginvaltuusto/2026-02-23",
@@ -2285,7 +2303,7 @@
         },
         {
           "heading": "Kaupunginvaltuusto 28.4.2025 § 22",
-          "text": "Päätös:\nPäätettiin ottaa asia käsiteltäväksi ja lähettää valtuustoaloite kaupunginhallitukselle valmisteltavaksi.\n----\nKaupunkikulttuurin ja hyvinvoinnin toimialan liikunnan palvelualue toteaa vastauksessaan seuraavaa:\nKaupunkikulttuurin ja hyvinvoinnin toimiala tunnistaa kilpa- ja huippu-urheilun keskeisen merkityksen\nkaupunkilaisten yhteisöllisyyden ja kaupungin elinvoiman edistäjänä. Kilpa- ja huippu-urheilu muodostavat tärkeän osan kaupungin liikuntakulttuuria ja identiteettiä. Ne vahvistavat kuntalaisten yhteenkuuluvuutta, luovat esikuvia lapsille ja nuorille sekä tarjoavat mahdollisuuksia onnistumisiin ja paikalliseen\nylpeyteen.\nKilpa- ja huippu-urheilun vaikutukset ulottuvat laajasti myös kaupungin elinkeinoelämään ja vetovoimatekijöihin. Urheilutapahtumat ja menestyvät urheilijat lisäävät kaupungin näkyvyyttä ja houkuttelevuutta, tukevat tapahtumamatkailua ja toimivat yhteistyön alustana yritysten, seurojen ja yhteisöjen välillä.\nLisäksi kilpa- ja huippu-urheilun kehittäminen tukee nuorten urheilupolkua ja lisää mahdollisuuksia kasvaa tavoitteelliseksi urheilijaksi kotipaikkakunnalla.\nAloitteessa tuodaan perustellusti esiin huippu-urheilun merkitys monin tavoin: nuorten liikunnan edistämisessä, kaupunkibrändin rakentamisessa, tapahtumamatkailussa, elinkeinoelämän yhteistyössä sekä\nlaajemmin alueellisen elinvoiman vahvistamisessa. Näihin teemoihin liittyvät tavoitteet ovat linjassa\nsekä kaupungin tulevan strategian että kansallisen liikuntapolitiikan kanssa.\nKaupunginjohtajan esityksessä vuoden 2026 talousarvioksi on kirjattu huippu-urheilua koskevan strategian laatiminen. Kaupunginhallituksen budjettineuvotteluissa kirjausta tiivistettiin siten, että viittaukset\nlaajoihin selvityksiin poistettiin ja strategia-termi korvattiin linjaus-termillä. Vuoden 2026 aikana laaditaan Vantaan kilpa- ja huippu-urheilun linjaukset, joiden tarkoituksena on määrittää kaupungin roolia ja\nsuuntaa huippu-urheilun tukemisessa ja kehittämisessä.\nKilpa- ja huippu-urheilun linjausten valmistelemiseksi tullaan esittämään kaupunkikulttuurin- ja hyvinvoinnin lautakunnalle poliittisen työryhmän perustamista. Työryhmän tehtävänä on tuoda poliittista\nnäkökulmaa ja suuntaa linjaustyöhön sekä keskustella huippu-urheiluun liittyvistä painopisteistä ja tavoitteista. Varsinainen linjausten valmistelu toteutetaan viranhaltijatyönä kuullen urheiluseuroja, lajiliittoja ja muita keskeisiä sidosryhmiä.\nAloitteessa esitettyjen näkökohtien mukaisesti kaupunkikulttuurin ja hyvinvoinnin toimiala pitää tärkeänä huippu-urheilun pitkäjänteistä kehittämistä yhteistyössä urheilutoimijoiden kanssa. Tarkoituksena on\nvahvistaa huippu-urheilun toimintaedellytyksiä, tukea nuorten urheilupolkua sekä vahvistaa Vantaan\nasemaa aktiivisena ja tavoitteellisena urheilukaupunkina.",
+          "text": "Päätös:\nPäätettiin ottaa asia käsiteltäväksi ja lähettää valtuustoaloite kaupunginhallitukselle valmisteltavaksi.\nKaupunkikulttuurin ja hyvinvoinnin toimialan liikunnan palvelualue toteaa vastauksessaan seuraavaa:\nKaupunkikulttuurin ja hyvinvoinnin toimiala tunnistaa kilpa- ja huippu-urheilun keskeisen merkityksen\nkaupunkilaisten yhteisöllisyyden ja kaupungin elinvoiman edistäjänä. Kilpa- ja huippu-urheilu muodostavat tärkeän osan kaupungin liikuntakulttuuria ja identiteettiä. Ne vahvistavat kuntalaisten yhteenkuuluvuutta, luovat esikuvia lapsille ja nuorille sekä tarjoavat mahdollisuuksia onnistumisiin ja paikalliseen\nylpeyteen.\nKilpa- ja huippu-urheilun vaikutukset ulottuvat laajasti myös kaupungin elinkeinoelämään ja vetovoimatekijöihin. Urheilutapahtumat ja menestyvät urheilijat lisäävät kaupungin näkyvyyttä ja houkuttelevuutta, tukevat tapahtumamatkailua ja toimivat yhteistyön alustana yritysten, seurojen ja yhteisöjen välillä.\nLisäksi kilpa- ja huippu-urheilun kehittäminen tukee nuorten urheilupolkua ja lisää mahdollisuuksia kasvaa tavoitteelliseksi urheilijaksi kotipaikkakunnalla.\nAloitteessa tuodaan perustellusti esiin huippu-urheilun merkitys monin tavoin: nuorten liikunnan edistämisessä, kaupunkibrändin rakentamisessa, tapahtumamatkailussa, elinkeinoelämän yhteistyössä sekä\nlaajemmin alueellisen elinvoiman vahvistamisessa. Näihin teemoihin liittyvät tavoitteet ovat linjassa\nsekä kaupungin tulevan strategian että kansallisen liikuntapolitiikan kanssa.\nKaupunginjohtajan esityksessä vuoden 2026 talousarvioksi on kirjattu huippu-urheilua koskevan strategian laatiminen. Kaupunginhallituksen budjettineuvotteluissa kirjausta tiivistettiin siten, että viittaukset\nlaajoihin selvityksiin poistettiin ja strategia-termi korvattiin linjaus-termillä. Vuoden 2026 aikana laaditaan Vantaan kilpa- ja huippu-urheilun linjaukset, joiden tarkoituksena on määrittää kaupungin roolia ja\nsuuntaa huippu-urheilun tukemisessa ja kehittämisessä.\nKilpa- ja huippu-urheilun linjausten valmistelemiseksi tullaan esittämään kaupunkikulttuurin- ja hyvinvoinnin lautakunnalle poliittisen työryhmän perustamista. Työryhmän tehtävänä on tuoda poliittista\nnäkökulmaa ja suuntaa linjaustyöhön sekä keskustella huippu-urheiluun liittyvistä painopisteistä ja tavoitteista. Varsinainen linjausten valmistelu toteutetaan viranhaltijatyönä kuullen urheiluseuroja, lajiliittoja ja muita keskeisiä sidosryhmiä.\nAloitteessa esitettyjen näkökohtien mukaisesti kaupunkikulttuurin ja hyvinvoinnin toimiala pitää tärkeänä huippu-urheilun pitkäjänteistä kehittämistä yhteistyössä urheilutoimijoiden kanssa. Tarkoituksena on\nvahvistaa huippu-urheilun toimintaedellytyksiä, tukea nuorten urheilupolkua sekä vahvistaa Vantaan\nasemaa aktiivisena ja tavoitteellisena urheilukaupunkina.",
           "type": "history"
         },
         {
@@ -2681,12 +2699,13 @@
       "motions": [
         {
           "kind": "send_back",
+          "outcome": "rejected",
           "proposer_ref": {
             "raw": "Tia Seppänen"
           },
           "seconder_refs": [
             {
-              "raw": "Tuire Kaimion"
+              "raw": "Tuire Kaimio"
             }
           ],
           "text": "asian palautusta valmisteluun."
@@ -3191,7 +3210,7 @@
             "tyhja": 1
           },
           "ei_label": "PALAUTUS",
-          "jaa_label": "POHJA,",
+          "jaa_label": "POHJA",
           "needs_review": true,
           "ordinal": 1,
           "result_text": "Äänestyksessä annettiin 46 jaa-ääntä, 15 ei-ääntä ja 1 tyhjä ääni. Puheenjohtaja totesi asian käsittelyn jatkuvan.",
@@ -3432,7 +3451,7 @@
         }
       ],
       "case_number": "VD/1460/00.02.00.03/2026",
-      "content_sha256": "e8000074f446151afe18a0ef6a6a32b4cdb2cb7e1d8876d9e233edd2a804f69b",
+      "content_sha256": "1db62eba57a6df9ffe450113493cc48d6a06788c9343f1d4e6aea480f20f2007",
       "disqualified": [],
       "id": "vantaa/kaupunginvaltuusto/2026-02-23/27",
       "meeting_id": "vantaa/kaupunginvaltuusto/2026-02-23",
@@ -3444,6 +3463,11 @@
         {
           "text": "Tia Seppänen sekä 29 muuta valtuutettua jättivät seuraavan valtuuston työjärjestyksen mukaisen valtuustoaloitteen:\n”Vantaan valtuustokauden 2026-2029 kaupunkistrategiassa korostuvat segregaation ehkäisy, lasten ja\nnuorten hyvinvoinnin vahvistaminen sekä kaupungin yhteisöllisyyden ja elinvoiman lisääminen. Strategia\npainottaa erityisesti paikallisten yhteisöjen osallisuutta, kotoutumisen onnistumista sekä lasten ja nuorten yhdenvertaisia mahdollisuuksia harrastaa ja liikkua.\nNuta Cup- toimintamalli tavoittaa lapsia ja nuoria kieli- ja kulttuuritaustasta tai taloudellisesta tilanteesta\nriippumatta ja kokoaa nuoret arkiliikunnan ja yhteisturnauksien kautta osallistumaan yli kaupunkikeskusten ja kuntarajojen.\nMallin pilotointi tuo yhteen konkreettisesti kauden sitovia tavoitteita. Arkitoimintaa vastaavaa mallia on\ntestattu Sipoossa ja se on osoittautunut toimivaksi ja kysytyksi nuorten keskuudessa. Nuta Cup -organisaatio tekee jo osittain paikallista yhteistyötä mm. Vantaan nuorisopalveluiden kanssa. Vastaavaa toimintaa järjestetään myös Helsingissä kaupungin omalla henkilöresurssilla.\nToimintamalli nojaa osittain ruotsalaiseen niin kutsuttuun Frölunda- yhteistyömalliin, jonka ydinajatuksena on lisätä ikätasoisesti lasten ja nuorten liikunnan parissa vietettyä aikaa, laajentaa kaupunkien ja\nkuntien liikuntapalveluiden tarjontaa ja mahdollistaa enemmän monilajisuutta ja yhteisöllisyyttä. Tavoitteena on pidentää lasten ja nuorten liikkumisen polkua ja madaltaa kynnystä liikkumisen aloittamiselle. Malli osallistaa ja aktivoi nuoria urheilujoukkueiden perustamisen myötä myös tukitoimintaan fyysisen liikunnan lisäksi.\nArkitoiminta ja turnaukset täydentävät uudenlaisella verkottuneella yhteistyöllä paikallisia seuroja tarjoamalla monilajista oheistoimintaa sekä tukee polkua seuroihin liittymiselle. Seurat voivat myös ohjata\nnuoria liikkumaan cup- toiminnan kautta omien resurssien rajallisuuden tapauksissa. Toiminta on lapsille\nja nuorille maksutonta.\nMaksuton ja yhteisöllinen harrastaminen ehkäisee urheilun eriarvoisuutta ja nuorten syrjäytymistä sekä\ntukee hyte-työtä. Erityisesti tarve mallin käyttöönotolle on niillä alueilla ja ikäryhmillä, joilla nuorilla on\nvähemmän harrastusmahdollisuuksia ja osallistumisedellytyksiä. Cupin arkitoiminta on mitattavaa ja sen\nvaikuttavuutta voidaan seurata reaaliaikaisesti pilotoinnin aikana.",
           "type": "background"
+        },
+        {
+          "heading": "Päätös",
+          "text": "Päätettiin ottaa asian käsiteltäväksi ja lähettää valtuustoaloite kaupunginhallitukselle valmisteltavaksi.",
+          "type": "decision"
         }
       ],
       "source_ids": {

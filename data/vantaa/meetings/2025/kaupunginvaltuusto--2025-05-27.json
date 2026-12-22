@@ -107,12 +107,13 @@
       "motions": [
         {
           "kind": "send_back",
+          "outcome": "rejected",
           "proposer_ref": {
             "raw": "Jouko Jääskeläinen"
           },
           "seconder_refs": [
             {
-              "raw": "Mika Niikon"
+              "raw": "Mika Niiko"
             }
           ],
           "text": "asian palautusta valmisteluun."
@@ -632,7 +633,7 @@
             "tyhja": 0
           },
           "ei_label": "asian palautus valmisteluun",
-          "jaa_label": "käsittelyn jatkaminen,",
+          "jaa_label": "käsittelyn jatkaminen",
           "needs_review": false,
           "ordinal": 1,
           "result_text": "Äänestyksessä annettiin 41 jaa-ääntä, 25 ei-ääntä. Puheenjohtaja totesi asian käsittelyn jatkuvan.",

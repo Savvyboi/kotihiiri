@@ -230,12 +230,13 @@
       "motions": [
         {
           "kind": "send_back",
+          "outcome": "rejected",
           "proposer_ref": {
             "raw": "Tiina Arlin"
           },
           "seconder_refs": [
             {
-              "raw": "Tuomas Vanhasen"
+              "raw": "Tuomas Vanhanen"
             }
           ],
           "text": "asian palautusta valmisteluun."
@@ -755,7 +756,7 @@
             "tyhja": 0
           },
           "ei_label": "PALAUTUS",
-          "jaa_label": "POHJA,",
+          "jaa_label": "POHJA",
           "needs_review": false,
           "ordinal": 1,
           "result_text": "Äänestyksessä annettiin 49 jaa-ääntä ja 17 ei-ääntä. Puheenjohtaja totesi asian käsittelyn jatkuvan.",
@@ -919,12 +920,13 @@
       "motions": [
         {
           "kind": "send_back",
+          "outcome": "rejected",
           "proposer_ref": {
             "raw": "Heli Hakala"
           },
           "seconder_refs": [
             {
-              "raw": "Kai-Ari Lundellin"
+              "raw": "Kai-Ari Lundelli"
             }
           ],
           "text": "asian palautusta valmisteluun."

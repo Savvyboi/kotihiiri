@@ -906,11 +906,25 @@
         }
       ],
       "case_number": "VD/4967/00.02.00.03/2024",
-      "content_sha256": "f069323d32b0a377dc03c25803583f2ffb00f17bd5515115e58fb9e583023c10",
+      "content_sha256": "0b207bdef27f4ca2bd20dadba4f84ed1aa0c60e589df7478fac52a44e75decb7",
       "disqualified": [],
       "id": "vantaa/kaupunginvaltuusto/2025-01-27/18",
       "meeting_id": "vantaa/kaupunginvaltuusto/2025-01-27",
-      "motions": [],
+      "motions": [
+        {
+          "kind": "send_back",
+          "outcome": "rejected",
+          "proposer_ref": {
+            "raw": "Maija Rautavaara"
+          },
+          "seconder_refs": [
+            {
+              "raw": "Eva Tawasoli"
+            }
+          ],
+          "text": "asian palauttamista valmisteluun. Kaupunginvaltuuston"
+        }
+      ],
       "ordinal": 18,
       "preparers": [],
       "pykala": 18,

@@ -162,11 +162,28 @@
         }
       ],
       "case_number": "VD/5605/02.01.00.00/2025",
-      "content_sha256": "121a0e073704d5dce25017b559c1895b1fee9336f9ca32246992b43aa5bc6c3b",
+      "content_sha256": "6a4815068aad6361b2f094b7dd079a515c129ba39d02778d2863e9c7d1b1a908",
       "disqualified": [],
       "id": "vantaa/kaupunkitilalautakunta/2025-09-17/5",
       "meeting_id": "vantaa/kaupunkitilalautakunta/2025-09-17",
-      "motions": [],
+      "motions": [
+        {
+          "kind": "send_back",
+          "outcome": "adopted",
+          "proposer_ref": {
+            "raw": "Topi Liutu"
+          },
+          "seconder_refs": [
+            {
+              "raw": "Pasi Hakala"
+            },
+            {
+              "raw": "Marja Uistola"
+            }
+          ],
+          "text": "asian palauttamista uudelleen valmisteltavaksi."
+        }
+      ],
       "ordinal": 5,
       "preparers": [],
       "pykala": 5,
@@ -500,12 +517,13 @@
       "motions": [
         {
           "kind": "counter_proposal",
+          "outcome": "rejected",
           "proposer_ref": {
             "raw": "Emmi Pajunen"
           },
           "seconder_refs": [
             {
-              "raw": "Teija Toivosen"
+              "raw": "Teija Toivonen"
             }
           ],
           "text": "asian hylkäämistä."

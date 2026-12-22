@@ -269,11 +269,31 @@
         }
       ],
       "case_number": "VD/8563/10.02.08.02/2024",
-      "content_sha256": "34b988fec128f96ff600e6f2116321ef9fb53d7e4f91456f7ba3e17f20cdf21e",
+      "content_sha256": "846269a6204a3cc11cfa6a7793b7aba7c266fb7890bc04bc8357170b77143c91",
       "disqualified": [],
       "id": "vantaa/kaupunkiymparistolautakunta/2025-05-13/7",
       "meeting_id": "vantaa/kaupunkiymparistolautakunta/2025-05-13",
-      "motions": [],
+      "motions": [
+        {
+          "kind": "counter_proposal",
+          "outcome": "rejected",
+          "proposer_ref": {
+            "raw": "Pekka Virkamäki"
+          },
+          "seconder_refs": [
+            {
+              "raw": "Suvi Karhu"
+            },
+            {
+              "raw": "Soili Haverinen"
+            },
+            {
+              "raw": "Antti Suni"
+            }
+          ],
+          "text": "asian hylkäämistä."
+        }
+      ],
       "ordinal": 7,
       "preparers": [],
       "pykala": 7,
