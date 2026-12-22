@@ -78,6 +78,21 @@ export function budgetYears(ids: string[]): number[] {
   return [...s].sort((a, b) => b - a);
 }
 
+/** Share of the places with any budget that have one for `year` (0–1). */
+export function budgetCoverage(ids: string[], year: number): number {
+  const withAny = ids.filter((id) => budget(id));
+  if (!withAny.length) return 0;
+  return withAny.filter((id) => budget(id)!.years.some((y) => y.year === year)).length / withAny.length;
+}
+
+/** The year a budget view opens on: the newest year that at least half of the places have published.
+ * A newer year with only a few early budgets (in December, 2 of 95 for next year) stays selectable
+ * but is not the default, so the table and the comparison are not almost empty. */
+export function defaultBudgetYear(ids: string[]): number | undefined {
+  const years = budgetYears(ids);
+  return years.find((y) => budgetCoverage(ids, y) >= 0.5) ?? years[0];
+}
+
 /** Main figures for cards, trends and the national table: a budget line found by its Finnish label. */
 export interface Measure { id: string; label: string; amount: boolean; match: RegExp }
 export const SUMMARY: Measure[] = [

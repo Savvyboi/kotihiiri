@@ -29,7 +29,7 @@ const statusClass = { answered: 'dec-approved', in_progress: 'dec-amended', file
 <Base title={`${t('ci.title')}: ${name}`} city={city.id} locale={locale}>
   <CityHero city={city} locale={locale}>
     <ul class="stats">
-      <li><b>{num(list.length)}</b>{t('ci.stat.total')}</li>
+      <li><b>{num(list.length)}</b>{t('ci.stat.total', { n: list.length })}</li>
       <li><b>{num(answered)}</b>{t('ci.stat.answered')}</li>
       <li><b>{num(list.length - answered)}</b>{t('ci.stat.pending')}</li>
     </ul>

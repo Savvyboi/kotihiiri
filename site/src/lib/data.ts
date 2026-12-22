@@ -188,6 +188,8 @@ export function bodies(cityId: string): Body[] {
     if (!inBuild(cityId)) return [];
     const p = path.join(DATA_DIR, cityId, 'bodies.json');
     const list = fs.existsSync(p) ? readJson<Body[]>(p) : [];
+    // Some sites list their bodies in lower case ("kaupunginhallitus"); a name starts with a capital.
+    for (const b of list) b.name_fi = b.name_fi.charAt(0).toLocaleUpperCase('fi') + b.name_fi.slice(1);
     return list.filter((b) => b.included !== false);
   });
 }
@@ -206,6 +208,15 @@ export function bodySlug(bodyId: string): string {
 }
 
 /** All meeting files for a city, newest first. */
+// Minutes that only say "Jaa" for the Jaa side tell nothing; such a label is left empty, so pages
+// show no "Jaa: Jaa · Ei: Ei" line.
+const TRIVIAL_JAA = /^(jaa|ja|yes)$/i;
+const TRIVIAL_EI = /^(ei|nej|no)$/i;
+const sideLabel = (s: string | undefined, trivial: RegExp) => {
+  const t = (s ?? '').replace(/^[\s"”'-]+|[\s"”'.:;,-]+$/g, '');
+  return trivial.test(t) ? '' : s ?? '';
+};
+
 export function meetingFiles(cityId: string): MeetingFile[] {
   return memo(`meetings:${cityId}`, () => {
     const dir = path.join(DATA_DIR, cityId, 'meetings');
@@ -216,7 +227,13 @@ export function meetingFiles(cityId: string): MeetingFile[] {
         files.push(readJson<MeetingFile>(path.join(dir, year, f)));
       }
     }
-    for (const mf of files) mf.items = mf.items.filter((i) => i.status !== 'tombstone');
+    for (const mf of files) {
+      mf.items = mf.items.filter((i) => i.status !== 'tombstone');
+      for (const i of mf.items) for (const v of i.votes) {
+        v.jaa_label = sideLabel(v.jaa_label, TRIVIAL_JAA);
+        v.ei_label = sideLabel(v.ei_label, TRIVIAL_EI);
+      }
+    }
     return files.sort((a, b) => b.meeting.date.localeCompare(a.meeting.date) || a.meeting.id.localeCompare(b.meeting.id));
   });
 }
@@ -370,12 +387,15 @@ export interface AllVotesRow {
   sp?: 1; // at least one council group voted on both sides
 }
 
+/** An odd straight quote left open by a clipped label is closed (lib/votePlain.ts imports this module). */
+const closeQuote = (s: string) => ((s.match(/"/g) ?? []).length % 2 ? `${s}"` : s);
+
 type RowExtra = (v: { item: AgendaItem; meeting: Meeting; vote: VoteEvent }) => Partial<AllVotesRow>;
 /** Every vote as a row. `extra` adds fields computed elsewhere (lib/voteFlags.ts), which needs
  * modules that import this one. */
 export function allVotesRows(extra?: RowExtra, kind: PlaceKind = 'municipality'): AllVotesRow[] {
   return memo(`${extra ? 'allVotesRows+' : 'allVotesRows'}:${kind}`, () => {
-    const clip = (s: string, n: number) => (s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s);
+    const clip = (s: string, n: number) => closeQuote(s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s);
     const rows: AllVotesRow[] = [];
     for (const c of placesOf(kind).filter((x) => x.enabled)) {
       const kinds = new Map(bodies(c.id).map((b) => [b.id, b.kind]));

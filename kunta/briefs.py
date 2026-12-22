@@ -61,7 +61,9 @@ DEFAULT_MODELS = ("nvidia/nemotron-3.5-super-vl:free",)
 # 6: readability: lead with the main decision, short paragraphs and sentences, no "kokoontui"
 #    openers or noted-for-information filler; digest points get a headline (Savvas, 2026-12-15)
 # 7: wellbeing services counties get their own wording and official sv/en names (PLAN.md §23.5)
-PROMPT_VERSION = 7
+# 8: proposers by "First Last" from people.json, inflected on the surname; Jaa/Ei spelled out
+#    (site audit 2026-12-22: "Yrttiaho Johannesin", "Ja tarkoitti")
+PROMPT_VERSION = 8
 # The prompt is not part of input_sha256 from v5 on: briefs written with an earlier prompt are kept
 # and only new or changed meetings get the new one (Savvas, 2026-11-30).
 INPUT_VERSION = 4
@@ -228,7 +230,10 @@ työjärjestys.
 kohden, enintään noin 20 sanaa virkkeessä. Kirjoita aktiivissa ("Valtuusto hyväksyi…"), älä \
 passiivissa, kun tekijä tiedetään.
 - Älä mainitse henkilöiden nimiä, paitsi ehdotuksen tekijä äänestyksen kuvauksessa ja \
-henkilövalinnassa valittu henkilö.
+henkilövalinnassa valittu henkilö. Kirjoita nimi muodossa Etunimi Sukunimi ja taivuta vain sukunimeä \
+("Johannes Yrttiahon muutosehdotus", ei "Yrttiaho Johannesin").
+- Äänestyksen vaihtoehdot ovat suomeksi Jaa ja Ei, ruotsiksi Ja ja Nej, englanniksi Yes ja No. \
+Kirjoita ne aina näin ("Jaa tarkoitti…", ei "Ja tarkoitti…").
 - Äänestyksen kuvaus on yksi tavallinen virke: mistä äänestettiin, mitä Jaa ja Ei tarkoittivat ja \
 kumpi voitti äänin X–Y. Älä toista syötteen muotoa ("Jaa = …; Ei = …; tulos jaa …") äläkä kirjoita, \
 ettei lähde kerro jotakin. Jos tulos kertoo, että ehdotus (esimerkiksi toivomusponsi) hylättiin, \
@@ -400,6 +405,24 @@ def _int(v: Any) -> int | None:
         return None
 
 
+_BUDJATTI = re.compile(r"\b([Tt])ulosbudjat(ti|in|ista|issa|ia)\b")
+_FI_JA = re.compile(r"\bJa(?=(-puoli|-ääni|\s+(tarkoitti|voitti|sai|\d)))")
+_EN_JAA = re.compile(r"\bJaa?\b(?!-)")
+_EN_EI = re.compile(r"\bEi\b(?!-)")
+
+
+def fix_terms(text: str, code: str) -> str:
+    """Wording the models get wrong (site audit 2026-12-22): "Ja tarkoitti" for "Jaa tarkoitti",
+    Finnish options left in English text ("Ja meant", "Ei won"), "Tulosbudjatti". The site applies
+    the same rules to briefs written before this (site/src/lib/briefs.ts, fixTerms)."""
+    text = _BUDJATTI.sub(r"\1ulosbudjet\2", text)
+    if code == "fi":
+        text = _FI_JA.sub("Jaa", text)
+    elif code == "en":
+        text = _EN_EI.sub("No", _EN_JAA.sub("Yes", text))
+    return text
+
+
 def texts(value: Any, limit: int, lang: str, paragraphs: bool = False) -> dict[str, str]:
     """{lang: text} from the model's {"fi": …, "sv": …, "en": …}, cleaned; a bare string is taken to
     be in the source language `lang`. Unknown languages and empty texts are dropped."""
@@ -409,7 +432,7 @@ def texts(value: Any, limit: int, lang: str, paragraphs: bool = False) -> dict[s
         return {}
     out = {}
     for code in LANGS:
-        text = clean(value.get(code), limit, paragraphs)
+        text = fix_terms(clean(value.get(code), limit, paragraphs), code)
         if text:
             out[code] = text
     return out
@@ -424,7 +447,7 @@ def text_lists(value: Any, limit: int, lang: str, most: int) -> dict[str, list[s
     out = {}
     for code in LANGS:
         raw = value.get(code)
-        items = [clean(h, limit) for h in raw] if isinstance(raw, list) else []
+        items = [fix_terms(clean(h, limit), code) for h in raw] if isinstance(raw, list) else []
         if items := [h for h in items if h][:most]:
             out[code] = items
     return out
@@ -660,6 +683,39 @@ def _names(city: str, data_dir: Path) -> tuple[dict[str, str], str, str, str]:
     bodies = {b["id"]: b["name_fi"] for b in jsonio.read(bodies_file)} if bodies_file.exists() else {}
     lang = str(cfg.extra.get("lang", "fi")) if cfg else "fi"
     return bodies, (cfg.name_fi if cfg else city), lang, place_note(cfg)
+
+
+def display_names(city: str, data_dir: Path = DATA_DIR) -> dict[str, str]:
+    """name_key of every printed form of a person (name, sort name, aliases) → "First Last", from
+    data/{city}/people.json. Minutes print "Yrttiaho Johannes"; the model inflected that as it stood."""
+    from .people import name_key
+
+    p = data_dir / city / "people.json"
+    if not p.exists():
+        return {}
+    out: dict[str, str] = {}
+    for person in jsonio.read(p).get("persons", []):
+        for n in [person.get("name", ""), person.get("sort_name", ""), *person.get("aliases", [])]:
+            if n:
+                out.setdefault(name_key(n), person["name"])
+    return out
+
+
+def with_display_names(file: dict[str, Any], names: dict[str, str]) -> dict[str, Any]:
+    """A copy of a meeting file whose motion proposers read "First Last" where people.json knows them."""
+    if not names:
+        return file
+    from .people import name_key
+
+    items = []
+    for item in file["items"]:
+        motions = []
+        for m in item.get("motions", []):
+            ref = m.get("proposer_ref") or {}
+            shown = names.get(name_key(ref.get("raw", ""))) if ref.get("raw") else None
+            motions.append({**m, "proposer_ref": {**ref, "raw": shown}} if shown else m)
+        items.append({**item, "motions": motions})
+    return {**file, "items": items}
 
 
 def _ask(client: OpenRouter, msgs: list[dict[str, str]], retry: bool = True) -> tuple[dict[str, Any], str]:
@@ -1001,6 +1057,7 @@ def _meetings(pending, client, report, data_dir, names, limit, deadline, workers
     queue = list(pending)
     planned = client.requests
     running: dict = {}
+    people: dict[str, dict[str, str]] = {}
 
     def finish(fut, p: Pending) -> None:
         try:
@@ -1038,8 +1095,17 @@ def _meetings(pending, client, report, data_dir, names, limit, deadline, workers
                 planned = max(planned, client.requests) + need
                 bodies, city_name, lang, note = names[p.city]
                 body = bodies.get(file["meeting"]["body_id"], file["meeting"]["body_id"].split("/")[1])
+                if p.city not in people:
+                    people[p.city] = display_names(p.city, data_dir)
                 fut = pool.submit(
-                    brief_meeting, client, file, body, city_name, lang, note=note, deadline=deadline
+                    brief_meeting,
+                    client,
+                    with_display_names(file, people[p.city]),
+                    body,
+                    city_name,
+                    lang,
+                    note=note,
+                    deadline=deadline,
                 )
                 running[fut] = p
             if report.stopped:

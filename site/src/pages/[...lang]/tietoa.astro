@@ -22,7 +22,7 @@ const credited = cities().map((c) => ({ c, img: cityImages(c.id) })).filter(({ i
 const credit = (x: ImageCredit) => [x.author, x.licence_name].filter(Boolean).join(', ');
 ---
 <Base title={t('about.title')} locale={locale}>
-  <section class="hero"><div class="wrap"><h1>{t('about.title')}</h1><p class="lead">{t('about.lead')}</p></div></section>
+  <section class="hero"><div class="wrap"><h1>{t('about.title')}</h1><p class="lead">{t('about.lead', { munis: num(cities().filter((c) => c.enabled).length), regions: num(regions().filter((r) => r.enabled).length) })}</p></div></section>
   <div class="wrap" style="max-width:52rem">
     <h2>{t('about.methodTitle')}</h2>
     <p>{t(robotsOverride ? 'about.methodOverride' : 'about.method')}</p>
@@ -46,8 +46,7 @@ const credit = (x: ImageCredit) => [x.author, x.licence_name].filter(Boolean).jo
   {coverage.length > 0 && (
     <div class="wrap">
       <div class="table-scroll">
-        <table class="party-table coverage">
-          <caption class="visually-hidden">{t('about.coverageTitle')}</caption>
+        <table class="party-table coverage" aria-labelledby="kattavuus">
           <thead><tr>
             <th scope="col">{t('allVotes.muni')}</th><th scope="col">{t('about.cov.period')}</th>
             {COVERAGE_KEYS.map((k) => <th scope="col" class="num">{t(`about.cov.${k}` as 'about.title')}</th>)}

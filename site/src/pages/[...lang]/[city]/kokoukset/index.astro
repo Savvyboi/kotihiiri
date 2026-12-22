@@ -26,7 +26,7 @@ const stages = (['agenda', 'decisions', 'minutes'] as const).filter((s) => rows.
 <Base title={`${t('city.tab.meetings')}: ${name}`} city={city.id} locale={locale}>
   <CityHero city={city} locale={locale}>
     <ul class="stats">
-      <li><b>{num(rows.length)}</b>{t('city.stats.meetings')}</li>
+      <li><b>{num(rows.length)}</b>{t('city.stats.meetings', { n: rows.length })}</li>
       <li><b>{num(rows.length - withVotes)}</b>{t('cityMeetings.noVotes')}</li>
       <li><b>{num(withVotes)}</b>{t('cityMeetings.withVotes')}</li>
     </ul>

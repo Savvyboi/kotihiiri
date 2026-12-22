@@ -60,7 +60,7 @@ const topics = TOPICS.map((tp) => ({ id: tp.id, n: byTopic.get(tp.id)?.length ??
 // Who publishes the site and what it is, for search engines and answer engines (schema.org).
 const home = absUrl(locale === 'fi' ? '/' : `/${locale}/`);
 const title = R ? t('rhome.title') : t('home.title');
-const lead = R ? t('rhome.lead') : t('home.lead');
+const lead = R ? t('rhome.lead') : t('home.lead', { others: num(others.length) });
 const jsonld = [
   {
     '@type': 'Organization', '@id': ORG_ID(), name: t('site.name'), url: absUrl('/'), logo: absUrl('/logo-512.png'),
@@ -68,7 +68,7 @@ const jsonld = [
   },
   {
     '@type': 'WebSite', '@id': SITE_ID(), name: t('site.name'), url: home, inLanguage: ['fi', 'sv', 'en'],
-    description: t('home.lead'), publisher: { '@id': ORG_ID() },
+    description: R ? t('rhome.lead') : t('home.lead', { others: num(others.length) }), publisher: { '@id': ORG_ID() },
     license: 'https://creativecommons.org/licenses/by/4.0/',
     about: enabled.map((c) => ({ '@type': 'AdministrativeArea', name: c.name_fi, url: absUrl(`/${c.id}/`) })),
     potentialAction: {
@@ -158,8 +158,8 @@ const jsonld = [
                 {c.population ? <span class="small muted"><span class="visually-hidden">, </span>{`${num(c.population)} ${t('common.inhabitants')}`}{R ? ` · ${t('rhome.members', { n: regionMembers(c.id).length })}` : ''}</span> : null}</span>
               <span class="visually-hidden">, </span>
               <span class="muni-stats small muted">
-                <span>{`${num(s.meetings)} ${t('city.stats.meetings')}`}</span>
-                {s.votes > 0 && <><span class="visually-hidden">, </span><span>{`${num(s.votes)} ${t('home.stats.votes')}`}</span></>}
+                <span>{`${num(s.meetings)} ${t('city.stats.meetings', { n: s.meetings })}`}</span>
+                {s.votes > 0 && <><span class="visually-hidden">, </span><span>{`${num(s.votes)} ${t('home.stats.votes', { n: s.votes })}`}</span></>}
               </span>
             </li>
           );

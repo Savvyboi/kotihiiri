@@ -5,7 +5,7 @@
 import Base from '../layouts/Base.astro';
 import { useI18n, type Locale } from '../i18n';
 import { placesOf, cityName, type PlaceKind } from '../lib/data';
-import { summaryFor, budget, budgetItems, budgetYears, population, summaryValue } from '../lib/budget';
+import { summaryFor, budget, budgetCoverage, budgetItems, budgetYears, defaultBudgetYear, population, summaryValue } from '../lib/budget';
 interface Props { year: number; locale: Locale; level?: PlaceKind }
 const { year, locale, level = 'municipality' } = Astro.props;
 const { t, path, num } = useI18n(locale, level);
@@ -15,12 +15,16 @@ const all = placesOf(level);
 const SUMMARY = summaryFor(level);
 const base = R ? '/alueet/talous/' : '/talous/';
 const years = budgetYears(all.map((c) => c.id));
+// /talous/ itself shows the default year (the newest one most places have published); every other
+// year has its own page. A newer year with few budgets so far says so.
+const first = defaultBudgetYear(all.map((c) => c.id));
+const coverage = year ? budgetCoverage(all.map((c) => c.id), year) : 1;
 const items = budgetItems(level);
 const rows = all.map((c) => ({ c, y: budget(c.id)?.years.find((y) => y.year === year) }))
   .filter((r) => r.y);
 const intl = locale === 'fi' ? 'fi-FI' : locale === 'sv' ? 'sv-FI' : 'en-GB';
-const pct = new Intl.NumberFormat(intl, { maximumFractionDigits: 2 });
-const mil = new Intl.NumberFormat(intl, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const pct = new Intl.NumberFormat(intl, { maximumFractionDigits: 2, signDisplay: 'negative' });
+const mil = new Intl.NumberFormat(intl, { minimumFractionDigits: 1, maximumFractionDigits: 1, signDisplay: 'negative' });
 const lang = locale;
 ---
 <Base title={t('budget.title')} locale={locale} description={R ? t('rlist.budget.lead') : t('budget.lead')}>
@@ -33,10 +37,11 @@ const lang = locale;
   <div class="wrap">
     {years.length === 0 ? <p class="empty" style="margin-top:2rem">{t('common.none')}</p> : <>
       <nav class="year-tabs" aria-label={t('budget.year')}>
-        <ul>{years.map((y, i) => (
-          <li><a href={path(i === 0 ? base : `${base}${y}/`)} aria-current={y === year ? 'page' : undefined}>{y}</a></li>
+        <ul>{years.map((y) => (
+          <li><a href={path(y === first ? base : `${base}${y}/`)} aria-current={y === year ? 'page' : undefined}>{y}</a></li>
         ))}</ul>
       </nav>
+      {coverage < 0.5 && <p class="small muted budget-partial">{t('budget.partialYear', { year, n: rows.length, total: all.filter((c) => budget(c.id)).length })}</p>}
       <div class="budget-unit-switch" role="group" aria-label={t('budget.unit.label')} hidden data-unit-switch>
         <button type="button" data-unit="per" aria-pressed="true">{t('budget.unit.per')}</button>
         <button type="button" data-unit="abs" aria-pressed="false">{t('budget.unit.abs')}</button>
@@ -65,7 +70,7 @@ const lang = locale;
                     return (
                       <td class="num" data-col={m.id} data-per={per ?? ''} data-abs={v}>
                         <span class="u-per">{per === undefined ? '–' : num(Math.round(per))}</span>
-                        <span class="u-abs">{mil.format(v / 1e6)}</span>
+                        <span class="u-abs" hidden>{mil.format(v / 1e6)}</span>
                       </td>
                     );
                   })}
@@ -105,6 +110,7 @@ const lang = locale;
       };
       const apply = () => {
         table.classList.toggle('show-abs', unit === 'abs');
+        for (const sp of table.querySelectorAll('.u-per, .u-abs')) sp.hidden = !sp.classList.contains(unit === 'abs' ? 'u-abs' : 'u-per');
         for (const b of sw.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.unit === unit));
         document.querySelector('[data-unit-note]').textContent = notes[unit];
         const order = [...rows].sort((a, b) => (sortBy ? compare(a, b) : 0) || a.dataset.i - b.dataset.i);

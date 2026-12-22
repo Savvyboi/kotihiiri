@@ -26,6 +26,14 @@ const cols = both.cols.map((c) => ({
   label: c.labelKey ? t(c.labelKey as Key) : c.label,
   sub: c.subKey ? t(c.subKey as Key, c.subVars ?? {}) : c.sub,
 }));
+// Two columns can share a name (a budget line per resident and in total; initiatives in total
+// and per 10 000): the column picker then adds the unit, so each checkbox reads differently.
+const dupes = new Set(cols.map((c) => `${c.group}|${c.label}`).filter((k, i, all) => all.indexOf(k) !== i));
+const pickLabel = (c: (typeof cols)[number]) => {
+  if (!dupes.has(`${c.group}|${c.label}`)) return c.label;
+  const unit = c.subKey === 'cmp.sub.kuntalaisaloite' ? t('cmp.unit.total') : c.sub.replace(/,\s*\d{4}$/, '');
+  return `${c.label} (${unit})`;
+};
 const rows = both.rows;
 const ind = R ? indicatorFile() : undefined;
 const country = R ? {} : countryValues();
@@ -34,7 +42,7 @@ const budget = budgetItems(level);
 const intl = { fi: 'fi-FI', sv: 'sv-FI', en: 'en-GB' }[locale];
 const fmt = (v: number | null | undefined, decimals: number, percent: boolean) => {
   if (v == null) return '–';
-  const s = new Intl.NumberFormat(intl, { minimumFractionDigits: decimals, maximumFractionDigits: decimals }).format(v);
+  const s = new Intl.NumberFormat(intl, { minimumFractionDigits: decimals, maximumFractionDigits: decimals, signDisplay: 'negative' }).format(v);
   return percent ? `${s} %` : s;
 };
 const groups = GROUPS.map((g) => ({ g, cols: cols.filter((c) => c.group === g) })).filter((x) => x.cols.length);
@@ -71,7 +79,7 @@ const lang = locale;
             <fieldset>
               <legend>{t(`cmp.group.${g}` as Key)}</legend>
               {gc.map((c) => (
-                <label><input type="checkbox" name="col" value={c.key} checked={c.initial} /> {c.label}</label>
+                <label><input type="checkbox" name="col" value={c.key} checked={c.initial} /> {pickLabel(c)}</label>
               ))}
             </fieldset>
           ))}
@@ -275,7 +283,9 @@ const lang = locale;
       viz.hidden = false;
       const rows = [...table.tBodies[0].rows];
       const byId = new Map(rows.map((r) => [r.dataset.id, r]));
-      const nf = new Intl.NumberFormat(lang === 'en' ? 'en-GB' : `${lang}-FI`, { maximumFractionDigits: 1 });
+      const nf1 = new Intl.NumberFormat(lang === 'en' ? 'en-GB' : `${lang}-FI`, { maximumFractionDigits: 1 });
+      // Values that round to zero print as 0, never −0.
+      const nf = { format: (v) => nf1.format(Math.abs(v) < 0.05 ? 0 : v) };
       const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
       const COLORS = ['#0072b2', '#d55e00', '#009e73', '#cc79a7', '#e69f00'];
       const mark = (i, x, y, r = 6) => {

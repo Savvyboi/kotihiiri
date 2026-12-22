@@ -30,8 +30,8 @@ function meta(n: Notice): string[] {
   if (n.kind === 'agenda' || n.kind === 'minutes') {
     if (n.time) out.push(n.time);
     out.push(t(`meeting.stage.${n.stage}` as Key));
-    out.push(`${num(n.items ?? 0)} ${t('city.stats.items')}`);
-    if (n.votes) out.push(`${num(n.votes)} ${t('city.stats.votes')}`);
+    out.push(`${num(n.items ?? 0)} ${t('city.stats.items', { n: n.items ?? 0 })}`);
+    if (n.votes) out.push(`${num(n.votes)} ${t('city.stats.votes', { n: n.votes })}`);
   } else if (n.kind === 'vote') {
     if (n.body) out.push(n.body);
   } else if (n.kind === 'ciFiled' || n.kind === 'ciAnswered') {

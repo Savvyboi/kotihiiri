@@ -12,7 +12,7 @@ interface Props { city: City; locale: Locale }
 const { city, locale } = Astro.props;
 const { t, path, date, num } = useI18n(locale, 'region');
 const intl = { fi: 'fi-FI', sv: 'sv-FI', en: 'en-GB' }[locale];
-const fmt = (n: number, d: number) => new Intl.NumberFormat(intl, { minimumFractionDigits: d, maximumFractionDigits: d }).format(n);
+const fmt = (n: number, d: number) => new Intl.NumberFormat(intl, { minimumFractionDigits: d, maximumFractionDigits: d, signDisplay: 'negative' }).format(n);
 const eur = (n: number) => `${num(Math.round(n))} €`;
 
 // THL indicators, by topic

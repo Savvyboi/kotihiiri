@@ -60,7 +60,7 @@ const detail = (r: string) => {
   if (r === 'helsinki') return t('rlist.map.self');
   if (!c) return t('rlist.map.aland');
   const st = cityStats(c.id);
-  return [t('rhome.members', { n: regionMembers(r).length }), `${num(st.meetings)} ${t('city.stats.meetings')}`, st.votes ? `${num(st.votes)} ${t('home.stats.votes')}` : '']
+  return [t('rhome.members', { n: regionMembers(r).length }), `${num(st.meetings)} ${t('city.stats.meetings', { n: st.meetings })}`, st.votes ? `${num(st.votes)} ${t('home.stats.votes', { n: st.votes })}` : '']
     .filter(Boolean).join(' · ');
 };
 const label = (r: string) => { const c = placeById(r); return r === 'aland' ? t('rlist.map.aland') : c ? (r === 'helsinki' ? cityName(c, locale) : placeTitle(c, locale)) : r; };
@@ -123,7 +123,7 @@ const insetLabel = (ss: { label?: number[] }[]): number[] | undefined => {
 {MAP && !skipTo && <span id="kartta-ohi" tabindex="-1"></span>}
 {MAP && (
   <p class="small muted map-source">
-    {t('map.source', { year: MAP.year })} <a href="https://stat.fi/org/avoindata/paikkatietoaineistot/tilastoalueet.html">Tilastokeskus</a>, {MAP.licence}.
+    {t('map.source', { year: MAP.year })} <a href="https://stat.fi/org/avoindata/paikkatietoaineistot/tilastoalueet.html">{t('map.sourceName')}</a>, {MAP.licence}.
     {!compact && <>{' '}<a href={path('/alueet/#alueet')}>{t('nav.allRegions')}</a></>}
   </p>
 )}

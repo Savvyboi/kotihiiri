@@ -16,7 +16,7 @@ const name = (s: Seats) => (!s.group ? t('party.unknown', {}, locale)
 )}
 <ul class="party-legend">
   {seats.map((s) => (
-    <li title={s.group}><i style={`background:${PARTY_COLOURS[s.party]}`} />{name(s)} <b>{s.n}</b>
+    <li title={s.group}><i style={`background:${PARTY_COLOURS[s.party]}`} />{name(s)} <b aria-hidden="true">{s.n}</b>
       <span class="visually-hidden">{t(unit, { n: s.n }, locale)}</span></li>
   ))}
 </ul>

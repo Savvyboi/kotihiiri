@@ -10,7 +10,7 @@ const rows = municipalityFacts(city, locale);
 const source = factsSource();
 const intl = { fi: 'fi-FI', sv: 'sv-FI', en: 'en-GB' }[locale];
 const fmt = (n: number, decimals: number) =>
-  new Intl.NumberFormat(intl, { minimumFractionDigits: decimals, maximumFractionDigits: decimals }).format(n);
+  new Intl.NumberFormat(intl, { minimumFractionDigits: decimals, maximumFractionDigits: decimals, signDisplay: 'negative' }).format(n);
 const show = (n: number, unit: string, decimals: number) => (unit === '%' ? `${fmt(n, decimals)} %` : fmt(n, decimals));
 ---
 {rows.length > 0 && source && (

@@ -25,13 +25,13 @@ const awardedSum = awarded.reduce((s, n) => s + (n.awarded ?? 0), 0);
 // TED notices (used until a Hilma key is set) carry no status or winner: leave those out, not 0.
 const hasStatus = list.some((n) => n.status);
 const hasWinners = list.some((n) => (n.winners ?? []).length > 0);
-const mil = (n: number) => new Intl.NumberFormat({ fi: 'fi-FI', sv: 'sv-FI', en: 'en-GB' }[locale], { maximumFractionDigits: 1 }).format(n / 1e6);
+const mil = (n: number) => new Intl.NumberFormat({ fi: 'fi-FI', sv: 'sv-FI', en: 'en-GB' }[locale], { maximumFractionDigits: 1, signDisplay: 'negative' }).format(n / 1e6);
 const title = (n: (typeof list)[number]) => (locale === 'sv' && n.title_sv) || n.title;
 ---
 <Base title={`${t('proc.title')}: ${name}`} city={city.id} locale={locale} description={t('proc.lead')}>
   <CityHero city={city} locale={locale}>
     <ul class="stats">
-      <li><b>{num(list.length)}</b>{t('proc.stat.notices')}</li>
+      <li><b>{num(list.length)}</b>{t('proc.stat.notices', { n: list.length })}</li>
       {hasStatus && <li><b>{num(open)}</b>{t('proc.stat.open')}</li>}
       {hasStatus && <li><b>{num(awarded.length)}</b>{t('proc.stat.awarded')}</li>}
       {awardedSum > 0 && <li><b>{t('book.mil', { v: mil(awardedSum) })}</b>{t('proc.stat.value')}</li>}

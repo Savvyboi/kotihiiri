@@ -8,7 +8,7 @@ import { itemVariants, meetingBrief, summaryVariants } from '../../../../../lib/
 import { localized, useI18n, type Locale } from '../../../../../i18n';
 import { places, meetingFiles, bodyName, bodySlug, meetingSegment, itemUrl, cityName, decisionText, type AgendaItem, type City, type MeetingFile } from '../../../../../lib/data';
 import { decisionOutcome, leadText, isProcedural } from '../../../../../lib/structure';
-import { displayName, findPerson, personUrl } from '../../../../../lib/people';
+import { attended, displayName, findPerson, personUrl } from '../../../../../lib/people';
 import { absUrl, bodyLd, metaText, publisherRef } from '../../../../../lib/seo';
 
 export function getStaticPaths() {
@@ -23,10 +23,10 @@ const { t, shared, date: fmt } = useI18n(locale, city.kind);
 const { meeting, items } = file;
 const body = bodyName(meeting.body_id);
 const date = fmt(meeting.date);
-const present = meeting.attendance.filter((a) => a.present);
+const present = meeting.attendance.filter((a) => attended(a));
 // printed name → link to the person's page, when the roster knows them
 const who = (raw: string) => { const p = findPerson(city.id, raw); return { name: p?.name ?? displayName(raw), href: p && shared(personUrl(p)) }; };
-const absent = meeting.attendance.filter((a) => !a.present);
+const absent = meeting.attendance.filter((a) => !attended(a));
 const name = cityName(city, locale);
 const brief = meetingBrief(meeting.id, meeting.stage);
 const summary = brief ? summaryVariants(brief, locale) : [];
@@ -87,7 +87,7 @@ const jsonld = {
       <ul class="stats-row" aria-label={t('meeting.items')}>
         <li><b>{items.length}</b> {t('meeting.statItems')}</li>
         {nDecided > 0 && <li><b>{nDecided}</b> {t('meeting.statDecided')}</li>}
-        {nVotes > 0 && <li><b>{nVotes}</b> {t('meeting.statVotes')}</li>}
+        {nVotes > 0 && <li><b>{nVotes}</b> {t('meeting.statVotes', { n: nVotes })}</li>}
       </ul>
 
       {brief && summary.length > 0 && <AiBrief variants={summary} model={brief.model} locale={locale} />}

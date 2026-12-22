@@ -1,8 +1,8 @@
 // Every council member of every enabled municipality in one list (/valtuutetut/): party, election
 // votes, and how they voted and attended this term. Members come from each council's roster
 // (people.ts), so a municipality without a roster has no rows.
-import { placesOf, councilBody, meetingFiles, peopleFile, type PlaceKind } from './data';
-import { councilRoster, findPerson, personGroup, personRecords, personUrl, TERM_START } from './people';
+import { placesOf, councilBody, peopleFile, type PlaceKind } from './data';
+import { bodyAttendance, councilRoster, personGroup, personRecords, personUrl, TERM_START } from './people';
 import { partyOf, type Party } from './parties';
 
 /** One councillor as a row of the councillors page, short keys because everyone is in one file. */
@@ -32,19 +32,8 @@ export function councillorRows(kind: PlaceKind = 'municipality'): CouncillorRow[
     const council = councilBody(c.id)?.id;
     const byUrl = new Map(peopleFile(c.id).persons.map((p) => [personUrl(p), p]));
     const records = personRecords(c.id);
-    // council meetings this term whose minutes list who was there
-    const att = new Map<string, { present: number; listed: number }>();
-    for (const { meeting } of meetingFiles(c.id)) {
-      if (meeting.body_id !== council || meeting.stage !== 'minutes' || meeting.date < TERM_START) continue;
-      for (const a of meeting.attendance) {
-        const p = findPerson(c.id, a.person_ref.raw);
-        if (!p) continue;
-        const n = att.get(p.id) ?? { present: 0, listed: 0 };
-        n.listed += 1;
-        if (a.present) n.present += 1;
-        att.set(p.id, n);
-      }
-    }
+    // council meetings this term whose minutes list who was there (people.ts, bodyAttendance)
+    const att = council ? bodyAttendance(c.id, council, TERM_START) : new Map<string, { present: number; listed: number }>();
     for (const m of roster.members) {
       const person = m.href ? byUrl.get(m.href) : undefined;
       if (!person) continue;
