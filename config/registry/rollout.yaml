@@ -103,7 +103,7 @@ overrides:
   valkeakoski: {crawl_from: local}
   varkaus: {crawl_from: local}
   akaa: {crawl_from: local}
-  janakkala: {crawl_from: local}
+  janakkala: {crawl_from: local, tweb_plain_minutes: true}  # /ktwebbin/dbisa.dll/ answered 403 on 2026-12-22
   kuusamo: {crawl_from: local}
   ilmajoki: {crawl_from: local}
   muurame: {crawl_from: local}

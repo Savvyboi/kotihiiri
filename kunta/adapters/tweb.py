@@ -57,6 +57,10 @@ class TwebAdapter:
     def configure(self, extra: dict) -> None:
         # Some self-hosted installs serve every script under /ktwebbin/dbisa.dll/ (§18.1).
         self._dll_only = bool(extra.get("tweb_dll_paths"))
+        # Some *.tweb.fi installs (Janakkala) answer 403 under /ktwebbin/dbisa.dll/, and a 403 stops
+        # a robots-override host for the run (§2.1 rule 1b): ask for the plain path from the start.
+        if extra.get("tweb_plain_minutes"):
+            self._minutes_list = MINUTES_LIST_PLAIN
 
     @property
     def _link_base(self) -> str:
