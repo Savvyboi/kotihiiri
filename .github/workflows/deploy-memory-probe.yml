@@ -1,4 +1,4 @@
-# Temporary (run 3): measures memory and disk during the r2 site build, without uploading anything.
+# Temporary (run 4): measures memory and disk during the r2 site build, without uploading anything.
 name: deploy-memory-probe
 
 on:
@@ -70,6 +70,9 @@ jobs:
           # Astro prints one line per page (166k of them): GitHub keeps only the first ~23 MB of a log
           # once a runner is lost, which ended the last such logs inside page generation and hid where
           # the runner really stopped. Keep every other line.
-          npm run build 2>&1 | grep --line-buffered -vE '(├─|└─) '
+          # The build runs in its own cgroup capped at 12 GB of RAM: past that the kernel moves the build's
+          # own pages to swap, so the runner's agent keeps the last 4 GB and stays in touch with GitHub.
+          sudo -E systemd-run --quiet --scope -p MemoryHigh=12G --uid="$(id -u)" --gid="$(id -g)" -- \
+            env "PATH=$PATH" "HOME=$HOME" npm run build 2>&1 | grep --line-buffered -vE '├─|└─'
           kill $!
       - run: du -sh site/dist; free -m
