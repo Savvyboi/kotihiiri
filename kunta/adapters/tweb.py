@@ -25,6 +25,7 @@ from ..models import (
 )
 from ..parsers import tweb as tp
 from ..parsers import votes_cloudmeeting as votes
+from ..parsers import votes_prose
 from ..pdf import pdf_pages, pdf_words
 from ..text import content_sha256, strip_pii
 from .base import TransientItemError
@@ -254,6 +255,13 @@ class TwebAdapter:
         item = build_item(ref, doc, attachments)
         if ref.stage == Stage.minutes:
             item.votes = self._votes(ref, item, doc)
+            # Oulu words its votes in prose ("päätösesitystä kannatti yksitoista (11) jäsentä (…)"),
+            # which the Tweb sentence reader misses: the general prose reader takes over (PLAN.md §7.7).
+            if not any(v.ballots for v in item.votes):
+                lines = [s.text for s in item.sections if s.type in ("deliberation", "decision")]
+                prose = votes_prose.flag_partial(votes_prose.parse(lines, item_url=ref.source_url))
+                if prose and (not item.votes or any(v.ballots for v in prose)):
+                    item.votes = prose
         return item
 
     def _votes(self, ref: ItemRef, item: AgendaItem, doc: tp.ItemDoc) -> list[VoteEvent]:

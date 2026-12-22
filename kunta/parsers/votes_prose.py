@@ -544,3 +544,15 @@ def parse(lines: list[str], *, item_url: str) -> list[VoteEvent]:
             )
         )
     return events
+
+
+def flag_partial(votes: list[VoteEvent]) -> list[VoteEvent]:
+    """Mark votes whose named voters cover only some sides (a name list cut by a page break) for
+    review, as `kunta validate` expects of ballots that do not match the counts."""
+    for v in votes:
+        if not v.ballots or v.needs_review:
+            continue
+        got = {c: sum(b.choice == c for b in v.ballots) for c in (Choice.jaa, Choice.ei, Choice.tyhja)}
+        if any(got[c] != getattr(v.counts, c.value) for c in got):
+            v.needs_review, v.review_reason = True, "named voters do not match the counts"
+    return votes
