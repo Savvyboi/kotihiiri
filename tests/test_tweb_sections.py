@@ -505,3 +505,41 @@ def test_agenda_moves_the_earlier_bodys_decision_to_history():
         ("proposal", "Kaupunginhallituksen esitys"),
     ]
     assert "Hyväksyttiin esitys." in agenda[0].text and "16.11.2026" not in agenda[0].text
+
+
+def test_seinajoki_seat_table():
+    def row(left: str, right: str = " ") -> str:
+        return f"<tr><td>{left}</td><td>{right}</td></tr>"
+
+    html = (
+        "<html><body><h1>Osallistujat</h1><h2>Kokousaika</h2><p>7.12.2026 kello 17:00 - 19:00</p>"
+        "<h2>Päätöksentekijät</h2><table>"
+        + row("<strong>Valtuutetut</strong>", "<strong>varavaltuutetut</strong>")
+        + row("Ahonen, Anne")
+        + row("Heinonen, Henna Helmi")
+        + row("Julmala Juha")
+        + row("Karhu, Johannes, poissa § 111", "Kuivinen Mikko, 1.varajäsen, paikalla § 111 ajan")
+        + row("Korpela, Bahria, poissa", "Lehtola Markku, 1.varajäsen")
+        + row("Koskela, Pekka", "poistui klo 18.56 § 114 käsittelyn jälkeen")
+        + row("Viita, Antti, poissa", "Ylisiurua-Hemminki Satu, 1.varajäsen.")
+        + row("Ylinen, Aki, poissa § 106", "Kuivinen Mikko, 1.varajäsen, paikalla § 106 ajan")
+        + "</table><h2>Muut osallistujat</h2><p>Kiiskilä Jaakko, kaupunginjohtaja</p>"
+        "<h2>Poissa</h2><p>Korpela Bahria<br>Viita Antti<br>Perämäki Leena</p></body></html>"
+    )
+    assert tp.is_section_cover(html)
+    got = [(p.name, p.role, p.present, p.note) for p in tp.parse_cover_sections(html).participants]
+    assert got == [
+        ("Ahonen Anne", "jäsen", True, None),
+        ("Heinonen Henna Helmi", "jäsen", True, None),
+        ("Julmala Juha", "jäsen", True, None),
+        ("Karhu Johannes", "jäsen", True, "poissa § 111"),
+        ("Korpela Bahria", "jäsen", False, None),
+        ("Koskela Pekka", "jäsen", True, "poistui klo 18.56 § 114 käsittelyn jälkeen"),
+        ("Viita Antti", "jäsen", False, None),
+        ("Ylinen Aki", "jäsen", True, "poissa § 106"),
+        ("Kuivinen Mikko", "varajäsen", True, "paikalla § 111 ajan; paikalla § 106 ajan"),
+        ("Lehtola Markku", "varajäsen", True, None),
+        ("Ylisiurua-Hemminki Satu", "varajäsen", True, None),
+        ("Kiiskilä Jaakko", "kaupunginjohtaja", True, None),
+        ("Perämäki Leena", "muu osallistuja", False, None),  # an official, not in the seat table
+    ]

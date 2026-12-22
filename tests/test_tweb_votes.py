@@ -290,3 +290,35 @@ def test_hamina_html_with_a_bogus_heading_and_no_header_for_the_council():
             Outcome.rejected,
         )
     ]
+
+
+def test_rauma_council_cover_in_two_columns():
+    # Rauma's council cover since late 2026: "Surname First" in two columns, deputies "(X:n tilalla)",
+    # then the others, footnote marks "1)" with the notes at the bottom of the second column.
+    ps = tp.parse_cover_columns(words("rauma_kv_2026-12-14")).participants
+    got = {p.name: (p.role, p.present, p.note) for p in ps}
+    assert sum(p.role == "jäsen" for p in ps) == 43  # the whole council, two of them away
+    assert got["Ahvenjärvi Sauli"] == ("jäsen", True, None)
+    assert got["Vauhkonen Ilse"] == ("jäsen", True, None)  # the second column's councillors
+    assert got["Lampi Iida"] == ("jäsen", False, None)
+    assert got["Knuutila Teemu"] == ("varajäsen", True, "Marttisen tilalla")
+    assert got["Seikkula Samu"] == ("varajäsen", True, "Talosaaren tilalla; poistui kokouksesta klo 17.42")
+    assert got["Riikilä Johanna"] == ("jäsen", True, "saapui kokoukseen klo 17.02")
+    assert got["Poikela Esko"] == ("kaupunginjohtaja", True, None)
+    assert got["Laine Sari"] == ("muu osallistuja", True, None)  # an official printed without a title
+    assert "Otso Huuska" not in got and "Davidovich Koivisto Janne Vladislav" not in got
+
+
+def test_kaarina_surname_comma_grid():
+    ps = tp.parse_cover_columns(words("kaarina_kv_2026-12-07")).participants
+    got = {p.name: (p.role, p.present) for p in ps}
+    members = [p for p in ps if p.role == "jäsen"]
+    assert (len(members), sum(not p.present for p in members)) == (51, 4)
+    assert got["Aaltonen Mikko"] == ("jäsen", True)
+    assert got["Karlsson Laura"] == ("jäsen", True)  # the left column is empty on her row
+    assert got["Myntt-Rinne Ulla"] == ("jäsen", True)  # printed without the comma
+    assert got["Skovbjerg Petteri"] == ("varajäsen", True)
+    assert got["Raho Matti"] == ("jäsen", False)
+    assert got["Virta Harri"] == ("kaupunginjohtaja", True)
+    assert got["Kyrkkö-Moilanen Annika"] == ("vs. hallintojohtaja", True)  # on the second page
+    assert not any("KAUPUNKI" in n or "Kokous" in n for n in got)
