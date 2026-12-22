@@ -2,6 +2,7 @@
 registry municipalities' own wording, as the 2026-10-17 vote audit printed them."""
 
 from kunta.models import Choice
+from kunta.parsers import votes_prose as vp
 from kunta.parsers.votes_prose import parse
 
 URL = "https://example.invalid/item"
@@ -299,3 +300,23 @@ def test_etela_karjala_proposal_with_aanestavat():
     )
     assert (v.counts.jaa, v.counts.ei) == (56, 2)
     assert v.jaa_label == "Asian käsittelyn jatkamista"
+
+
+def test_oulu_kannatti_sentence_and_partial_names():
+    """Oulu: "päätösesitystä kannatti yksitoista (11) jäsentä (…)" (site audit 2026-12-22: no votes)."""
+    text = [
+        "Kaupunginjohtajan päätösesitystä kannatti yksitoista (11) jäsentä (Kisner, Karjula, Harju, "
+        "Husso, Koivuniemi, Leskelä, Merihaara, Meriläinen, Minkkinen, Näppä, Törmi) ja Mimmi Jakolan "
+        "muutosesitystä kannatti kaksi (2) jäsentä (Jakola, Raudaskoski). Puheenjohtaja totesi, että "
+        "kaupunginhallitus on äänin 11-2 hyväksynyt kaupunginjohtajan päätösesityksen.",
+    ]
+    [v] = vp.flag_partial(vp.parse(text, item_url="u"))
+    assert (v.counts.jaa, v.counts.ei) == (11, 2)
+    assert len(v.ballots) == 13 and not v.needs_review
+    cut = [
+        "käsittelyn jatkamista kannatti 10 jäsentä (Haipus, Heiskanen, Juntunen, Jyrkäs, Kontturi, "
+        "Merihaara, Määttä, Nikula, Raudaskoski, Vehkaperä) ja 3 jäsentä (Huotari, Kolmonen, "
+        "Puheenjohtaja totesi, että kaupunginhallitus on äänin 10-3"
+    ]
+    [w] = vp.flag_partial(vp.parse(cut, item_url="u"))
+    assert w.needs_review

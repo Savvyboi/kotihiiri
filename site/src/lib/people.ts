@@ -185,6 +185,8 @@ export function attendanceRoster(cityId: string, bodyId: string): CouncilRoster 
     for (const a of meeting.attendance) {
       const p = findPerson(cityId, a.person_ref.raw);
       if (!p || !onBody.has(p.id)) continue;
+      // Officials on the list (Espoo's mayor, "kaupunginjohtaja", at every council meeting) are not members.
+      if (!seatRole(a)) continue;
       people.set(p.id, p);
       if (attended(a)) {
         present.set(p.id, (present.get(p.id) ?? 0) + 1);
@@ -295,45 +297,84 @@ export interface PersonRecord {
 
 /** Whether an attendance line means the person was there. Some minutes (Oulu) list absent members
  * with the role "poissa", which the parser stores as present. */
+/** Whether an attendance line is a seat on the body: a member, chair or deputy (kunta/roster.py
+ * _ROLES), or a line without a role (Tampere's absent members). Officials, youth representatives and
+ * staff are not. */
+export const seatRole = (a: Attendance) => {
+  const t = (a.role_text ?? '').trim();
+  return !t || /^(?:valtuuston\s+)?(?:(?:\d\.|i+|ensimmäinen|toinen|kolmas)?\s*(?:vara)?puheenjohtaja|pj\.?$|vpj\.?$|(?:vice ?)?ordförande|varajäsen|varavaltuutettu|ersättare|jäsen|valtuutettu|medlem|ledamot)/i.test(t);
+};
+
 export const attended = (a: Attendance) => a.present && !/^poissa\b/i.test((a.role_text ?? '').trim());
 
 /**
- * Attendance per person at the minutes-stage meetings of a body (on or after `since`) whose minutes
- * list who was there. For a seated member (member, chair or vice chair) every such meeting from the
- * first one that lists them until their seat ends counts, so a meeting that leaves them off counts as
- * missed: Espoo prints only those present, which made everyone 100 %. Deputies and others count
- * only the meetings that list them.
+ * Attendance per person at the minutes-stage meetings of a body (on or after `since`). For a seated
+ * member (member, chair or vice chair) every counted meeting during their seat counts, so a meeting
+ * that leaves them off counts as missed; deputies and others count only the meetings that list them.
+ *
+ * The meetings counted are those whose minutes list who was there. Where those lists never show an
+ * absence or a deputy (Espoo prints everyone invited as "valtuutettu", so every councillor was at
+ * 100 %), they say nothing about attendance; then the roll-call votes do: a member who cast Jaa,
+ * Ei or blank in any vote of a meeting with named votes was there; one the list names who cast no
+ * ballot (a deputy voted in their place) was not.
  */
 export function bodyAttendance(cityId: string, bodyId: string, since = ''): Map<string, { present: number; listed: number }> {
-  const meetings = meetingFiles(cityId).filter((f) => f.meeting.body_id === bodyId && f.meeting.stage === 'minutes'
-    && f.meeting.date >= since && f.meeting.attendance.length).map((f) => f.meeting)
-    .sort((a, b) => a.date.localeCompare(b.date));
-  const seatEnd = new Map<string, string>();
+  const files = meetingFiles(cityId).filter((f) => f.meeting.body_id === bodyId && f.meeting.stage === 'minutes'
+    && f.meeting.date >= since).sort((a, b) => a.meeting.date.localeCompare(b.meeting.date));
+  const lists = files.filter((f) => f.meeting.attendance.length);
+  const informative = lists.some((f) => f.meeting.attendance.some((a) => !attended(a) || /^vara/i.test((a.role_text ?? '').trim())));
+  // Per counted meeting: person id → whether they were there.
+  const sheets: { date: string; seen: Map<string, boolean> }[] = [];
+  if (informative || !lists.length) {
+    for (const { meeting } of lists) {
+      const seen = new Map<string, boolean>();
+      for (const a of meeting.attendance) {
+        const p = findPerson(cityId, a.person_ref.raw);
+        if (p) seen.set(p.id, (seen.get(p.id) ?? false) || attended(a));
+      }
+      sheets.push({ date: meeting.date, seen });
+    }
+  } else {
+    for (const { meeting, items } of files) {
+      const seen = new Map<string, boolean>();
+      const votes = items.flatMap((i) => i.votes).filter((v) => v.ballots.length);
+      if (!votes.length) continue;
+      // Everyone the list names as a member of the body was expected; voting shows who came.
+      for (const a of meeting.attendance) {
+        if (!seatRole(a) || !(a.role_text ?? '').trim()) continue;
+        const p = findPerson(cityId, a.person_ref.raw);
+        if (p) seen.set(p.id, false);
+      }
+      for (const v of votes) for (const b of v.ballots) {
+        const p = findPerson(cityId, b.person_ref.raw);
+        if (p) seen.set(p.id, (seen.get(p.id) ?? false) || b.choice !== 'poissa');
+      }
+      if (seen.size) sheets.push({ date: meeting.date, seen });
+    }
+  }
+  const seats = new Map<string, { start: string; end: string }>();
   for (const m of peopleFile(cityId).memberships) {
     if (m.body_id !== bodyId || !['member', 'chair', 'vice_chair'].includes(m.role)) continue;
-    const end = m.end ?? '9999';
-    if (end > (seatEnd.get(m.person_id) ?? '')) seatEnd.set(m.person_id, end);
+    const s0 = seats.get(m.person_id);
+    const start = m.start ?? '', end = m.end ?? '9999';
+    seats.set(m.person_id, { start: s0 && s0.start < start ? s0.start : start, end: s0 && s0.end > end ? s0.end : end });
   }
   const first = new Map<string, string>();
   const present = new Map<string, number>();
   const listed = new Map<string, number>();
-  for (const meeting of meetings) {
-    const seen = new Map<string, boolean>();
-    for (const a of meeting.attendance) {
-      const p = findPerson(cityId, a.person_ref.raw);
-      if (p) seen.set(p.id, (seen.get(p.id) ?? false) || attended(a));
-    }
+  for (const { date, seen } of sheets) {
     for (const [id, here] of seen) {
-      if (!first.has(id)) first.set(id, meeting.date);
+      if (!first.has(id)) first.set(id, date);
       listed.set(id, (listed.get(id) ?? 0) + 1);
       if (here) present.set(id, (present.get(id) ?? 0) + 1);
     }
   }
   const out = new Map<string, { present: number; listed: number }>();
   for (const [id, from] of first) {
-    const end = seatEnd.get(id);
-    const n = end ? meetings.filter((m) => m.date >= from && m.date <= end).length : 0;
-    out.set(id, { present: present.get(id) ?? 0, listed: Math.max(n, listed.get(id) ?? 0) });
+    const seat = seats.get(id);
+    const n = seat ? sheets.filter((m) => m.date >= from && m.date <= seat.end).length : 0;
+    const v = { present: present.get(id) ?? 0, listed: Math.max(n, listed.get(id) ?? 0) };
+    if (v.listed) out.set(id, v);
   }
   return out;
 }
