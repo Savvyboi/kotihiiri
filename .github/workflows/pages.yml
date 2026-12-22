@@ -146,11 +146,38 @@ jobs:
           cache-dependency-path: site/package-lock.json
       - run: npm ci
         working-directory: site
-      - run: npm run build
+      # Pagefind's "Building search indexes" jumps from about 7 to 14.4 GB within ten seconds on the
+      # full build (123k indexed pages, measured 2026-12-22). The runner has 16 GB of RAM and a 3 GB
+      # swapfile, so that peak filled both (the 00:45 UTC deploy on 2026-12-22 lost its runner there).
+      # 16 GB more swap on the runner's spare disk (about 80 GB free) turns the peak into a short slow
+      # patch instead of a dead runner (tested: swap peaked at 6.5 GB with the 12 GB cap below).
+      - name: Add swap
+        run: |
+          sudo fallocate -l 16G /swapfile-build
+          sudo chmod 600 /swapfile-build
+          sudo mkswap /swapfile-build
+          sudo swapon /swapfile-build
+          free -m
+      # Logs memory and swap every 30 seconds, so that a deploy that loses its runner again shows how
+      # close it came and in which step.
+      - name: Build
         working-directory: site
         env:
           SITE_URL: ${{ steps.site.outputs.url }}
           BASE_PATH: /
+        run: |
+          (while sleep 30; do
+             echo "memory $(date +%T): $(free -m | awk '/Mem:/{printf "used %d MB, available %d MB", $3, $7} /Swap:/{printf ", swap used %d of %d MB", $3, $2}')," \
+                  "top: $(ps -eo rss=,comm= --sort=-rss | head -1 | awk '{printf "%s %d MB", $2, $1/1024}')"
+           done) &
+          # Astro prints one line per page (166k of them): GitHub keeps only the first ~23 MB of a log
+          # once a runner is lost, which ended the last such logs inside page generation and hid where
+          # the runner really stopped. Drop those lines and keep the rest.
+          # The build runs in its own cgroup capped at 12 GB of RAM: past that the kernel moves the build's
+          # own pages to swap, so the runner's agent keeps the last 4 GB and stays in touch with GitHub.
+          sudo -E systemd-run --quiet --scope -p MemoryHigh=12G --uid="$(id -u)" --gid="$(id -g)" -- \
+            env "PATH=$PATH" "HOME=$HOME" npm run build 2>&1 | grep --line-buffered -vE '├─|└─'
+          kill $!
       # A broken build must not empty the bucket through sync's deletes.
       - name: Sanity check
         run: |
