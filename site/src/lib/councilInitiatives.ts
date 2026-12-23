@@ -2,6 +2,7 @@
 // to data/{city}/council_initiatives.json (PLAN.md §21): who made each one, how many others signed,
 // the signers where an initiative document listed them, and every item that handled it.
 import fs from 'node:fs';
+import { parseData } from './privacy';
 import path from 'node:path';
 import { DATA_DIR } from './data';
 
@@ -24,7 +25,7 @@ const cache = new Map<string, CouncilInitiative[]>();
 export function councilInitiatives(cityId: string): CouncilInitiative[] {
   if (!cache.has(cityId)) {
     const p = path.join(DATA_DIR, cityId, 'council_initiatives.json');
-    cache.set(cityId, fs.existsSync(p) ? (JSON.parse(fs.readFileSync(p, 'utf8')).initiatives as CouncilInitiative[]) : []);
+    cache.set(cityId, fs.existsSync(p) ? parseData<{ initiatives: CouncilInitiative[] }>(fs.readFileSync(p, 'utf8')).initiatives : []);
   }
   return cache.get(cityId)!;
 }

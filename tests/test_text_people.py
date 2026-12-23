@@ -87,6 +87,13 @@ def test_is_confidential():
     assert is_confidential("Salassa pidettävä (JulkL (621/1999) 24.1 § 25 k)")
     assert is_confidential("Sekretessbelagd (OffL 24.1 § 25 p)")
     assert not is_confidential("Salassa pidettävien tietojen käsittely, ohje")
+    # Oulu and Vantaa: the marker and its legal basis after the title
+    assert is_confidential(
+        "Oppilasasia, Salassapidettävä (Laki viranomaisten toiminnan julkisuudesta 621/1999 § 24.1 kohta 30)"
+    )
+    assert is_confidential("Suostumuksen antaminen (salassa pidettävä julkisuuslain 24 §:n 1 mom. 20 kohta)")
+    assert is_confidential("Oikaisuvaatimus asiakasmaksuasiassa (Salassa pidettävä asia, JulkL 24 §)")
+    assert not is_confidential("Ohje salassa pidettävien asiakirjojen käsittelystä kunnassa")
     assert not is_confidential(None)
 
 
@@ -118,3 +125,15 @@ def test_period_in_title_is_not_a_phone_number():
     assert not contains_pii("Osavuosikatsaus 01-03 2026 (PDF)", title=True)
     assert not contains_pii("Osavuosikatsaus 01-06 2026")
     assert contains_pii("puh. 040 123 4567")
+
+
+def test_strip_pii_identity_codes_and_bank_accounts():
+    s = "Hakija 131052-308T, tili FI49 5000 9420 0287 30 tai FI4950009420028730."
+    out = strip_pii(s)
+    assert "131052" not in out and "FI49" not in out and "FI4950" not in out
+    assert contains_pii(s) and not contains_pii(out)
+    # wrong check character or IBAN checksum, and notice numbers of the same shape, stay
+    for keep in ["131052-308A", "FI49 5000 9420 0287 31", "ilmoitusnumerolla 123456-2025", "Dnro 010203-123"]:
+        assert strip_pii(keep) == keep, keep
+    # new-style century signs (2023 reform)
+    assert strip_pii("010594Y9032") == "[poistettu]"

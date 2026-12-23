@@ -12,6 +12,7 @@ import AiBrief from '../../../../../../components/AiBrief.astro';
 import { itemVariants, meetingBrief, voteVariants } from '../../../../../../lib/briefs';
 import T from '../../../../../../components/T.astro';
 import { formatDate, sharedPath, type Key, type Locale } from '../../../../../../i18n';
+import { isSensitive } from '../../../../../../lib/privacy';
 import { places, meetingFiles, bodyName, bodySlug, meetingSegment, decisionText, speechExcerpt, speechesByItem, type AgendaItem, type City, type Meeting } from '../../../../../../lib/data';
 import { displayName, findPerson, personUrl, speaker } from '../../../../../../lib/people';
 import { decisionOutcome, excerpt, leadText, wordCount } from '../../../../../../lib/structure';
@@ -94,7 +95,10 @@ const fileFormat = (a: { url: string; title: string }) => {
 const docLang = city.lang ?? 'fi';
 const snippetSource = (itemVariants(item, docLang)[0]?.text) ?? decision ?? item.sections.find((s) => s.type === 'proposal')?.text;
 const metaDescription = metaText(snippetSource ? excerpt(snippetSource, 400) : `${body} ${date}, ${city.name_fi}`);
-const pageUrl = absUrl(`/${city.id}/${bodySlug(meeting.body_id)}/${meetingSegment(meeting.id)}/${item.ordinal}/`);
+const pagePath = `/${city.id}/${bodySlug(meeting.body_id)}/${meetingSegment(meeting.id)}/${item.ordinal}/`;
+const pageUrl = absUrl(pagePath);
+// A matter about one private person: kept out of search engines, sitemaps and site search (lib/privacy.ts).
+const sensitive = isSensitive(item.title);
 const jsonld = {
   '@type': 'Article', '@id': `${pageUrl}#asia`, url: pageUrl, mainEntityOfPage: pageUrl,
   headline: item.title.length > 110 ? `${item.title.slice(0, 109)}…` : item.title, name: item.title,
@@ -105,7 +109,7 @@ const jsonld = {
   isPartOf: { '@type': 'Event', name: `${body} ${date}`, url: absUrl(`/${city.id}/${bodySlug(meeting.body_id)}/${meetingSegment(meeting.id)}/`), startDate: meeting.date },
 };
 ---
-<Base title={`${item.title} · ${city.name_fi}`} city={city.id} description={metaDescription} ogType="article" jsonld={jsonld} locale={locale} shared>
+<Base title={`${item.title} · ${city.name_fi}`} city={city.id} description={metaDescription} ogType="article" jsonld={jsonld} locale={locale} shared sensitive={sensitive}>
   <section class="hero">
     <div class="wrap">
       <Breadcrumb locale={locale} items={[
@@ -126,7 +130,7 @@ const jsonld = {
       <p class="small muted" hidden data-locale-only><T kind={city.kind} k="lang.docsNote" locale={locale} /></p>
     </div>
   </section>
-  <div class="wrap item-page" data-pagefind-body>
+  <div class="wrap item-page" data-pagefind-body={sensitive ? undefined : ''}>
     <span hidden data-pagefind-filter="city">{city.name_fi}</span>
     <span hidden data-pagefind-filter="taso">{city.kind === 'region' ? 'Hyvinvointialueet' : 'Kunnat'}</span>
     <span hidden data-pagefind-filter="body">{body}</span>
@@ -283,6 +287,6 @@ const jsonld = {
       </details>}
     </section>}
 
-    <SourceLink href={item.source_url} system={city.source_name} locale={locale} />
+    <SourceLink href={item.source_url} system={city.source_name} locale={locale} report={{ path: pagePath, id: item.id, title: item.title }} />
   </div>
 </Base>

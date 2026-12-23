@@ -74,6 +74,7 @@ _PROPERTY_WORDS = re.compile(
     re.IGNORECASE,
 )
 _UNBROKEN = re.compile(r"\+?\d+")
+_REDACTED = "[poistettu]"
 
 
 def _is_id(text: str, m: re.Match) -> bool:
@@ -94,13 +95,48 @@ def _phones(text: str, title: bool = False) -> list[re.Match]:
     ]
 
 
+# Personal identity code (henkilötunnus): ddmmyy, century sign, three digits, check character. Only
+# codes whose check character and date are right count, so that notice numbers like "123456-2025"
+# (TED) stay. Bank accounts: Finnish IBANs (FI + 16 digits, spaced or not) with a valid mod-97 check.
+_HETU = re.compile(r"(?<![\w-])([0-3]\d)([01]\d)(\d\d)[-+A-FU-Y](\d{3})([0-9A-Y])(?![\w-])")
+_HETU_CHECK = "0123456789ABCDEFHJKLMNPRSTUVWXY"
+_IBAN = re.compile(r"(?<![\w-])FI\s?\d{2}(?:\s?\d{4}){3}\s?\d{2}(?![\w-])", re.IGNORECASE)
+
+
+def _hetus(text: str) -> list[re.Match]:
+    out = []
+    for m in _HETU.finditer(text):
+        dd, mm, yy, n, check = m.groups()
+        if 1 <= int(dd) <= 31 and 1 <= int(mm) <= 12 and _HETU_CHECK[int(dd + mm + yy + n) % 31] == check:
+            out.append(m)
+    return out
+
+
+def _ibans(text: str) -> list[re.Match]:
+    out = []
+    for m in _IBAN.finditer(text):
+        compact = re.sub(r"\s", "", m.group(0)).upper()
+        digits = compact[4:] + "1518" + compact[2:4]  # F=15, I=18
+        if int(digits) % 97 == 1:
+            out.append(m)
+    return out
+
+
+def _cut(text: str, matches: list[re.Match]) -> str:
+    for m in sorted(matches, key=lambda m: m.start(), reverse=True):
+        text = text[: m.start()] + _REDACTED + text[m.end() :]
+    return text
+
+
 _PHONE_LABEL = re.compile(r"\b(?:puh(?:elin)?\.?|p\.|tel\.?|gsm)\s*:?\s*(?=[\d+])", re.IGNORECASE)
-_REDACTED = "[poistettu]"
 
 
 def strip_pii(text: str) -> str:
-    """Remove e-mail addresses, Finnish phone numbers and their "puhelin" labels."""
+    """Remove e-mail addresses, personal identity codes, Finnish bank accounts (IBAN), Finnish phone
+    numbers and their "puhelin" labels."""
     text = _EMAIL.sub(_REDACTED, text)
+    text = _cut(text, _hetus(text))
+    text = _cut(text, _ibans(text))
     text = _PHONE_LABEL.sub("", text)
     for m in reversed(_phones(text)):
         text = text[: m.start()] + _REDACTED + text[m.end() :]
@@ -110,14 +146,14 @@ def strip_pii(text: str) -> str:
 
 
 def contains_pii(text: str, title: bool = False) -> bool:
-    return bool(_EMAIL.search(text) or _phones(text, title))
+    return bool(_EMAIL.search(text) or _hetus(text) or _ibans(text) or _phones(text, title))
 
 
 def pii_shapes(text: str, title: bool = False) -> list[str]:
     """What matched, without the personal data: digits as 9, letters as x, plus the word before it
     when that word is lowercase (a label like "puh" or "kiinteistö", never a name). For logs."""
     out = []
-    for m in [*_EMAIL.finditer(text), *_phones(text, title)]:
+    for m in [*_EMAIL.finditer(text), *_hetus(text), *_ibans(text), *_phones(text, title)]:
         shape = re.sub(r"\d", "9", re.sub(r"[^\W\d_]", "x", m.group(0)))
         before = text[: m.start()].split()[-1:] or [""]
         word = before[0] if before[0].islower() else ""
@@ -149,9 +185,14 @@ def content_sha256(*parts: str) -> str:
     return h.hexdigest()
 
 
-# "Salassa pidettävä" as the title (Helsinki) or "{title} (Salassa pidettävä)" (Tampere).
+# "Salassa pidettävä" as the title (Helsinki) or "{title} (Salassa pidettävä)" (Tampere); Oulu writes
+# "{title}, Salassapidettävä (Laki … § 24.1 kohta 23)" and Vantaa "{title} (salassa pidettävä
+# julkisuuslain 24 §:n …)": the marker followed by its legal basis, at the end of the title.
 _CONFIDENTIAL = re.compile(
-    r"^\s*(?:salassa pidettävä|sekretessbelagd)\b|\(salassa pidettävä\)\s*$", re.IGNORECASE
+    r"^\s*(?:salassa ?pidettävä|sekretessbelagd)\b"
+    r"|\(salassa ?pidettävä\)\s*$"
+    r"|[,(]\s*(?:salassa ?pidettävä|sekretessbelagd)\b[^()]*(?:\([^()]*\)[^()]*)*\)?\s*$",
+    re.IGNORECASE,
 )
 
 

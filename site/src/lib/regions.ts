@@ -2,12 +2,13 @@
 // files kunta/regions/ writes: campaign funding, procurement notices, finances (forecasts and
 // actuals), THL indicators, and which municipalities belong to which region.
 import fs from 'node:fs';
+import { parseData } from './privacy';
 import path from 'node:path';
 import { DATA_DIR, cities, regions, inBuild, type City } from './data';
 import membership from '../data/region-municipalities.json';
 import mapData from '../data/municipality-map.json';
 
-const readJson = <T>(p: string): T | undefined => (fs.existsSync(p) ? (JSON.parse(fs.readFileSync(p, 'utf8')) as T) : undefined);
+const readJson = <T>(p: string): T | undefined => (fs.existsSync(p) ? parseData<T>(fs.readFileSync(p, 'utf8')) : undefined);
 const cache = new Map<string, unknown>();
 function memo<T>(key: string, fn: () => T): T {
   if (!cache.has(key)) cache.set(key, fn());

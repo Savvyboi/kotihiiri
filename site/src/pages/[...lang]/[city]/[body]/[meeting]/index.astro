@@ -1,6 +1,7 @@
 ---
 import Base from '../../../../../layouts/Base.astro';
 import Breadcrumb from '../../../../../components/Breadcrumb.astro';
+import { isSensitive } from '../../../../../lib/privacy';
 import SourceLink from '../../../../../components/SourceLink.astro';
 import GlossaryTerm from '../../../../../components/GlossaryTerm.astro';
 import AiBrief from '../../../../../components/AiBrief.astro';
@@ -48,9 +49,10 @@ const nDecided = items.filter((i) => decisionText(i)).length;
 // Search snippet: the AI summary when there is one, else what was on the agenda.
 const stageLabel = t(`meeting.stage.${meeting.stage}` as 'meeting.stage.agenda');
 const metaDescription = metaText(summary[0]?.text
-  ?? `${body}, ${name}, ${date}. ${stageLabel}: ${rest.map((c) => c.item.title).join('; ')}`);
+  ?? `${body}, ${name}, ${date}. ${stageLabel}: ${rest.filter((c) => !isSensitive(c.item.title)).map((c) => c.item.title).join('; ')}`);
 const localePrefix = locale === 'fi' ? '' : '/' + locale;
-const pageUrl = absUrl(localePrefix + `/${city.id}/${bodySlug(meeting.body_id)}/${meetingSegment(meeting.id)}/`);
+const pagePath = localePrefix + `/${city.id}/${bodySlug(meeting.body_id)}/${meetingSegment(meeting.id)}/`;
+const pageUrl = absUrl(pagePath);
 const jsonld = {
   '@type': 'Event', '@id': `${pageUrl}#kokous`, url: pageUrl, name: `${body} ${date}`, description: metaDescription,
   startDate: meeting.start_time ? `${meeting.date}T${meeting.start_time}` : meeting.date,
@@ -137,7 +139,7 @@ const jsonld = {
           <ul class="small attendees">{absent.map((a) => <li>{(({ name, href }) => href ? <a href={href} data-shared>{name}</a> : name)(who(a.person_ref.raw))} <span class="muted">{a.role_text}</span></li>)}</ul>
         </details>}
       </>}
-      <SourceLink href={meeting.source_url} system={city.source_name} locale={locale} />
+      <SourceLink href={meeting.source_url} system={city.source_name} locale={locale} report={{ path: pagePath, id: meeting.id, title: `${body} ${date}` }} />
     </aside>
   </div>
 </Base>
