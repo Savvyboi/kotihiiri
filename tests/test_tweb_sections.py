@@ -643,3 +643,25 @@ def test_janakkala_bare_liite_cover_points_at_the_roll_call():
     assert (c.participants, c.roll_call_pykala) == ([], 55)
     c = cover("Liite")  # 2.6.2025: the quorum item, found by its title
     assert (c.participants, c.roll_call_pykala) == ([], 0)
+
+
+def test_janakkala_roll_call_absent_rows_and_votes():
+    head = ["kello 17.00 - 19.31", "VARSINAISET JÄSENET L klo klo P jaa ei tyhjä jaa ei tyhjä"]
+    rows = [
+        "1 Ahtiainen Marko 17:00:00 19:31:00",  # 2.6.2025: no mark
+        "13 Kivistö Marika",  # 1.9.2025: a bare row is absent
+        "4 Elo Irmeli 00:00:00 00:00:00",  # 1.6.2026
+        "5 Halinen Helena 00:00:00 00:00:00 P",  # 16.11.2026
+        "2 Aitto-oja Piia L 17:04:00 ###### 1",  # 31.8.2026: a jaa vote at the end
+        "6 Heinämäki Markus P",
+        "24 9",  # the vote totals
+    ]
+    got = {p.name: (p.present, p.note) for p in tp.parse_roll_call(head + rows)}
+    assert got == {
+        "Ahtiainen Marko": (True, None),
+        "Kivistö Marika": (False, None),
+        "Elo Irmeli": (False, None),
+        "Halinen Helena": (False, None),
+        "Aitto-oja Piia": (True, "saapui klo 17.04"),
+        "Heinämäki Markus": (False, None),
+    }
