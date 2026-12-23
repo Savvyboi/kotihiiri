@@ -469,6 +469,7 @@ export const fi = {
   'about.sourcesTitle': 'Lähteet',
   'about.privacyTitle': 'Tietosuojaseloste',
   'about.privacy': 'Sivusto ei käytä evästeitä eikä analytiikkaa, eikä se kerää tietoja kävijöistään.',
+  'about.privacy.controller': 'Rekisterinpitäjä: {name}, ',
   'about.privacy.data': 'Mitä tietoja: kuntien ja hyvinvointialueiden julkisista esityslistoista, pöytäkirjoista ja valtuuston puheenvuoroista poimittu teksti. Se sisältää luottamushenkilöiden ja viranhaltijoiden nimiä, tehtäviä, puolueita, äänestyksiä ja puheenvuoroja, ja joskus muidenkin ihmisten nimiä, jos ne ovat julkaistussa päätöksessä.',
   'about.privacy.sources': 'Lähteet: yllä luetellut kuntien ja hyvinvointialueiden asiakirjapalvelut. Jokaisella asia- ja kokoussivulla on linkki alkuperäiseen asiakirjaan.',
   'about.privacy.basis': 'Tarkoitus ja peruste: julkisen päätöksenteon seuraaminen ja siitä kertominen. Käsittely perustuu oikeutettuun etuun (EU:n tietosuoja-asetus 6 artiklan 1 kohdan f alakohta) ja sananvapauden käyttöön (tietosuojalaki 27 §).',

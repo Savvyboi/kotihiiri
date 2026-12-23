@@ -471,6 +471,7 @@ export const sv: Dict = {
   'about.sourcesTitle': 'Källor',
   'about.privacyTitle': 'Dataskyddsbeskrivning',
   'about.privacy': 'Webbplatsen använder varken kakor eller analysverktyg och samlar inga uppgifter om sina besökare.',
+  'about.privacy.controller': 'Personuppgiftsansvarig: {name}, ',
   'about.privacy.data': 'Vilka uppgifter: text ur kommunernas och välfärdsområdenas offentliga föredragningslistor, protokoll och fullmäktiges anföranden. Den innehåller förtroendevaldas och tjänsteinnehavares namn, uppdrag, partier, omröstningar och anföranden, och ibland andra personers namn om de står i det publicerade beslutet.',
   'about.privacy.sources': 'Källor: kommunernas och välfärdsområdenas dokumenttjänster ovan. Varje ärende- och mötessida länkar till originalhandlingen.',
   'about.privacy.basis': 'Syfte och grund: att följa och berätta om offentligt beslutsfattande. Behandlingen grundar sig på berättigat intresse (EU:s dataskyddsförordning artikel 6.1 f) och yttrandefriheten (dataskyddslagen 27 §).',

@@ -471,6 +471,7 @@ export const en: Dict = {
   'about.sourcesTitle': 'Sources',
   'about.privacyTitle': 'Privacy notice',
   'about.privacy': 'This site uses no cookies and no analytics, and collects nothing about its visitors.',
+  'about.privacy.controller': 'Controller: {name}, ',
   'about.privacy.data': 'What data: text taken from the public agendas, minutes and council speeches of municipalities and wellbeing services counties. It includes the names, roles, parties, votes and speeches of elected and appointed officials, and sometimes other people’s names where the published decision names them.',
   'about.privacy.sources': 'Sources: the document services of the municipalities and counties listed above. Every item and meeting page links to the original document.',
   'about.privacy.basis': 'Purpose and basis: following and reporting on public decision-making. Processing is based on legitimate interest (GDPR Article 6(1)(f)) and freedom of expression (Finnish Data Protection Act, section 27).',
