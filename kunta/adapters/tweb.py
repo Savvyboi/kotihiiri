@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import datetime as dt
 import logging
+import re
 
 from ..bodies import guess_kind, is_included
 from ..http import FetchFailed, NotFound, PoliteClient, RobotsDisallowed
@@ -218,6 +219,8 @@ class TwebAdapter:
                 cover = self._cover(cover_url, pages)
             except (NotFound, RobotsDisallowed) as exc:
                 log.warning("%s: cover page: %s", mid, exc)
+        if not cover.participants and cover.roll_call_pykala is not None:
+            cover.participants = self._roll_call(mid, page.rows, cover.roll_call_pykala)
         if cover.date and cover.date != ref.date:
             log.warning("%s: cover page date %s differs from the listing", mid, cover.date)
         source_ids = dict(ref.source_ids)
@@ -240,6 +243,28 @@ class TwebAdapter:
             ],
             items=[item_id(mid, r.ordinal) for r in page.rows],
         )
+
+    def _roll_call(self, mid: str, rows: list[tp.ItemRow], pykala: int) -> list[tp.Participant]:
+        """Janakkala's council: the names are in an attachment of the quorum item that the cover
+        names ("Kokouksen osallistujaluettelo on § 87 … liitteenä")."""
+        row = next((r for r in rows if r.pykala == pykala and r.attachments_url), None)
+        if row is None:
+            log.warning("%s: cover names § %s for attendance, but it has no attachments", mid, pykala)
+            return []
+        try:
+            docs = tp.parse_attachments(self._get(row.attachments_url), self._link_base)
+            doc = next(
+                (a for a in docs if re.search(r"läsnä|nimenhuuto|osallistuj|nimi- ja", a.title, re.I)),
+                docs[0] if len(docs) == 1 else None,
+            )
+            if doc is None:
+                log.warning("%s: no attendance attachment under § %s", mid, pykala)
+                return []
+            lines = self._doc_lines(doc.url)
+        except (NotFound, FetchFailed, RobotsDisallowed) as exc:
+            log.warning("%s: attendance attachment: %s", mid, exc)
+            return []
+        return tp.parse_roll_call(lines) if tp.is_roll_call(lines) else tp.parse_cover(lines).participants
 
     def item_refs(self, meeting: Meeting) -> list[ItemRef]:
         return list(self._item_refs.get(meeting.id, []))
