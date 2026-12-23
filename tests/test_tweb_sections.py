@@ -612,3 +612,34 @@ def test_janakkala_roll_call_attachment():
     assert got["Huusko Iida"] == ("nuorisovaltuutettu", False, None)
     assert got["Moilanen Riikka"] == ("muu osallistuja", True, None)
     assert "Yhteensä" not in str(got)
+
+
+def test_janakkala_older_roll_call_formats():
+    head = ["kello 17.00 - 20.49", "VARSINAISET JÄSENET L klo klo P jaa ei tyhjä jaa ei tyhjä"]
+    rows = [
+        "1 Ahtiainen Marko L 17:00:00 ######",  # 1.9.2025: "L", colons, a cell too narrow
+        "2 Aitto-oja Piia 1 17:00:00 20:49:00",  # 27.4. and 1.6.2026: "1"
+        "3 Anttila Satu x 17:30:00 19:58:00",  # 16.11.2026: "x" with colons
+        "4 Elo Irmeli P",
+    ]
+    got = {p.name: (p.present, p.note) for p in tp.parse_roll_call(head + rows)}
+    assert got == {
+        "Ahtiainen Marko": (True, None),
+        "Aitto-oja Piia": (True, None),
+        "Anttila Satu": (True, "saapui klo 17.30; poistui klo 19.58"),
+        "Elo Irmeli": (False, None),
+    }
+
+
+def test_janakkala_bare_liite_cover_points_at_the_roll_call():
+    def cover(value: str) -> tp.Cover:
+        return tp.parse_cover_sections(
+            "<html><body>"
+            + "".join(f"<h2>{h}</h2><p>{value}</p>" for h in ("Läsnäolevat jäsenet", "Muut läsnäolevat"))
+            + "</body></html>"
+        )
+
+    c = cover("Liite § 55")  # 31.8.2026
+    assert (c.participants, c.roll_call_pykala) == ([], 55)
+    c = cover("Liite")  # 2.6.2025: the quorum item, found by its title
+    assert (c.participants, c.roll_call_pykala) == ([], 0)
