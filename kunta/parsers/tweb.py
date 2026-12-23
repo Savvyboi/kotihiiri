@@ -984,11 +984,10 @@ ROLL_GROUPS = [
     (re.compile(r"^NUORISOVALTUUTET"), "nuorisovaltuutettu"),
     (re.compile(r"^VIRANHALTIJAT\b"), "muu osallistuja"),
 ]
-ROLL_ROW = re.compile(
-    r"^(?:\d{1,2}\s+)?(?P<name>[A-ZÅÄÖ][\wÅÄÖåäö'’-]+(?:\s+[A-ZÅÄÖ][\wÅÄÖåäö'’-]+){1,2}?)\s+"
-    r"(?P<mark>[xXL1]|P)(?:\s+(?P<a>\d{1,2})[.:](?P<am>\d{2})[.:]\d{2}"
-    r"\s+(?:(?P<b>\d{1,2})[.:](?P<bm>\d{2})[.:]\d{2}|#+))?\s*$"
+ROLL_NAME = re.compile(
+    r"^(?P<n>\d{1,2}\s+)?(?P<name>[A-ZÅÄÖ][\wÅÄÖåäö'’-]+(?:\s+[A-ZÅÄÖ][\wÅÄÖåäö'’-]+){1,2}?)(?=\s|$)(?P<rest>.*)$"
 )
+ROLL_CLOCK = re.compile(r"^(\d{1,2})[.:](\d{2})[.:]\d{2}$")
 ROLL_TIME = re.compile(r"\bkello\s+(\d{1,2})[.:](\d{2})\s*[–-]\s*(\d{1,2})[.:](\d{2})")
 
 
@@ -1011,13 +1010,24 @@ def parse_roll_call(lines: list[str]) -> list[Participant]:
         if hit:
             role = hit
             continue
-        if role is None or not (m := ROLL_ROW.match(line)):
+        if role is None or not (m := ROLL_NAME.match(line)):
             continue
-        present = m.group("mark") != "P"
+        # after the name: a mark ("x", "L" or "1" present, "P" absent; none in 2.6.2025), arrival
+        # and departure ("17:00:00", "######", "00:00:00" for someone absent), then "P" in the
+        # absent column and the votes of the day ("1" under jaa, ei or tyhjä), which are not read
+        rest = m.group("rest").split()
+        mark = rest[0] if rest and rest[0] in ("x", "X", "L", "1", "P") else None
+        clocks = [c for t in rest if (c := ROLL_CLOCK.match(t))]
+        times = [_hhmm(c.group(1), c.group(2)) for c in clocks if (c.group(1), c.group(2)) != ("00", "00")]
+        here = any(ROLL_CLOCK.match(t) or t.startswith("#") for t in rest)
+        absent = mark == "P" or (clocks and not times) or (not here and mark is None)
+        if absent and mark is None and not m.group("n"):
+            continue  # a bare unnumbered line is not a councillor's row
+        present = not absent
         notes = []
-        if present and m.group("a"):
-            came = _hhmm(m.group("a"), m.group("am"))
-            left = _hhmm(m.group("b"), m.group("bm")) if m.group("b") else None
+        if present and times:
+            came = times[0]
+            left = times[1] if len(times) > 1 else None
             if start and came > start:
                 notes.append(f"saapui klo {came.replace(':', '.')}")
             if end and left and left < end:
