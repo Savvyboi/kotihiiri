@@ -545,3 +545,70 @@ def test_seinajoki_seat_table():
         ("Kiiskilä Jaakko", "kaupunginjohtaja", True, None),
         ("Perämäki Leena", "muu osallistuja", False, None),  # an official, not in the seat table
     ]
+
+
+def test_janakkala_board_cover_first_name_first():
+    html = (
+        "<html><body><h1>Läsnäolijat</h1><h2>Kokousaika</h2><p>14.12.2026 16:50 - 14.12.2026 19:05</p>"
+        "<h2>Kokouspaikka</h2><p>Kokoushuone Päivärinne</p>"
+        "<h2>Läsnäolevat jäsenet</h2><p>Reijo Löytynoja, pj.<br>Helena Halinen, vpj.<br>"
+        "Petri Hakamäki, jäsen (poistui klo 17.01- 17.05)<br>Rita Kannisto, jäsen<br>"
+        "Jouni Huusko, varajäsen klo 17.01 - 17.05</p>"
+        "<h2>Poissaolevat jäsenet</h2><p>-</p>"
+        "<h2>Muut läsnäolevat</h2><p>Rauno Kurki,\tvaltuuston I varapuheenjohtaja<br>"
+        "Pirjo Alijärvi, pöytäkirjanpitäjä, hallintosihteeri</p>"
+        "<h2>Muut poissaolevat</h2><p>Marko Ahtiainen,\tvaltuuston puheenjohtaja</p>"
+        "<h2>Pykälät</h2><p>301-325</p></body></html>"
+    )
+    assert tp.is_section_cover(html)
+    cover = tp.parse_cover_sections(html)
+    assert (cover.date.isoformat(), cover.start_time, cover.end_time) == ("2026-12-14", "16:50", "19:05")
+    assert cover.location == "Kokoushuone Päivärinne"
+    got = {p.name: (p.role, p.present, p.note) for p in cover.participants}
+    assert got == {
+        "Reijo Löytynoja": ("pj.", True, None),
+        "Helena Halinen": ("vpj.", True, None),
+        "Petri Hakamäki": ("jäsen", True, "poistui klo 17.01- 17.05"),
+        "Rita Kannisto": ("jäsen", True, None),
+        "Jouni Huusko": ("varajäsen", True, "klo 17.01 - 17.05"),
+        "Rauno Kurki": ("valtuuston I varapuheenjohtaja", True, None),
+        "Pirjo Alijärvi": ("pöytäkirjanpitäjä, hallintosihteeri", True, None),
+        "Marko Ahtiainen": ("valtuuston puheenjohtaja", False, None),
+    }
+
+
+def test_janakkala_council_cover_points_at_the_roll_call():
+    ref = (
+        "Kokouksen osallistujaluettelo on &sect; 87 laillisuus ja "
+        "p&auml;&auml;t&ouml;svaltaisuus liitteen&auml;"
+    )
+    html = (
+        "<html><body><h2>Kokousaika</h2><p>7.12.2026 17:00 - 7.12.2026 19:09</p>"
+        + "".join(
+            f"<h2>{h}</h2><p>{ref}</p>"
+            for h in ("Läsnäolevat jäsenet", "Poissaolevat jäsenet", "Muut läsnäolevat", "Muut poissaolevat")
+        )
+        + "</body></html>"
+    )
+    cover = tp.parse_cover_sections(html)
+    assert cover.participants == []
+    assert cover.roll_call_pykala == 87
+    assert (cover.start_time, cover.end_time) == ("17:00", "19:09")
+
+
+def test_janakkala_roll_call_attachment():
+    lines = (FIXTURES.parent / "tweb_pdf" / "janakkala_kv_2026-12-07_roll_call.txt").read_text(
+        encoding="utf-8"
+    )
+    assert tp.is_roll_call(lines.splitlines())
+    ps = tp.parse_roll_call(lines.splitlines())
+    got = {p.name: (p.role, p.present, p.note) for p in ps}
+    members = [p for p in ps if p.role == "jäsen"]
+    assert (len(members), sum(not p.present for p in members)) == (33, 4)
+    assert got["Ahtiainen Marko"] == ("jäsen", True, "poistui klo 18.21")
+    assert got["Kannisto Rita"] == ("jäsen", False, None)
+    assert got["Jaatinen Ari-Pekka"] == ("jäsen", True, None)
+    assert got["Heikkinen Anne"] == ("varajäsen", True, None)
+    assert got["Huusko Iida"] == ("nuorisovaltuutettu", False, None)
+    assert got["Moilanen Riikka"] == ("muu osallistuja", True, None)
+    assert "Yhteensä" not in str(got)

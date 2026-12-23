@@ -266,6 +266,9 @@ class Cover:
     end_time: str | None = None
     location: str | None = None
     participants: list[Participant] = field(default_factory=list)
+    # Janakkala's council: "Kokouksen osallistujaluettelo on § 87 … liitteenä", the names are in an
+    # attachment of that item (parse_roll_call)
+    roll_call_pykala: int | None = None
 
 
 def _note(note: str | None) -> str | None:
@@ -757,7 +760,13 @@ SECTION_GROUPS = {
     # wellbeing counties: Kymenlaakso "Kutsuttuna", Lappi "Saapuvilla olleet jäsenet"
     "kutsuttuna": ("muu osallistuja", True),
     "poissa olleet jäsenet": ("jäsen", False),
+    # Janakkala: "Firstname Surname, role" under these four
+    "läsnäolevat jäsenet": ("jäsen", True),
+    "poissaolevat jäsenet": ("jäsen", False),
+    "muut läsnäolevat": ("muu osallistuja", True),
+    "muut poissaolevat": ("muu osallistuja", False),
 }
+ROLL_CALL_REF = re.compile(r"osallistujaluettelo\b.*?§\s*(\d+)", re.IGNORECASE)
 SECTION_TIME_HEADINGS = ("aika", "tid", "kokousaika", "sammanträdestid")
 SECTION_PLACE_HEADINGS = ("paikka", "plats", "kokouspaikka", "sammanträdesplats")
 SECTION_ENTRY = re.compile(
@@ -905,6 +914,11 @@ def parse_cover_sections(html: str) -> Cover:
                 # Varsinais-Suomi's council: "78 aluevaltuutettua", head counts and no names
                 continue
             for value in entries:
+                if r := ROLL_CALL_REF.search(value):
+                    cover.roll_call_pykala = int(r.group(1))
+                    continue
+                if "osallistujaluettelo" in value.lower():
+                    continue
                 if (sub := value.rstrip(": ").lower()) in SECTION_GROUPS:
                     # Varsinais-Suomi: one table with "Jäsenet", "Muut osallistujat" … header rows
                     group, present = SECTION_GROUPS[sub]
@@ -948,6 +962,59 @@ def parse_cover_sections(html: str) -> Cover:
     seen: set[str] = set()
     cover.participants = [p for p in cover.participants if not (p.name in seen or seen.add(p.name))]
     return cover
+
+
+# Janakkala's council attaches a "nimi- ja äänestysluettelo" PDF to the quorum item: "kello 17.00 -
+# 19.09" in the header, then groups ("VARSINAISET JÄSENET", "VARAJÄSENET:", "VANHUS- JA
+# VAMMAISNEUVOSTON EDUSTAJA", "NUORISOVALTUUTETTU", "VIRANHALTIJAT JA TOIMIHENKILÖT:") of rows
+# "[N] Surname First x 17.00.00 18.21.00" (present, arrived, left) or "[N] Surname First P" (absent).
+ROLL_GROUPS = [
+    (re.compile(r"^VARSINAISET JÄSENET\b"), "jäsen"),
+    (re.compile(r"^VARAJÄSENET\b"), "varajäsen"),
+    (re.compile(r"^VANHUS- JA VAMMAISNEUVOSTON EDUSTAJA"), "vanhus- ja vammaisneuvoston edustaja"),
+    (re.compile(r"^NUORISOVALTUUTET"), "nuorisovaltuutettu"),
+    (re.compile(r"^VIRANHALTIJAT\b"), "muu osallistuja"),
+]
+ROLL_ROW = re.compile(
+    r"^(?:\d{1,2}\s+)?(?P<name>[A-ZÅÄÖ][\wÅÄÖåäö'’-]+(?:\s+[A-ZÅÄÖ][\wÅÄÖåäö'’-]+){1,2}?)\s+"
+    r"(?P<mark>[xX]|P)(?:\s+(?P<a>\d{1,2})\.(?P<am>\d{2})\.\d{2}\s+(?P<b>\d{1,2})\.(?P<bm>\d{2})\.\d{2})?\s*$"
+)
+ROLL_TIME = re.compile(r"\bkello\s+(\d{1,2})\.(\d{2})\s*[–-]\s*(\d{1,2})\.(\d{2})")
+
+
+def is_roll_call(lines: list[str]) -> bool:
+    return any(ROLL_GROUPS[0][0].match(ln.strip()) for ln in lines)
+
+
+def parse_roll_call(lines: list[str]) -> list[Participant]:
+    start = end = None
+    role: str | None = None
+    out: list[Participant] = []
+    for raw in lines:
+        line = re.sub(r"\s+", " ", raw).strip()
+        if (t := ROLL_TIME.search(line)) and start is None:
+            start, end = _hhmm(t.group(1), t.group(2)), _hhmm(t.group(3), t.group(4))
+            continue
+        if line.startswith("Yhteensä"):
+            break
+        hit = next((r for rx, r in ROLL_GROUPS if rx.match(line)), None)
+        if hit:
+            role = hit
+            continue
+        if role is None or not (m := ROLL_ROW.match(line)):
+            continue
+        present = m.group("mark") in "xX"
+        notes = []
+        if present and m.group("a"):
+            came, left = _hhmm(m.group("a"), m.group("am")), _hhmm(m.group("b"), m.group("bm"))
+            if start and came > start:
+                notes.append(f"saapui klo {came.replace(':', '.')}")
+            if end and left < end:
+                notes.append(f"poistui klo {left.replace(':', '.')}")
+        out.append(
+            Participant(name=m.group("name"), role=role, present=present, note="; ".join(notes) or None)
+        )
+    return out
 
 
 # -- item document ------------------------------------------------------------------------
