@@ -518,6 +518,7 @@ def test_seinajoki_seat_table():
         + row("Ahonen, Anne")
         + row("Heinonen, Henna Helmi")
         + row("Julmala Juha")
+        + row("Kivimäki, jari")
         + row("Karhu, Johannes, poissa § 111", "Kuivinen Mikko, 1.varajäsen, paikalla § 111 ajan")
         + row("Korpela, Bahria, poissa", "Lehtola Markku, 1.varajäsen")
         + row("Koskela, Pekka", "poistui klo 18.56 § 114 käsittelyn jälkeen")
@@ -532,6 +533,7 @@ def test_seinajoki_seat_table():
         ("Ahonen Anne", "jäsen", True, None),
         ("Heinonen Henna Helmi", "jäsen", True, None),
         ("Julmala Juha", "jäsen", True, None),
+        ("Kivimäki Jari", "jäsen", True, None),
         ("Karhu Johannes", "jäsen", True, "poissa § 111"),
         ("Korpela Bahria", "jäsen", False, None),
         ("Koskela Pekka", "jäsen", True, "poistui klo 18.56 § 114 käsittelyn jälkeen"),

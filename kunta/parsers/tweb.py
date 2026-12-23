@@ -843,6 +843,12 @@ def _seat_rows(node) -> list[Participant] | None:
             left, right = (cells + ["", ""])[:2]
             person = None
             if left:
+                # "Kivimäki, jari" (two 2025 minutes): a first name typed in lowercase
+                left = re.sub(
+                    r"^([A-ZÅÄÖ][\wÅÄÖåäö'’-]+,\s+)(?!poissa\b)([a-zåäö])(?=[\wåäö'’-]*\s*(?:,|$))",
+                    lambda m: m.group(1) + m.group(2).upper(),
+                    left,
+                )
                 name, _, rest = _surname_comma(left).partition(",")
                 rest = rest.strip()
                 if re.match(r"^[A-ZÅÄÖ]", name.strip()):
