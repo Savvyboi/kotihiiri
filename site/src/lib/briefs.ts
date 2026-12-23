@@ -4,6 +4,7 @@
 // Every text is stored per language ({fi, sv, en}); `lang` is the minutes' own language, used when
 // a translation is missing.
 import fs from 'node:fs';
+import { parseData } from './privacy';
 import path from 'node:path';
 import { DATA_DIR, type AgendaItem } from './data';
 
@@ -46,7 +47,7 @@ export function cityBriefs(cityId: string): Map<string, MeetingBrief> {
   const dir = path.join(DATA_DIR, cityId, 'briefs');
   if (fs.existsSync(dir)) {
     for (const f of fs.readdirSync(dir).filter((n) => /^\d{4}\.json$/.test(n)).sort()) {
-      const data = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'), fixLeaf) as Record<string, MeetingBrief>;
+      const data = parseData<Record<string, MeetingBrief>>(fs.readFileSync(path.join(dir, f), 'utf8'), fixLeaf);
       for (const [id, b] of Object.entries(data)) m.set(id, b);
     }
   }
@@ -119,7 +120,7 @@ export interface CityDigest {
 
 export function cityDigest(cityId: string): CityDigest | undefined {
   const p = path.join(DATA_DIR, cityId, 'briefs', 'digest.json');
-  return fs.existsSync(p) ? (JSON.parse(fs.readFileSync(p, 'utf8'), fixLeaf) as CityDigest) : undefined;
+  return fs.existsSync(p) ? parseData<CityDigest>(fs.readFileSync(p, 'utf8'), fixLeaf) : undefined;
 }
 
 /** The digest in one language: summary and points for `locale`, falling back like the briefs. */

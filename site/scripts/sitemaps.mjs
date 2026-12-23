@@ -24,6 +24,17 @@ const municipalities = new Set(Object.keys(YAML.parse(
 const SKIP_DIRS = new Set(['_astro', 'pagefind', 'images', 'i18n', '.well-known']);
 const NOINDEX = /^(?:(?:(?:sv|en)\/)?haku|ei-yhteytta)\/$/;
 
+// Matters about one private person carry robots "noindex, nofollow" (src/lib/privacy.ts) and are
+// left out. Only the head is read: the tag is in the first few kilobytes.
+const HEAD = Buffer.alloc(16384);
+function sensitive(rel) {
+  const fd = fs.openSync(path.join(DIST, rel, 'index.html'), 'r');
+  try {
+    const n = fs.readSync(fd, HEAD, 0, HEAD.length, 0);
+    return HEAD.toString('utf8', 0, n).includes('<meta name="robots" content="noindex, nofollow"');
+  } finally { fs.closeSync(fd); }
+}
+
 /** Site paths ("helsinki/kaupunginvaltuusto/") of every built index.html, unsorted. */
 function pages() {
   const out = [];
@@ -36,7 +47,7 @@ function pages() {
     }
   };
   walk(DIST, '');
-  return out.filter((p) => !NOINDEX.test(p));
+  return out.filter((p) => !NOINDEX.test(p) && !sensitive(p));
 }
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');

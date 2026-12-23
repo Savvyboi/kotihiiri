@@ -1,11 +1,20 @@
 ---
+// Under every item and meeting: the official record, the system it came from, and (with `report`)
+// a mailto link for errors and removal requests with the page and the record's id filled in
+// (lib/privacy.ts reportHref, PLAN.md §24).
 import type { Locale } from '../i18n';
+import { contactEmail } from '../lib/data';
+import { reportHref } from '../lib/privacy';
+import { absUrl } from '../lib/seo';
 import T from './T.astro';
-interface Props { href: string; system?: string; updated?: string; locale: Locale }
-const { href, system, updated, locale } = Astro.props;
+interface Props { href: string; system?: string; updated?: string; locale: Locale; report?: { path: string; id: string; title: string } }
+const { href, system, updated, locale, report } = Astro.props;
+const contact = contactEmail();
+const mailto = report && contact ? reportHref(contact, { url: absUrl(report.path), id: report.id, title: report.title }) : undefined;
 ---
 <p class="small muted">
   <a href={href} rel="external noopener"><T k="source.link" locale={locale} /></a>
   {system && <> · <T k="source.system" vars={{ system }} locale={locale} /></>}
   {updated && <> · {updated}</>}
+  {mailto && <> · <a href={mailto} class="report-link" data-pagefind-ignore><T k="source.report" locale={locale} /></a></>}
 </p>

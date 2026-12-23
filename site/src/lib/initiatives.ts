@@ -1,6 +1,7 @@
 // Municipal initiatives (kuntalaisaloitteet) from kuntalaisaloite.fi, written by `kunta initiatives`
 // to data/initiatives/{city}.json. Author names are never stored; only how many authors there are.
 import fs from 'node:fs';
+import { parseData } from './privacy';
 import path from 'node:path';
 import { cities, DATA_DIR } from './data';
 
@@ -31,7 +32,7 @@ const fileCache = new Map<string, InitiativeFile | null>();
 export function initiativeFile(cityId: string): InitiativeFile | null {
   if (!fileCache.has(cityId)) {
     const p = path.join(DIR, `${cityId}.json`);
-    fileCache.set(cityId, fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, 'utf8')) as InitiativeFile : null);
+    fileCache.set(cityId, fs.existsSync(p) ? parseData<InitiativeFile>(fs.readFileSync(p, 'utf8')) : null);
   }
   return fileCache.get(cityId)!;
 }

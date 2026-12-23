@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
+import { isTakenDown, parseData } from './privacy';
 
 const SITE_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const ROOT = path.resolve(SITE_DIR, '..');
@@ -69,7 +70,8 @@ export interface City {
   links?: Record<string, string>;
 }
 
-const readJson = <T>(p: string): T => JSON.parse(fs.readFileSync(p, 'utf8')) as T;
+// Takedown strings (config/takedowns.yaml) are redacted as the data is read (lib/privacy.ts).
+const readJson = <T>(p: string): T => parseData<T>(fs.readFileSync(p, 'utf8'));
 const cache = new Map<string, unknown>();
 function memo<T>(key: string, fn: () => T): T {
   if (!cache.has(key)) cache.set(key, fn());
@@ -228,7 +230,9 @@ export function meetingFiles(cityId: string): MeetingFile[] {
       }
     }
     for (const mf of files) {
-      mf.items = mf.items.filter((i) => i.status !== 'tombstone');
+      // Tombstoned items (gone at the source) and items listed in config/takedowns.yaml are left out.
+      mf.items = mf.items.filter((i) => i.status !== 'tombstone' && !isTakenDown(i.id));
+      mf.meeting.items = mf.meeting.items.filter((id) => !isTakenDown(id));
       for (const i of mf.items) for (const v of i.votes) {
         v.jaa_label = sideLabel(v.jaa_label, TRIVIAL_JAA);
         v.ei_label = sideLabel(v.ei_label, TRIVIAL_EI);

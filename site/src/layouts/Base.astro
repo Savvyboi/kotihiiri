@@ -27,6 +27,9 @@ interface Props {
   feed?: string;
   /** Kept out of search indexes (search page, 404). Non-canonical builds are always noindex. */
   noindex?: boolean;
+  /** A matter about one private person (lib/privacy.ts isSensitive): noindex and nofollow on every
+   * build, and left out of the sitemaps (scripts/sitemaps.mjs looks for "noindex, nofollow"). */
+  sensitive?: boolean;
   /** Share image, a site path such as /images/cities/helsinki-photo-1920.jpg. */
   image?: string;
   /** og:type; pages about one document (items) are "article". */
@@ -34,7 +37,7 @@ interface Props {
   /** schema.org objects for this page, printed as JSON-LD. */
   jsonld?: Record<string, unknown> | Record<string, unknown>[];
 }
-const { title, city, locale, shared = false, feed, noindex = false, ogType = 'website', jsonld } = Astro.props;
+const { title, city, locale, shared = false, feed, noindex = false, sensitive = false, ogType = 'website', jsonld } = Astro.props;
 const description = metaText(Astro.props.description) ?? t('site.tagline', {}, locale);
 const cityRec = city ? placeById(city) : undefined;
 const fullTitle = title ? `${title} · ${t('site.name', {}, locale)}` : `${t('site.name', {}, locale)} · ${t('home.title', {}, locale)}`;
@@ -69,7 +72,7 @@ const is404 = rest !== pageRest;
 const sitePath = (r: string, l: Locale) => (l === 'fi' ? '' : `/${l}`) + r;
 // Pages built once (items, people) are Finnish at their one URL; ?lang= views point back to it.
 const canonical = is404 ? undefined : absUrl(sitePath(pageRest, shared ? 'fi' : locale));
-const robots = noindex || is404 || !isCanonicalBuild ? 'noindex, follow' : undefined;
+const robots = sensitive ? 'noindex, nofollow' : noindex || is404 || !isCanonicalBuild ? 'noindex, follow' : undefined;
 const photo = city ? cityImages(city).photo?.files.find((f) => f.endsWith('-photo-1920.jpg')) : undefined;
 const image = absUrl(Astro.props.image ?? (photo ? `/images/cities/${photo}` : '/og.png'));
 const ogTitle = title ?? `${t('site.name', {}, locale)} · ${t('home.title', {}, locale)}`;
@@ -180,7 +183,7 @@ const ld = (Array.isArray(jsonld) ? jsonld : jsonld ? [jsonld] : []).map((o) => 
           <div class="wrap">
             <span><T k="footer.licence" locale={locale} /></span>
             <span><T k="footer.noCookies" locale={locale} /> <a href={localePath('/tietoa/', locale)}><T k="nav.about" locale={locale} /></a></span>
-            <span><a href={localePath('/sanasto/', locale)}><T k="nav.glossary" locale={locale} /></a> · <a href={localePath('/saavutettavuus/', locale)}><T k="nav.a11y" locale={locale} /></a></span>
+            <span><a href={localePath('/sanasto/', locale)}><T k="nav.glossary" locale={locale} /></a> · <a href={localePath('/saavutettavuus/', locale)}><T k="nav.a11y" locale={locale} /></a> · <a href={localePath('/tietoa/', locale) + '#tietosuoja'}><T k="about.privacyTitle" locale={locale} /></a></span>
           </div>
         </footer>
       </div>

@@ -16,6 +16,7 @@ const { t, num, date, path } = useI18n(locale);
 const coverage = coverageRows();
 const project = YAML.parse(fs.readFileSync(new URL('../../../../config/project.yaml', import.meta.url), 'utf8'));
 const contact: string | null = project.contact_email;
+const controller: string | null = project.controller_name ?? null;
 // PLAN.md §2.1 rule 1b: while the robots override is on, say so instead of claiming we follow robots.txt.
 const robotsOverride: boolean = project.robots_override?.enabled === true;
 const credited = cities().map((c) => ({ c, img: cityImages(c.id) })).filter(({ img }) => img.arms || img.photo);
@@ -66,8 +67,10 @@ const credit = (x: ImageCredit) => [x.author, x.licence_name].filter(Boolean).jo
     </div>
   )}
   <div class="wrap" style="max-width:52rem">
-    <h2>{t('about.privacyTitle')}</h2>
+    <h2 id="tietosuoja">{t('about.privacyTitle')}</h2>
     <p>{t('about.privacy')}</p>
+    {controller && contact && <p>{t('about.privacy.controller', { name: controller })}<a href={`mailto:${contact}`}>{contact}</a></p>}
+    {(['data', 'sources', 'basis', 'remove', 'search', 'retention', 'ai', 'rights'] as const).map((k) => <p>{t(`about.privacy.${k}`)}</p>)}
     <h2>{t('about.takedownTitle')}</h2>
     <p>{t('about.takedown')} {contact ? <a href={`mailto:${contact}`}>{contact}</a> : <span class="muted">({t('about.contactUnset')})</span>}</p>
     {credited.length > 0 && <>
