@@ -17,6 +17,8 @@ on:
 
 permissions:
   contents: write
+  pages: write # pages.yml, called by the deploy job
+  id-token: write
 
 concurrency:
   group: data-writer
