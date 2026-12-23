@@ -247,7 +247,19 @@ class TwebAdapter:
     def _roll_call(self, mid: str, rows: list[tp.ItemRow], pykala: int) -> list[tp.Participant]:
         """Janakkala's council: the names are in an attachment of the quorum item that the cover
         names ("Kokouksen osallistujaluettelo on § 87 … liitteenä")."""
-        row = next((r for r in rows if r.pykala == pykala and r.attachments_url), None)
+        row = next(
+            (
+                r
+                for r in rows
+                if r.attachments_url
+                and (
+                    r.pykala == pykala
+                    if pykala
+                    else re.search(r"laillisuus ja päätösvaltaisuus", r.title, re.I)
+                )
+            ),
+            None,
+        )
         if row is None:
             log.warning("%s: cover names § %s for attendance, but it has no attachments", mid, pykala)
             return []

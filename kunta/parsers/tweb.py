@@ -767,6 +767,7 @@ SECTION_GROUPS = {
     "muut poissaolevat": ("muu osallistuja", False),
 }
 ROLL_CALL_REF = re.compile(r"osallistujaluettelo\b.*?§\s*(\d+)", re.IGNORECASE)
+ROLL_CALL_BARE = re.compile(r"^Liite(?:\s+§\s*(\d+))?\s*$")
 SECTION_TIME_HEADINGS = ("aika", "tid", "kokousaika", "sammanträdestid")
 SECTION_PLACE_HEADINGS = ("paikka", "plats", "kokouspaikka", "sammanträdesplats")
 SECTION_ENTRY = re.compile(
@@ -917,6 +918,12 @@ def parse_cover_sections(html: str) -> Cover:
                 if r := ROLL_CALL_REF.search(value):
                     cover.roll_call_pykala = int(r.group(1))
                     continue
+                if r := ROLL_CALL_BARE.match(value):  # "Liite", "Liite § 55" (Janakkala 2025–2026)
+                    if r.group(1):
+                        cover.roll_call_pykala = int(r.group(1))
+                    elif cover.roll_call_pykala is None:
+                        cover.roll_call_pykala = 0  # the quorum item, found by its title
+                    continue
                 if "osallistujaluettelo" in value.lower():
                     continue
                 if (sub := value.rstrip(": ").lower()) in SECTION_GROUPS:
@@ -968,6 +975,8 @@ def parse_cover_sections(html: str) -> Cover:
 # 19.09" in the header, then groups ("VARSINAISET JÄSENET", "VARAJÄSENET:", "VANHUS- JA
 # VAMMAISNEUVOSTON EDUSTAJA", "NUORISOVALTUUTETTU", "VIRANHALTIJAT JA TOIMIHENKILÖT:") of rows
 # "[N] Surname First x 17.00.00 18.21.00" (present, arrived, left) or "[N] Surname First P" (absent).
+# Earlier lists mark presence "L" or "1", print the times "17:00:00", and "######" for a departure
+# time too wide for its spreadsheet cell.
 ROLL_GROUPS = [
     (re.compile(r"^VARSINAISET JÄSENET\b"), "jäsen"),
     (re.compile(r"^VARAJÄSENET\b"), "varajäsen"),
@@ -977,9 +986,10 @@ ROLL_GROUPS = [
 ]
 ROLL_ROW = re.compile(
     r"^(?:\d{1,2}\s+)?(?P<name>[A-ZÅÄÖ][\wÅÄÖåäö'’-]+(?:\s+[A-ZÅÄÖ][\wÅÄÖåäö'’-]+){1,2}?)\s+"
-    r"(?P<mark>[xX]|P)(?:\s+(?P<a>\d{1,2})\.(?P<am>\d{2})\.\d{2}\s+(?P<b>\d{1,2})\.(?P<bm>\d{2})\.\d{2})?\s*$"
+    r"(?P<mark>[xXL1]|P)(?:\s+(?P<a>\d{1,2})[.:](?P<am>\d{2})[.:]\d{2}"
+    r"\s+(?:(?P<b>\d{1,2})[.:](?P<bm>\d{2})[.:]\d{2}|#+))?\s*$"
 )
-ROLL_TIME = re.compile(r"\bkello\s+(\d{1,2})\.(\d{2})\s*[–-]\s*(\d{1,2})\.(\d{2})")
+ROLL_TIME = re.compile(r"\bkello\s+(\d{1,2})[.:](\d{2})\s*[–-]\s*(\d{1,2})[.:](\d{2})")
 
 
 def is_roll_call(lines: list[str]) -> bool:
@@ -1003,13 +1013,14 @@ def parse_roll_call(lines: list[str]) -> list[Participant]:
             continue
         if role is None or not (m := ROLL_ROW.match(line)):
             continue
-        present = m.group("mark") in "xX"
+        present = m.group("mark") != "P"
         notes = []
         if present and m.group("a"):
-            came, left = _hhmm(m.group("a"), m.group("am")), _hhmm(m.group("b"), m.group("bm"))
+            came = _hhmm(m.group("a"), m.group("am"))
+            left = _hhmm(m.group("b"), m.group("bm")) if m.group("b") else None
             if start and came > start:
                 notes.append(f"saapui klo {came.replace(':', '.')}")
-            if end and left < end:
+            if end and left and left < end:
                 notes.append(f"poistui klo {left.replace(':', '.')}")
         out.append(
             Participant(name=m.group("name"), role=role, present=present, note="; ".join(notes) or None)
