@@ -1270,6 +1270,7 @@ HTML_PARTS = {
     "kokouskäsittely": SectionType.deliberation,
     "käsittely": SectionType.deliberation,
     "asian käsittely": SectionType.deliberation,
+    "käsittely kokouksessa": SectionType.deliberation,  # Janakkala
     "valmisteluteksti": SectionType.background,
     "behandling": SectionType.deliberation,
     "beslutets behandling": SectionType.deliberation,
@@ -1695,11 +1696,12 @@ MOTION_VERB_FIRST = re.compile(
 )
 # The seconders in a sentence of their own: "Kannatus: Timo Lehtonen ja Eleanora Mäkinen." (Nokia),
 # "Tuomo Leinonen kannatti esitystä.", "Laura Väisänen, Heli Piirainen ja Mika Lohi kannattivat …",
-# "Ehdotusta kannatti Johanna Hätinen."
+# "Ehdotusta kannatti Johanna Hätinen.", Janakkala: "Tätä esitystä kannattivat valtuutetut Petri Hakamäki, …"
 _NAMES = rf"(?:[A-Za-zåäö]+\s+)?{PERSON}(?:\s*,\s*{PERSON})*(?:\s+ja\s+{PERSON})?"
 SUPPORT = re.compile(
-    rf"Kannatus\s*:\s*(?P<s1>{_NAMES})|(?:Ehdotusta|Esitystä)\s+kannatt(?:i|ivat)\s+(?P<s3>{_NAMES})"
-    rf"|(?P<s2>{_NAMES})\s+kannatt(?:i|ivat)\b"
+    rf"Kannatus\s*:\s*(?P<s1>{_NAMES})|(?:(?:Tätä|Sitä)\s+)?(?:[Ee]hdotusta|[Ee]sitystä)\s+kannatt(?:i|ivat)\s+(?P<s3>{_NAMES})"
+    # (not "… oppilasta Esitystä kannattivat …")
+    rf"|(?P<s2>{_NAMES})(?<!Esitystä)(?<!Ehdotusta)\s+kannatt(?:i|ivat)\b"
 )
 NOT_SECONDED = re.compile(r"ei\s+kannatettu|raukesi\s+kannattamattomana", re.IGNORECASE)
 # "… seuraavan muutosesityksen[, joka raukesi kannattamattomana]:" introduces the motion's text
@@ -1727,11 +1729,23 @@ PROPOSITION_THAT = re.compile(
     r"(?P<ei>[^.]+?)(?:\s+kannattavat\s+äänestävät)?\s+ei\b",
     re.IGNORECASE | re.DOTALL,
 )
+# Janakkala: "… äänestysjärjestykseksi seuraavaa: asian käsittelyn jatkamisen kannalla olevat
+# äänestävät JAA, ja valtuutettu Nurmen palautusehdotuksen kannalla olevat äänestävät EI."
+PROPOSITION_KANNALLA = re.compile(
+    r"(?P<jaa>[^.:]+?)\s+kannalla\s+olevat\s+äänestävät\s+JAA,?\s+ja\s+(?P<ei>[^.:]+?)\s+kannalla\s+"
+    r"olevat\s+äänestävät\s+EI\b",
+    re.IGNORECASE,
+)
 # Hamina: "JAA tarkoittaa kaupunginhallituksen ehdotusta ja EI Pakkasen vastaehdotusta"
 PROPOSITION_MEANS = re.compile(
     r"\bJAA\s+tarkoittaa\s+(?P<jaa>[^.]+?)\s+ja\s+EI\s+(?:tarkoittaa\s+)?(?P<ei>[^.]+?)\.",
 )
-RESULT = re.compile(r"Äänestyksessä\s+annettiin\b|Äänestyksen\s+tulos\s*:?", re.IGNORECASE)
+# Janakkala: "Suoritettiin nimenhuutoäänestys, jossa annettiin 33 ääntä, jotka jakautuivat seuraavasti:
+# JAA 24 ääntä EI 9 ääntä", "Äänet jakautuivat seuaavasti: JAA 10 ääntä, TYHJIÄ 2 ja EI 21 ääntä."
+RESULT = re.compile(
+    r"Äänestyksessä\s+annettiin\b|Äänestyksen\s+tulos\s*:?|(?P<split>\bjakautuivat\s+se\w*\s*:?)",
+    re.IGNORECASE,
+)
 # Rauma names the sides: "Suoritetussa äänestyksessä asian … jatkaminen sai 25 ääntä ja valtuutettu
 # Leppikorven ym. ehdottama … sai 18 ääntä", or "… välillä, sai asian käsittelyn jatkaminen 37 ääntä
 # ja Toivosen ym. ehdottama … 6 ääntä".
@@ -1792,10 +1806,11 @@ TYHJA_NONE = re.compile(r"^\W*Tyhjiä\s+ääniä\s+ei\s+annettu", re.IGNORECASE)
 # One side of the result, either order: "61 jaa-ääntä", "55 jaa ääntä", "45 jaaääntä",
 # "yksi tyhjä-ääni", "Jaa-ääniä 6", each with the voters' surnames in brackets on boards;
 # Päijät-Häme: "JAA ääniä 60, EI ääniä 7 ja TYHJÄ 2".
-_SIDE = r"(?P<w>jaa|ei|tyhjä)[- ]?ään\w*|tyhjä(?:ä|(?=\s+\d))"
+# Janakkala: "JAA 24 ääntä EI 9 ääntä", "29 JAA ääntä, 4 EI ääntä", "TYHJIÄ 2".
+_SIDE = r"(?P<w>jaa|ei|tyhjä)(?:[- ]?ään\w*|(?=\s+\d))|tyhjä(?:ä|(?=\s+\d))|tyhjiä(?=\s+\d)"
 COUNT = re.compile(
     rf"(?:(?P<n1>{_NUM})\s+(?:{_SIDE.replace('?P<w>', '?P<w1>')})"
-    rf"|(?:{_SIDE.replace('?P<w>', '?P<w2>')})\s+(?P<n2>{_NUM}))"
+    rf"|(?:{_SIDE.replace('?P<w>', '?P<w2>')})\s+(?P<n2>{_NUM})(?:\s+ään\w*)?)"
     r"(?:\s*\((?P<names>[^)]*)\))?",
     re.IGNORECASE,
 )
@@ -1948,7 +1963,10 @@ def _motions_at(text: str) -> list[tuple[int, Motion]]:
         if not seconders and not unseconded:
             continue  # "esitti … lisäystä, joka hyväksyttiin yksimielisesti" is not a motion
         body = INTRO.sub("", rest, count=1)
-        body = re.sub(r"^,?\s*että\s+", "", body)
+        # Janakkala: "… esitti kunnanhallituksen päätösehdotuksesta poiketen, että, asia palautetaan …"
+        body = re.sub(r"^(?:[\wåäö]+\s+)?\w*(?:ehdotuksesta|esityksestä)\s+poiketen\s*,?\s*", "", body)
+        body = re.sub(r"^seuraava(?:a|sti)\s*:\s*", "", body)
+        body = re.sub(r"^,?\s*että\s*,?\s+", "", body)
         motion = Motion(
             kind=_kind(rest[:160]),
             proposer_ref=PersonRef(raw=prop),
@@ -1978,6 +1996,19 @@ def _names(text: str | None) -> list[str]:
     if not text:
         return []
     return [n.strip() for n in re.split(r",|\.\s+|\s+ja\s+", text) if n.strip()]
+
+
+def _prop_label(prop: re.Match, side: str) -> str:
+    text = prop.group(side)
+    if prop.re is not PROPOSITION_KANNALLA:
+        return _short_label(text)
+    # "suoritetaan nimenhuutoäänestys ja kunnanhallituksen pohjaesityksen" → "kunnanhallituksen
+    # pohjaesitys", "valtuutettu Nurmen palautusehdotuksen" → "Nurmen palautusehdotus"
+    t = re.sub(r"\s+", " ", text).strip()
+    t = re.sub(r"^suoritetaan\s+\w*äänestys\s+ja\s+", "", t, flags=re.IGNORECASE)
+    t = re.sub(r"^(?:valtuutettu|varavaltuutettu|jäsen)\s+", "", t)
+    t = re.sub(r"(ehdotu|esity)ksen$", r"\1s", t)
+    return re.sub(r"jatkamisen$", "jatkaminen", t)
 
 
 def _short_label(text: str) -> str:
@@ -2014,10 +2045,14 @@ def parse_prose(lines: list[str]) -> list[TwebProse]:
             *PROPOSITION_MEANS.finditer(text),
             *PROPOSITION_PAST.finditer(text),
             *COLON_PROPOSITION.finditer(text),
+            *PROPOSITION_KANNALLA.finditer(text),
         ],
         key=lambda p: p.start(),
     )
+    split = [(m.start(), m.end()) for m in SPLIT_RESULT.finditer(text)]  # Oulu's: read below
     for m in RESULT.finditer(text):
+        if any(a <= m.start() < b for a, b in split):
+            continue
         end = _result_end(text, m.end())
         window = text[m.end() : end.start() if end else len(text)]
         counts: dict[Choice, int] = {}
@@ -2037,15 +2072,17 @@ def parse_prose(lines: list[str]) -> list[TwebProse]:
         if prop is not None and any(o.prop_end == prop.end() for o in out):
             prop = None
         e = text.find(". ", (end.end() if end else m.end()))
-        sentence = text[m.start() : len(text) if e < 0 else e + 1].strip()
+        # "… jossa annettiin 33 ääntä, jotka jakautuivat seuraavasti: …": from the sentence's start
+        s = text.rfind(". ", 0, m.start()) + 2 if m.group("split") else m.start()
+        sentence = text[max(s, 0) : len(text) if e < 0 else e + 1].strip()
         out.append(
             TwebProse(
                 a=counts[Choice.jaa],
                 b=counts[Choice.ei],
                 tyhja=counts.get(Choice.tyhja, 0),
                 sentence=sentence,
-                jaa_label=_short_label(prop.group("jaa")) if prop else "",
-                ei_label=_short_label(prop.group("ei")) if prop else "",
+                jaa_label=_prop_label(prop, "jaa") if prop else "",
+                ei_label=_prop_label(prop, "ei") if prop else "",
                 names=names,
                 prop_end=prop.end() if prop else -1,
                 start=m.start(),
@@ -2092,8 +2129,8 @@ def parse_prose(lines: list[str]) -> list[TwebProse]:
                 b=_n(m.group("b")),
                 tyhja=_n(t) if t else 0,
                 sentence=m.group(0) + ".",
-                jaa_label=_short_label(prop.group("jaa")) if prop else "",
-                ei_label=_short_label(prop.group("ei")) if prop else "",
+                jaa_label=_prop_label(prop, "jaa") if prop else "",
+                ei_label=_prop_label(prop, "ei") if prop else "",
                 prop_end=prop.end() if prop else -1,
                 start=m.start(),
             )
@@ -2108,8 +2145,8 @@ def parse_prose(lines: list[str]) -> list[TwebProse]:
                 b=_n(m.group("b")),
                 tyhja=_n(m.group("t")) if m.group("t") else 0,
                 sentence=m.group(0) + ".",
-                jaa_label=_short_label(prop.group("jaa")) if prop else "",
-                ei_label=_short_label(prop.group("ei")) if prop else "",
+                jaa_label=_prop_label(prop, "jaa") if prop else "",
+                ei_label=_prop_label(prop, "ei") if prop else "",
                 prop_end=prop.end() if prop else -1,
                 start=m.start(),
             )
@@ -2127,8 +2164,8 @@ def parse_prose(lines: list[str]) -> list[TwebProse]:
                 b=len(names[Choice.ei]),
                 tyhja=len(names.get(Choice.tyhja, [])),
                 sentence=m.group(0),
-                jaa_label=_short_label(prop.group("jaa")) if prop else "",
-                ei_label=_short_label(prop.group("ei")) if prop else "",
+                jaa_label=_prop_label(prop, "jaa") if prop else "",
+                ei_label=_prop_label(prop, "ei") if prop else "",
                 names=names,
                 prop_end=prop.end() if prop else -1,
                 start=m.start(),
@@ -2164,8 +2201,8 @@ def parse_prose(lines: list[str]) -> list[TwebProse]:
         x, y = int(m.group("x")), int(m.group("y"))
         prop = next((p for p in reversed(props) if p.end() <= m.start()), None)
         win = m.group("win")
-        jaa_label = _short_label(prop.group("jaa")) if prop else "pohjaehdotus"
-        ei_label = _short_label(prop.group("ei")) if prop else ""
+        jaa_label = _prop_label(prop, "jaa") if prop else "pohjaehdotus"
+        ei_label = _prop_label(prop, "ei") if prop else ""
         jaa_won = _overlap(win, jaa_label) > _overlap(win, ei_label) if prop else bool(_JAA_WORDS.search(win))
         if prop and _overlap(win, jaa_label) == _overlap(win, ei_label):
             jaa_won = bool(_JAA_WORDS.search(win))
@@ -2350,6 +2387,142 @@ def parse_vote_report(lines: list[str]) -> list[ReportVote]:
         if party:
             cur.groups[name] = party
     return votes
+
+
+# -- Janakkala's roll-call sheet ------------------------------------------------------------
+# The council's "nimi- ja äänestysluettelo" (parse_roll_call) has a block of columns per roll-call
+# vote: "jaa ei tyhjä" under the § ("§ 59", or "8" above a bare "§"), and a mark ("1" or "x") in
+# one of them on each voter's row; the totals on a row of their own ("24 9") or after "Yhteensä".
+# Text lines lose which column a mark is in, so the sheet is read by position.
+
+ROLL_VOTE_TITLE = re.compile(r"äänestysluettelo|^äänestys\b|\bja\s+äänestys\b", re.IGNORECASE)
+ROLL_MARKS = {"1", "x", "X"}
+_VOTE_HEADS = {"jaa": Choice.jaa, "ei": Choice.ei, "tyhjä": Choice.tyhja}
+
+
+def _word_rows(words: list[tuple[float, float, float, str]]) -> list[list[tuple[float, float, float, str]]]:
+    rows: list[list[tuple[float, float, float, str]]] = []
+    for w in sorted(words, key=lambda w: (w[0], w[1])):
+        if rows and abs(rows[-1][0][0] - w[0]) <= 2:
+            rows[-1].append(w)
+        else:
+            rows.append([w])
+    return [sorted(r, key=lambda w: w[1]) for r in rows]
+
+
+def _roll_columns(
+    rows: list[list[tuple[float, float, float, str]]],
+) -> tuple[int, list[dict[Choice, float]], list[tuple[float, float]]] | None:
+    """The header row ("… P jaa ei tyhjä jaa ei tyhjä"): its index, each vote's column centres and
+    each vote's horizontal span."""
+    for i, row in enumerate(rows):
+        heads = [(w, _VOTE_HEADS[w[3].lower()]) for w in row if w[3].lower() in _VOTE_HEADS]
+        if not any(c == Choice.jaa for _, c in heads) or not any(c == Choice.ei for _, c in heads):
+            continue
+        votes: list[dict[Choice, float]] = []
+        spans: list[tuple[float, float]] = []
+        for w, c in heads:
+            if c == Choice.jaa or not votes:
+                votes.append({})
+                spans.append((w[1], w[2]))
+            votes[-1][c] = (w[1] + w[2]) / 2
+            spans[-1] = (spans[-1][0], w[2])
+        return i, votes, spans
+    return None
+
+
+def _roll_pykala(
+    rows: list[list[tuple[float, float, float, str]]], spans: list[tuple[float, float]]
+) -> list[int | None]:
+    """Each vote's §: "§ 59" in its block, or the number printed above a bare "§" ("4" / "§"). A row
+    of numbers 1, 2, … above the "§" signs numbers the votes instead."""
+    out: list[int | None] = [None] * len(spans)
+    for i, row in enumerate(rows):
+        signs = [j for j, w in enumerate(row) if w[3] in ("§", "§:")]
+        if not signs:
+            continue
+        above: list[int | None] = []
+        for j in signs:
+            sign = row[j]
+            k = next((v for v, (a, b) in enumerate(spans) if a - 40 <= sign[1] <= b + 10), None)
+            nxt = row[j + 1] if j + 1 < len(row) else None
+            if nxt is not None and nxt[3].isdigit() and nxt[1] - sign[2] < 20:
+                num: int | None = int(nxt[3])
+                above.append(None)
+            else:
+                num = None
+                over = [w for w in (rows[i - 1] if i else []) if w[3].isdigit() and abs(w[1] - sign[1]) < 6]
+                above.append(int(over[0][3]) if over else None)
+            if k is not None and num is not None:
+                out[k] = num
+        printed = [n for n in above if n is not None]
+        if printed and printed != list(range(1, len(printed) + 1)):
+            for j, n in zip(signs, above, strict=True):
+                k = next((v for v, (a, b) in enumerate(spans) if a - 40 <= row[j][1] <= b + 10), None)
+                if k is not None and n is not None and out[k] is None:
+                    out[k] = n
+        break
+    return out
+
+
+def _roll_column(
+    w: tuple[float, float, float, str], votes: list[dict[Choice, float]], gap: float
+) -> tuple[int, Choice] | None:
+    """The vote and option whose column centre is nearest the word, within half a column."""
+    mid = (w[1] + w[2]) / 2
+    best = min(((abs(mid - x), k, c) for k, v in enumerate(votes) for c, x in v.items()), default=None)
+    return (best[1], best[2]) if best and best[0] < gap / 2 else None
+
+
+def parse_roll_call_votes(pages: list[list[tuple[float, float, float, str]]]) -> list[ReportVote]:
+    """The roll-call votes of a Janakkala council sheet, from its words (top, x0, x1, text) per page.
+    The columns are those of the first page's header; later pages print no header."""
+    cols: tuple[list[dict[Choice, float]], list[tuple[float, float]]] | None = None
+    ballots: list[list[tuple[str, Choice]]] = []
+    totals: list[dict[Choice, int]] = []
+    pykalat: list[int | None] = []
+    for words in pages:
+        rows = _word_rows(words)
+        start = 0
+        if (found := _roll_columns(rows)) is not None:
+            i, votes, spans = found
+            cols = (votes, spans)
+            ballots = [[] for _ in votes]
+            totals = [{} for _ in votes]
+            pykalat = _roll_pykala(rows[:i], spans)
+            start = i + 1
+        if cols is None:
+            continue
+        votes, _ = cols
+        centres = sorted(x for v in votes for x in v.values())
+        gap = min((b - a for a, b in zip(centres, centres[1:], strict=False)), default=30.0)
+
+        for row in rows[start:]:
+            text = " ".join(w[3] for w in row)
+            placed = [(w, _roll_column(w, votes, gap)) for w in row]
+            named = ROLL_NAME.match(text) if not text.startswith("Yhteensä") else None
+            if named:
+                for w, where in placed:
+                    if where and w[3] in ROLL_MARKS:
+                        ballots[where[0]].append((named.group("name"), where[1]))
+                continue
+            nums = [(w, where) for w, where in placed if where and w[3].isdigit()]
+            if nums and (
+                text.startswith("Yhteensä") or all(w[3].isdigit() or w[3].startswith(("0", "#")) for w in row)
+            ):
+                for w, (k, c) in nums:
+                    totals[k][c] = int(w[3])
+    if cols is None:
+        return []
+    out = []
+    for k, bs in enumerate(ballots):
+        if not bs:
+            continue
+        counted = {c: sum(1 for _, b in bs if b == c) for c in (Choice.jaa, Choice.ei, Choice.tyhja)}
+        counts = {c: n for c, n in (totals[k] or counted).items() if n or c != Choice.tyhja}
+        counts.setdefault(Choice.tyhja, 0)
+        out.append(ReportVote(pykala=pykalat[k] if k < len(pykalat) else None, counts=counts, ballots=bs))
+    return out
 
 
 # -- Swedish Beslutets behandling (Raasepori) ----------------------------------------------
