@@ -131,12 +131,19 @@ def _cut(text: str, matches: list[re.Match]) -> str:
 _PHONE_LABEL = re.compile(r"\b(?:puh(?:elin)?\.?|p\.|tel\.?|gsm)\s*:?\s*(?=[\d+])", re.IGNORECASE)
 
 
-def strip_pii(text: str) -> str:
-    """Remove e-mail addresses, personal identity codes, Finnish bank accounts (IBAN), Finnish phone
-    numbers and their "puhelin" labels."""
+def strip_codes(text: str) -> str:
+    """Remove e-mail addresses, personal identity codes and Finnish bank accounts (IBAN), but not
+    phone-shaped numbers: safe on item titles, where unbroken digit runs are case or post ids."""
     text = _EMAIL.sub(_REDACTED, text)
     text = _cut(text, _hetus(text))
-    text = _cut(text, _ibans(text))
+    return _cut(text, _ibans(text))
+
+
+def strip_pii(text: str) -> str:
+    """Remove e-mail addresses, personal identity codes, Finnish bank accounts (IBAN), Finnish phone
+    numbers and their "puhelin" labels. Accounts go before phones, so that a phone-shaped run of
+    digits inside an account number does not leave the rest of the account behind."""
+    text = strip_codes(text)
     text = _PHONE_LABEL.sub("", text)
     for m in reversed(_phones(text)):
         text = text[: m.start()] + _REDACTED + text[m.end() :]

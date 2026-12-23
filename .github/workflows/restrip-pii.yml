@@ -1,0 +1,92 @@
+# Runs the current personal-data filter (kunta/text.py strip_pii) over stored data again:
+# scripts/restrip_pii.py. Needed when the filter learns something new, because stored items keep
+# their old text until the source changes (PLAN.md §24). Registry municipalities and wellbeing
+# services counties keep their data in the R2 bucket kotihiiri-data: their meeting and speech files
+# are fetched, filtered and, on main, uploaded back; the six cities' data in git is committed. Then
+# the site is deployed through pages.yml. On a working branch it only reports what it would change.
+# The log names places and counts, never the removed text.
+name: restrip-pii
+
+on:
+  push:
+    branches: ["claude/**"]
+    paths:
+      - scripts/restrip_pii.py
+      - .github/workflows/restrip-pii.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write # pages.yml, called by the deploy job
+  id-token: write
+
+concurrency:
+  group: data-writer
+  cancel-in-progress: false
+
+jobs:
+  restrip:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    outputs:
+      changed: ${{ steps.run.outputs.changed }}
+    env:
+      RCLONE_CONFIG_R2_TYPE: s3
+      RCLONE_CONFIG_R2_PROVIDER: Cloudflare
+      RCLONE_CONFIG_R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      RCLONE_CONFIG_R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      RCLONE_CONFIG_R2_ENDPOINT: https://${{ secrets.CLOUDFLARE_ACCOUNT_ID }}.r2.cloudflarestorage.com
+      MAIN: ${{ github.ref == 'refs/heads/main' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e .
+      - name: Install rclone
+        run: |
+          curl -fsSL -o rclone.deb https://downloads.rclone.org/v1.71.0/rclone-v1.71.0-linux-amd64.deb
+          sudo dpkg -i rclone.deb
+      - name: Fetch R2 meetings and speeches
+        run: |
+          git ls-files data | cut -d/ -f2 | sort -u > git_places.txt
+          rclone lsf r2:kotihiiri-data/data --dirs-only --s3-no-check-bucket | tr -d / | sort -u > r2_all.txt
+          comm -23 r2_all.txt git_places.txt | grep -v -x -e state -e review > r2_places.txt || true
+          echo "R2 places: $(wc -l < r2_places.txt)"
+          rclone copy r2:kotihiiri-data/data data --checksum --s3-no-check-bucket --fast-list \
+            --include "*/meetings/**" --include "*/speeches/**" --exclude "state/**"
+      - name: Filter
+        id: run
+        run: |
+          if [ "$MAIN" = "true" ]; then python scripts/restrip_pii.py | tee restrip.log
+          else python scripts/restrip_pii.py --dry-run | tee restrip.log; fi
+          if grep -q "^total: 0 fields" restrip.log; then echo "changed=false" >> "$GITHUB_OUTPUT"
+          else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Upload changed R2 files
+        if: ${{ env.MAIN == 'true' && steps.run.outputs.changed == 'true' }}
+        run: |
+          for c in $(grep -o '^[a-z0-9-]*:' restrip.log | tr -d :); do
+            grep -q -x "$c" r2_places.txt || continue
+            rclone copy "data/$c" "r2:kotihiiri-data/data/$c/" --checksum --s3-no-check-bucket \
+              --include "meetings/**" --include "speeches/**"
+          done
+      - name: Commit git data
+        if: ${{ env.MAIN == 'true' && steps.run.outputs.changed == 'true' }}
+        run: |
+          git config user.name "kotihiiri-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for c in $(cat git_places.txt); do git add "data/$c" 2>/dev/null || true; done
+          git diff --cached --quiet && exit 0
+          git commit -m "data: re-run the personal-data filter $(date -u +%F)"
+          for i in 1 2 3; do
+            git pull --rebase origin "$GITHUB_REF_NAME" && git push && exit 0
+            sleep $((i * 5))
+          done
+          exit 1
+
+  deploy:
+    needs: restrip
+    if: ${{ !cancelled() && needs.restrip.result == 'success' && needs.restrip.outputs.changed == 'true' && github.ref == 'refs/heads/main' }}
+    uses: ./.github/workflows/pages.yml
+    secrets: inherit # R2 credentials for the kotihiiri-site upload
