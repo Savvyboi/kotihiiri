@@ -1,5 +1,5 @@
 {
-  "input_sha256": "feeae456916e9099932bd079679a1bbe4867613a97b59f1b7a7e81027f39b93b",
+  "input_sha256": "098de7e5d350c0162e8a531190d9ff9bf42c51aeea6398d5fa19ceb46ff65ac1",
   "lang": "fi",
   "meetings": [
     "vantaa/kasvatuksen-ja-oppimisen-lautakunta/2026-11-10",
@@ -13,6 +13,7 @@
     "vantaa/kaupunkikulttuurin-ja-hyvinvoinnin-lautakunta/2026-12-07",
     "vantaa/konsernijaosto/2026-12-07",
     "vantaa/kaupunkiymparistolautakunta/2026-12-08",
+    "vantaa/kasvatuksen-ja-oppimisen-lautakunta/2026-12-09",
     "vantaa/kaupunkitilalautakunta/2026-12-09"
   ],
   "model": "nvidia/nemotron-3.5-super-vl:free",
@@ -22,86 +23,86 @@
     {
       "meeting_id": "vantaa/kaupunginhallitus/2026-12-01",
       "text": {
-        "en": "City Board approved the 2027 budget and the 2027–2030 financial plan. The proposal goes to the City Council.",
+        "en": "The City Board adopted the 2027 budget and the 2027–2030 financial plan. The proposal goes to the City Council.",
         "fi": "Kaupunginhallitus hyväksyi talousarvion 2027 ja taloussuunnitelman 2027–2030. Esitys etenee kaupunginvaltuustoon.",
-        "sv": "Stadsstyrelsen godkände budgeten för 2027 och finansplanen för 2027–2030. Förslaget går vidare till stadsfullmäktige."
+        "sv": "Stadsstyrelsen antog budgeten för 2027 och finansplanen för 2027–2030. Förslaget går vidare till stadsfullmäktige."
       },
       "title": {
-        "en": "Budget 2027 approved",
+        "en": "2027 budget adopted",
         "fi": "Talousarvio 2027 hyväksyttiin",
-        "sv": "Budget 2027 godkänd"
+        "sv": "Budget 2027 antagen"
       }
     },
     {
       "meeting_id": "vantaa/kaupunginvaltuusto/2026-11-16",
       "text": {
-        "en": "City Council approved a 6.4 percent municipal income tax for 2027.",
-        "fi": "Kaupunginvaltuusto hyväksyi tuloveroprosentiksi 6,4 vuodelle 2027.",
-        "sv": "Stadsfullmäktige godkände kommunalskatten till 6,4 procent för 2027."
+        "en": "The City Council set the municipal tax rate at 6.4 for 2027.",
+        "fi": "Valtuusto hyväksyi tuloveroprosentiksi 6,4 vuodelle 2027.",
+        "sv": "Stadsfullmäktige fastställde kommunalskattesatsen till 6,4 för 2027."
       },
       "title": {
-        "en": "Income tax 6.4 percent in 2027",
-        "fi": "Tuloveroprosentti 6,4 vuodelle 2027",
-        "sv": "Kommunalskatt 6,4 procent 2027"
+        "en": "Municipal tax rate is 6.4",
+        "fi": "Tuloveroprosentti on 6,4",
+        "sv": "Kommunalskattesatsen är 6,4"
       }
     },
     {
-      "meeting_id": "vantaa/kaupunginhallitus/2026-12-01",
+      "meeting_id": "vantaa/kasvatuksen-ja-oppimisen-lautakunta/2026-12-09",
       "text": {
-        "en": "City Board proposed to the City Council a 2026 budget amendment, including a EUR 20,000,000 increase in tram costs.",
-        "fi": "Kaupunginhallitus esitti valtuustolle vuoden 2026 talousarvion muutosta, mukaan lukien Vantaan ratikan menojen korotuksen 20 000 000 eurolla.",
-        "sv": "Stadsstyrelsen föreslog för stadsfullmäktige en ändring av budgeten för 2026, inklusive en höjning av spårvägens kostnader med 20 000 000 euro."
+        "en": "The Education and Learning Committee decided to end municipal family day care on 31.7.2027.",
+        "fi": "Lautakunta päätti lopettaa kunnallisen perhepäivähoidon 31.7.2027.",
+        "sv": "Utbildnings- och lärandenämnden beslutade att avsluta den kommunala familjedagvården den 31.7.2027."
       },
       "title": {
-        "en": "Tram costs rise by 20 million",
-        "fi": "Ratikan menot nousevat 20 miljoonaa",
-        "sv": "Spårvägens kostnader stiger 20 miljoner"
+        "en": "Municipal family day care ends",
+        "fi": "Kunnallinen perhepäivähoito loppuu",
+        "sv": "Kommunala familjedagvården upphör"
       }
     },
     {
       "meeting_id": "vantaa/kaupunkitilalautakunta/2026-12-09",
       "text": {
-        "en": "City Planning Committee approved the needs assessment for the extension of Nikinmäki school. The cost estimate is EUR 11.98 million. The matter goes to the City Board.",
-        "fi": "Kaupunkitilalautakunta hyväksyi Nikinmäen koulun laajennuksen tarveselvityksen. Kustannusarvio on 11,98 miljoonaa euroa. Asia etenee kaupunginhallitukseen.",
-        "sv": "Stadsutrymmesnämnden godkände behovsutredningen för tillbyggnaden av Nikinmäki skola. Kostnadsberäkningen är 11,98 miljoner euro. Ärendet går vidare till stadsstyrelsen."
+        "en": "The Real Estate and Facilities Committee approved the extension. The cost estimate is EUR 11.98 million.",
+        "fi": "Kaupunkitilalautakunta hyväksyi laajennuksen. Kustannusarvio on 11,98 miljoonaa euroa.",
+        "sv": "Fastighets- och lokalnämnden godkände tillbyggnaden. Kostnadsberäkningen är 11,98 miljoner euro."
       },
       "title": {
-        "en": "Nikinmäki school extension 11.98 million",
-        "fi": "Nikinmäen koulun laajennus 11,98 miljoonaa",
-        "sv": "Nikinmäki skolas tillbyggnad 11,98 miljoner"
+        "en": "Nikinmäki school extension proceeds",
+        "fi": "Nikinmäen koulun laajennus etenee",
+        "sv": "Nikinmäki skolas tillbyggnad går vidare"
       }
     },
     {
-      "meeting_id": "vantaa/kaupunkikulttuurin-ja-hyvinvoinnin-lautakunta/2026-12-07",
+      "meeting_id": "vantaa/kaupunginhallitus/2026-12-01",
       "text": {
-        "en": "Committee for Urban Culture and Well-being approved the conditions for culture grants. The conditions enter into force on 1 January 2027.",
-        "fi": "Kaupunkikulttuurin ja hyvinvoinnin lautakunta hyväksyi kulttuuriavustusten ehdot. Ehdot tulevat voimaan 1.1.2027.",
-        "sv": "Nämnden för stadskultur och välfärd godkände villkoren för kulturbidrag. Villkoren träder i kraft 1.1.2027."
+        "en": "The City Board proposed to the City Council a EUR 20,000,000 increase in tram costs for 2026.",
+        "fi": "Kaupunginhallitus esitti valtuustolle ratikan menojen korotusta 20 000 000 eurolla vuodelle 2026.",
+        "sv": "Stadsstyrelsen föreslog för stadsfullmäktige en höjning av spårvagnens kostnader med 20 000 000 euro för 2026."
       },
       "title": {
-        "en": "Culture grant conditions apply from 1 January 2027",
-        "fi": "Kulttuuriavustusehdot voimaan 1.1.2027",
-        "sv": "Kulturbidragsvillkor gäller från 1.1.2027"
+        "en": "Tram costs rise EUR 20 million",
+        "fi": "Ratikan menot nousevat 20 miljoonalla",
+        "sv": "Spårvagnens kostnader stiger med 20 miljoner"
       }
     },
     {
       "meeting_id": "vantaa/kaupunkiymparistolautakunta/2026-12-08",
       "text": {
-        "en": "Urban Environment Committee approved the new construction supervision fee. The fee enters into force on 1 January 2027 and the area-based charge rises by EUR 0.50.",
-        "fi": "Kaupunkiympäristölautakunta hyväksyi rakennusvalvonnan uuden taksan. Taksa tulee voimaan 1.1.2027 ja kokonaisalaan perustuva maksu nousee 0,50 eurolla.",
-        "sv": "Stadsmiljönämnden godkände den nya taxan för byggnadstillsyn. Taxan träder i kraft 1.1.2027 och avgiften baserad på totalarea stiger med 0,50 euro."
+        "en": "The Urban Environment Committee approved a new fee from 1.1.2027. The charge rises by EUR 0.50.",
+        "fi": "Lautakunta hyväksyi uuden taksan 1.1.2027 alkaen. Maksu nousee 0,50 euroa.",
+        "sv": "Stadsmiljönämnden godkände en ny taxa från och med 1.1.2027. Avgiften höjs med 0,50 euro."
       },
       "title": {
-        "en": "New construction supervision fee from 1 January 2027",
-        "fi": "Rakennusvalvonnan uusi taksa 1.1.2027",
-        "sv": "Ny byggnadstaxa från 1.1.2027"
+        "en": "Building supervision fee rises",
+        "fi": "Rakennusvalvonnan taksa nousee",
+        "sv": "Byggnadstillsynens taxa höjs"
       }
     }
   ],
-  "prompt": 7,
+  "prompt": 8,
   "summary": {
-    "en": "The municipality recently decided on the budget, taxes, schools and construction. Conditions for culture grants and the new construction supervision fee take effect at the turn of the year. Some plans and projects were advanced or returned to preparation.",
-    "fi": "Kunnassa päätettiin viime viikkoina talousarviosta, veroista, kouluista ja rakentamisesta. Kulttuuriavustusten ehdot ja rakennusvalvonnan taksa muuttuvat vuoden alussa. Joitakin kaavoja ja hankkeita edistettiin tai palautettiin valmisteluun.",
-    "sv": "Under de senaste veckorna har kommunen beslutat om budget, skatter, skolor och byggande. Villkoren för kulturbidrag och den nya byggnadstaxan träder i kraft vid årsskiftet. Vissa planer och projekt har framskridit eller återremitterats."
+    "en": "The municipality has decided on the budget, tax rates, schools and day care over the past few weeks. Construction and planning have also been on the agenda. Some changes will take effect at the turn of the year.",
+    "fi": "Kunnassa on päätetty viime viikoina talousarviosta, veroprosenteista, kouluista ja päivähoidosta. Myös rakentaminen ja kaavoitus ovat olleet esillä. Joitakin muutoksia tulee voimaan vuoden alussa.",
+    "sv": "Kommunen har beslutat om budget, skattesatser, skolor och dagvård under de senaste veckorna. Byggande och planering har också varit aktuella. Några förändringar träder i kraft vid årsskiftet."
   }
 }
