@@ -52,6 +52,8 @@ class TwebAdapter:
         self._item_refs: dict[str, list[ItemRef]] = {}
         self._dates: dict[str, dt.date] = {}
         self._att: dict[str, dict[int, str]] = {}  # meeting → ordinal → attachments page
+        # Janakkala: meeting → (url, votes) of the council's roll-call sheet, read with its attendance
+        self._roll_votes: dict[str, tuple[str, list[tp.ReportVote]]] = {}
         self._dll_only = False
         self._minutes_list = MINUTES_LIST  # switched to MINUTES_LIST_PLAIN after the first 404
 
@@ -272,11 +274,19 @@ class TwebAdapter:
             if doc is None:
                 log.warning("%s: no attendance attachment under § %s", mid, pykala)
                 return []
-            lines = self._doc_lines(doc.url)
+            resp = self._fetch(doc.url)
         except (NotFound, FetchFailed, RobotsDisallowed) as exc:
             log.warning("%s: attendance attachment: %s", mid, exc)
             return []
-        return tp.parse_roll_call(lines) if tp.is_roll_call(lines) else tp.parse_cover(lines).participants
+        if resp.content[:5] == b"%PDF-" or "pdf" in resp.content_type.lower():
+            lines = [ln for page in pdf_pages(resp.content) for ln in page]
+        else:
+            lines = tp.html_lines(tp.decode(resp.content))
+        if not tp.is_roll_call(lines):
+            return tp.parse_cover(lines).participants
+        if lines and resp.content[:5] == b"%PDF-":
+            self._roll_votes[mid] = (doc.url, tp.parse_roll_call_votes(pdf_words(resp.content)))
+        return tp.parse_roll_call(lines)
 
     def item_refs(self, meeting: Meeting) -> list[ItemRef]:
         return list(self._item_refs.get(meeting.id, []))
@@ -341,6 +351,10 @@ class TwebAdapter:
             report_votes.extend(mine)
             if mine:
                 used.append(att.url)
+        if not report_votes:
+            report_votes, used = self._roll_call_votes(ref, item, prose)
+            if used:
+                problem = None
         events = votes.build_votes(
             prose,
             report_votes,
@@ -376,6 +390,56 @@ class TwebAdapter:
                 ):
                     ev.needs_review, ev.review_reason = False, None
         return events
+
+    def _roll_call_votes(
+        self, ref: ItemRef, item: AgendaItem, prose: list[tp.TwebProse]
+    ) -> tuple[list[tp.ReportVote], list[str]]:
+        """Janakkala's council: the voters of a roll-call vote are columns of a roll-call sheet, attached
+        to the item ("Äänestysluettelo § 25 …", "äänestys 1 kv 26012026") or to the quorum item with
+        the attendance ("Osallistujat ja äänestys 31082026"). A sheet's vote counts for this item when
+        it names the item's §, or names none and has the counts of one of the item's votes; the
+        item's attachments also carry the board's sheets ("KHall_äänestys_13042026 …")."""
+        counts = {(p.a, p.b, p.tyhja) for p in prose}
+
+        def mine(vs: list[tp.ReportVote]) -> list[tp.ReportVote]:
+            return [
+                v
+                for v in vs
+                if (v.pykala is not None and v.pykala == item.pykala)
+                or (
+                    v.pykala is None
+                    and (
+                        v.counts.get(Choice.jaa, 0),
+                        v.counts.get(Choice.ei, 0),
+                        v.counts.get(Choice.tyhja, 0),
+                    )
+                    in counts
+                )
+            ]
+
+        found: list[tp.ReportVote] = []
+        used: list[str] = []
+        for att in item.attachments:
+            if not tp.ROLL_VOTE_TITLE.search(att.title) or votes.VOTE_LIST_TITLE.search(att.title):
+                continue
+            try:
+                resp = self._fetch(att.url)
+            except (NotFound, RobotsDisallowed) as exc:
+                log.warning("%s: roll-call sheet: %s", ref.source_url, exc)
+                continue
+            except FetchFailed as exc:
+                raise TransientItemError(f"{ref.source_url}: roll-call sheet: {exc}") from exc
+            if resp.content[:5] != b"%PDF-":
+                continue
+            got = mine(tp.parse_roll_call_votes(pdf_words(resp.content)))
+            if got:
+                found += got
+                used.append(att.url)
+        if not found and ref.meeting_id in self._roll_votes:
+            url, vs = self._roll_votes[ref.meeting_id]
+            if got := mine(vs):
+                found, used = got, [url]
+        return found, used
 
     def _meeting_date(self, ref: ItemRef) -> dt.date:
         return self._dates.get(ref.meeting_id) or dt.date.fromisoformat(ref.meeting_id.rsplit("/", 1)[1][:10])

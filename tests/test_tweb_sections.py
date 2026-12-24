@@ -3,7 +3,7 @@
 import datetime as dt
 from pathlib import Path
 
-from kunta.models import MotionKind, Outcome, SectionType
+from kunta.models import Choice, MotionKind, Outcome, SectionType
 from kunta.parsers import tweb as tp
 from kunta.parsers.votes_cloudmeeting import VOTE_LIST_TITLE
 
@@ -665,3 +665,195 @@ def test_janakkala_roll_call_absent_rows_and_votes():
         "Aitto-oja Piia": (True, "saapui klo 17.04"),
         "Heinämäki Markus": (False, None),
     }
+
+
+# Janakkala 31.8.2026: the words of the council's roll-call sheet, as pdfplumber reads them
+# (top, x0, x1, text), cut to the header, a few rows and the totals; page 2 has no header.
+ROLL_SHEET = [
+    [
+        (93.4, 297.2, 315.1, "Liite"),
+        (93.4, 374.1, 418.0, "31.8.2026"),
+        (368.0, 378.4, 383.8, "1"),
+        (368.0, 485.4, 490.7, "2"),
+        (380.4, 371.6, 376.9, "§"),
+        (380.4, 379.8, 390.7, "59"),
+        (380.4, 485.4, 490.7, "§"),
+        (392.8, 321.6, 343.4, "Khall"),
+        (392.8, 443.8, 465.7, "Khall"),
+        (405.1, 37.0, 100.0, "VARSINAISET"),
+        (405.1, 104.0, 150.0, "JÄSENET"),
+        (405.1, 210.0, 215.0, "L"),
+        (405.1, 307.9, 314.6, "P"),
+        (405.1, 351.7, 364.8, "jaa"),
+        (405.1, 392.8, 400.5, "ei"),
+        (405.1, 404.4, 424.9, "tyhjä"),
+        (405.1, 443.8, 456.9, "jaa"),
+        (405.1, 468.3, 476.0, "ei"),
+        (405.1, 493.5, 514.1, "tyhjä"),
+        (418.9, 27.6, 32.9, "1"),
+        (418.9, 37.0, 80.0, "Ahtiainen"),
+        (418.9, 83.0, 110.0, "Marko"),
+        (418.9, 210.0, 215.0, "L"),
+        (418.9, 230.0, 262.0, "17:04:00"),
+        (418.9, 270.0, 300.0, "######"),
+        (418.9, 359.5, 364.8, "1"),
+        (433.5, 27.6, 32.9, "4"),
+        (433.5, 37.0, 60.0, "Elo"),
+        (433.5, 63.0, 90.0, "Irmeli"),
+        (433.5, 308.0, 313.0, "P"),
+        (448.0, 27.6, 32.9, "5"),
+        (448.0, 37.0, 80.0, "Hakamäki"),
+        (448.0, 83.0, 110.0, "Petri"),
+        (448.0, 210.0, 215.0, "L"),
+        (448.0, 230.0, 262.0, "17:04:00"),
+        (448.0, 270.0, 300.0, "######"),
+        (448.0, 395.0, 400.3, "1"),
+    ],
+    [
+        (57.8, 37.0, 80.0, "Kautto"),
+        (57.8, 83.0, 110.0, "Mikko"),
+        (57.8, 210.0, 215.0, "L"),
+        (57.8, 230.0, 262.0, "17:04:00"),
+        (57.8, 359.5, 364.8, "1"),
+        (72.3, 230.0, 262.0, "00:00:00"),
+        (72.3, 270.0, 300.0, "######"),
+        (313.4, 353.9, 364.8, "2"),
+        (313.4, 395.0, 400.3, "1"),
+    ],
+]
+
+
+def test_janakkala_roll_call_sheet_votes():
+    (v,) = tp.parse_roll_call_votes(ROLL_SHEET)
+    assert v.pykala == 59
+    assert v.ballots == [
+        ("Ahtiainen Marko", Choice.jaa),
+        ("Hakamäki Petri", Choice.ei),
+        ("Kautto Mikko", Choice.jaa),
+    ]
+    assert v.counts == {Choice.jaa: 2, Choice.ei: 1, Choice.tyhja: 0}  # the totals row
+
+
+def test_janakkala_roll_call_sheet_pykala_above_the_sign():
+    # 27.1.2025: "4" and "8" printed above bare "§" signs, "x" marks, totals after "Yhteensä"
+    page = [
+        (371.0, 383.3, 388.8, "4"),
+        (371.0, 490.1, 495.6, "8"),
+        (383.0, 383.3, 388.8, "§"),
+        (383.0, 490.1, 495.6, "§"),
+        (410.0, 307.9, 314.6, "P"),
+        (410.0, 342.0, 355.3, "jaa"),
+        (410.0, 386.3, 394.1, "ei"),
+        (410.0, 409.3, 430.4, "tyhjä"),
+        (410.0, 452.6, 466.0, "jaa"),
+        (410.0, 480.4, 488.2, "ei"),
+        (410.0, 507.2, 528.3, "tyhjä"),
+        (424.0, 27.6, 32.9, "1"),
+        (424.0, 37.0, 80.0, "Ahtiainen"),
+        (424.0, 83.0, 110.0, "Marko"),
+        (424.0, 346.2, 351.2, "x"),
+        (424.0, 515.2, 520.1, "x"),
+        (593.0, 27.6, 32.9, "2"),
+        (593.0, 37.0, 80.0, "Elo"),
+        (593.0, 83.0, 110.0, "Eero"),
+        (593.0, 308.6, 313.6, "x"),  # absent: a mark in the P column
+        (600.0, 37.0, 81.4, "Yhteensä"),
+        (600.0, 343.2, 354.3, "13"),
+        (600.0, 384.6, 395.7, "20"),
+        (600.0, 453.8, 464.9, "10"),
+        (600.0, 478.7, 489.8, "21"),
+        (600.0, 514.9, 520.5, "2"),
+    ]
+    a, b = tp.parse_roll_call_votes([page])
+    assert (a.pykala, a.ballots, a.counts) == (
+        4,
+        [("Ahtiainen Marko", Choice.jaa)],
+        {Choice.jaa: 13, Choice.ei: 20, Choice.tyhja: 0},
+    )
+    assert (b.pykala, b.ballots, b.counts) == (
+        8,
+        [("Ahtiainen Marko", Choice.tyhja)],
+        {Choice.jaa: 10, Choice.ei: 21, Choice.tyhja: 2},
+    )
+
+
+def test_janakkala_roll_call_sheet_without_votes():
+    page = [
+        (368.0, 378.4, 383.8, "1"),
+        (368.0, 485.4, 490.7, "2"),
+        (380.4, 371.6, 376.9, "§"),
+        (380.4, 485.4, 490.7, "§"),
+        (405.1, 351.7, 364.8, "jaa"),
+        (405.1, 392.8, 400.5, "ei"),
+        (405.1, 404.4, 424.9, "tyhjä"),
+        (418.9, 27.6, 32.9, "1"),
+        (418.9, 37.0, 80.0, "Ahtiainen"),
+        (418.9, 83.0, 110.0, "Marko"),
+        (418.9, 210.0, 215.0, "x"),
+        (418.9, 230.0, 262.0, "17.00.00"),
+    ]
+    assert tp.parse_roll_call_votes([page]) == []
+
+
+JANAKKALA_ITEM = """<html><body><main>
+<header><p>VALTUUSTO<br>31.8.2026 § 59<br>JAN/1/00.01.04/2026</p></header>
+<h2>Päätösehdotus</h2><p>Valtuusto päättää, että määräala myydään huutokaupalla.</p>
+<h2>Käsittely kokouksessa</h2>
+<p>Asiasta käydyn keskustelun aikana valtuutettu Eini Nurmi esitti kunnanhallituksen
+päätösehdotuksesta poiketen, että, asia palautetaan valmisteluun. Tätä esitystä kannattivat
+valtuutetut Petri Hakamäki, Jaana Kivistö, Hannu Riihimäki ja Kuura Helanen.</p>
+<p>Valtuusto ei ollut asian valmisteluun palauttamisesta yksimielinen, joten oli suoritettava
+äänestys. Puheenjohtaja esitti äänestystavaksi nimenhuutoäänestystä ja äänestysjärjestykseksi
+seuraavaa: asian käsittelyn jatkamisen kannalla olevat äänestävät JAA, ja valtuutettu Nurmen
+palautusehdotuksen kannalla olevat äänestävät EI. Valtuusto hyväksyi yksimielisesti äänestystavan ja
+äänestysjärjestyksen.</p>
+<p>Suoritettiin nimenhuutoäänestys, jossa annettiin 33 ääntä, jotka jakautuivat seuraavasti:<br>
+JAA 24 ääntä<br>EI 9 ääntä</p><p>Puheenjohtaja totesi asian käsittelyn jatkuvan tässä kokouksessa.</p>
+<h2>Päätös</h2><p>Valtuusto päätti, että määräala myydään huutokaupalla.</p>
+</main></body></html>"""
+
+
+def test_janakkala_meeting_handling_motion_and_vote():
+    doc = tp.parse_item_html(JANAKKALA_ITEM)
+    (motion,), (vote,) = tp.parse_case(tp.item_sections(doc)[2])
+    assert motion.kind == MotionKind.send_back
+    assert motion.proposer_ref.raw == "Eini Nurmi"
+    assert [s.raw for s in motion.seconder_refs] == [
+        "Petri Hakamäki",
+        "Jaana Kivistö",
+        "Hannu Riihimäki",
+        "Kuura Helanen",
+    ]
+    assert motion.text == "asia palautetaan valmisteluun."
+    assert motion.outcome == Outcome.rejected
+    assert (vote.a, vote.b, vote.tyhja) == (24, 9, 0)
+    assert (vote.jaa_label, vote.ei_label) == ("asian käsittelyn jatkaminen", "Nurmen palautusehdotus")
+    assert vote.sentence.startswith("Suoritettiin nimenhuutoäänestys, jossa annettiin 33 ääntä")
+
+
+def test_janakkala_vote_sentences():
+    def counts(text: str) -> list[tuple[int, int, int]]:
+        return [(p.a, p.b, p.tyhja) for p in tp.parse_prose([text])]
+
+    assert counts(
+        "Suoritettiin äänestys, jossa annettiin 33 ääntä. Äänet jakautuivat seuaavasti: JAA 10 ääntä, "
+        "TYHJIÄ 2 ja EI 21 ääntä. Äänestyspöytäkirja on pöytäkirjan liitteenä."
+    ) == [(10, 21, 2)]
+    assert counts(
+        "Suoritettiin nimenhuutoäänestys, jossa annettiin 33 ääntä, jotka jakautuivat seuraavasti: "
+        "29 JAA ääntä, 4 EI ääntä. Äänestyspöytäkirja on pöytäkirjan liitteenä."
+    ) == [(29, 4, 0)]
+    # Oulu's sentence is still read once
+    assert counts(
+        "Suoritetussa äänestyksessä äänet jakautuivat seuraavasti: JAA 61, EI 5, tyhjää 1, poissa 0."
+    ) == [(61, 5, 1)]
+    (p,) = tp.parse_prose(
+        [
+            "Puheenjohtaja teki esityksen äänestystavasta ja äänestysjärjestyksestä seuraavasti: "
+            "suoritetaan nimenhuutoäänestys ja kunnanhallituksen pohjaesityksen kannalla olevat "
+            "äänestävät JAA ja Eini Nurmen muutosehdotuksen kannalla olevat äänestävät EI. "
+            "Suoritettiin äänestys, jossa annettiin 33 ääntä. Äänet jakautuivat seuraavasti: "
+            "JAA 25 ääntä, EI 8 ääntä."
+        ]
+    )
+    assert (p.jaa_label, p.ei_label) == ("kunnanhallituksen pohjaesitys", "Eini Nurmen muutosehdotus")
