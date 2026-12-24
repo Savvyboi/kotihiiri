@@ -2392,7 +2392,7 @@ def parse_vote_report(lines: list[str]) -> list[ReportVote]:
 # -- Janakkala's roll-call sheet ------------------------------------------------------------
 # The council's "nimi- ja äänestysluettelo" (parse_roll_call) has a block of columns per roll-call
 # vote: "jaa ei tyhjä" under the § ("§ 59", or "8" above a bare "§"), and a mark ("1" or "x") in
-# one of them on each voter's row; the totals on a row of their own ("24 9") or after "Yhteensä".
+# one of them on each voter's row. The totals ("24 9", "Yhteensä 13 20 …") are not read.
 # Text lines lose which column a mark is in, so the sheet is read by position.
 
 ROLL_VOTE_TITLE = re.compile(r"äänestysluettelo|^äänestys\b|\bja\s+äänestys\b", re.IGNORECASE)
@@ -2479,7 +2479,6 @@ def parse_roll_call_votes(pages: list[list[tuple[float, float, float, str]]]) ->
     The columns are those of the first page's header; later pages print no header."""
     cols: tuple[list[dict[Choice, float]], list[tuple[float, float]]] | None = None
     ballots: list[list[tuple[str, Choice]]] = []
-    totals: list[dict[Choice, int]] = []
     pykalat: list[int | None] = []
     for words in pages:
         rows = _word_rows(words)
@@ -2488,7 +2487,6 @@ def parse_roll_call_votes(pages: list[list[tuple[float, float, float, str]]]) ->
             i, votes, spans = found
             cols = (votes, spans)
             ballots = [[] for _ in votes]
-            totals = [{} for _ in votes]
             pykalat = _roll_pykala(rows[:i], spans)
             start = i + 1
         if cols is None:
@@ -2505,22 +2503,15 @@ def parse_roll_call_votes(pages: list[list[tuple[float, float, float, str]]]) ->
                 for w, where in placed:
                     if where and w[3] in ROLL_MARKS:
                         ballots[where[0]].append((named.group("name"), where[1]))
-                continue
-            nums = [(w, where) for w, where in placed if where and w[3].isdigit()]
-            if nums and (
-                text.startswith("Yhteensä") or all(w[3].isdigit() or w[3].startswith(("0", "#")) for w in row)
-            ):
-                for w, (k, c) in nums:
-                    totals[k][c] = int(w[3])
     if cols is None:
         return []
     out = []
     for k, bs in enumerate(ballots):
         if not bs:
             continue
-        counted = {c: sum(1 for _, b in bs if b == c) for c in (Choice.jaa, Choice.ei, Choice.tyhja)}
-        counts = {c: n for c, n in (totals[k] or counted).items() if n or c != Choice.tyhja}
-        counts.setdefault(Choice.tyhja, 0)
+        # The counts are the marks: the sheet's totals row is a hand-kept sum that can be wrong
+        # (10.11.2025 § 103 prints "23 0" over ten marks under ei). The minutes' counts still check them.
+        counts = {c: sum(1 for _, b in bs if b == c) for c in (Choice.jaa, Choice.ei, Choice.tyhja)}
         out.append(ReportVote(pykala=pykalat[k] if k < len(pykalat) else None, counts=counts, ballots=bs))
     return out
 
