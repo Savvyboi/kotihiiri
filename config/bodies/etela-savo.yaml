@@ -1,0 +1,46 @@
+# Written by `kunta discover` / `kunta crawl`. Add `included: true|false` to a body to override the
+# default exclude rules (kunta/bodies.py); manual keys survive re-discovery. `excluded_by_rule`
+# is informational.
+bodies:
+  alueellinen-toimeentulotukiasioiden-neuvottelukunta:
+    excluded_by_rule: true
+    kind: committee
+    name_fi: Alueellinen toimeentulotukiasioiden neuvottelukunta
+  aluehallitus:
+    kind: board
+    name_fi: Aluehallitus
+  aluevaalilautakunta:
+    excluded_by_rule: true
+    kind: committee
+    name_fi: Aluevaalilautakunta
+  aluevaltuusto:
+    kind: council
+    name_fi: Aluevaltuusto
+  hyvinvoinnin-ja-terveyden-edistamisen-lautakunta:
+    kind: committee
+    name_fi: Hyvinvoinnin ja terveyden edistämisen lautakunta
+  nuorisovaltuusto:
+    excluded_by_rule: true
+    kind: council
+    name_fi: Nuorisovaltuusto
+  palvelulautakunta:
+    kind: committee
+    name_fi: Palvelulautakunta
+  tarkastuslautakunta:
+    kind: committee
+    name_fi: Tarkastuslautakunta
+  tyosuojelutoimikunta:
+    excluded_by_rule: true
+    kind: committee
+    name_fi: Työsuojelutoimikunta
+  vammaisneuvosto:
+    excluded_by_rule: true
+    kind: committee
+    name_fi: Vammaisneuvosto
+  vanhusneuvosto:
+    excluded_by_rule: true
+    kind: committee
+    name_fi: Vanhusneuvosto
+  yhteistyotoimikunta:
+    kind: committee
+    name_fi: Yhteistyötoimikunta

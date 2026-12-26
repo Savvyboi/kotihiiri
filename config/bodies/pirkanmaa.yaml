@@ -1,0 +1,79 @@
+# Written by `kunta discover` / `kunta crawl`. Add `included: true|false` to a body to override the
+# default exclude rules (kunta/bodies.py); manual keys survive re-discovery. `excluded_by_rule`
+# is informational.
+bodies:
+  aluehallitus:
+    kind: board
+    name_fi: Aluehallitus
+  aluevaalilautakunta:
+    excluded_by_rule: true
+    kind: committee
+    name_fi: Aluevaalilautakunta
+  aluevaltuusto:
+    kind: council
+    name_fi: Aluevaltuusto
+  asiakkuus-ja-laatujaosto:
+    kind: section
+    name_fi: Asiakkuus- ja laatujaosto
+  henkilostojaosto:
+    excluded_by_rule: true
+    kind: section
+    name_fi: Henkilöstöjaosto
+  hyvinvointi-ja-kokonaisturvallisuusvaliokunta:
+    kind: committee
+    name_fi: Hyvinvointi- ja kokonaisturvallisuusvaliokunta
+  ikaantyneiden-ja-vammaisten-henkiloiden-valiokunta:
+    kind: committee
+    name_fi: Ikääntyneiden ja vammaisten henkilöiden valiokunta
+  konserni-ja-toimitilajaosto:
+    kind: section
+    name_fi: Konserni- ja toimitilajaosto
+  lasten-nuorten-perheiden-ja-tyoikaisten-valiokunta:
+    kind: committee
+    name_fi: Lasten, nuorten, perheiden ja työikäisten valiokunta
+  monipalveluvaliokunta:
+    kind: committee
+    name_fi: Monipalveluvaliokunta
+  nuorisovaltuusto:
+    excluded_by_rule: true
+    kind: council
+    name_fi: Nuorisovaltuusto
+  pirhan-uusi-testitoimielin:
+    excluded_by_rule: true
+    kind: committee
+    name_fi: Pirhan uusi testitoimielin
+  pirkanmaan-hyvinvointialueen-yhteistyoalueen-tutkimustoimikunta:
+    kind: committee
+    name_fi: Pirkanmaan hyvinvointialueen yhteistyöalueen tutkimustoimikunta
+  tarkastuslautakunta:
+    kind: committee
+    name_fi: Tarkastuslautakunta
+  tulevaisuus-ja-strategiavaliokunta:
+    kind: committee
+    name_fi: Tulevaisuus- ja strategiavaliokunta
+  tulevaisuus-ja-turvallisuusvaliokunta:
+    kind: committee
+    name_fi: Tulevaisuus- ja turvallisuusvaliokunta
+  tyosuojelutoimikunta:
+    excluded_by_rule: true
+    kind: committee
+    name_fi: Työsuojelutoimikunta
+  vahan-palveluita-kayttavien-valiokunta:
+    kind: committee
+    name_fi: Vähän palveluita käyttävien valiokunta
+  vammaisneuvosto:
+    excluded_by_rule: true
+    kind: committee
+    name_fi: Vammaisneuvosto
+  vanhusneuvosto:
+    excluded_by_rule: true
+    kind: committee
+    name_fi: Vanhusneuvosto
+  yhteistoimintaelin:
+    excluded_by_rule: true
+    kind: committee
+    name_fi: Yhteistoimintaelin
+  yksiloasioiden-jaosto:
+    excluded_by_rule: true
+    kind: section
+    name_fi: Yksilöasioiden jaosto

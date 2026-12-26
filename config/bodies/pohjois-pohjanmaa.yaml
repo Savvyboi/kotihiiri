@@ -1,0 +1,60 @@
+# Written by `kunta discover` / `kunta crawl`. Add `included: true|false` to a body to override the
+# default exclude rules (kunta/bodies.py); manual keys survive re-discovery. `excluded_by_rule`
+# is informational.
+bodies:
+  aluehallitus:
+    kind: board
+    name_fi: Aluehallitus
+  aluevaalilautakunta:
+    excluded_by_rule: true
+    kind: committee
+    name_fi: Aluevaalilautakunta
+  aluevaltuusto:
+    kind: council
+    name_fi: Aluevaltuusto
+  henkilostojaosto:
+    excluded_by_rule: true
+    kind: section
+    name_fi: Henkilöstöjaosto
+  hyvinvoinnin-ja-osallisuuden-edistamisen-lautakunta:
+    kind: committee
+    name_fi: Hyvinvoinnin ja osallisuuden edistämisen lautakunta
+  nuorisovaltuusto:
+    excluded_by_rule: true
+    kind: council
+    name_fi: Nuorisovaltuusto
+  pohjois-suomen-yhteistyoalueen-tutkimustoimikunta:
+    kind: committee
+    name_fi: Pohjois-Suomen yhteistyöalueen tutkimustoimikunta
+  tarkastuslautakunta:
+    kind: committee
+    name_fi: Tarkastuslautakunta
+  tulevaisuuslautakunta:
+    kind: committee
+    name_fi: Tulevaisuuslautakunta
+  turvallisuus-ja-valmiuslautakunta:
+    kind: committee
+    name_fi: Turvallisuus- ja valmiuslautakunta
+  vammaisneuvosto:
+    excluded_by_rule: true
+    kind: committee
+    name_fi: Vammaisneuvosto
+  vanhusneuvosto:
+    excluded_by_rule: true
+    kind: committee
+    name_fi: Vanhusneuvosto
+  yhteisen-tietohallinnon-johtokunta:
+    kind: enterprise_board
+    name_fi: Yhteisen tietohallinnon johtokunta
+  yhteisen-tietohallinnon-neuvottelukunta:
+    excluded_by_rule: true
+    kind: committee
+    name_fi: Yhteisen tietohallinnon neuvottelukunta
+  yksiloasioiden-jaosto-1:
+    excluded_by_rule: true
+    kind: section
+    name_fi: Yksilöasioiden jaosto 1
+  yksiloasioiden-jaosto-2:
+    excluded_by_rule: true
+    kind: section
+    name_fi: Yksilöasioiden jaosto 2

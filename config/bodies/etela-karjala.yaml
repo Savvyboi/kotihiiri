@@ -1,0 +1,61 @@
+# Written by `kunta discover` / `kunta crawl`. Add `included: true|false` to a body to override the
+# default exclude rules (kunta/bodies.py); manual keys survive re-discovery. `excluded_by_rule`
+# is informational.
+bodies:
+  aluehallitus:
+    kind: board
+    name_fi: Aluehallitus
+  aluehallitus-2022-2025:
+    kind: committee
+    name_fi: Aluehallitus 2022-2025
+  aluevaalilautakunta:
+    excluded_by_rule: true
+    kind: committee
+    name_fi: Aluevaalilautakunta
+  aluevaalilautakunta-2022-2025:
+    excluded_by_rule: true
+    kind: committee
+    name_fi: Aluevaalilautakunta 2022-2025
+  aluevaltuusto:
+    kind: council
+    name_fi: Aluevaltuusto
+  aluevaltuusto-2022-2025:
+    kind: council
+    name_fi: Aluevaltuusto 2022-2025
+  henkilostojaosto:
+    excluded_by_rule: true
+    kind: section
+    name_fi: Henkilöstöjaosto
+  henkilostojaosto-2022-2025:
+    excluded_by_rule: true
+    kind: section
+    name_fi: Henkilöstöjaosto 2022-2025
+  osallisuus-ja-demokratiajohtokunta:
+    kind: enterprise_board
+    name_fi: Osallisuus- ja demokratiajohtokunta
+  osallisuus-ja-demokratiajohtokunta-2022-2025:
+    kind: enterprise_board
+    name_fi: Osallisuus- ja demokratiajohtokunta 2022-2025
+  tarkastuslautakunta:
+    kind: committee
+    name_fi: Tarkastuslautakunta
+  tarkastuslautakunta-2022-2025:
+    kind: committee
+    name_fi: Tarkastuslautakunta 2022-2025
+  turvallisuuslautakunta:
+    kind: committee
+    name_fi: Turvallisuuslautakunta
+  turvallisuuslautakunta-2022-2025:
+    kind: committee
+    name_fi: Turvallisuuslautakunta 2022-2025
+  valiaikainen-valmistelutoimielin:
+    kind: committee
+    name_fi: Väliaikainen valmistelutoimielin
+  vammaisneuvosto:
+    excluded_by_rule: true
+    kind: committee
+    name_fi: Vammaisneuvosto
+  vanhusneuvosto:
+    excluded_by_rule: true
+    kind: committee
+    name_fi: Vanhusneuvosto

@@ -1,0 +1,64 @@
+# Written by `kunta discover` / `kunta crawl`. Add `included: true|false` to a body to override the
+# default exclude rules (kunta/bodies.py); manual keys survive re-discovery. `excluded_by_rule`
+# is informational.
+bodies:
+  alueellinen-yliopistotasoisen-terveyden-tutkimuksen-tutkimustoimikunta:
+    kind: committee
+    name_fi: Alueellinen yliopistotasoisen terveyden tutkimuksen tutkimustoimikunta
+  aluehallitus:
+    kind: board
+    name_fi: Aluehallitus
+  aluevaalilautakunta:
+    excluded_by_rule: true
+    kind: committee
+    name_fi: Aluevaalilautakunta
+  aluevaltuusto:
+    kind: council
+    name_fi: Aluevaltuusto
+  asiakaskokemusjaosto:
+    kind: section
+    name_fi: Asiakaskokemusjaosto
+  ikaihmisten-ja-hoivapalveluiden-lautakunnan-jaosto-julkinen:
+    kind: section
+    name_fi: Ikäihmisten ja hoivapalveluiden lautakunnan jaosto, julkinen
+  ikaihmisten-ja-hoivapalveluiden-lautakunta:
+    kind: committee
+    name_fi: Ikäihmisten ja hoivapalveluiden lautakunta
+  ikaihmisten-neuvosto:
+    kind: committee
+    name_fi: Ikäihmisten neuvosto
+  kokonaisturvallisuuslautakunta:
+    kind: committee
+    name_fi: Kokonaisturvallisuuslautakunta
+  nuorisovaltuusto:
+    excluded_by_rule: true
+    kind: council
+    name_fi: Nuorisovaltuusto
+  omistajaohjaus-ja-talousjaosto:
+    kind: section
+    name_fi: Omistajaohjaus- ja talousjaosto
+  omistajaohjaus-ja-valvontajaosto:
+    kind: section
+    name_fi: Omistajaohjaus- ja valvontajaosto
+  perhe-ja-vammaispalveluiden-lautakunnan-jaosto-julkinen:
+    kind: section
+    name_fi: Perhe- ja vammaispalveluiden lautakunnan jaosto, julkinen
+  perhe-ja-vammaispalveluiden-lautakunta:
+    kind: committee
+    name_fi: Perhe- ja vammaispalveluiden lautakunta
+  tarkastuslautakunta:
+    kind: committee
+    name_fi: Tarkastuslautakunta
+  tulevaisuus-ja-strategiajaosto:
+    kind: section
+    name_fi: Tulevaisuus- ja strategiajaosto
+  vammaisneuvosto:
+    excluded_by_rule: true
+    kind: committee
+    name_fi: Vammaisneuvosto
+  yleisten-palveluiden-lautakunnan-jaosto-julkinen:
+    kind: section
+    name_fi: Yleisten palveluiden lautakunnan jaosto, julkinen
+  yleisten-palveluiden-lautakunta:
+    kind: committee
+    name_fi: Yleisten palveluiden lautakunta

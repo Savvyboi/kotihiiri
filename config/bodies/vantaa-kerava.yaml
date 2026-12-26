@@ -1,0 +1,64 @@
+# Written by `kunta discover` / `kunta crawl`. Add `included: true|false` to a body to override the
+# default exclude rules (kunta/bodies.py); manual keys survive re-discovery. `excluded_by_rule`
+# is informational.
+bodies:
+  aikuissosiaalityo-ja-vammaispalvelut-jaosto:
+    kind: section
+    name_fi: Aikuissosiaalityö- ja vammaispalvelut -jaosto
+  aluehallitus:
+    kind: board
+    name_fi: Aluehallitus
+  aluevaalilautakunta:
+    excluded_by_rule: true
+    kind: committee
+    name_fi: Aluevaalilautakunta
+  aluevaltuusto:
+    kind: council
+    name_fi: Aluevaltuusto
+  edunvalvontajaosto:
+    kind: section
+    name_fi: Edunvalvontajaosto
+  lahidemokratia-ja-osallisuuslautakunta:
+    kind: committee
+    name_fi: Lähidemokratia- ja osallisuuslautakunta
+  lasten-nuorten-ja-perheiden-palvelut-jaosto:
+    kind: section
+    name_fi: Lasten, nuorten ja perheiden palvelut -jaosto
+  monikulttuurisuusasiain-neuvottelukunta:
+    excluded_by_rule: true
+    kind: committee
+    name_fi: Monikulttuurisuusasiain neuvottelukunta
+  nationalspraksnamnden:
+    kind: committee
+    name_fi: Nationalspråksnämnden
+  nuorisovaltuusto:
+    excluded_by_rule: true
+    kind: council
+    name_fi: Nuorisovaltuusto
+  pelastuslautakunta:
+    kind: committee
+    name_fi: Pelastuslautakunta
+  tarkastuslautakunta:
+    kind: committee
+    name_fi: Tarkastuslautakunta
+  terveydenhuollon-palvelut-jaosto:
+    kind: section
+    name_fi: Terveydenhuollon palvelut -jaosto
+  valiaikainen-valmistelutoimielin:
+    kind: committee
+    name_fi: Väliaikainen valmistelutoimielin
+  vammaisneuvosto:
+    excluded_by_rule: true
+    kind: committee
+    name_fi: Vammaisneuvosto
+  vanhusneuvosto:
+    excluded_by_rule: true
+    kind: committee
+    name_fi: Vanhusneuvosto
+  vanhusten-palvelut-jaosto:
+    kind: section
+    name_fi: Vanhusten palvelut -jaosto
+  yksiloasioiden-jaosto:
+    excluded_by_rule: true
+    kind: section
+    name_fi: Yksilöasioiden jaosto

@@ -1,0 +1,66 @@
+# Written by `kunta discover` / `kunta crawl`. Add `included: true|false` to a body to override the
+# default exclude rules (kunta/bodies.py); manual keys survive re-discovery. `excluded_by_rule`
+# is informational.
+bodies:
+  keski-pohjanmaan-aluehallitus:
+    kind: board
+    name_fi: Keski-Pohjanmaan aluehallitus
+  keski-pohjanmaan-alueneuvottelukunta:
+    excluded_by_rule: true
+    kind: committee
+    name_fi: Keski-Pohjanmaan alueneuvottelukunta
+  keski-pohjanmaan-aluevaalilautakunta:
+    excluded_by_rule: true
+    kind: committee
+    name_fi: Keski-Pohjanmaan aluevaalilautakunta
+  keski-pohjanmaan-aluevaltuusto:
+    kind: council
+    name_fi: Keski-Pohjanmaan aluevaltuusto
+  keski-pohjanmaan-asiakasraati:
+    excluded_by_rule: true
+    kind: committee
+    name_fi: Keski-Pohjanmaan asiakasraati
+  keski-pohjanmaan-hyvinvointi-ja-tulevaisuuslautakunta:
+    kind: committee
+    name_fi: Keski-Pohjanmaan hyvinvointi- ja tulevaisuuslautakunta
+  keski-pohjanmaan-nuorisovaltuusto:
+    excluded_by_rule: true
+    kind: council
+    name_fi: Keski-Pohjanmaan nuorisovaltuusto
+  keski-pohjanmaan-tarkastuslautakunta:
+    kind: committee
+    name_fi: Keski-Pohjanmaan tarkastuslautakunta
+  keski-pohjanmaan-turvallisuus-ja-pelastuslautakunta:
+    kind: committee
+    name_fi: Keski-Pohjanmaan turvallisuus- ja pelastuslautakunta
+  keski-pohjanmaan-vammaisneuvosto:
+    excluded_by_rule: true
+    kind: committee
+    name_fi: Keski-Pohjanmaan vammaisneuvosto
+  keski-pohjanmaan-vanhusneuvosto:
+    excluded_by_rule: true
+    kind: committee
+    name_fi: Keski-Pohjanmaan vanhusneuvosto
+  keski-pohjanmaan-yksiloasioiden-jaosto:
+    excluded_by_rule: true
+    kind: section
+    name_fi: Keski-Pohjanmaan yksilöasioiden jaosto
+  keski-pohjanmaan-yrittajafoorumi:
+    excluded_by_rule: true
+    kind: committee
+    name_fi: Keski-Pohjanmaan yrittäjäfoorumi
+  mellersta-osterbottens-nationalspraksnamnden:
+    kind: committee
+    name_fi: Mellersta Österbottens nationalspråksnämnden
+  mellersta-osterbottens-valfardsomradesfullmaktige:
+    excluded_by_rule: true
+    kind: council
+    name_fi: Mellersta Österbottens välfärdsområdesfullmäktige
+  mellersta-osterbottens-valfardsomradesstyrelse:
+    excluded_by_rule: true
+    kind: board
+    name_fi: Mellersta Österbottens välfärdsområdesstyrelse
+  rrf-keski-pohjanmaa-hankkeen-ohjausryhma:
+    excluded_by_rule: true
+    kind: committee
+    name_fi: RRF-Keski-Pohjanmaa-hankkeen ohjausryhmä

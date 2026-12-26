@@ -1,0 +1,64 @@
+# Written by `kunta discover` / `kunta crawl`. Add `included: true|false` to a body to override the
+# default exclude rules (kunta/bodies.py); manual keys survive re-discovery. `excluded_by_rule`
+# is informational.
+bodies:
+  aluehallitus:
+    kind: board
+    name_fi: Aluehallitus
+  aluevaalilautakunta:
+    excluded_by_rule: true
+    kind: committee
+    name_fi: Aluevaalilautakunta
+  aluevaltuusto:
+    kind: council
+    name_fi: Aluevaltuusto
+  henkilostojaosto:
+    excluded_by_rule: true
+    kind: section
+    name_fi: Henkilöstöjaosto
+  hyvinvoinnin-ja-terveyden-lautakunta:
+    kind: committee
+    name_fi: Hyvinvoinnin ja terveyden lautakunta
+  jarjestojen-ja-seurakuntien-vaikuttamistoimielin:
+    excluded_by_rule: true
+    kind: committee
+    name_fi: Järjestöjen ja seurakuntien vaikuttamistoimielin
+  lasten-nuorten-ja-perheiden-lautakunta:
+    kind: committee
+    name_fi: Lasten, nuorten ja perheiden lautakunta
+  nuorisovaltuusto:
+    excluded_by_rule: true
+    kind: council
+    name_fi: Nuorisovaltuusto
+  palveluntuottajien-vaikuttamistoimielin:
+    excluded_by_rule: true
+    kind: committee
+    name_fi: Palveluntuottajien vaikuttamistoimielin
+  sisaisen-tarkastuksen-jaosto:
+    kind: section
+    name_fi: Sisäisen tarkastuksen jaosto
+  tarkastuslautakunta:
+    kind: committee
+    name_fi: Tarkastuslautakunta
+  turvallisuuslautakunta:
+    kind: committee
+    name_fi: Turvallisuuslautakunta
+  tutkimuksen-koulutuksen-kehittamisen-ja-innovaatioiden-neuvottelukunta:
+    excluded_by_rule: true
+    kind: committee
+    name_fi: Tutkimuksen, koulutuksen, kehittämisen ja innovaatioiden neuvottelukunta
+  tyoikaisten-ja-ikaantyneiden-lautakunta:
+    kind: committee
+    name_fi: Työikäisten ja ikääntyneiden lautakunta
+  vammaisneuvosto:
+    excluded_by_rule: true
+    kind: committee
+    name_fi: Vammaisneuvosto
+  vanhusneuvosto:
+    excluded_by_rule: true
+    kind: committee
+    name_fi: Vanhusneuvosto
+  yksiloasiainjaosto:
+    excluded_by_rule: true
+    kind: section
+    name_fi: Yksilöasiainjaosto

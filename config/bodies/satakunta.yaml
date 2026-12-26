@@ -1,0 +1,67 @@
+# Written by `kunta discover` / `kunta crawl`. Add `included: true|false` to a body to override the
+# default exclude rules (kunta/bodies.py); manual keys survive re-discovery. `excluded_by_rule`
+# is informational.
+bodies:
+  aikuisten-palveluiden-lautakunta:
+    kind: committee
+    name_fi: Aikuisten palveluiden lautakunta
+  aluehallituksen-yksiloasioiden-jaosto:
+    excluded_by_rule: true
+    kind: section
+    name_fi: Aluehallituksen yksilöasioiden jaosto
+  aluehallitus:
+    kind: board
+    name_fi: Aluehallitus
+  aluevaltuusto:
+    kind: council
+    name_fi: Aluevaltuusto
+  elinvoima-ja-yhteistyoneuvottelukunta:
+    excluded_by_rule: true
+    kind: committee
+    name_fi: Elinvoima- ja yhteistyöneuvottelukunta
+  ikaantyneiden-palveluiden-lautakunta:
+    kind: committee
+    name_fi: Ikääntyneiden palveluiden lautakunta
+  kuntayhteistyolautakunta:
+    kind: committee
+    name_fi: Kuntayhteistyölautakunta
+  lasten-nuorten-ja-perheiden-palveluiden-lautakunta:
+    kind: committee
+    name_fi: Lasten, nuorten ja perheiden palveluiden lautakunta
+  nuorisovaltuusto:
+    excluded_by_rule: true
+    kind: council
+    name_fi: Nuorisovaltuusto
+  perhe-ja-sosiaalipalveluiden-lautakunta:
+    kind: committee
+    name_fi: Perhe- ja sosiaalipalveluiden lautakunta
+  rakennustoimikunta:
+    kind: committee
+    name_fi: Rakennustoimikunta
+  tarkastuslautakunta:
+    kind: committee
+    name_fi: Tarkastuslautakunta
+  terveys-ja-sairaalapalveluiden-lautakunta:
+    kind: committee
+    name_fi: Terveys- ja sairaalapalveluiden lautakunta
+  toimitilalautakunta:
+    kind: committee
+    name_fi: Toimitilalautakunta
+  turvallisuuden-ja-varautumisen-lautakunta:
+    kind: committee
+    name_fi: Turvallisuuden ja varautumisen lautakunta
+  vaestokehityksen-ja-ikaantyneiden-palveluiden-lautakunta:
+    kind: committee
+    name_fi: Väestökehityksen ja ikääntyneiden palveluiden lautakunta
+  vammaisneuvosto:
+    excluded_by_rule: true
+    kind: committee
+    name_fi: Vammaisneuvosto
+  vanhusneuvosto:
+    excluded_by_rule: true
+    kind: committee
+    name_fi: Vanhusneuvosto
+  yritys-ja-jarjestoneuvottelukunta:
+    excluded_by_rule: true
+    kind: committee
+    name_fi: Yritys- ja järjestöneuvottelukunta

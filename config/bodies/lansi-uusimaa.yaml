@@ -1,0 +1,67 @@
+# Written by `kunta discover` / `kunta crawl`. Add `included: true|false` to a body to override the
+# default exclude rules (kunta/bodies.py); manual keys survive re-discovery. `excluded_by_rule`
+# is informational.
+bodies:
+  aldreradet:
+    excluded_by_rule: true
+    kind: committee
+    name_fi: Äldrerådet
+  aluehallitus:
+    kind: board
+    name_fi: Aluehallitus
+  aluevaalilautakunta:
+    excluded_by_rule: true
+    kind: committee
+    name_fi: Aluevaalilautakunta
+  aluevaltuusto:
+    kind: council
+    name_fi: Aluevaltuusto
+  kansalliskielilautakunta:
+    kind: committee
+    name_fi: Kansalliskielilautakunta
+  nationalspraksnamnden:
+    kind: committee
+    name_fi: Nationalspråksnämnden
+  nuorisovaltuusto:
+    excluded_by_rule: true
+    kind: council
+    name_fi: Nuorisovaltuusto
+  palvelut-ja-henkilosto-lautakunta:
+    kind: committee
+    name_fi: Palvelut ja henkilöstö -lautakunta
+  palvelut-ja-resurssit-lautakunta:
+    kind: committee
+    name_fi: Palvelut ja resurssit -lautakunta
+  radet-for-personer-med-funktionsnedsattning:
+    excluded_by_rule: true
+    kind: committee
+    name_fi: Rådet för personer med funktionsnedsättning
+  tarkastuslautakunta:
+    kind: committee
+    name_fi: Tarkastuslautakunta
+  tulevaisuus-ja-kehittamislautakunta:
+    kind: committee
+    name_fi: Tulevaisuus- ja kehittämislautakunta
+  ungdomsfullmaktige:
+    excluded_by_rule: true
+    kind: council
+    name_fi: Ungdomsfullmäktige
+  valfardsomradesfullmaktige:
+    excluded_by_rule: true
+    kind: council
+    name_fi: Välfärdsområdesfullmäktige
+  valfardsomradesstyrelsen:
+    excluded_by_rule: true
+    kind: board
+    name_fi: Välfärdsområdesstyrelsen
+  valmius-ja-turvallisuuslautakunta:
+    kind: committee
+    name_fi: Valmius- ja turvallisuuslautakunta
+  vammaisneuvosto:
+    excluded_by_rule: true
+    kind: committee
+    name_fi: Vammaisneuvosto
+  vanhusneuvosto:
+    excluded_by_rule: true
+    kind: committee
+    name_fi: Vanhusneuvosto

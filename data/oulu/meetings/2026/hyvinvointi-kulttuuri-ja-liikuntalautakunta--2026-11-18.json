@@ -174,6 +174,7 @@
       "motions": [
         {
           "kind": "counter_proposal",
+          "outcome": "rejected",
           "proposer_ref": {
             "raw": "Riku Karvonen"
           },
@@ -216,7 +217,25 @@
       "statements": [],
       "status": "active",
       "title": "Oulun Sinfonian väistötilojen vuokraaminen Finlandsfastigheter 2 Oy:ltä",
-      "votes": []
+      "votes": [
+        {
+          "ballots": [],
+          "counts": {
+            "ei": 3,
+            "jaa": 9,
+            "poissa": 0,
+            "tyhja": 0
+          },
+          "ei_label": "",
+          "jaa_label": "",
+          "needs_review": true,
+          "ordinal": 1,
+          "result_text": "äänestyksen tulos oli JAA 9, EI 3, poissa 1. Esityslistan mukainen päätösesitys hyväksyttiin.",
+          "review_reason": "no vote report attached; counts from the minutes text",
+          "source": "html",
+          "source_url": "https://asiakirjat.ouka.fi/ktwebscr/fileshow?doctype=3&docid=3838145"
+        }
+      ]
     },
     {
       "attachments": [
