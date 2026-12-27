@@ -584,6 +584,48 @@
       "sv": "Elinvoima- ja työllisyysjaosto sammanträddes 2026-09-23. Det första ärendet gällde maankäytön elinkeinopoliittiset periaatteet. Jaosto hyväksyi muutetun esityksen och esitti stadsstyrelsen, että se hyväksyy periaatteet enligt bilaga 1. Jaosto hyväksyi inte själv periaatteita, utan esitti niiden hyväksymistä stadsstyrelsen. Det andra ärendet gällde työpaikka-alueita koskevat linjaukset och yleiskaavan työpaikka-alueselvitys YK0053. Jaosto päätti hyväksyä Vantaan kaupungin työpaikka-aluelinjaukset enligt bilaga 1 som riktlinjer i planeringen. Linjaukset styr genomförandet av yleiskaava 2020. I båda ärendena hänvisades till bilaga 1. Ärendena behandlades vid samma möte."
     }
   },
+  "vantaa/elinvoima-ja-tyollisyysjaosto/2026-12-16": {
+    "highlights": {
+      "en": [
+        "Committee accepted proposal to note meeting reports for information.",
+        "Customer satisfaction survey results of employment services noted for information.",
+        "Development of operating practices for private investments noted for information.",
+        "Items were handled without a vote."
+      ],
+      "fi": [
+        "Jaosto hyväksyi esityksen merkitä tiedoksi kokouksen selostukset.",
+        "Työllisyyspalveluiden asiakastyytyväisyyskyselyn tulokset merkittiin tiedoksi.",
+        "Yksityisiin investointeihin liittyvien toimintakäytäntöjen kehittäminen merkittiin tiedoksi.",
+        "Asiaat käsiteltiin ilman äänestystä."
+      ],
+      "sv": [
+        "Jaosto godkände förslaget att anteckna mötesredogörelser för kännedom.",
+        "Kundnöjdhetsenkätens resultat för sysselsättningstjänster antecknades för kännedom.",
+        "Utveckling av verksamhetssätt för privata investeringar antecknades för kännedom.",
+        "Ärendena behandlades utan omröstning."
+      ]
+    },
+    "input_sha256": "ccc9cfcab0432c6672e8431a34f771c8a7162a96195da0a75ba92c3cba4543cf",
+    "items": {
+      "3": {
+        "brief": {
+          "en": "The committee accepted the proposal to note the meeting reports for information. Noted for information were the customer satisfaction survey results of employment services and the review on development of operating practices related to private investments.",
+          "fi": "Jaosto hyväksyi esityksen merkitä tiedoksi kokouksen selostukset. Tiedoksi merkittiin työllisyyspalveluiden asiakastyytyväisyyskyselyn tulokset ja selvitys yksityisiin investointeihin liittyvien toimintakäytäntöjen kehittämisestä.",
+          "sv": "Jaosto godkände förslaget att anteckna mötesredogörelser för kännedom. För kännedom antecknades kundnöjdhetsenkätens resultat och utredning om utveckling av verksamhetssätt för privata investeringar."
+        },
+        "sha": "a13a4c8001ec5a7eacb8e66fffb531c58247279cf95b410e9ec4bbbe29671bec"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 8,
+    "stage": "minutes",
+    "summary": {
+      "en": "The third item of Elinvoima- ja työllisyysjaosto was meeting reports. The committee accepted the proposal to note the following reports and reviews on topical matters obtained at the meeting for information. The decision was made by accepting the proposal.\n\nThe meeting was held on 2026-12-16. The first item noted for information was the results of the customer satisfaction survey of employment services. Bondata Oy's customer manager presented the survey results.\n\nThe committee noted the results for information. The second item noted for information concerned the development of operating practices related to private investments. The customer director presented the review.\n\nThe committee noted the review for information. Both items were noted for information also without a vote.",
+      "fi": "Elinvoima- ja työllisyysjaoston kolmas asia oli kokouksen selostukset. Jaosto hyväksyi esityksen merkitä tiedoksi seuraavat selostukset ja kokouksessa ajankohtaisista asioista saatavat selvitykset. Päätös tehtiin hyväksymällä esitys.\n\nKokous pidettiin 2026-12-16. Ensimmäinen tiedoksi merkitty asia oli työllisyyspalveluiden asiakastyytyväisyyskyselyn tulokset. Bondata Oy:n asiakkuuspäällikkö esitteli kyselyn tulokset.\n\nJaosto merkitsi tulokset tiedoksi. Toinen tiedoksi merkitty asia koski yksityisiin investointeihin liittyvien toimintakäytäntöjen kehittämistä. Asiakkuusjohtaja esitteli selvityksen.\n\nJaosto merkitsi selvityksen tiedoksi. Molemmat asiat merkittiin tiedoksi myös ilman äänestystä.",
+      "sv": "Elinvoima- ja työllisyysjaoston tredje ärende var mötesredogörelser. Jaosto godkände förslaget att anteckna följande redogörelser och utredningar om aktuella ärenden som inhämtats vid mötet för kännedom. Beslut fattades genom att godkänna förslaget.\n\nMötet hölls 2026-12-16. Det första ärendet som antecknades för kännedom var resultaten av kundnöjdhetsenkäten för sysselsättningstjänster. Bondata Oy:s kundchef presenterade enkätresultaten.\n\nJaosto antecknade resultaten för kännedom. Det andra ärendet som antecknades för kännedom gällde utveckling av verksamhetssätt som rör privata investeringar. Kundchef presenterade utredningen.\n\nJaosto antecknade utredningen för kännedom. Båda ärendena antecknades för kännedom även utan omröstning."
+    }
+  },
   "vantaa/kasvatuksen-ja-oppimisen-lautakunta/2026-01-20": {
     "highlights": {
       "en": [
@@ -6174,6 +6216,164 @@
       "sv": "Stadsstyrelsen sammanträdde 1.12.2026. Den antecknade till kännedom redogörelser om ändringar i förvaltningsstadgan, tjänstemannabeslut och påverkansorganens protokoll samt en utredning om Vanda stads ekonomi. Stadsstyrelsen fastställde att stadsfullmäktiges beslut den 16.11.2026 var ikraftträdandeförda. Stadsstyrelsen beslutade godkänna stadsdirektörens ändrade förslag till budget för 2027 och finansplan för 2027–2030. Förslaget går vidare till stadsfullmäktige. Stadsstyrelsen föreslog också för stadsfullmäktige anslagsändringar i budgeten för 2026, inklusive en höjning av utgifterna för Vantaan ratikka med 20 000 000 euro. Förvaltningsstadgeärendet bordlades till nästa sammanträde. Stadsstyrelsen godkände Vantaan hyvinvointisuunnitelma 2026–2030 och avgiftstaxan för miljö- och hälsoskyddet; båda föreslås för stadsfullmäktige. Den nya taxan träder i kraft 1.1.2027. Stadsstyrelsen beslutade ge utlåtanden till finansministeriet och miljöministeriet samt främja flera detaljplaner, planändringar, tomtindelningar och markanvändningsavtal. I omröstningen fick Eve Rämös ändringsförslag (Ja) fyra röster och grundförslaget (Nej) elva, så grundförslaget vann med 11–4."
     }
   },
+  "vantaa/kaupunginhallitus/2026-12-14": {
+    "highlights": {
+      "en": [
+        "Strategic procurement objectives and guidelines for 2026 approved.",
+        "53 polling places and 15 advance voting places decided for 2027.",
+        "Statement on Helen Ydinvoima Oy's EIA programme issued.",
+        "Rectification request on employment chief's dismissal rejected."
+      ],
+      "fi": [
+        "Hankintojen strategiset tavoitteet ja linjaukset hyväksytty.",
+        "53 vaalipäivän äänestyspaikkaa ja 15 ennakkoäänestyspaikkaa päätetty.",
+        "Lausunto Helen Ydinvoima Oy:n YVA-ohjelmasta annettu.",
+        "Oikaisuvaatimus työllisyyspäällikön irtisanomisesta hylätty."
+      ],
+      "sv": [
+        "Strategiska upphandlingsmål och riktlinjer för 2026 godkända.",
+        "53 valdagslokaler och 15 förhandsröstningslokaler beslutade för 2027.",
+        "Utlåtande om Helen Ydinvoima Oys miljökonsekvensbedömningsprogram avgivet.",
+        "Rättelseyrkan om uppsägning av sysselsättningschefen avslogs."
+      ]
+    },
+    "input_sha256": "e4ebb28d7924e614f40cd9ebcdaa7594cc3a36bbaf68588aa5134e7c99852023",
+    "items": {
+      "10": {
+        "brief": {
+          "en": "The City Board proposed to the City Council that the administrative regulations be amended. The amendment would enter into force on 1.3.2027.",
+          "fi": "Kaupunginhallitus esitti valtuustolle hallintosäännön muuttamista. Muutos tulisi voimaan 1.3.2027.",
+          "sv": "Stadsstyrelsen föreslog för stadsfullmäktige att förvaltningsstadgan ändras. Ändringen skulle träda i kraft 1.3.2027."
+        },
+        "sha": "8fb1da9b7ebcf384210afcc0cdd035a84e90b94a454e9635f880410f0bd55ca3"
+      },
+      "11": {
+        "brief": {
+          "en": "The City Board decided on 53 election day polling stations and 15 advance voting stations for the 2027 parliamentary elections.",
+          "fi": "Kaupunginhallitus päätti vuoden 2027 eduskuntavaalien 53 vaalipäivän äänestyspaikasta ja 15 ennakkoäänestyspaikasta.",
+          "sv": "Stadsstyrelsen beslutade om 53 valdagsröstningsplatser och 15 förhandsröstningsplatser för riksdagsvalet 2027."
+        },
+        "sha": "8ad7a9a937e6e2cccfa6922e845bf7dc4f90736e2ddbd1c1363120f9b58752f3"
+      },
+      "12": {
+        "brief": {
+          "en": "The City Board decided to issue a statement to the Ministry of Economic Affairs and Employment on Helen Ydinvoima Oy's nuclear power plant EIA programme.",
+          "fi": "Kaupunginhallitus päätti antaa lausunnon työ- ja elinkeinoministeriölle Helen Ydinvoima Oy:n ydinvoimalaitoksen YVA-ohjelmasta.",
+          "sv": "Stadsstyrelsen beslutade ge ett utlåtande till arbets- och näringsministeriet om Helen Ydinvoima Oy:s kärnkraftverks YVA-program."
+        },
+        "sha": "443f2ba026a63259220e8d24a6f36f0f44f6224324c4e7da098ed09c71c8138c"
+      },
+      "13": {
+        "brief": {
+          "en": "The City Board of Vantaa decided to return the matter to preparation. The matter concerned a council initiative to prevent digital exclusion and secure alternative ways of handling matters. The initiators were Tuire Kaimio, Eve Rämö, Anni Juulia Tuomainen and 30 other council members.",
+          "fi": "Kaupunginhallitus päätti palauttaa asian valmisteluun. Asia koski valtuustoaloitetta digisyrjäytymisen estämisestä ja vaihtoehtoisten asiointitapojen turvaamisesta. Aloitteen tekijöitä olivat Tuire Kaimio, Eve Rämö, Anni Juulia Tuomainen ja 30 muuta valtuutettua.",
+          "sv": "Stadsstyrelsen i Vanda beslöt att återremittera ärendet till beredning. Ärendet gällde ett fullmäktigeinitiativ om att förebygga digitalt utanförskap och trygga alternativa sätt att sköta ärenden. Initiativtagare var Tuire Kaimio, Eve Rämö, Anni Juulia Tuomainen och 30 andra fullmäktigeledamöter."
+        },
+        "sha": "f839d679c87e02976dbd6890c6f8f5b5ca401e131342c5d3a85a326b2d09ffd4"
+      },
+      "14": {
+        "brief": {
+          "en": "The City Board of Vantaa approved the amended proposal as a response to the initiative by the Green council group and 22 other council members to investigate the comparison alternatives for Lentorata. The response is submitted to the City Council for information.",
+          "fi": "Kaupunginhallitus hyväksyi muutetun esityksen vastaukseksi Vihreän valtuustoryhmän ja 22 muun valtuutetun aloitteeseen lentoradan vertailuvaihtoehtojen tutkimisesta. Vastaus esitetään kaupunginvaltuustolle tiedoksi.",
+          "sv": "Stadsstyrelsen i Vanda godkände det ändrade förslaget som svar på initiativet från Gröna fullmäktigegruppen och 22 andra fullmäktigeledamöter om att utreda jämförelsealternativen för Lentorata. Svaret föredras för stadsfullmäktige till kännedom."
+        },
+        "sha": "b8a81f476fce2f843cb9bf9eb41b3350ca599553d36dc0d1a6013e50be95553f"
+      },
+      "15": {
+        "brief": {
+          "en": "The City Board of Vantaa approved the proposal as a response to the initiative by Jenni Alasuutari and 28 other council members. The initiative proposed that feedback be answered under one's own name and that discussion can continue in the service.",
+          "fi": "Kaupunginhallitus hyväksyi esityksen vastaukseksi Jenni Alasuutarin ja 28 muun valtuutetun aloitteeseen. Aloitteessa ehdotettiin, että palautteisiin vastataan omalla nimellä ja keskustelua voi jatkaa palautepalvelussa.",
+          "sv": "Stadsstyrelsen i Vanda godkände förslaget som svar på Jenni Alasuutarins och 28 andra fullmäktigeledamöters initiativ. Initiativet föreslog att svar på feedback ges under eget namn och att diskussion kan fortsätta i feedbacktjänsten."
+        },
+        "sha": "ffcf44e7df15b214cf512468e4cb5e12c8b938223d86629887e23c54a391b524"
+      },
+      "16": {
+        "brief": {
+          "en": "The City Board of Vantaa approved the proposal as a response to the initiative by Mikko Viilo and 21 other council members to evaluate the topicality of unused detailed plan reserves.",
+          "fi": "Kaupunginhallitus hyväksyi esityksen vastaukseksi Mikko Viilon ja 21 muun valtuutetun aloitteeseen toteuttamattoman asemakaavavarannon ajanmukaisuuden arvioinnista.",
+          "sv": "Stadsstyrelsen i Vanda godkände förslaget som svar på Mikko Viilos och 21 andra fullmäktigeledamöters initiativ om att utvärdera aktualiteten hos outnyttjade detaljplanereserver."
+        },
+        "sha": "c2024e59ada5bcf3265dfa4cfed41224bc01e066037ce01c8ea830ebffe8d896"
+      },
+      "3": {
+        "brief": {
+          "en": "The City Board decided to note for information the reports on the updated cost estimate of Vaaralan varikko and the Kansallisooppera municipal agreement.",
+          "fi": "Kaupunginhallitus päätti merkitä tiedoksi selostukset Vaaralan varikon päivitetystä kustannusarviosta ja Kansallisoopperan kuntasopimuksesta.",
+          "sv": "Stadsstyrelsen beslutade anteckna till kännedom redogörelserna om Vaaralan varikon uppdaterade kostnadsberäkning och Kansallisoopperan kuntasopimus."
+        },
+        "sha": "63281368e5bb80d8eb7099e1fae86ead4176b154df1c30895aaf3fd97702dd67"
+      },
+      "4": {
+        "brief": {
+          "en": "The City Board decided not to consider the received minutes and decisions and to note for information the reports and minutes.",
+          "fi": "Kaupunginhallitus päätti olla ottamatta käsiteltäväksi saapuneita pöytäkirjoja ja päätöksiä ja merkitä tiedoksi raportit ja pöytäkirjat.",
+          "sv": "Stadsstyrelsen beslutade inte ta upp ankomna protokoll och beslut och anteckna till kännedom rapporter och protokoll."
+        },
+        "sha": "b02fbf34bbaf25b60490da9166e721dcc00bb8c92468f13bce35408268de3add"
+      },
+      "5": {
+        "brief": {
+          "en": "The City Board decided to note for information the heard report on the financial situation of the City of Vantaa.",
+          "fi": "Kaupunginhallitus päätti merkitä tiedoksi kuullun selvityksen Vantaan talouden tilanteesta.",
+          "sv": "Stadsstyrelsen beslutade anteckna till kännedom den hörda utredningen om Vanda stads ekonomiska läge."
+        },
+        "sha": "4dbddbedf0783467ead1b1f8fa3910cc32152d797a6eca9d7de70fbe183e0d3f"
+      },
+      "6": {
+        "brief": {
+          "en": "The City Board proposed to the City Council that resignation be granted to a deputy member of the kaupunkikulttuurin ja hyvinvoinnin lautakunta and that a supplementary election be held.",
+          "fi": "Kaupunginhallitus päätti esittää valtuustolle eron myöntämistä lautakunnan varajäsenelle ja täydennysvaalin toimittamista.",
+          "sv": "Stadsstyrelsen beslutade föreslå för stadsfullmäktige avsked för en suppleant i kaupunkikulttuurin ja hyvinvoinnin lautakunta och kompletteringsval."
+        },
+        "sha": "1cd525d264ac96721a6797d869973229174dff570e31fa5c449e59abde6376c0"
+      },
+      "7": {
+        "brief": {
+          "en": "The City Board rejected a request for rectification concerning an employment termination decision by an employment services manager.",
+          "fi": "Kaupunginhallitus päätti hylätä oikaisuvaatimuksen työllisyyspäällikön irtisanomispäätöksestä.",
+          "sv": "Stadsstyrelsen beslutade avsluta en omprövningsbegäran om ett uppsägningsbeslut av en sysselsättningschef."
+        },
+        "sha": "930183097c4a3a3ff7df414a8e93ae963b0f9d45390915b43a3f69520dab4a46"
+      },
+      "8": {
+        "brief": {
+          "en": "The City Board approved the strategic objectives and guidelines for procurement in amended form. They replace the procurement roadmap from 1.1.2027.",
+          "fi": "Kaupunginhallitus hyväksyi hankintojen strategiset tavoitteet ja linjaukset muutettuna. Ne korvaavat strategisten hankintojen tiekartan 1.1.2027 alkaen.",
+          "sv": "Stadsstyrelsen godkände de strategiska målen och riktlinjerna för upphandlingar i ändrad form. De ersätter vägkartan för strategiska upphandlingar från och med 1.1.2027."
+        },
+        "sha": "086a21b76514dec00cf2259f713f0509454e4020af8995df2d3c0a991dd14239",
+        "votes": {
+          "1": {
+            "en": "The vote concerned the original proposal and the counter-proposal; Yes meant the original proposal, No the counter-proposal and the original proposal won 12–3.",
+            "fi": "Äänestys koski pohjaesitystä ja muutosesitystä; Jaa tarkoitti pohjaesitystä, Ei muutosesitystä ja pohjaesitys voitti äänin 12–3.",
+            "sv": "Omröstning gällde grundförslaget och ändringsförslaget; Ja betydde grundförslaget, Nej ändringsförslaget och grundförslaget vann med 12–3."
+          },
+          "2": {
+            "en": "The vote concerned the original proposal and the counter-proposal; Yes meant the original proposal, No the counter-proposal and the original proposal won 8–7.",
+            "fi": "Äänestys koski pohjaesitystä ja muutosesitystä; Jaa tarkoitti pohjaesitystä, Ei muutosesitystä ja pohjaesitys voitti äänin 8–7.",
+            "sv": "Omröstning gällde grundförslaget och ändringsförslaget; Ja betydde grundförslaget, Nej ändringsförslaget och grundförslaget vann med 8–7."
+          }
+        }
+      },
+      "9": {
+        "brief": {
+          "en": "The City Board approved the general procurement guidelines for 2026 and the guidelines for combating the grey economy. They replace the old guidelines from 1.1.2027.",
+          "fi": "Kaupunginhallitus hyväksyi yleiset hankintaohjeet 2026 ja harmaan talouden torjuntaohjeen. Ne korvaavat vanhat ohjeet 1.1.2027 alkaen.",
+          "sv": "Stadsstyrelsen godkände de allmänna upphandlingsanvisningarna för 2026 och anvisningarna för att bekämpa den grå ekonomin. De ersätter de gamla anvisningarna från och med 1.1.2027."
+        },
+        "sha": "7ca46ee03443400f0252327f30cf3af8f4b29ab24c34f1b9d85ace0a608a2a2c"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 8,
+    "stage": "minutes",
+    "summary": {
+      "en": "The City Board approved the strategic procurement objectives and guidelines for 2026 in amended form. They replace the strategic procurement roadmap from 1.1.2027. The Board also approved the general procurement guidelines for 2026 and the grey economy prevention guideline, which replace the old guidelines from 1.1.2027.\n\nThe City Board proposed to the City Council that the administrative regulation be amended. The amendment would enter into force on 1.3.2027. The Board decided on 53 election day polling places and 15 advance voting places for the 2027 parliamentary elections.\n\nThe City Board decided to issue a statement to the Ministry of Economic Affairs and Employment on Helen Ydinvoima Oy's EIA programme for the nuclear power plant. The Board decided to return a council initiative on preventing digital exclusion to preparation. The Board approved responses to initiatives on comparing light rail alternatives, replying to feedback under one's own name, and assessing unused zoning reserves.\n\nThe City Board decided to propose to the City Council that resignation be granted to a deputy member of the committee and that a supplementary election be held. The Board rejected a rectification request concerning the dismissal of the employment chief.",
+      "fi": "Kaupunginhallitus hyväksyi hankintojen strategiset tavoitteet ja linjaukset 2026 muutettuna. Ne korvaavat strategisten hankintojen tiekartan 1.1.2027 alkaen. Hallitus hyväksyi myös yleiset hankintaohjeet 2026 ja harmaan talouden torjuntaohjeen, jotka korvaavat vanhat ohjeet 1.1.2027 alkaen.\n\nKaupunginhallitus esitti valtuustolle hallintosäännön muuttamista. Muutos tulisi voimaan 1.3.2027. Hallitus päätti vuoden 2027 eduskuntavaalien 53 vaalipäivän äänestyspaikasta ja 15 ennakkoäänestyspaikasta.\n\nKaupunginhallitus päätti antaa lausunnon työ- ja elinkeinoministeriölle Helen Ydinvoima Oy:n ydinvoimalaitoksen YVA-ohjelmasta. Hallitus päätti palauttaa valtuustoaloitteen digisyrjäytymisen estämisestä valmisteluun. Hallitus hyväksyi vastaukset aloitteisiin lentoradan vertailuvaihtoehdoista, palautteisiin vastaamisesta omalla nimellä ja käyttämättömän asemakaavavarannon arvioinnista.\n\nKaupunginhallitus päätti esittää valtuustolle eron myöntämistä lautakunnan varajäsenelle ja täydennysvaalin toimittamista. Hallitus hylkäsi oikaisuvaatimuksen työllisyyspäällikön irtisanomispäätöksestä.",
+      "sv": "Vanda stadsstyrelse godkände de strategiska målen och riktlinjerna för upphandlingar 2026 i ändrad form. De ersätter vägkartan för strategiska upphandlingar från och med 1.1.2027. Stadsstyrelsen godkände också de allmänna upphandlingsinstruktionerna 2026 och instruktionen för motverkande av svartarbete, som ersätter de gamla instruktionerna från och med 1.1.2027.\n\nStadsstyrelsen föreslog för stadsfullmäktige att förvaltningsstadgan ändras. Ändringen träder i kraft 1.3.2027. Stadsstyrelsen beslutade om 53 valdagslokaler och 15 förhandsröstningslokaler för riksdagsvalet 2027.\n\nStadsstyrelsen beslutade ge ett utlåtande till arbets- och näringsministeriet om Helen Ydinvoima Oys miljökonsekvensbedömningsprogram för kärnkraftverket. Stadsstyrelsen beslutade återremittera ett fullmäktigeinitiativ om att förebygga digitalt utanförskap till beredning. Stadsstyrelsen godkände svar på initiativ om jämförelsealternativ för spårvägen, om att svara på feedback med eget namn och om utvärdering av outnyttjad detaljplansreserv.\n\nStadsstyrelsen beslutade föreslå för stadsfullmäktige att bevilja en suppleant i nämnden avsked och ordna ett kompletteringsval. Stadsstyrelsen avslog en rättelseyrkan om uppsägningen av sysselsättningschefen."
+    }
+  },
   "vantaa/kaupunginvaltuusto/2026-01-26": {
     "highlights": {
       "en": [
@@ -8496,6 +8696,231 @@
       "sv": "Vanda stadsfullmäktige sammanträdde 16.11.2026. Fullmäktige godkände Vandas inkomstskatte- och fastighetsskattesatser för 2027. Inkomstskatteprocenten är 6,4. Fullmäktige godkände också det ändrade ändringsförslaget till byggnadsordningen, som är daterat 19.10.2026; godkännandet verkställs trots eventuellt besvär. Planändringen 002565 och ändring av tomtindelningen på området 52 Veromies / Teknobulevardi 7, 9 och 11 godkändes. Ändringen möjliggör byggande av arbetsplatskvarter, gata och bro. Planändringen 002583 samt tomtindelning och ändring av tomtindelningen på området 14 Varisto / Variston Sortti godkändes. Ändringen möjliggör inrättandet av HSY:s Sortti-station. Fullmäktige anteckte flera svar från stadsstyrelsen till kännedom gällande fullmäktigeinitiativ. Fyra initiativ bordlades till nästa möte. Flera initiativ togs upp till behandling och remitterades till stadsstyrelsen för beredning."
     }
   },
+  "vantaa/kaupunginvaltuusto/2026-12-14": {
+    "highlights": {
+      "en": [
+        "The City Council approved the 2027 budget.",
+        "New environmental health care fee starts 1.1.2027.",
+        "The City Council approved detailed plans in Martinlaakso and Vaarala.",
+        "The City Council elected Pertti Jyrinoja deputy member."
+      ],
+      "fi": [
+        "Valtuusto hyväksyi talousarvion 2027.",
+        "Uusi ympäristöterveystaksa alkaa 1.1.2027.",
+        "Valtuusto hyväksyi asemakaavoja Martinlaaksossa ja Vaaralassa.",
+        "Valtuusto valitsi Pertti Jyrinojan varajäseneksi."
+      ],
+      "sv": [
+        "Stadsfullmäktige godkände budgeten 2027.",
+        "Ny miljöhälsovårdstaxa börjar 1.1.2027.",
+        "Stadsfullmäktige godkände detaljplaner i Martinlaakso och Vaarala.",
+        "Stadsfullmäktige valde Pertti Jyrinoja till suppleant."
+      ]
+    },
+    "input_sha256": "774a6c94cd35069b9d77b75fc7a99f9c616a0a29933cb70343bd1eb11f87b647",
+    "items": {
+      "10": {
+        "brief": {
+          "en": "The City Council approved detailed plan amendment 002640 and the plot division amendment at Raappavuorentie 38.",
+          "fi": "Valtuusto hyväksyi asemakaavamuutoksen 002640 ja tonttijaon muutoksen osoitteessa Raappavuorentie 38.",
+          "sv": "Stadsfullmäktige godkände detaljplanändringen 002640 och ändringen av tomtindelningen på Raappavuorentie 38."
+        },
+        "sha": "9979518ef1416fdd508e6ea5b970fc05b1dabec8698d53789e6755e73caead9d"
+      },
+      "11": {
+        "brief": {
+          "en": "The City Council approved the 2026 budget amendments in the operating, investment and income statement sections.",
+          "fi": "Valtuusto hyväksyi vuoden 2026 talousarvion määrärahamuutokset käyttötalousosaan, investointiosaan ja tuloslaskelmaosaan.",
+          "sv": "Stadsfullmäktige godkände budgetändringarna för 2026 i drift-, investerings- och resultaträkningsdelarna."
+        },
+        "sha": "a94d505f47deaf748378722bceac5c2eae698892ec2448f97f0987e40afe9756"
+      },
+      "12": {
+        "brief": {
+          "en": "The City Council held a general debate on the 2027 budget and the financial plan for 2027–2030.",
+          "fi": "Valtuusto kävi yleiskeskustelun vuoden 2027 talousarviosta ja taloussuunnitelmasta 2027–2030.",
+          "sv": "Stadsfullmäktige höll en allmän debatt om budgeten för 2027 och finansplanen för 2027–2030."
+        },
+        "sha": "ca0402d00d4df93c9150d780eea66e254d30b671fb6c6f6783ecc4e64136dea8"
+      },
+      "13": {
+        "brief": {
+          "en": "The City Council approved the proposal. It approved the strategic annual objectives, binding appropriations and revenue estimates for the 2027 budget in relation to the council. It also approved the implementation orders and the financial plan for 2027–2030.",
+          "fi": "Valtuusto hyväksyi esityksen. Se hyväksyi vuoden 2027 talousarvion strategiset vuositavoitteet, sitovat määrärahat ja tuloarviot sekä talousarvion täytäntöönpanomääräykset. Se hyväksyi myös taloussuunnitelman vuosille 2027–2030.",
+          "sv": "Stadsfullmäktige godkände förslaget. Det godkände budgetens strategiska årliga mål, bindande anslag och intäktsberäkningar i förhållande till fullmäktige. Det godkände också verkställighetsföreskrifterna och finansplanen för 2027–2030."
+        },
+        "sha": "800357c60a914f3eef1a7fd28805d3db39b9ade75880831e64dd8311c398f900"
+      },
+      "14": {
+        "brief": {
+          "en": "The City Council approved the proposal. It approved Vantaan hyvinvointisuunnitelma 2026–2030.",
+          "fi": "Valtuusto hyväksyi esityksen. Se hyväksyi Vantaan hyvinvointisuunnitelman 2026–2030.",
+          "sv": "Stadsfullmäktige godkände förslaget. Det godkände Vantaan hyvinvointisuunnitelma 2026–2030."
+        },
+        "sha": "d7f0e18c89b38da87f0e9a6f1002b2858154012eab90e5879a737a711929d7fc"
+      },
+      "15": {
+        "brief": {
+          "en": "The City Council approved the proposal. It decided to note Vantaan kaupungin kaksikielisyyssuunnitelma 2026–2029 for information.",
+          "fi": "Valtuusto hyväksyi esityksen. Se päätti merkitä tiedoksi Vantaan kaupungin kaksikielisyyssuunnitelman 2026–2029.",
+          "sv": "Stadsfullmäktige godkände förslaget. Det beslöt att anteckna Vantaan kaupungin kaksikielisyyssuunnitelma 2026–2029 till kännedom."
+        },
+        "sha": "b07544d1a94c0301dd57c45bdc18517b1d1620aa11744a1b34588b2a225f3a13"
+      },
+      "16": {
+        "brief": {
+          "en": "The City Council approved the proposal. It decided to note the city board's response for information on active use of artificial intelligence in Vantaa.",
+          "fi": "Valtuusto hyväksyi esityksen. Se päätti merkitä tiedoksi kaupunginhallituksen vastauksen aloitteeseen tekoälyn aktiivisesta hyödyntämisestä Vantaalla.",
+          "sv": "Stadsfullmäktige godkände förslaget. Det beslöt att anteckna stadsstyrelsens svar till kännedom i ärendet om aktiv användning av artificiell intelligens i Vantaa."
+        },
+        "sha": "b9cd62bffe874efed1b022179f8c7c3dc2d6e09e417103bd6027a4ca4f524941"
+      },
+      "17": {
+        "brief": {
+          "en": "The City Council decided to table the matter until the next meeting. The proposal was to note the city board's response for information.",
+          "fi": "Valtuusto päätti jättää asian pöydälle seuraavaan kokoukseen. Esitys oli merkitä tiedoksi kaupunginhallituksen vastaus.",
+          "sv": "Stadsfullmäktige beslöt att bordlägga ärendet till nästa möte. Förslaget var att anteckna stadsstyrelsens svar till kännedom."
+        },
+        "sha": "a647aae1c70be9e2d76aeaf1a61e207e392453337a7af16b5cb58744a94da5e5"
+      },
+      "18": {
+        "brief": {
+          "en": "The City Council decided to table the matter until the next meeting. The matter concerned the initiative on monthly reporting of Vantaa's economy and the tram project to the council.",
+          "fi": "Valtuusto päätti jättää asian pöydälle seuraavaan kokoukseen. Se koski aloitetta Vantaan kaupungin talouden ja ratikkahankkeen kuukausittaisesta ohjausraportoinnista valtuustolle.",
+          "sv": "Stadsfullmäktige beslöt att bordlägga ärendet till nästa möte. Ärendet gällde initiativet om månadsrapportering av Vantaa stads ekonomi och spårvägsprojekt till fullmäktige."
+        },
+        "sha": "e697c9a8226ac998d7c9cb6fa39bec9aca58e9245ce4fa9a8b25b0982392f506"
+      },
+      "19": {
+        "brief": {
+          "en": "The City Council decided to table the matter until the next meeting. The matter concerned the initiative on systematically including sexuality education in immigrants' integration training in Vantaa.",
+          "fi": "Valtuusto päätti jättää asian pöydälle seuraavaan kokoukseen. Se koski aloitetta seksuaalikasvatuksen systemaattisesta sisällyttämisestä maahanmuuttajien kotoutumiseen Vantaalla.",
+          "sv": "Stadsfullmäktige beslöt att bordlägga ärendet till nästa möte. Ärendet gällde initiativet om att systematiskt inkludera sexualundervisning i invandrarnas integrationsutbildning i Vantaa."
+        },
+        "sha": "751092b7fc7dfce150bf10adc7472b4fd51ba199c5d99ac6351c9fbbb08e9097"
+      },
+      "20": {
+        "brief": {
+          "en": "The City Council decided to table the matter until the next meeting. The matter concerned the initiative on the intti tutuksi lesson in lower secondary schools and at the 2. level.",
+          "fi": "Valtuusto päätti jättää asian pöydälle seuraavaan kokoukseen. Se koski aloitetta intti tutuksi -oppitunnista yläkouluissa ja 2. asteella.",
+          "sv": "Stadsfullmäktige beslöt att bordlägga ärendet till nästa möte. Ärendet gällde initiativet om lektionen intti tutuksi i högstadiet och på 2. nivå."
+        },
+        "sha": "cd64a9ed4bd877e31a1784c0c516801c74f1b506622f066d53d68467be37e15c"
+      },
+      "21": {
+        "brief": {
+          "en": "The City Council decided to take up the matter and send the initiative to the City Board for preparation. The initiative concerned collecting and publishing accessibility information for events arranged and supported by the city.",
+          "fi": "Valtuusto päätti ottaa asian käsiteltäväksi ja lähettää valtuustoaloitteen kaupunginhallitukselle valmisteltavaksi. Aloite koski kaupungin järjestämien ja tukemien tapahtumien esteettömyystietojen kokoamista ja julkaisemista.",
+          "sv": "Stadsfullmäktige beslöt att ta upp ärendet till behandling och skicka initiativet till stadsstyrelsen för beredning. Initiativet gällde insamling och publicering av tillgänglighetsinformation för evenemang som staden arrangerar och stöder."
+        },
+        "sha": "635f7f26435148b3ed70f32caee3e6468e2ca677b9c68dab532d705aab9ac8d8"
+      },
+      "22": {
+        "brief": {
+          "en": "The City Council decided to take up the matter and send the initiative to the City Board for preparation. The initiative concerned securing the continued operations of Vantaan Järjestöringi.",
+          "fi": "Valtuusto päätti ottaa asian käsiteltäväksi ja lähettää valtuustoaloitteen kaupunginhallitukselle valmisteltavaksi. Aloite koski Vantaan Järjestöringin toiminnan jatkuvuuden turvaamista.",
+          "sv": "Stadsfullmäktige beslöt att ta upp ärendet till behandling och skicka initiativet till stadsstyrelsen för beredning. Initiativet gällde att trygga Vantaan Järjestöringis verksamhetsfortsättning."
+        },
+        "sha": "db4246094f5a8d81d24ac0e6a0b6c9083b1135d787d6147aab7a7168450968a6"
+      },
+      "23": {
+        "brief": {
+          "en": "The City Council decided to consider the initiative and refer it to the City Board for preparation. The initiative proposes support for new businesses to strengthen employment and vitality.",
+          "fi": "Valtuusto päätti ottaa valtuustoaloitteen käsiteltäväksi ja lähettää sen kaupunginhallitukselle valmisteltavaksi. Aloitteessa ehdotetaan uusyritystukea työllisyyden ja elinvoiman vahvistamiseksi.",
+          "sv": "Stadsfullmäktige beslutade att ta initiativet till behandling och skicka det till stadsstyrelsen för beredning. Initiativet föreslår stöd till nya företag för att stärka syselsättning och livskraft."
+        },
+        "sha": "07a3205402a03ece69d045bd71fc10edf7a79ba2e06b7d84a8933ba855fd2114"
+      },
+      "24": {
+        "brief": {
+          "en": "The City Council decided to consider the initiative and refer it to the City Board for preparation. The initiative proposes strengthening young people's financial skills in Vantaa.",
+          "fi": "Valtuusto päätti ottaa valtuustoaloitteen käsiteltäväksi ja lähettää sen kaupunginhallitukselle valmisteltavaksi. Aloitteessa ehdotetaan nuorten taloustaitojen vahvistamista Vantaalla.",
+          "sv": "Stadsfullmäktige beslutade att ta initiativet till behandling och skicka det till stadsstyrelsen för beredning. Initiativet föreslår stärkta kunskaper i privatekonomi för unga i Vanda."
+        },
+        "sha": "42b80c53befa2dac9ae8dc61f24631d90a7a49d383bd8d2ce5599f23fb422285"
+      },
+      "25": {
+        "brief": {
+          "en": "The City Council decided to consider the initiative and refer it to the City Board for preparation. The initiative proposes reforming the city's gift rules.",
+          "fi": "Valtuusto päätti ottaa valtuustoaloitteen käsiteltäväksi ja lähettää sen kaupunginhallitukselle valmisteltavaksi. Aloitteessa ehdotetaan kaupungin lahjasääntöjen uudistamista.",
+          "sv": "Stadsfullmäktige beslutade att ta initiativet till behandling och skicka det till stadsstyrelsen för beredning. Initiativet föreslår att stadens presentregler reformeras."
+        },
+        "sha": "84ebf2b7100ec69b3836c199dd0f65a2d89e318a7cb694e4eaa8fc7a2f7c9046"
+      },
+      "3": {
+        "brief": {
+          "en": "The City Council granted leave from the position as deputy member of the Central Election Committee. It elected Pertti Jyrinoja as deputy member for the remaining term of office 2025–2029.",
+          "fi": "Valtuusto myönsi eron keskusvaalilautakunnan varajäsenen tehtävästä. Se valitsi Pertti Jyrinojan varajäseneksi jäljellä olevaksi ajaksi toimikaudesta 2025–2029.",
+          "sv": "Stadsfullmäktige beviljade avställning från uppdraget som suppleant i centralvalnämnden. Det valde Pertti Jyrinoja till suppleant för återstående tid av mandatperioden 2025–2029."
+        },
+        "sha": "d3d0bc3eb323894447a17b2056e1b358fd0abbea9b4edfcc0e0028670dc9123e"
+      },
+      "4": {
+        "brief": {
+          "en": "The City Council approved the general principles and fee schedule of Vantaa City's environmental health care charges. The new charges enter into force on 1.1.2027, and the previous charges are repealed.",
+          "fi": "Valtuusto hyväksyi Vantaan kaupungin ympäristöterveydenhuollon taksan yleiset perusteet ja maksutaulukon. Uusi taksa tulee voimaan 1.1.2027, ja aiempi taksa kumotaan.",
+          "sv": "Stadsfullmäktige godkände Vanda stads miljöhälsovårdstaxas allmänna grunder och taxetabell. Den nya taxan träder i kraft 1.1.2027, och den tidigare taxan upphävs."
+        },
+        "sha": "905738b8963c8f569a6c9d884fedc28fcb03003a3f85e20f499bc2784f8266d2"
+      },
+      "5": {
+        "brief": {
+          "en": "The City Council approved Vantaan Tilapalvelut Vantti Oy's community-specific ownership policy guidelines for 2027–2030.",
+          "fi": "Valtuusto hyväksyi Vantaan Tilapalvelut Vantti Oy:n yhteisökohtaiset omistajapoliittiset linjaukset vuosille 2027–2030.",
+          "sv": "Stadsfullmäktige godkände Vantaan Tilapalvelut Vantti Oy:s gemenskapsspecifika ägarpolitiska riktlinjer för åren 2027–2030."
+        },
+        "sha": "a6828a7cf3c8ad61eda170eb5dbbbda99ef3b2b0eb5b65c9349bf8efd8d7ca30"
+      },
+      "6": {
+        "brief": {
+          "en": "The City Council approved the proposal on Vivamus Kiinteistöt Oy's counter-security and transfer of guarantees. Pledge certificates can be released for property sales. The city manager is authorized to decide on changes to counter-security.",
+          "fi": "Valtuusto hyväksyi esityksen Vivamus Kiinteistöt Oy:n vastavakuuksista ja takausten siirtymisestä. Panttikirjoja voidaan vapauttaa kiinteistöjen myyntiä varten. Kaupunginjohtaja valtuutetaan päättämään vastavakuuksien muutoksista.",
+          "sv": "Stadsfullmäktige godkände förslaget om Vivamus Kiinteistöt Oy:s motborgen och överföring av garantier. Pantbrev kan frigöras för fastighetsförsäljning. Stadsdirektören bemyndigas att fatta beslut om ändringar av motborgen."
+        },
+        "sha": "9c9db69395e387b2b8e6893493dcb96689eba721859224e2b2c636584f779a79"
+      },
+      "7": {
+        "brief": {
+          "en": "The City Council approved the detailed plan amendment 002414 and the plot division at Martinlaaksontie 26. The park area will be changed to an area for public buildings. The building right is 3,500 k-m2.",
+          "fi": "Valtuusto hyväksyi asemakaavamuutoksen 002414 ja tonttijakoehdotuksen osoitteessa Martinlaaksontie 26. Puistoalue muuttuu yleisten rakennusten korttelialueeksi. Rakennusoikeus on 3 500 k-m2.",
+          "sv": "Stadsfullmäktige godkände detaljplansändringen 002414 och tomtindelningen på Martinlaaksontie 26. Parkområdet omvandlas till ett område för allmänna byggnader. Byggrätten är 3 500 k-m2."
+        },
+        "sha": "ffc32c7fa48054211de326d2a5af3016d0cbf79b9fedd381b89ab2be15d4ed3d"
+      },
+      "8": {
+        "brief": {
+          "en": "The City Council approved detailed plan and detailed plan amendment 931400 and plot division amendment for Southern Vaarala and northern Länsimäki.",
+          "fi": "Valtuusto hyväksyi asemakaavan ja asemakaavan muutoksen 931400 sekä tonttijaon muutoksen, 93 Vaarala / Vantaan ratikka: Eteläinen Vaarala ja pohjoinen Länsimäki.",
+          "sv": "Stadsfullmäktige godkände detaljplanen och detaljplanändringen 931400 samt tomtindelningens ändring för Södra Vaarala och norra Länsimäki."
+        },
+        "sha": "b55f0a30a29e556395d0a5702281c113029469a2f74661a9ace6e74d1a5e2e70"
+      },
+      "9": {
+        "brief": {
+          "en": "The City Council approved the detailed plan and detailed plan amendment 251500, 25 Myllymäki / Vehkalan länsipuoli 2.",
+          "fi": "Valtuusto hyväksyi asemakaavan ja asemakaavamuutoksen 251500, 25 Myllymäki / Vehkalan länsipuoli 2.",
+          "sv": "Stadsfullmäktige godkände detaljplanen och detaljplanändringen 251500, 25 Myllymäki / Vehkalan länsipuoli 2."
+        },
+        "sha": "99fa08f6b6df90f47c5bb3d4368d5ce2338cfbfef267910b90c7b97cdb76e325",
+        "votes": {
+          "1": {
+            "en": "The vote was on the plan proposal versus the return motion; Yes meant the proposal, No the return motion, and Yes won 49–17, one blank.",
+            "fi": "Äänestettiin kaavaehdotuksesta ja palautusesityksestä; Jaa tarkoitti pohjaehdotusta, Ei palautusesitystä, ja Jaa voitti äänin 49–17, yksi ääni oli tyhjä.",
+            "sv": "Omröstning gällde planförslaget och återremissen; Ja betydde förslaget, Nej återremissen, och Ja vann med 49–17, en röst var blank."
+          }
+        }
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 8,
+    "stage": "minutes",
+    "summary": {
+      "en": "The City Council approved the 2027 budget and the financial plan for 2027–2030. It also approved the amendments to the 2026 budget. The new environmental health care fee takes effect on 1.1.2027, and the old fee is repealed.\n\nThe City Council approved several detailed plans and plan amendments in Martinlaakso, Vaarala, Myllymäki and Varisto. The park area at Martinlaaksontie 26 is converted into a building area. The building right is 3,500 k-m2.\n\nThe City Council approved Vantaan Tilapalvelut Vantti Oy's owner policy guidelines for 2027–2030. It also approved Vivamus Kiinteistöt Oy's counter-guarantees and the transfer of guarantees. Pertti Jyrinoja was elected deputy member of the Central Election Committee.\n\nThe City Council approved the Vantaa Welfare Plan 2026–2030. Several council initiatives were referred to the City Board for preparation. Some initiatives were tabled until the next meeting.",
+      "fi": "Valtuusto hyväksyi vuoden 2027 talousarvion ja taloussuunnitelman vuosille 2027–2030. Se hyväksyi myös vuoden 2026 talousarvion määrärahamuutokset. Ympäristöterveydenhuollon uusi taksa tulee voimaan 1.1.2027, ja vanha taksa kumotaan.\n\nValtuusto hyväksyi useita asemakaavoja ja kaavamuutoksia Martinlaaksossa, Vaaralassa, Myllymäessä ja Varistossa. Martinlaaksontie 26:n puistoalue muuttuu rakennusalueeksi. Rakennusoikeus on 3 500 k-m2.\n\nValtuusto hyväksyi Vantaan Tilapalvelut Vantti Oy:n omistajapoliittiset linjaukset vuosille 2027–2030. Se hyväksyi myös Vivamus Kiinteistöt Oy:n vastavakuudet ja takausten siirtymisen. Keskusvaalilautakunnan varajäseneksi valittiin Pertti Jyrinoja.\n\nValtuusto hyväksyi Vantaan hyvinvointisuunnitelman 2026–2030. Useita valtuustoaloitteita lähetettiin kaupunginhallitukselle valmisteltavaksi. Joitakin aloitteita jätettiin pöydälle seuraavaan kokoukseen.",
+      "sv": "Stadsfullmäktige godkände budgeten för 2027 och finansplanen för 2027–2030. Det godkände också ändringarna i budgeten för 2026. Den nya taxan för miljöhälsovården träder i kraft 1.1.2027, och den gamla taxan upphävs.\n\nStadsfullmäktige godkände flera detaljplaner och planändringar i Martinlaakso, Vaarala, Myllymäki och Varisto. Parkområdet vid Martinlaaksontie 26 omvandlas till byggnadsområde. Byggnadsrätten är 3 500 k-m2.\n\nStadsfullmäktige godkände Vantaan Tilapalvelut Vantti Oy:s ägarpolitiska riktlinjer för 2027–2030. Det godkände också Vivamus Kiinteistöt Oy:s motborgenärer och överföring av borgenärer. Pertti Jyrinoja valdes till suppleant i centralvalnämnden.\n\nStadsfullmäktige godkände Vanda välfärdsplan 2026–2030. Flera fullmäktigeinitiativ skickades till stadsstyrelsen för beredning. Några initiativ bordlades till nästa möte."
+    }
+  },
   "vantaa/kaupunkikulttuurin-ja-hyvinvoinnin-lautakunta/2026-01-19": {
     "input_sha256": "81ca0d8fcb800faf17b78b728e3fbd7e9cf123fc4e123ff861df49d3008a16d5",
     "items": {
@@ -9420,251 +9845,251 @@
   "vantaa/kaupunkikulttuurin-ja-hyvinvoinnin-lautakunta/2026-05-12": {
     "highlights": {
       "en": [
-        "Culture subsidies granted to 23 associations.",
-        "Kuusijärvi service provider selected.",
-        "Statement on wellbeing region plan given to City Board.",
-        "Culture grant conditions approved from 1.7.2026."
+        "Culture and sports subsidies over one million euros were granted.",
+        "Statement on well-being plan submitted to City Board.",
+        "Service provider for Kuusijärvi selected and decision corrected.",
+        "Artist grants of EUR 65,000 granted to 14 applicants."
       ],
       "fi": [
-        "Kulttuuriavustuksia myönnettiin 23 yhdistykselle.",
-        "Kuusijärven palveluntuottaja valittiin.",
-        "Lausunto hyvinvointialueen suunnitelmasta annettiin kaupunginhallitukselle.",
-        "Kulttuuriavustusehdot hyväksytty voimaan 1.7.2026."
+        "Kulttuuri- ja liikunta-avustuksia myönnettiin yli miljoona euroa.",
+        "Lautakunta esitti lausunnon hyvinvointialueen suunnitelmasta kaupunginhallitukselle.",
+        "Kuusijärven palveluntuottaja valittiin ja päätökseen tehtiin korjaus.",
+        "Taiteilija-apurahoja jaettiin 65 000 euroa 14 hakijalle."
       ],
       "sv": [
-        "Kulturunderstöd beviljades till 23 föreningar.",
-        "Kuusijärvens tjänsteleverantör valdes.",
-        "Utlåtande om välfärdsområdets plan gavs till stadsstyrelsen.",
-        "Kulturunderstödsvillkor godkända från 1.7.2026."
+        "Kultur- och idrottsstöd beviljades för över en miljon euro.",
+        "Nämnden lämnade yttrande om välfärdsområdets plan till stadsstyrelsen.",
+        "Tjänsteleverantör för Kuusijärvi valdes och beslutet rättades.",
+        "Konstnärsstipendier på 65 000 euro beviljades 14 sökande."
       ]
     },
-    "input_sha256": "1aa355bfbae8db1f55b26de731d68e39b513f8b6ed6430972a2b0c3f9ffbeb60",
+    "input_sha256": "d46e8ce1d569203a1a4fc7cbb64521d070de1fe72aad5d388a7d7bd9186e2ddb",
     "items": {
       "10": {
         "brief": {
-          "en": "The Committee granted operating grants for culture for older people to 23 associations.",
-          "fi": "Lautakunta myönsi seniori-ikäisille suunnattuja kulttuuritoiminnan toiminta-avustuksia 23 yhdistykselle.",
-          "sv": "Nämnden beviljade driftsunderstöd för kulturverksamhet för äldre till 23 föreningar."
+          "en": "The committee granted aid for senior culture to 23 associations. Operating aid totaled EUR 29,000 and there were 26 applications.",
+          "fi": "Lautakunta myönsi seniori-ikäisille suunnatun kulttuuritoiminnan avustuksia 23 yhdistyksille. Toiminta-avustuksiin varattiin 29 000 euroa ja hakemuksia oli 26.",
+          "sv": "Nämnden beviljade stöd till kulturverksamhet för seniorer för 23 föreningar. Driftsstödet uppgick till 29 000 euro och ansökningarna var 26."
         },
         "sha": "546b9e1146b23e4a3d8516e36ce4cc712d8d927108b2c8f03e48801c5079fb86"
       },
       "11": {
         "brief": {
-          "en": "The Committee approved 18 associations' reports. Myyrmäen kaupunkikulttuuri ry's report was postponed to the June meeting due to missing attachments.",
-          "fi": "Lautakunta hyväksyi 18 yhdistyksen käyttöselvitykset. Myyrmäen kaupunkikulttuuri ry:n käyttöselvitys siirrettiin kesäkuun kokoukseen puuttuvien liitteiden takia.",
-          "sv": "Nämnden godkände 18 förenings redovisningar. Myyrmäen kaupunkikulttuuri ry:s redovisning sköts upp till junimötet på grund av saknade bilagor."
+          "en": "The committee approved the activity reports of 18 associations. It deferred the report from Myyrmäen kaupunkikulttuuri ry to the June meeting due to missing attachments.",
+          "fi": "Lautakunta hyväksyi 18 yhdistyksen käyttöselvitykset. Se siirsi Myyrmäen kaupunkikulttuuri ry:n selvityksen kesäkuun kokoukseen puuttuvien liitteiden takia.",
+          "sv": "Nämnden godkände 18 föreningars verksamhetsberättelser. Den skjötte upp berättelsen från Myyrmäen kaupunkikulttuuri ry till mötet i juni på grund av saknade bilagor."
         },
         "sha": "65c010755e32d07d29b33b2e8bd936ceff554addea1c7175f5d9a285e15227fb"
       },
       "12": {
         "brief": {
-          "en": "The Committee granted operating grants for art education and culture hobby associations for 2026. EUR 137,850 was reserved for the grants.",
-          "fi": "Lautakunta myönsi taidekasvatus- ja kulttuuriharrastusyhdistysten toiminta-avustuksia vuodelle 2026. Avustuksiin oli varattu 137 850 euroa.",
-          "sv": "Nämnden beviljade driftsunderstöd för konst- och kulturhobbyföreningar för 2026. Till understöden var reserverat 137 850 euro."
+          "en": "The committee granted operating aid to associations in arts education and cultural hobbies. The aid amounted to EUR 137,850 and there were 23 applications.",
+          "fi": "Lautakunta myönsi toiminta-avustuksia taidekasvatus- ja kulttuuriharrastusyhdistyksille. Avustuksiin varattiin 137 850 euroa ja hakemuksia oli 23.",
+          "sv": "Nämnden beviljade driftsstöd till föreningar inom konstfostran och kulturhobbyverksamhet. Stödet uppgick till 137 850 euro och ansökningarna var 23."
         },
         "sha": "94d962cddc07f5391627f5362197387d49350f3402419bc3650639e35cc6c036"
       },
       "13": {
         "brief": {
-          "en": "The Committee approved Vivace-kuoroyhdistys ry's and Trio Zorbas -yhtye's 2026 art and culture event grant reports.",
-          "fi": "Lautakunta hyväksyi Vivace-kuoroyhdistys ry:n ja Trio Zorbas -yhtyeen vuoden 2026 taide- ja kulttuuritapahtuma-avustusten käyttöselvitykset.",
-          "sv": "Nämnden godkände Vivace-kuoroyhdistys ry:s och Trio Zorbas -yhtyees redovisningar av år 2026 konst- och kulturevenemangsunderstöd."
+          "en": "The committee approved the activity reports from Vivace-kuoroyhdistys ry and Trio Zorbas -yhtye.",
+          "fi": "Lautakunta hyväksyi Vivace-kuoroyhdistys ry:n ja Trio Zorbas -yhtyeen käyttöselvitykset.",
+          "sv": "Nämnden godkände verksamhetsberättelserna från Vivace-kuoroyhdistys ry och Trio Zorbas -yhtye."
         },
         "sha": "3a7cb584b4760ce5aff1ecdc6e308621f287f0b30425c537bbd807a513a49a13"
       },
       "14": {
         "brief": {
-          "en": "The committee granted Kummit ry EUR 25,000 in city marketing support for the Joulumielelle concert. The recipient must sign an agreement with the city and report on the use of the support within four months after the event ends.",
-          "fi": "Lautakunta myönsi Kummit ry:lle 25 000 euroa kaupunkimarkkinointitukea Joulumielelle-konsertille. Tuen saajan on tehtävä sopimus kaupungin kanssa ja raportoitava tuen käytöstä neljässä kuukaudessa tapahtuman päättymisen jälkeen.",
-          "sv": "Nämnden beviljade Kummit ry 25 000 euro i stadsmarknadsföringsstöd till konserten Joulumielelle. Mottagaren ska ingå avtal med staden och rapportera om stödets användning inom fyra månader efter evenemanget."
+          "en": "The committee granted Kummit ry EUR 25,000 in city marketing support for the Joulumielelle concert. The recipient must conclude an agreement with the city and report on the use of the support within four months after the event ends.",
+          "fi": "Lautakunta myönsi Kummit ry:lle 25 000 euroa kaupunkimarkkinointitukea Joulumielelle-konserttiin. Tuen saajan on tehtävä sopimus kaupungin kanssa ja raportoitava tuen käytöstä neljässä kuukaudessa tapahtuman päätyttyä.",
+          "sv": "Nämnden beviljade Kummit ry 25 000 euro i stadsmarknadsföringsstöd till konserten Joulumielelle. Mottagaren måste ingå ett avtal med staden och rapportera om stödens användning inom fyra månader efter evenemanget."
         },
         "sha": "a286c641e8805af1de8ac76f74b3024a0afd28a6e1142ad931b5ec65bee20356"
       },
       "15": {
         "brief": {
-          "en": "The committee granted artist grants totaling EUR 65,000 to 14 applicants. Applications were received from 56 applicants and the total applied amount was EUR 309,204.24.",
-          "fi": "Lautakunta myönsi taiteilija-apurahoja yhteensä 65 000 euroa 14 hakijalle. Avustuksia haettiin 56 hakijalta ja haettujen yhteissumma oli 309 204,24 euroa.",
-          "sv": "Nämnden beviljade konstnärsstipendier totalt 65 000 euro till 14 sökande. Ansökningar kom från 56 sökande och de sökta beloppen uppgick sammanlagt till 309 204,24 euro."
+          "en": "The committee granted artist grants totaling EUR 65,000 to 14 applicants. The remaining applications were rejected.",
+          "fi": "Lautakunta myönsi taiteilija-apurahoja yhteensä 65 000 euroa 14 hakijalle. Loput hakemukset hylättiin.",
+          "sv": "Nämnden beviljade konstnärsstipendier totalt 65 000 euro till 14 sökande. De övriga ansökningarna avslogs."
         },
         "sha": "72cbcec3f0252609cb8a0cddcbb77830c68bf75be039f5f62c88b24059ccd902"
       },
       "16": {
         "brief": {
-          "en": "The committee approved the City of Vantaa's culture grant terms. The terms enter into force on 1 July 2026.",
-          "fi": "Lautakunta hyväksyi Vantaan kaupungin kulttuuriavustusten ehdot. Ehdot tulevat voimaan 1.7.2026.",
-          "sv": "Nämnden godkände Vanda stads kulturstödsvillkor. Villkoren träder i kraft 1.7.2026."
+          "en": "The committee approved the City of Vantaa's culture grant conditions as supplemented. The conditions enter into force on 1 July 2026.",
+          "fi": "Lautakunta hyväksyi Vantaan kaupungin kulttuuriavustusten ehdot täydennettynä. Ehdot tulevat voimaan 1.7.2026.",
+          "sv": "Nämnden godkände Vanda stads kulturstödsvillkor i kompletterad form. Villkoren träder i kraft 1.7.2026."
         },
         "sha": "ea6b36971505d97c94847e4180b7dac2dcb6c0ce0bda2ac51508d12f582c27aa"
       },
       "17": {
         "brief": {
-          "en": "The committee rejected Tikkurilan Taitoluisteluklubi ry's usage report for the 2025 recreational sports targeted grant because the report was not submitted. The grant consisted of free use of premises.",
-          "fi": "Lautakunta hylkäsi Tikkurilan Taitoluisteluklubi ryn käyttöselvityksen vuoden 2025 harrasteliikunnan kohdeavustukselle, koska selvitystä ei palautettu. Avustus oli maksuton tilankäyttö.",
-          "sv": "Nämnden avslog användningsredovisningen för Tikkurilan Taitoluisteluklubi ry för år 2025 års fritidsidrottsändamålsstöd, eftersom redovisningen inte lämnades in. Stödet var avgiftsfri lokalanvändning."
+          "en": "The committee rejected the 2025 usage report of Tikkurilan Taitoluisteluklubi ry because it had not been returned. The grant consisted of free use of facilities.",
+          "fi": "Lautakunta hylkäsi Tikkurilan Taitoluisteluklubi ry:n vuoden 2025 käyttöselvityksen, koska sitä ei ollut palautettu. Avustus oli maksuton tilankäyttö.",
+          "sv": "Nämnden avslog användningsberättelsen för 2025 från Tikkurilan Taitoluisteluklubi ry, eftersom den inte hade lämnats in. Stödet utgjordes av avgiftsfri lokalanvändning."
         },
         "sha": "83ccd3a414507452eb924f56464fb5f09363695e70a0065a0895abf1e0e5de64"
       },
       "18": {
         "brief": {
-          "en": "The committee granted recreational sports targeted grants and free use of premises to, among others, Sahan-seura ry and Sporttia Kaikille ry for 2026. Sporttia Kaikille ry received EUR 55,000 for regular weekly groups for children and young people in autumn 2026.",
-          "fi": "Lautakunta myönsi harrasteliikunnan kohdeavustusta ja maksutonta tilankäyttöä muun muassa Sahan-seura ry:lle ja Sporttia Kaikille ry:lle vuodelle 2026. Sporttia Kaikille ry sai 55 000 euroa säännöllisiin viikkoryhmiin syksyllä 2026.",
-          "sv": "Nämnden beviljade fritidsidrottsändamålsstöd och avgiftsfri lokalanvändning bland annat till Sahan-seura ry och Sporttia Kaikille ry för år 2026. Sporttia Kaikille ry fick 55 000 euro för regelbundna veckogrupper för barn och unga på hösten 2026."
+          "en": "The committee granted targeted recreational sports subsidies and free use of facilities to, among others, Sahan-seura ry, Suomen Novuss Liitto ry and Sporttia Kaikille ry.",
+          "fi": "Lautakunta myönsi harrasteliikunnan kohdeavustuksia ja maksutonta tilankäyttöä muun muassa Sahan-seura ry:lle, Suomen Novuss Liitto ry:lle ja Sporttia Kaikille ry:lle.",
+          "sv": "Nämnden beviljade målstyrda stöd för motionsidrott och avgiftsfri lokalanvändning bland annat till Sahan-seura ry, Suomen Novuss Liitto ry och Sporttia Kaikille ry."
         },
         "sha": "011eb37141bd4a1225db374182d7a4b11043e4c6269bf28927efba6d556dbbaf"
       },
       "19": {
         "brief": {
-          "en": "The committee changed the purpose of AC HAKI ry's recreational sports targeted grant. The financial support remains unchanged, but the groups get extra time for free use of premises.",
-          "fi": "Lautakunta muutti AC HAKI ryn harrasteliikunnan kohdeavustuksen käyttötarkoitusta. Taloudellinen tuki säilyy ennallaan, mutta ryhmät saavat lisäaikaa maksuttomaan tilankäyttöön.",
-          "sv": "Nämnden ändrade AC HAKI rys användningsändamål för fritidsidrottsändamålsstödet. Det ekonomiska stödet förblir oförändrat, men grupperna får extra tid för avgiftsfri lokalanvändning."
+          "en": "The Committee approved AC HAKI ry's application to change the purpose of the targeted grant for hobby sports. Women's hobby floorball and youth floorball will continue for a few weeks longer, and the financial support remains unchanged.",
+          "fi": "Lautakunta hyväksyi AC HAKI ry:n hakemuksen muuttaa harrasteliikinnan kohdeavustuksen käyttötarkoitusta. Naisten harrastesählyn ja nuorten harrastesalibandyn toimintaa jatketaan muutaman viikon pidempään, ja taloudellinen tuki säilyy ennallaan.",
+          "sv": "Nämnden godkände AC HAKI ry:s ansökan om att ändra användningsändamålet för målstyrda understödet för hobbyidrott. Damernas hobbyinnebandy och ungdomarnas innebandy fortsätter några veckor längre, och det ekonomiska stödet är oförändrat."
         },
         "sha": "83ac3690da69705944944667e608f57d78495ae5364abeb1df8bda28d0143a07"
       },
       "20": {
         "brief": {
-          "en": "The committee corrected its decision and did not grant a recreational sports targeted grant to Vantaan Lastenliitto ry for the group Tanssi- ja leikkiliikunta 3–4-vuotiaille Hiekkaharjussa ryhmä 2. The applied grant was EUR 798.",
-          "fi": "Lautakunta korjasi päätöstään ja ei myöntänyt harrasteliikunnan kohdeavustusta Vantaan Lastenliitto ry:lle ryhmälle Tanssi- ja leikkiliikunta 3–4-vuotiaille Hiekkaharjussa ryhmä 2. Haettu avustus oli 798 euroa.",
-          "sv": "Nämnden korrigerade sitt beslut och beviljade inte fritidsidrottsändamålsstöd till Vantaan Lastenliitto ry för gruppen Tanssi- ja leikkiliikunta 3–4-vuotiaille Hiekkaharjussa ryhmä 2. Det sökta stödet var 798 euro."
+          "en": "The Committee approved the correction to the decision of 21.4.2026 § 17. Vantaan Lastenliitto ry will not receive support for group 2. Group 1 is already supported. The facility is not managed by the sports service area.",
+          "fi": "Lautakunta hyväksyi korjauksen päätökseen 21.4.2026 § 17. Vantaan Lastenliitto ry:lle ei myönnetä avustusta ryhmälle 2. Ryhmän 1 toimintaa tuetaan jo, ja tila ei ole liikunnan palvelualueen hallinnoimaa.",
+          "sv": "Nämnden godkände rättelsen av beslutet 21.4.2026 § 17. Vantaan Lastenliitto ry beviljas inte understöd för grupp 2. Grupp 1 stöds redan, och lokalen förvaltas inte av idrottsserviceområdet."
         },
         "sha": "e5b98113a344ccb055e28ad6cb0d0eb6a43f6df5761f50f29a164ef495757137"
       },
       "21": {
         "brief": {
-          "en": "The committee approved Tikkurilan Kajastus ry's 2026 usage report for the weightlifting course. The granted support was EUR 200 and free use of premises.",
-          "fi": "Lautakunta hyväksyi Tikkurilan Kajastus ryn vuoden 2026 käyttöselvityksen voimannostokurssille. Myönnetty avustus oli 200 euroa ja maksuton tilankäyttö.",
-          "sv": "Nämnden godkände Tikkurilan Kajastus rys användningsredovisning för år 2026 för lyftarkursen. Beviljat stöd var 200 euro och avgiftsfri lokalanvändning."
+          "en": "The Committee approved Tikkurilan Kajastus ry's 2026 accountability report. The grant is EUR 200 for a weightlifting course.",
+          "fi": "Lautakunta hyväksyi Tikkurilan Kajastus ry:n vuoden 2026 käyttöselvityksen. Avustus on 200 euroa voimannostokurssille.",
+          "sv": "Nämnden godkände Tikkurilan Kajastus ry:s verksamhetsberättelse för 2026. Understödet är 200 euro för tyngdlyftningskurs."
         },
         "sha": "68522152ab9c7b6f92fd73ae823533cb1c3e527c5503bcb560597241c1ff1606"
       },
       "22": {
         "brief": {
-          "en": "The committee granted operating grants to sports clubs for 2026. EUR 297,000 was allocated for operating grants. The smallest grant was EUR 500 and the largest EUR 25,000.",
-          "fi": "Lautakunta myönsi toiminta-avustuksia liikuntajärjestöille vuodelle 2026. Toiminta-avustuksiin osoitettiin 297 000 euroa. Pienin jaettava avustus oli 500 euroa ja suurin 25 000 euroa.",
-          "sv": "Nämnden beviljade driftsstöd till idrottsföreningar för år 2026. Till driftsstöd anvisades 297 000 euro. Minsta beviljbara stöd var 500 euro och största 25 000 euro."
+          "en": "The Committee granted operating grants to sports clubs for 2026. Grants totalled EUR 297,000, the smallest grant EUR 500 and the largest EUR 25,000.",
+          "fi": "Lautakunta myönsi toiminta-avustuksia liikuntajärjestöille vuodelle 2026. Avustuksia myönnettiin yhteensä 297 000 euroa, pienin avustus 500 euroa ja suurin 25 000 euroa.",
+          "sv": "Nämnden beviljade verksamhetsunderstöd till idrottsföreningar för 2026. Understöd beviljades sammanlagt 297 000 euro, minsta understöd 500 euro och största 25 000 euro."
         },
         "sha": "6f05df3364f6f6ce6da7a5dfb7d17ccb66a941f3004bc6676fa99df3d4323dda"
       },
       "23": {
         "brief": {
-          "en": "The committee granted rent support to sports clubs for 2026. EUR 576,996 in rent support was distributed. Support can be at most EUR 35 per hour of use or 35 percent of rent costs.",
-          "fi": "Lautakunta myönsi vuokratukea liikuntajärjestöille vuodelle 2026. Vuokratukea jaettiin 576 996 euroa. Tuki voi olla enintään 35 euroa käyttötunnilta tai 35 prosenttia vuokrakuluista.",
-          "sv": "Nämnden beviljade hyresstöd till idrottsföreningar för år 2026. Hyresstöd delades ut med 576 996 euro. Stödet kan vara högst 35 euro per användningstimme eller 35 procent av hyreskostnaderna."
+          "en": "The Committee granted rent support to sports clubs for 2026. Support totalled EUR 576,996. It can be at most EUR 35 per hour of use or 35 percent of rental costs.",
+          "fi": "Lautakunta myönsi vuokratukea liikuntajärjestöille vuodelle 2026. Tukea jaettiin yhteensä 576 996 euroa. Tuki voi olla enintään 35 euroa käyttötunnilta tai 35 prosenttia vuokrakuluista.",
+          "sv": "Nämnden beviljade hyresstöd till idrottsföreningar för 2026. Stöd delades ut sammanlagt 576 996 euro. Stödet kan vara högst 35 euro per användningstimme eller 35 procent av hyreskostnaderna."
         },
         "sha": "40b98a97768b58f3886eb664261a9753ef6b7f94bd7df74fb6ceedecdde5003b"
       },
       "24": {
         "brief": {
-          "en": "The item concerned granting a general grant to Pääkaupunkiseudun urheiluakatemia Urhea-säätiö sr for 2026.",
-          "fi": "Asiassa käsiteltiin yleisavustuksen myöntämistä Pääkaupunkiseudun urheiluakatemia Urhea-säätiö sr:lle vuodelle 2026.",
-          "sv": "Ärendet gällde beviljande av allmänt understöd till Pääkaupunkiseudun urheiluakatemia Urhea-säätiö sr för år 2026."
+          "en": "The committee granted EUR 20,000 to Urhea-säätiö sr for 2026. Payment follows after the decision becomes legally valid.",
+          "fi": "Lautakunta myönsi 20 000 euroa yleisavustusta Urhea-säätiö sr:n olympiavalmennuskeskuksen toimintaan vuodelle 2026. Avustus maksetaan päätöksen saatua lainvoiman.",
+          "sv": "Nämnden beviljade 20 000 euro i understöd till Urhea-säätiö sr:s verksamhet för 2026. Betalning sker efter laga kraft."
         },
-        "sha": "6679908903e38a0b42de8198f09ff3c1977f5dbe110b93a087dbf31cd8cda1a4"
+        "sha": "90a68c40922fcf4087497e3d1b953ae471f90fe9ff8e9b8e12d4580d148e5cbe"
       },
       "25": {
         "brief": {
-          "en": "The item concerned granting targeted grants for local civic activity for 2026.",
-          "fi": "Asiassa käsiteltiin paikallisen kansalaistoiminnan kohdeavustusten myöntämistä vuodelle 2026.",
-          "sv": "Ärendet gällde beviljande av målbestämda understöd för lokal medborgarverksamhet för år 2026."
+          "en": "The committee granted EUR 2,000, EUR 500 and EUR 2,500 to three associations. No grant was awarded to Rajatorpan koulun vanhempainyhdistys ry.",
+          "fi": "Lautakunta myönsi 2 000, 500 ja 2 500 euroa kolmelle yhdistykselle. Rajatorpan koulun vanhempainyhdistys ry:lle avustusta ei myönnetty.",
+          "sv": "Nämnden beviljade 2 000, 500 och 2 500 euro till tre föreningar. Rajatorpan koulun vanhempainyhdistys ry fick inget understöd."
         },
-        "sha": "a5fdf45b99a1293ae92411b2797ffd564dca99724aa6f6a9bf7a672f523b7dd4"
+        "sha": "57c3ba2ee8865eb956953a7fcab3aa6882ddd6fa2a37b59812a0e659ade289ce"
       },
       "26": {
         "brief": {
-          "en": "The Committee approved the proposal. Föreningen Folkhälsan i Östra Helsinge receives EUR 3,420 and Pyhän Laurin Ritarit ry receives EUR 180 in targeted grants for youth activities.",
-          "fi": "Lautakunta hyväksyi esityksen. Föreningen Folkhälsan i Östra Helsinge saa 3 420 euroa ja Pyhän Laurin Ritarit ry 180 euroa nuorisotoiminnan kohdeavustusta.",
-          "sv": "Nämnden godkände förslaget. Föreningen Folkhälsan i Östra Helsinge får 3 420 euro och Pyhän Laurin Ritarit ry 180 euro i målbestämt understöd för ungdomsverksamhet."
+          "en": "The committee granted EUR 3,420 to Föreningen Folkhälsan i Östra Helsinge and EUR 180 to Pyhän Laurin Ritarit ry.",
+          "fi": "Lautakunta myönsi nuorisotoiminnan kohdeavustusta Föreningen Folkhälsan i Östra Helsinge:lle 3 420 euroa ja Pyhän Laurin Ritarit ry:lle 180 euroa.",
+          "sv": "Nämnden beviljade 3 420 euro till Föreningen Folkhälsan i Östra Helsinge och 180 euro till Pyhän Laurin Ritarit ry."
         },
         "sha": "bb858c5c7a2e358253fe34cf4f9288c703d4cfd9d01db02b170812a3ff6d060a"
       },
       "27": {
         "brief": {
-          "en": "The Committee approved the 2025 activity grant reports for 39 youth associations.",
+          "en": "The committee approved the 2025 operating grant usage reports for 39 youth associations.",
           "fi": "Lautakunta hyväksyi 39 yhdistyksen vuoden 2025 nuorisotoiminnan toiminta-avustusten käyttöselvitykset.",
-          "sv": "Nämnden godkände 39 föreningars verksamhetsberättelser för 2025 för ungdomsverksamhetens driftsunderstöd."
+          "sv": "Nämnden godkände 39 förenings användningsredovisningar för 2025 års ungdomsverksamhets driftunderstöd."
         },
         "sha": "c8d45c4d8ee286f0b65345914eced837bf082f82dc5eeca24ad21a2c3c48a882"
       },
       "28": {
         "brief": {
-          "en": "The Committee granted 2026 youth activity grants to associations.",
-          "fi": "Lautakunta myönsi vuoden 2026 nuorisotoiminnan toiminta-avustukset yhdistyksille.",
-          "sv": "Nämnden beviljade driftsunderstöd för ungdomsverksamhet år 2026 åt föreningarna."
+          "en": "The committee granted 2026 operating grants for youth activities to the listed associations.",
+          "fi": "Lautakunta myönsi vuoden 2026 nuorisotoiminnan toiminta-avustuksia luetelluille yhdistyksille.",
+          "sv": "Nämnden beviljade driftunderstöd för ungdomsverksamhet år 2026 till de uppräknade föreningarna."
         },
         "sha": "442ec5ebd065e3cea7cb2f2ebfac2c36ad9da10e34809250f1d5c67d62c7d7de"
       },
       "29": {
         "brief": {
-          "en": "The Committee approved the 2025 activity grant reports for basic arts education organizations.",
-          "fi": "Lautakunta hyväksyi taiteen perusopetuksen yhteisöjen vuoden 2025 toiminta-avustusten käyttöselvitykset.",
-          "sv": "Nämnden godkände verksamhetsberättelserna för 2025 för driftsunderstöd inom grundläggande konstutbildning."
+          "en": "The committee approved the 2025 operating grant usage reports for the listed basic arts education organizations.",
+          "fi": "Lautakunta hyväksyi taiteen perusopetuksen vuoden 2025 toiminta-avustusten käyttöselvitykset luetelluille yhteisöille.",
+          "sv": "Nämnden godkände användningsredovisningarna för 2025 års driftunderstöd för grundläggande konstutbildning till de uppräknade samfunden."
         },
         "sha": "f38a41e02302e1673ebeab1f277cf09ec2115956706c5a2df5825dbb4df56fc0"
       },
       "3": {
         "brief": {
-          "en": "The Committee noted for information the reports on the new aviation museum project, EU state aid rules and sports associations' operating grants.",
-          "fi": "Lautakunta merkitsi tiedoksi asiantuntijoiden selvitykset uudesta Ilmailumuseon hankkeesta, EU:n valtiontukisääntelystä ja liikuntajärjestöjen toiminta-avustuksista.",
-          "sv": "Nämnden antecknade till kännedom utredningarna om det nya flygmuseiprojektet, EU:s statsstödsreglering och idrottsföreningarnas driftsunderstöd."
+          "en": "The Committee noted three expert presentations for information. They concerned Uusi Ilmailumuseon -hanke, EU state aid rules and operating grants for sports associations.",
+          "fi": "Lautakunta merkitsi tiedoksi kolme asiantuntijoiden esittelyä. Ne koskivat Uusi Ilmailumuseon -hanketta, EU:n valtiontukisääntelyä ja liikuntajärjestöjen toiminta-avustuksia.",
+          "sv": "Nämnden antecknade tre expertpresentationer till kännedom. De gällde Uusi Ilmailumuseon -hanke, EU:s statsstödsreglering och bidrag till idrottsföreningars verksamhet."
         },
         "sha": "4161fa889cc254dd37128c9f8ec03b19548327d1a96b6cd349f325d1e346bd55"
       },
       "30": {
         "brief": {
-          "en": "The Committee granted 2026 basic arts education activity grants to 13 organizations and set conditions for the grants.",
-          "fi": "Lautakunta myönsi vuoden 2026 taiteen perusopetuksen toiminta-avustukset 13 yhteisölle ja asetti avustuksille ehdot.",
-          "sv": "Nämnden beviljade driftsunderstöd för grundläggande konstutbildning år 2026 åt 13 samfund och ställde villkor för understöden."
+          "en": "The committee granted 2026 operating grants to institutions and organizations providing basic arts education.",
+          "fi": "Lautakunta myönsi vuoden 2026 toiminta-avustuksia taiteen perusopetusta antaville laitoksille ja yhteisöille.",
+          "sv": "Nämnden beviljade driftunderstöd för år 2026 till lärosäten och samfund som tillhandahåller grundläggande konstutbildning."
         },
         "sha": "fa476a0b21946f4581f16c5c38451302e5dc7572f6670b004c8e13903e8ea9d2"
       },
       "5": {
         "brief": {
-          "en": "The Committee decided not to consider the decisions received for review under section 92 of the Local Government Act.",
-          "fi": "Lautakunta päätti olla ottamatta käsiteltäväkseen kuntalain 92 §:n mukaista ottomenettelyä varten saapuneita päätöksiä.",
-          "sv": "Nämnden beslutade att inte ta upp de beslut som kommit in för prövning enligt 92 § i kommunallagen."
+          "en": "The Committee decided not to take the decisions mentioned in the presentation section for consideration.",
+          "fi": "Lautakunta päätti olla ottamatta esittelyosassa mainittuja päätöksiä käsiteltäväkseen.",
+          "sv": "Nämnden beslutade att inte ta upp de i föredragningslistan nämnda besluten till behandling."
         },
         "sha": "e9c35c87f012e463b75b5cbea0906d8aea56b6d0bb3973d8611ddfea4990acea"
       },
       "6": {
         "brief": {
-          "en": "The Committee noted for information the first interim report for 2026 for the urban culture and wellbeing sector.",
-          "fi": "Lautakunta merkitsi tiedoksi kaupunkikulttuurin ja hyvinvoinnin toimialan vuoden 2026 ensimmäisen osavuosikatsauksen.",
-          "sv": "Nämnden antecknade till kännedom den första delårsberättelsen för 2026 för sektorn för stadskultur och välfärd."
+          "en": "The Committee noted the administration's first interim report for 2026 for information. The report covers the period 1.1.–30.4.2026.",
+          "fi": "Lautakunta merkitsi toimialan vuoden 2026 ensimmäisen osavuosikatsauksen tiedoksi. Katsaus kattaa ajanjakson 1.1.–30.4.2026.",
+          "sv": "Nämnden antecknade förvaltningens första interimrapport för 2026 till kännedom. Rapporten täcker perioden 1.1.–30.4.2026."
         },
         "sha": "c5ec23c3d7c4759463b0d64cf2f664ed1f0ed24ae2c51d1eb5a2b5391206a2b2"
       },
       "7": {
         "brief": {
-          "en": "The Committee decided on the selection of the service provider for Kuusijärvi.",
-          "fi": "Lautakunta päätti Kuusijärven palveluntuottajan valinnasta.",
-          "sv": "Nämnden beslutade om valet av tjänsteleverantör för Kuusijärvi."
+          "en": "The Committee decided on the selection of a service provider for Kuusijärvi. The minutes were examined and approved for the paragraph immediately during the meeting.",
+          "fi": "Lautakunta päätti Kuusijärven palveluntuottajan valinnasta. Pöytäkirja tarkastettiin ja hyväksyttiin pykälän osalta heti kokouksessa.",
+          "sv": "Nämnden beslutade om val av tjänsteleverantör för Kuusijärvi. Protokollen granskades och godkändes för paragrafen omedelbart under mötet."
         },
         "sha": "975b63f71c8f73645befa0ade44a90fde6b37aa627c528d9c51577248e40f68f"
       },
       "8": {
         "brief": {
-          "en": "The Committee gave the City Board a statement on the Vantaa and Kerava wellbeing region's regional wellbeing report and plan, regional preventive substance abuse plan and regional child health clinic plan for 2026–2030.",
-          "fi": "Lautakunta antoi kaupunginhallitukselle lausunnon Vantaan ja Keravan hyvinvointialueen alueellisesta hyvinvointikertomuksesta ja -suunnitelmasta, alueellisesta ehkäisevän päihdetyön suunnitelmasta ja alueellisesta neuvolasuunnitelmasta vuosille 2026–2030.",
-          "sv": "Nämnden gav stadsstyrelsen ett utlåtande om Vanda och Kerava välfärdsområdes regionala välfärdsberättelse och -plan, regionala förebyggande missbruksvårdsplan och regionala rådgivningsbyråplan för 2026–2030."
+          "en": "The Committee submitted a statement to the City Board for approval. It concerned Vantaa and Kerava wellbeing services county's regional welfare report and plans for 2026–2030.",
+          "fi": "Lautakunta esitti kaupunginhallitukselle hyväksyttäväksi lausunnon Vantaan ja Keravan hyvinvointialueen alueellisesta hyvinvointikertomuksesta ja -suunnitelmasta. Lausunto koski myös ehkäisevän päihdetyön suunnitelmaa ja neuvolasuunnitelmaa vuosille 2026–2030.",
+          "sv": "Nämnden överlämnade ett utlåtande till stadsstyrelsen för godkännande. Det gällde Vanda och Keravas välfärdsområdes regionala välfärdsberättelse och planer för 2026–2030."
         },
         "sha": "3f2440fee7930aea288cf163c4289cd09f9cec3af3c15103406b6b55fe5831b1"
       },
       "9": {
         "brief": {
-          "en": "The Committee approved 24 associations' 2025 operating grant reports. It rejected Vantaan seurakuntaryhmän eläkeläiset ry's report and decided to recover EUR 700.",
-          "fi": "Lautakunta hyväksyi 24 yhdistyksen vuoden 2025 toiminta-avustusten käyttöselvitykset. Se hylkäsi Vantaan seurakuntaryhmän eläkeläiset ry:n käyttöselvityksen ja päätti periä takaisin 700 euroa.",
-          "sv": "Nämnden godkände 24 förenings redovisningar av driftsunderstöd för 2025. Den avslog Vantaan seurakuntaryhmän eläkeläiset ry:s redovisning och beslutade kräva tillbaka 700 euro."
+          "en": "The committee approved the 2025 activity reports of 23 associations. It rejected the report from Vantaan seurakuntaryhmän eläkeläiset ry and decided to recover EUR 700.",
+          "fi": "Lautakunta hyväksyi 23 yhdistyksen vuoden 2025 käyttöselvitykset. Se hylkäsi Vantaan seurakuntaryhmän eläkeläiset ry:n selvityksen ja päätti periä 700 euroa takaisin.",
+          "sv": "Nämnden godkände 23 föreningars verksamhetsberättelser för 2025. Den avslog berättelsen från Vantaan seurakuntaryhmän eläkeläiset ry och beslutade kräva tillbaka 700 euro."
         },
         "sha": "84554aa0ea99efc14bb15dbf29651c00110ead42a2d5ad20d91bd6c5c8e83bc5"
       }
     },
     "lang": "fi",
     "model": "nvidia/nemotron-3.5-super-vl:free",
-    "prompt": 7,
+    "prompt": 8,
     "stage": "minutes",
     "summary": {
-      "en": "Kaupunkikulttuurin ja hyvinvoinnin lautakunta granted culture activity subsidies for seniors to 23 associations. It approved 24 associations' 2025 activity reports and rejected Vantaan seurakuntaryhmän eläkeläiset ry's report. The amount to be recovered is EUR 700.\n\nArt education and culture hobby associations were granted subsidies for 2026. The appropriation was EUR 137,850. Artist grants were awarded to 14 applicants, totaling EUR 65,000.\n\nKaupunkikulttuurin ja hyvinvoinnin lautakunta decided on the selection of a service provider for Kuusijärvi. It corrected its previous decision and did not grant hobby sports targeted subsidy to Vantaan Lastenliitto ry. The applied subsidy was EUR 798.\n\nKaupunkikulttuurin ja hyvinvoinnin lautakunta gave the City Board a statement on the Vantaa and Kerava wellbeing region's regional wellbeing report and plan for 2026–2030. The statement also covered the preventive substance abuse plan and the child health clinic plan. Kaupunkikulttuurin ja hyvinvoinnin lautakunta approved Vantaa city's culture grant conditions, which enter into force on 1.7.2026.",
-      "fi": "Lautakunta myönsi seniori-ikäisille suunnattuja kulttuuritoiminnan avustuksia 23 yhdistykselle. Se hyväksyi 24 yhdistyksen vuoden 2025 käyttöselvitykset ja hylkäsi Vantaan seurakuntaryhmän eläkeläiset ry:n selvityksen. Takaisin perittävä summa on 700 euroa.\n\nTaidekasvatus- ja kulttuuriharrastusyhdistyksille myönnettiin avustuksia vuodelle 2026. Avustuksiin varattiin 137 850 euroa. Taiteilija-apurahoja jaettiin 14 hakijalle yhteensä 65 000 euroa.\n\nLautakunta päätti Kuusijärven palveluntuottajan valinnasta. Se korjasi aiempaa päätöstään eikä myöntänyt harrasteliikunnan kohdeavustusta Vantaan Lastenliitto ry:lle. Haettu avustus oli 798 euroa.\n\nLautakunta antoi kaupunginhallitukselle lausunnon Vantaan ja Keravan hyvinvointialueen alueellisesta hyvinvointikertomuksesta ja -suunnitelmasta vuosille 2026–2030. Lausunto koski myös ehkäisevän päihdetyön suunnitelmaa ja neuvolasuunnitelmaa. Lautakunta hyväksyi Vantaan kaupungin kulttuuriavustusten ehdot, jotka tulevat voimaan 1.7.2026.",
-      "sv": "Kaupunkikulttuurin ja hyvinvoinnin lautakunta beviljade seniorkulturunderstöd till 23 föreningar. Den godkände 24 föreningars verksamhetsberättelser för 2025 och avslog Vantaan seurakuntaryhmän eläkeläiset ry:s berättelse. Återbetalningsbeloppet är 700 euro.\n\nTaidekasvatus- och kulturföreningar beviljades understöd för 2026. Anslagen uppgick till 137 850 euro. Konstnärsstipendier delades ut till 14 sökande, totalt 65 000 euro.\n\nKaupunkikulttuurin ja hyvinvoinnin lautakunta beslutade om val av tjänsteleverantör för Kuusijärvi. Den korrigerade sitt tidigare beslut och beviljade inte harrasteliikunnan-målsättningsunderstöd till Vantaan Lastenliitto ry. Sökt understöd var 798 euro.\n\nKaupunkikulttuurin ja hyvinvoinnin lautakunta gav stadsstyrelsen ett utlåtande om Vantaa och Kerava välfärdsområdes regionala välfärdsberättelse och -plan för 2026–2030. Utlåtandet gällde också förebyggande missbruksvårdsplanen och rådgivningsbyråplanen. Kaupunkikulttuurin ja hyvinvoinnin lautakunta godkände Vantaa stads kulturunderstödsvillkor, som träder i kraft 1.7.2026."
+      "en": "The Committee granted subsidies for senior culture activities to 23 associations. The subsidies totalled EUR 29,000. Art education and culture hobby associations were granted EUR 137,850. Artist grants totalling EUR 65,000 were granted to 14 applicants. Sports associations were granted operating subsidies of EUR 297,000 and rent support of EUR 576,996.\n\nThe Committee decided on the selection of a service provider for Kuusijärvi. It approved a correction to the decision of 21.4.2026 § 17. Vantaan Lastenliitto ry was not granted support for group 2. The Committee approved several activity reports and rejected some due to missing information or failure to submit them.\n\nThe Committee submitted a statement to the City Board on the regional well-being report and plan for Vantaan ja Keravan hyvinvointialue for 2026–2030. The statement also covered the preventive substance abuse plan and the child health clinic plan. The culture grant conditions enter into force on 1.7.2026.",
+      "fi": "Lautakunta myönsi seniori-ikäisille suunnatun kulttuuritoiminnan avustuksia 23 yhdistykselle. Avustuksiin varattiin 29 000 euroa. Taidekasvatus- ja kulttuuriharrastusyhdistyksille myönnettiin avustuksia 137 850 euroa. Taiteilija-apurahoja jaettiin 65 000 euroa 14 hakijalle. Liikuntajärjestöille myönnettiin toiminta-avustuksia 297 000 euroa ja vuokratukea 576 996 euroa.\n\nLautakunta päätti Kuusijärven palveluntuottajan valinnasta. Se hyväksyi korjauksen päätökseen 21.4.2026 § 17. Vantaan Lastenliitto ry ei saanut avustusta ryhmälle 2. Lautakunta hyväksyi useita käyttöselvityksiä ja hylkäsi joitakin niistä puuttuvien tietojen tai palauttamatta jättämisen takia.\n\nLautakunta esitti kaupunginhallitukselle lausunnon Vantaan ja Keravan hyvinvointialueen alueellisesta hyvinvointikertomuksesta ja -suunnitelmasta vuosille 2026–2030. Lausunto koski myös ehkäisevän päihdetyön suunnitelmaa ja neuvolasuunnitelmaa. Kulttuuriavustusten ehdot tulevat voimaan 1.7.2026.",
+      "sv": "Nämnden beviljade stöd till seniorers kulturutövning för 23 föreningar. Stödet uppgick till 29 000 euro. Konst- och kulturhobbyföreningar beviljades stöd på 137 850 euro. Konstnärsstipendier på totalt 65 000 euro beviljades 14 sökande. Idrottsföreningar beviljades driftsstöd på 297 000 euro och hyresstöd på 576 996 euro.\n\nNämnden beslutade om val av tjänsteleverantör för Kuusijärvi. Den godkände en rättelse till beslutet 21.4.2026 § 17. Vantaan Lastenliitto ry beviljades inte stöd för grupp 2. Nämnden godkände flera verksamhetsberättelser och avslog några på grund av bristande uppgifter eller att de inte hade lämnats in.\n\nNämnden lämnade ett yttrande till stadsstyrelsen om den regionala välfärdsberättelsen och -planen för Vantaan ja Keravan hyvinvointialue för 2026–2030. Yttrandet gällde också planen för förebyggande rusmedelsarbete och mödravårdsplanen. Kulturstödens villkor träder i kraft 1.7.2026."
     }
   },
   "vantaa/kaupunkikulttuurin-ja-hyvinvoinnin-lautakunta/2026-06-09": {

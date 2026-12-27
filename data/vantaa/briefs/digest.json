@@ -1,12 +1,7 @@
 {
-  "input_sha256": "098de7e5d350c0162e8a531190d9ff9bf42c51aeea6398d5fa19ceb46ff65ac1",
+  "input_sha256": "2bbe6d96c7a153bece6d3a13eae5fe352edbe3e42b842a49f27ae8e0cdc8a3a4",
   "lang": "fi",
   "meetings": [
-    "vantaa/kasvatuksen-ja-oppimisen-lautakunta/2026-11-10",
-    "vantaa/kaupunkiymparistolautakunta/2026-11-10",
-    "vantaa/kaupunkitilalautakunta/2026-11-11",
-    "vantaa/kaupunginhallitus/2026-11-16",
-    "vantaa/kaupunginvaltuusto/2026-11-16",
     "vantaa/svensksprakiga-sektionen-inom-namnden-for-fostran-och-larande/2026-11-24",
     "vantaa/tarkastuslautakunta/2026-11-26",
     "vantaa/kaupunginhallitus/2026-12-01",
@@ -14,95 +9,98 @@
     "vantaa/konsernijaosto/2026-12-07",
     "vantaa/kaupunkiymparistolautakunta/2026-12-08",
     "vantaa/kasvatuksen-ja-oppimisen-lautakunta/2026-12-09",
-    "vantaa/kaupunkitilalautakunta/2026-12-09"
+    "vantaa/kaupunkitilalautakunta/2026-12-09",
+    "vantaa/kaupunginhallitus/2026-12-14",
+    "vantaa/kaupunginvaltuusto/2026-12-14",
+    "vantaa/elinvoima-ja-tyollisyysjaosto/2026-12-16"
   ],
   "model": "nvidia/nemotron-3.5-super-vl:free",
-  "period_end": "2026-12-09",
-  "period_start": "2026-11-09",
+  "period_end": "2026-12-16",
+  "period_start": "2026-11-16",
   "points": [
     {
-      "meeting_id": "vantaa/kaupunginhallitus/2026-12-01",
+      "meeting_id": "vantaa/kaupunginvaltuusto/2026-12-14",
       "text": {
-        "en": "The City Board adopted the 2027 budget and the 2027–2030 financial plan. The proposal goes to the City Council.",
-        "fi": "Kaupunginhallitus hyväksyi talousarvion 2027 ja taloussuunnitelman 2027–2030. Esitys etenee kaupunginvaltuustoon.",
-        "sv": "Stadsstyrelsen antog budgeten för 2027 och finansplanen för 2027–2030. Förslaget går vidare till stadsfullmäktige."
+        "en": "City Council approved the 2027 budget and financial plan for 2027–2030.",
+        "fi": "Valtuusto hyväksyi talousarvion 2027 ja taloussuunnitelman 2027–2030.",
+        "sv": "Stadsfullmäktige godkände budgeten för 2027 och finansplanen för 2027–2030."
       },
       "title": {
-        "en": "2027 budget adopted",
+        "en": "Budget 2027 approved",
         "fi": "Talousarvio 2027 hyväksyttiin",
-        "sv": "Budget 2027 antagen"
-      }
-    },
-    {
-      "meeting_id": "vantaa/kaupunginvaltuusto/2026-11-16",
-      "text": {
-        "en": "The City Council set the municipal tax rate at 6.4 for 2027.",
-        "fi": "Valtuusto hyväksyi tuloveroprosentiksi 6,4 vuodelle 2027.",
-        "sv": "Stadsfullmäktige fastställde kommunalskattesatsen till 6,4 för 2027."
-      },
-      "title": {
-        "en": "Municipal tax rate is 6.4",
-        "fi": "Tuloveroprosentti on 6,4",
-        "sv": "Kommunalskattesatsen är 6,4"
+        "sv": "Budget 2027 godkänd"
       }
     },
     {
       "meeting_id": "vantaa/kasvatuksen-ja-oppimisen-lautakunta/2026-12-09",
       "text": {
         "en": "The Education and Learning Committee decided to end municipal family day care on 31.7.2027.",
-        "fi": "Lautakunta päätti lopettaa kunnallisen perhepäivähoidon 31.7.2027.",
-        "sv": "Utbildnings- och lärandenämnden beslutade att avsluta den kommunala familjedagvården den 31.7.2027."
+        "fi": "Kasvatuksen ja oppimisen lautakunta päätti lopettaa kunnallisen perhepäivähoidon 31.7.2027.",
+        "sv": "Nämnden för fostran och lärande beslutade avsluta den kommunala familjedagvården 31.7.2027."
       },
       "title": {
-        "en": "Municipal family day care ends",
-        "fi": "Kunnallinen perhepäivähoito loppuu",
-        "sv": "Kommunala familjedagvården upphör"
+        "en": "Family day care ends in July",
+        "fi": "Perhepäivähoito loppuu heinäkuussa",
+        "sv": "Familjedagvården slutar i juli"
       }
     },
     {
       "meeting_id": "vantaa/kaupunkitilalautakunta/2026-12-09",
       "text": {
-        "en": "The Real Estate and Facilities Committee approved the extension. The cost estimate is EUR 11.98 million.",
-        "fi": "Kaupunkitilalautakunta hyväksyi laajennuksen. Kustannusarvio on 11,98 miljoonaa euroa.",
-        "sv": "Fastighets- och lokalnämnden godkände tillbyggnaden. Kostnadsberäkningen är 11,98 miljoner euro."
+        "en": "Kaupunkitilalautakunta approved the needs assessment for expanding Nikinmäki school, cost EUR 11.98 million.",
+        "fi": "Kaupunkitilalautakunta hyväksyi laajennuksen tarveselvityksen, hinta 11,98 miljoonaa euroa.",
+        "sv": "Kaupunkitilalautakunta godkände utredningen om utbyggnad av Nikinmäen skola, kostnad 11,98 miljoner euro."
       },
       "title": {
-        "en": "Nikinmäki school extension proceeds",
+        "en": "Expansion of Nikinmäki school proceeds",
         "fi": "Nikinmäen koulun laajennus etenee",
-        "sv": "Nikinmäki skolas tillbyggnad går vidare"
+        "sv": "Utbyggnad av Nikinmäen skola"
       }
     },
     {
-      "meeting_id": "vantaa/kaupunginhallitus/2026-12-01",
+      "meeting_id": "vantaa/kaupunkitilalautakunta/2026-12-09",
       "text": {
-        "en": "The City Board proposed to the City Council a EUR 20,000,000 increase in tram costs for 2026.",
-        "fi": "Kaupunginhallitus esitti valtuustolle ratikan menojen korotusta 20 000 000 eurolla vuodelle 2026.",
-        "sv": "Stadsstyrelsen föreslog för stadsfullmäktige en höjning av spårvagnens kostnader med 20 000 000 euro för 2026."
+        "en": "Kaupunkitilalautakunta selected Rakennustoimisto K. Tervo Helsinki Oy, price EUR 4,937,000.",
+        "fi": "Kaupunkitilalautakunta valitsi Rakennustoimisto K. Tervo Helsinki Oy:n, hinta 4 937 000 euroa.",
+        "sv": "Kaupunkitilalautakunta valde Rakennustoimisto K. Tervo Helsinki Oy, pris 4 937 000 euro."
       },
       "title": {
-        "en": "Tram costs rise EUR 20 million",
-        "fi": "Ratikan menot nousevat 20 miljoonalla",
-        "sv": "Spårvagnens kostnader stiger med 20 miljoner"
+        "en": "Contractor selected for Kaivokselan school",
+        "fi": "Kaivokselan koulun urakoitsija valittu",
+        "sv": "Kaivokselan skolans entreprenör utsedd"
       }
     },
     {
-      "meeting_id": "vantaa/kaupunkiymparistolautakunta/2026-12-08",
+      "meeting_id": "vantaa/kaupunginvaltuusto/2026-12-14",
       "text": {
-        "en": "The Urban Environment Committee approved a new fee from 1.1.2027. The charge rises by EUR 0.50.",
-        "fi": "Lautakunta hyväksyi uuden taksan 1.1.2027 alkaen. Maksu nousee 0,50 euroa.",
-        "sv": "Stadsmiljönämnden godkände en ny taxa från och med 1.1.2027. Avgiften höjs med 0,50 euro."
+        "en": "City Council approved the new environmental health fee, in force 1.1.2027.",
+        "fi": "Valtuusto hyväksyi uuden ympäristöterveydenhuollon maksutaksan, voimaan 1.1.2027.",
+        "sv": "Stadsfullmäktige godkände den nya miljöhälsotaxan, i kraft 1.1.2027."
       },
       "title": {
-        "en": "Building supervision fee rises",
-        "fi": "Rakennusvalvonnan taksa nousee",
-        "sv": "Byggnadstillsynens taxa höjs"
+        "en": "New environmental health fee starts",
+        "fi": "Ympäristöterveyden uusi taksa alkaa",
+        "sv": "Ny miljöhälsotaxa börjar gälla"
+      }
+    },
+    {
+      "meeting_id": "vantaa/kaupunginvaltuusto/2026-12-14",
+      "text": {
+        "en": "City Council approved zoning plans in Martinlaakso, Martinlaaksontie 26 park area becomes a building area.",
+        "fi": "Valtuusto hyväksyi kaavoja Martinlaaksossa, Martinlaaksontie 26:n puisto muuttuu rakennusalueeksi.",
+        "sv": "Stadsfullmäktige godkände detaljplaner i Martinlaakso, parkområdet vid Martinlaaksontie 26 blir byggområde."
+      },
+      "title": {
+        "en": "Zoning plans approved in Martinlaakso",
+        "fi": "Asemakaavoja hyväksytty Martinlaaksossa",
+        "sv": "Detaljplaner godkända i Martinlaakso"
       }
     }
   ],
   "prompt": 8,
   "summary": {
-    "en": "The municipality has decided on the budget, tax rates, schools and day care over the past few weeks. Construction and planning have also been on the agenda. Some changes will take effect at the turn of the year.",
-    "fi": "Kunnassa on päätetty viime viikoina talousarviosta, veroprosenteista, kouluista ja päivähoidosta. Myös rakentaminen ja kaavoitus ovat olleet esillä. Joitakin muutoksia tulee voimaan vuoden alussa.",
-    "sv": "Kommunen har beslutat om budget, skattesatser, skolor och dagvård under de senaste veckorna. Byggande och planering har också varit aktuella. Några förändringar träder i kraft vid årsskiftet."
+    "en": "The municipality has decided on, among other things, the budget, schools and zoning. Family day care and environmental health fees have also changed. Some matters will proceed to the City Council.",
+    "fi": "Kunnassa on päätetty muun muassa talousarviosta, kouluista ja kaavoituksesta. Myös perhepäivähoito ja ympäristöterveyden maksut ovat muuttuneet. Joitakin asioita etenee vielä kaupunginvaltuustoon.",
+    "sv": "Kommunen har beslutat om bland annat budget, skolor och planläggning. Även familjedagvården och miljöhälsoavgifterna har förändrats. Vissa ärenden går vidare till stadsfullmäktige."
   }
 }

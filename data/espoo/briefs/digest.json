@@ -1,12 +1,7 @@
 {
-  "input_sha256": "dec1be779c9ce1469015e0102f6bff7447a655c2d564140864f698de820b6f63",
+  "input_sha256": "e4774639020b790e24d7190032596c55175665c508403d09cb4a83b3962abe5e",
   "lang": "fi",
   "meetings": [
-    "espoo/kaupunginhallituksen-konserni-ja-tilajaosto/2026-11-16",
-    "espoo/valtuusto/2026-11-16",
-    "espoo/kulttuuri-ja-nuorisolautakunta/2026-11-18",
-    "espoo/tekninen-lautakunta/2026-11-18",
-    "espoo/ymparisto-ja-rakennuslautakunta/2026-11-19",
     "espoo/kaupunginhallitus/2026-11-23",
     "espoo/kasvun-ja-oppimisen-lautakunta/2026-11-25",
     "espoo/kaupunkisuunnittelulautakunta/2026-11-25",
@@ -21,95 +16,100 @@
     "espoo/ymparisto-ja-rakennuslautakunta/2026-12-10",
     "espoo/kaupunginhallituksen-tyollisyys-ja-kotoutumisjaosto/2026-12-14",
     "espoo/valtuusto/2026-12-14",
-    "espoo/kulttuuri-ja-nuorisolautakunta/2026-12-15"
+    "espoo/kulttuuri-ja-nuorisolautakunta/2026-12-15",
+    "espoo/kasvun-ja-oppimisen-lautakunta/2026-12-16",
+    "espoo/tekninen-lautakunta/2026-12-16",
+    "espoo/namnden-svenska-rum/2026-12-17",
+    "espoo/kaupunginhallituksen-konserni-ja-tilajaosto/2026-12-21",
+    "espoo/kaupunginhallitus/2026-12-21"
   ],
   "model": "nvidia/nemotron-3.5-super-vl:free",
-  "period_end": "2026-12-15",
-  "period_start": "2026-11-15",
+  "period_end": "2026-12-21",
+  "period_start": "2026-11-21",
   "points": [
     {
       "meeting_id": "espoo/valtuusto/2026-12-03",
       "text": {
-        "en": "City Council approved the 2027 budget and financial plan for 2028–2029.",
-        "fi": "Valtuusto hyväksyi vuoden 2027 talousarvion ja taloussuunnitelman 2028–2029.",
-        "sv": "Stadsfullmäktige godkände budgeten för 2027 och finansplanen för 2028–2029."
+        "en": "The City Council approved the 2027 budget and financial plan for 2028–2029 on 3 December 2026.",
+        "fi": "Valtuusto hyväksyi talousarvion ja taloussuunnitelman vuosille 2027–2029 kokouksessaan 3.12.2026.",
+        "sv": "Esbo stadsfullmäktige godkände budgeten och finansplanen för 2027–2029 den 3 december 2026."
       },
       "title": {
         "en": "2027 budget approved",
-        "fi": "Talousarvio 2027 hyväksyttiin",
+        "fi": "Vuoden 2027 talousarvio hyväksyttiin",
         "sv": "Budget 2027 godkändes"
       }
     },
     {
       "meeting_id": "espoo/valtuusto/2026-12-14",
       "text": {
-        "en": "City Council approved the Hiilineutraali Espoo roadmap; target is 90 percent emission reduction by 2040.",
-        "fi": "Valtuusto hyväksyi Hiilineutraali Espoo -tiekartan; tavoite 90 prosentin päästövähennys vuoteen 2040.",
-        "sv": "Stadsfullmäktige godkände Hiilineutraali Espoo -färdplanen; målet är 90 procents utsläppsminskning till 2040."
+        "en": "The City Council approved the project plan for Kera's new upper secondary school, daycare and youth facility on 14 December 2026.",
+        "fi": "Valtuusto hyväksyi Keran uuden yläkoulun, päiväkodin ja nuorisotilan hankesuunnitelman 14.12.2026.",
+        "sv": "Esbo stadsfullmäktige godkände Keras nya skol-, daghems- och ungdomslokalplan den 14 december 2026."
       },
       "title": {
-        "en": "Emission reduction target 90 percent",
-        "fi": "Päästövähennystavoite 90 prosenttia",
-        "sv": "Utsläppsmålet 90 procent"
+        "en": "Kera school plan approved",
+        "fi": "Keran kouluhankesuunnitelma hyväksyttiin",
+        "sv": "Keras skolplan godkändes"
       }
     },
     {
       "meeting_id": "espoo/valtuusto/2026-12-14",
       "text": {
-        "en": "City Council approved the plan for Kera lower secondary school, daycare centre and youth facility at Kukkavaasinkatu 5.",
-        "fi": "Valtuusto hyväksyi Keran yläkoulun, päiväkodin ja nuorisotilan hankesuunnitelman osoitteessa Kukkavaasinkatu 5.",
-        "sv": "Stadsfullmäktige godkände planen för Kera högstadieskola, daghem och ungdomslokal på Kukkavaasinkatu 5."
+        "en": "The City Council approved the updated Carbon Neutral Espoo roadmap on 14 December 2026. The target is a 90 percent emission reduction by 2040.",
+        "fi": "Valtuusto hyväksyi päivitetyn Hiilineutraali Espoo -tiekartan 14.12.2026. Tavoite on 90 prosentin päästövähennys vuoteen 2040 mennessä.",
+        "sv": "Esbo stadsfullmäktige godkände den uppdaterade koldioxidneutrala Esbo-färdplanen den 14 december 2026. Målet är 90 procents utsläppsminskning till 2040."
       },
       "title": {
-        "en": "Kera school plan approved",
-        "fi": "Keran kouluhankesuunnitelma hyväksyttiin",
-        "sv": "Kera skolplan godkändes"
-      }
-    },
-    {
-      "meeting_id": "espoo/kulttuuri-ja-nuorisolautakunta/2026-12-15",
-      "text": {
-        "en": "Kulttuuri- ja nuorisolautakunta granted EUR 12,261,966 to professional art and culture communities for 2027.",
-        "fi": "Kulttuuri- ja nuorisolautakunta myönsi 12 261 966 euroa ammatillisille taide- ja kulttuuriyhteisöille vuodelle 2027.",
-        "sv": "Kulttuuri- ja nuorisolautakunta beviljade 12 261 966 euro till yrkeskonstnärliga konst- och kultursamfund för 2027."
-      },
-      "title": {
-        "en": "12.3 million euros for art",
-        "fi": "12,3 miljoonaa euroa taiteelle",
-        "sv": "12,3 miljoner euro till konsten"
-      }
-    },
-    {
-      "meeting_id": "espoo/kaupunginhallituksen-elinkeino-ja-kilpailukykyjaosto/2026-12-07",
-      "text": {
-        "en": "Elinkeino- ja kilpailukykyjaosto decided to start programmes in Matinkylä and Espoo centre for 2026–2029.",
-        "fi": "Elinkeino- ja kilpailukykyjaosto päätti käynnistää ohjelmat Matinkylässä ja Espoon keskuksessa vuosille 2026–2029.",
-        "sv": "Elinkeino- ja kilpailukykyjaosto beslutade att starta programmen i Matinkylä och Esbo centrum för 2026–2029."
-      },
-      "title": {
-        "en": "Matinkylä and Espoo centre renewal",
-        "fi": "Kaupunkiuudistusohjelmat Matinkylässä ja Espoon keskuksessa",
-        "sv": "Stadsförnyelseprogram i Matinkylä och Esbo centrum"
+        "en": "90 percent emission cut by 2040",
+        "fi": "Päästövähennystavoite 90 prosenttia vuoteen 2040",
+        "sv": "Utsläppsmålet 90 procent till 2040"
       }
     },
     {
       "meeting_id": "espoo/kaupunginhallitus/2026-11-23",
       "text": {
-        "en": "City Board decided to close the fixed service point on 31.12.2026; customers are served by Liikkuva palvelu.",
-        "fi": "Kaupunginhallitus päätti lakkauttaa kiinteän asiointipisteen 31.12.2026; asiakkaita palvellaan Liikkuvalla palvelulla.",
-        "sv": "Stadsstyrelse beslutade att stänga det fasta serviceskontoret 31.12.2026; kunder betjänas av Liikkuva palvelu."
+        "en": "The City Board decided to close the fixed Espoo-info service point in Kalajärvi on 31 December 2026. Customers will be served by the mobile service.",
+        "fi": "Kaupunginhallitus päätti lakkauttaa kiinteän asiointipisteen 31.12.2026. Asiakkaita palvellaan Liikkuvalla palvelulla.",
+        "sv": "Esbo stadsstyrelse beslutade att stänga det fasta servicestället Espoo-info i Kalajärvi den 31 december 2026. Kunder betjänas av den mobila servicen."
       },
       "title": {
-        "en": "Kalajärvi Espoo-info service point closes",
+        "en": "Kalajärvi Espoo-info closed",
         "fi": "Kalajärven Espoo-info suljetaan",
-        "sv": "Espoo-info i Kalajärvi stängs"
+        "sv": "Kalajärvi Espoo-info stängs"
+      }
+    },
+    {
+      "meeting_id": "espoo/kaupunginhallitus/2026-12-21",
+      "text": {
+        "en": "The City Board approved 81 new positions and 29 changes to the 2027 budget on 21 December 2026.",
+        "fi": "Kaupunginhallitus hyväksyi 81 uuden viran ja 29 toimia koskevan muutoksen 21.12.2026.",
+        "sv": "Esbo stadsstyrelse godkände 81 nya tjänster och 29 ändringar i budgeten för 2027 den 21 december 2026."
+      },
+      "title": {
+        "en": "81 new positions 2027",
+        "fi": "81 uutta virkaa vuonna 2027",
+        "sv": "81 nya tjänster 2027"
+      }
+    },
+    {
+      "meeting_id": "espoo/kaupunginhallitus/2026-12-21",
+      "text": {
+        "en": "The City Board introduced a monthly parking fee of 45 euros in 20 areas on 21 December 2026.",
+        "fi": "Kaupunginhallitus päätti kuukausimaksusta 20 alueella 21.12.2026. Maksu on 45 euroa kuukaudessa.",
+        "sv": "Esbo stadsstyrelse införde en parkeringsavgift på 45 euro per månad i 20 områden den 21 december 2026."
+      },
+      "title": {
+        "en": "Monthly parking fee 45 euros",
+        "fi": "Pysäköinnin kuukausimaksu 45 euroa",
+        "sv": "Månadsavgift för parkering 45 euro"
       }
     }
   ],
   "prompt": 8,
   "summary": {
-    "en": "Espoo's municipal bodies recently decided on the budget, climate roadmap, school construction and culture grants. Closure of a service point and zoning also advanced.",
-    "fi": "Espoon kaupungin toimielimet päättivät viime viikoilla muun muassa talousarviosta, ilmastotiekartasta, koulurakentamisesta ja kulttuuriavustuksista. Myös palvelupisteen sulkeminen ja kaavoitus etenivät päätöksentekoon.",
-    "sv": "Esbo kommuns organ beslutade under de senaste veckorna bland annat om budget, klimatfärdplan, skolbyggande och kulturbidrag. Även stängning av ett serviceskontor och planering framskred."
+    "en": "The municipality recently made decisions on the budget, zoning and schools. The City Council approved next year's budget. Changes to services and transport also advanced.",
+    "fi": "Kunnassa päätettiin viime viikoilla muun muassa talousarviosta, kaavoituksesta ja kouluista. Valtuusto hyväksyi ensi vuoden talousarvion. Myös palveluverkkoon ja liikenteeseen liittyviä muutoksia eteni.",
+    "sv": "I Esbo fattades beslut under de senaste veckorna bland annat om budget, planläggning och skolor. Esbo stadsfullmäktige godkände nästa års budget. Ändringar inom serviceutbudet och trafiken framskred också."
   }
 }

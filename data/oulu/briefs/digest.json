@@ -1,10 +1,7 @@
 {
-  "input_sha256": "0cf391c8f1d0302c4428118794e7e7a19acb051b67762d169b03f43fe1753686",
+  "input_sha256": "d0a0e3d8019f86cd65729bd77720083e17e4864a32f5f0955ea98e3e89b06b8e",
   "lang": "fi",
   "meetings": [
-    "oulu/hyvinvointi-kulttuuri-ja-liikuntalautakunta/2026-11-18",
-    "oulu/rakennuslautakunta/2026-11-18",
-    "oulu/seudullinen-jatehuoltojaosto/2026-11-19",
     "oulu/business-oulu-liikelaitoksen-johtokunta/2026-11-24",
     "oulu/yhdyskuntalautakunta/2026-11-24",
     "oulu/oulun-seudun-ymparistotoimi-liikelaitoksen-johtokunta/2026-11-25",
@@ -24,95 +21,96 @@
     "oulu/oulun-seudun-ymparistotoimi-liikelaitoksen-johtokunta/2026-12-16",
     "oulu/rakennuslautakunta/2026-12-16",
     "oulu/seudullinen-joukkoliikennejaosto/2026-12-16",
-    "oulu/teknisten-liikelaitosten-johtokunta/2026-12-17"
+    "oulu/teknisten-liikelaitosten-johtokunta/2026-12-17",
+    "oulu/kaupunginhallituksen-tarkastustoimikunta/2026-12-22"
   ],
   "model": "nvidia/nemotron-3.5-super-vl:free",
-  "period_end": "2026-12-17",
-  "period_start": "2026-11-17",
+  "period_end": "2026-12-22",
+  "period_start": "2026-11-22",
   "points": [
     {
       "meeting_id": "oulu/kaupunginvaltuusto/2026-12-07",
       "text": {
-        "en": "The City Board proposed the 2027 budget and the 2028–2029 financial plan to the City Council. The city manager may take out a EUR 157.7 million loan in 2027.",
-        "fi": "Kaupunginhallitus esitti kaupunginvaltuustolle talousarviota 2027 ja taloussuunnitelmaa 2028–2029. Kaupunginjohtaja saa ottaa 157,7 miljoonaa euroa lainaa vuonna 2027.",
-        "sv": "Stadsstyrelsen föreslog stadsfullmäktige budgeten för 2027 och finansplanen för 2028–2029. Stadsdirektören får ta upp 157,7 miljoner euro i lån under 2027."
-      },
-      "title": {
-        "en": "2027 budget goes to council",
-        "fi": "Talousarvio 2027 etenee valtuustoon",
-        "sv": "Budget 2027 går till fullmäktige"
-      }
-    },
-    {
-      "meeting_id": "oulu/kaupunginvaltuusto/2026-12-07",
-      "text": {
-        "en": "The City Council approved Oulu's building regulation. It enters into force on 1 January 2027.",
+        "en": "The City Council of Oulu approved Oulu's building regulations. They enter into force on 1 January 2027.",
         "fi": "Kaupunginvaltuusto hyväksyi Oulun kaupungin rakennusjärjestyksen. Se tulee voimaan 1.1.2027.",
-        "sv": "Stadsfullmäktige godkände Uleåborgs stads byggnadsordning. Den träder i kraft 1.1.2027."
+        "sv": "Stadsfullmäktige i Uleåborg godkände Uleåborgs byggnadsordning. Den träder i kraft 1.1.2027."
       },
       "title": {
-        "en": "New building regulation in force",
-        "fi": "Uusi rakennusjärjestys voimaan",
-        "sv": "Ny byggnadsordning i kraft"
-      }
-    },
-    {
-      "meeting_id": "oulu/kaupunginhallitus/2026-11-30",
-      "text": {
-        "en": "The City Board confirmed the Hintta wastewater treatment plant expansion target cost estimate at EUR 62,000,000. The project investigation was approved.",
-        "fi": "Kaupunginhallitus vahvisti Hintan vedenpuhdistamon laajennuksen tavoitekustannusarvioksi 62 000 000 euroa. Hankeselvitys hyväksyttiin.",
-        "sv": "Stadsstyrelsen fastställde Hintas reningsverksutbyggnad till en kostnadsuppskattning på 62 000 000 euro. Projektutredningen godkändes."
-      },
-      "title": {
-        "en": "Hintta expansion EUR 62 million",
-        "fi": "Hintan laajennus 62 miljoonaa euroa",
-        "sv": "Hintas utbyggnad 62 miljoner euro"
+        "en": "Building regulations enter into force 2027",
+        "fi": "Uusi rakennusjärjestys voimaan 2027",
+        "sv": "Ny byggnadsordning träder i kraft 2027"
       }
     },
     {
       "meeting_id": "oulu/business-oulu-liikelaitoksen-johtokunta/2026-12-15",
       "text": {
-        "en": "The board approved the Business Oulu municipal enterprise budget for 2027. EUR 31,046.22 was reserved for membership fees.",
-        "fi": "Johtokunta hyväksyi Business Oulu -liikelaitoksen talousarvion vuodelle 2027. Jäsenmaksuihin varattiin 31 046,22 euroa.",
-        "sv": "Styrelsen godkände Business Oulu -affärsverkets budget för 2027. Medlemsavgifterna reserverades till 31 046,22 euro."
+        "en": "The board of the municipal enterprise Business Oulu approved its own budget for 2027 and the financial plan for 2028–2029.",
+        "fi": "Business Oulu -liikelaitoksen johtokunta hyväksyi oman talousarvionsa vuodelle 2027 ja taloussuunnitelman vuosille 2028–2029.",
+        "sv": "Styrelsen för affärsverket Business Oulu godkände sin egen budget för 2027 och finansplanen för 2028–2029."
       },
       "title": {
-        "en": "Business Oulu 2027 budget",
-        "fi": "Business Oulun talousarvio 2027",
-        "sv": "Business Oulus budget 2027"
+        "en": "Business Oulu's 2027 budget approved",
+        "fi": "Business Oulun talousarvio 2027 hyväksyttiin",
+        "sv": "Business Oulus budget för 2027 godkändes"
       }
     },
     {
-      "meeting_id": "oulu/oulun-seudun-ymparistotoimi-liikelaitoksen-johtokunta/2026-12-16",
+      "meeting_id": "oulu/sivistyslautakunta/2026-12-15",
       "text": {
-        "en": "The board approved the environmental protection and environmental health care service price lists for 2027. Hourly rates are EUR 83 and EUR 79.",
-        "fi": "Johtokunta hyväksyi ympäristönsuojelun ja ympäristöterveydenhuollon palveluhinnastot vuodelle 2027. Tuntihinnat ovat 83 ja 79 euroa.",
-        "sv": "Styrelsen godkände miljöskyddets och miljöhälsovårdens servicetaxor för 2027. Timtaxorna är 83 och 79 euro."
+        "en": "The Education Committee approved the 2027 operating plan. The operating result is EUR -515,040,000.",
+        "fi": "Sivistyslautakunta hyväksyi vuoden 2027 käyttösuunnitelman. Toimintakate on -515 040 000 euroa.",
+        "sv": "Utbildningsnämnden godkände användningsplanen för 2027. Driftsresultatet är -515 040 000 euro."
       },
       "title": {
-        "en": "Environmental service prices 2027",
-        "fi": "Ympäristötoimen palveluhinnastot 2027",
-        "sv": "Miljöverkets servicetaxor 2027"
+        "en": "Education Committee approved 2027 operating plan",
+        "fi": "Sivistyslautakunta hyväksyi käyttösuunnitelman 2027",
+        "sv": "Utbildningsnämnden godkände användningsplanen för 2027"
+      }
+    },
+    {
+      "meeting_id": "oulu/yhdyskuntalautakunta/2026-12-15",
+      "text": {
+        "en": "The Zoning Committee approved the plan for land acquisition and sales investments for 2027 by a vote of 10–3.",
+        "fi": "Yhdyskuntalautakunta hyväksyi maanhankinnan ja maan myynnin investointien käyttösuunnitelman vuodelle 2027 äänin 10–3.",
+        "sv": "Stadsbyggnadsnämnden godkände planen för markförvärv och markförsäljning för 2027 med rösterna 10–3."
+      },
+      "title": {
+        "en": "Zoning Committee approved land acquisition plan",
+        "fi": "Yhdyskuntalautakunta hyväksyi maan hankintasuunnitelman",
+        "sv": "Stadsbyggnadsnämnden godkände markförvärvsplanen"
+      }
+    },
+    {
+      "meeting_id": "oulu/hyvinvointi-kulttuuri-ja-liikuntalautakunta/2026-12-16",
+      "text": {
+        "en": "The Welfare Culture and Leisure Committee approved the 2027 operating plan. The operating result is EUR -66,364,000.",
+        "fi": "Hyvinvointi-, kulttuuri- ja liikuntalautakunta hyväksyi vuoden 2027 käyttösuunnitelman. Toimintakate on -66 364 000 euroa.",
+        "sv": "Välfärds-, kultur- och fritidsnämnden godkände användningsplanen för 2027. Driftsresultatet är -66 364 000 euro."
+      },
+      "title": {
+        "en": "Welfare Culture Leisure Committee approved plan",
+        "fi": "Hyvinvointi-, kulttuuri- ja liikuntalautakunta hyväksyi suunnitelman",
+        "sv": "Välfärds-, kultur- och fritidsnämnden godkände planen"
       }
     },
     {
       "meeting_id": "oulu/teknisten-liikelaitosten-johtokunta/2026-12-17",
       "text": {
-        "en": "The board selected Kemira Oyj as supplier for the Taskila wastewater treatment plant. The estimated contract value is EUR 972,000.",
-        "fi": "Johtokunta valitsi Kemira Oyj:n Taskilan jätevedenpuhdistamon toimittajaksi. Sopimuksen arvioitu arvo on 972 000 euroa.",
-        "sv": "Styrelsen valde Kemira Oyj till leverantör för Taskila reningsverk. Avtalets uppskattade värde är 972 000 euro."
+        "en": "The Board of Technical Enterprises approved the 2027 budget of the municipal enterprise Oulun Tilapalvelut.",
+        "fi": "Teknisten liikelaitosten johtokunta hyväksyi Oulun Tilapalvelut -liikelaitoksen talousarvion vuodelle 2027.",
+        "sv": "Styrelsen för tekniska affärsverk godkände budgeten för affärsverket Oulun Tilapalvelut för 2027."
       },
       "title": {
-        "en": "Kemira Oyj to supply ferric sulfate",
-        "fi": "Kemira Oyj toimittaa ferrisulfaattia",
-        "sv": "Kemira Oyj levererar järnsulfat"
+        "en": "Technical Enterprises Board approved 2027 budget",
+        "fi": "Teknisten liikelaitosten johtokunta hyväksyi talousarvion 2027",
+        "sv": "Styrelsen för tekniska affärsverk godkände budgeten"
       }
     }
   ],
   "prompt": 8,
   "summary": {
-    "en": "Oulu City Council and City Board recently decided on budgets and construction. Budgets for environmental and business services were also approved. Changes include a new building regulation.",
-    "fi": "Oulun kaupunginvaltuusto ja kaupunginhallitus päättivät viime viikoilla talousarvioista ja rakentamisesta. Myös ympäristö- ja liiketoimintapalveluiden budjetteja hyväksyttiin. Muutoksia koskee muun muassa uusi rakennusjärjestys.",
-    "sv": "Uleåborgs stadsfullmäktige och stadsstyrelse beslutade nyligen om budgetar och byggande. Även miljö- och näringstjänsternas budgetar godkändes. Förändringar gäller bland annat en ny byggnadsordning."
+    "en": "The municipality has recently decided on budgets, building regulations and land use. Plans for schools and welfare services have also been confirmed. The changes will mainly enter into force at the turn of the year.",
+    "fi": "Kunnassa on päätetty viime viikoina talousarvioista, rakennusjärjestyksestä ja maankäytöstä. Myös koulujen ja hyvinvointipalveluiden suunnitelmia on vahvistettu. Muutokset tulevat voimaan lähinnä ensi vuoden alussa.",
+    "sv": "Uleåborg har under de senaste veckorna fattat beslut om budgetar, byggnadsordning och markanvändning. Även planer för skolor och välfärdstjänster har fastställts. Förändringarna träder i kraft främst vid årsskiftet."
   }
 }
