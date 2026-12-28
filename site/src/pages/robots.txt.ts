@@ -6,6 +6,7 @@
 import type { APIRoute } from 'astro';
 import { absUrl } from '../lib/seo';
 
+// /ops/ is the operations dashboard (PLAN.md §25), uploaded beside the site by ops.yml: not content.
 // Search and answer engines' crawlers and user agents (fetches made when a person asks a question).
 const AI_AGENTS = [
   'GPTBot', 'OAI-SearchBot', 'ChatGPT-User',
@@ -14,7 +15,7 @@ const AI_AGENTS = [
   'Google-Extended', 'Applebot-Extended', 'Applebot',
   'Bingbot', 'DuckAssistBot', 'Amazonbot', 'meta-externalagent', 'MistralAI-User', 'CCBot',
 ];
-const RULES = ['Allow: /', 'Disallow: /pagefind/'];
+const RULES = ['Allow: /', 'Disallow: /pagefind/', 'Disallow: /ops/'];
 
 export const GET: APIRoute = () => {
   const body = [

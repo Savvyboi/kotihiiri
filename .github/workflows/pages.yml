@@ -134,6 +134,20 @@ jobs:
       # the six cities' data is in git. The GitHub Pages build above stays six-city.
       - name: Fetch registry data from R2
         run: rclone copy r2:kotihiiri-data/data data --checksum --s3-no-check-bucket --fast-list --exclude "state/**"
+      # What this deploy is made of, for the operations dashboard (PLAN.md §25): /build.json on the site
+      # (commit and when the data above was fetched), and per-place counts of the deployed data in the
+      # data bucket, so `kunta ops` need not download every municipality's data again.
+      - name: Build info and place counts
+        continue-on-error: true
+        run: |
+          python - <<PY
+          import json
+          json.dump({"sha": "$GITHUB_SHA", "run_id": "$GITHUB_RUN_ID",
+                     "run_url": "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID",
+                     "data_fetched_at": "$(date -u +%FT%TZ)"}, open("site/public/build.json", "w"))
+          PY
+          kunta ops --places-only build/ops-places.json
+          rclone copyto build/ops-places.json r2:kotihiiri-data/ops/places.json --s3-no-check-bucket
       - name: Exports
         run: |
           kunta export --out build/exports
@@ -216,12 +230,13 @@ jobs:
           # 2. City photos, coats of arms (fixed names that change only with config/images.yaml), favicons, manifest.
           rclone copy site/dist r2:kotihiiri-site "${common[@]}" "${images[@]}" \
             --header-upload "Cache-Control: public, max-age=86400"
-          # 3. Everything else, deleting pages gone from the build (excluded paths are left alone).
+          # 3. Everything else, deleting pages gone from the build (excluded paths are left alone; /ops/ is
+      #    the operations dashboard, which ops.yml uploads).
           rclone sync site/dist r2:kotihiiri-site "${common[@]}" --max-delete 5000 \
             --exclude "/_astro/**" --exclude "/pagefind/fragment/**" --exclude "/pagefind/index/**" \
             --exclude "/pagefind/filter/**" --exclude "/pagefind/*.pf_meta" \
             --exclude "/images/**" --exclude "/favicon*" --exclude "/apple-touch-icon.png" \
-            --exclude "/icon-*.png" --exclude "/site.webmanifest" \
+            --exclude "/icon-*.png" --exclude "/site.webmanifest" --exclude "/ops/**" \
             --header-upload "Cache-Control: public, max-age=300"
           # 4. Now that no new page refers to them, delete search chunks and images gone from the build.
           #    Old /_astro/ files stay: they are small, and a page a browser or the edge still holds

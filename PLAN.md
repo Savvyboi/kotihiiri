@@ -997,3 +997,35 @@ Added on 2026-12-23:
 Not done (follow-ups):
 - Names of private people in ordinary text (NER with an allowlist of officials). Labelled forms ("Hakija: …") are rare in the stored data (5 hits); the search-engine rule covers the matters where such names mostly appear.
 - Time limits for sensitive matters (hide their text after the appeal period), quarantine of documents whose body carries secrecy markers, a `last_fetched_at` per item (would need a per-item timestamp in `data/state/`), and an API purge of the Cloudflare cache.
+
+## 25. Operations dashboard (added 2026-12-28)
+
+One page that answers "is everything running, and what needs me?" for the operator, at
+`https://<site_domain>/ops/` (`index.html` plus the raw `status.json`).
+
+- **Collector.** `kunta ops` (kunta/ops.py) gathers one snapshot. Each section is best effort: one that
+  fails records its error and the rest still go through, so it also runs on a laptop
+  (`kunta ops --no-r2 --no-deps`). Sections: every workflow's recent runs and latest run on main; the
+  latest scheduled weekly crawl with each matrix job, its minutes against the 330-minute timeout and the
+  places its annotations name (layout alarm, validation, upload, out of time), and reruns by hand since;
+  the home crawl (below); per place, meetings, latest meeting, crawl state, AI briefs still due, size and
+  last data change (git commit for the six cities, newest R2 upload for the rest); what the live site
+  serves and how far main and R2 have moved since; site checks and TLS days left; R2 bucket sizes,
+  repository and Actions cache size, exports; outdated and vulnerable Python (pip-audit, cut to kunta's
+  own dependency tree) and npm packages, Actions and rclone against their latest releases; open PRs and
+  issues; Terveyshamsteri's last commit and workflows. `assess()` turns these into the risk list.
+- **Home crawl record.** `scripts/crawl_local.py` writes `ops/local-run.json` to the data bucket at the
+  end of every run, also a failed one: mode, start and finish, places crawled, left out and out of time,
+  briefs, exit code, and the last full crawl (kept across briefs-only runs). A home crawl that did not
+  run at all shows as an old record (critical after 8 days). Before its first run with this, the last
+  `data: local crawl` commit stands in.
+- **What is deployed.** pages.yml writes `/build.json` (commit, run, when the R2 data was fetched) and
+  uploads per-place counts of the data it deployed to `ops/places.json` in the data bucket, so the
+  collector never downloads every municipality's data itself; it lists the bucket once for upload
+  times instead.
+- **Workflow.** `ops.yml` runs every six hours and after weekly, pages, briefs, facts, budgets and
+  import-regions; reads only, uploads `/ops/` with `Cache-Control: no-store`, and keeps the snapshot as
+  a run artifact. pages.yml's sync excludes `/ops/**`; robots.txt disallows it and the page is noindex.
+- **Who can see it.** The path is unlisted, not private: everything on it is already public (the
+  repository, its Actions runs and lockfiles). To make it private, put a Cloudflare Access application
+  on `<site_domain>/ops/*` (Zero Trust, free up to 50 users, one-time PIN to the operator's e-mail).

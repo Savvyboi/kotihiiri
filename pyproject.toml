@@ -55,3 +55,5 @@ addopts = "-q"
 "tests/test_vantaa.py" = ["E501"]
 "tests/test_votes_prose.py" = ["E501"]
 "tests/test_council_initiatives.py" = ["E501"]
+# The dashboard's CSS and JavaScript, inlined as strings.
+"kunta/ops_page.py" = ["E501"]

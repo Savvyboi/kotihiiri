@@ -52,6 +52,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import json
 import os
 import shutil
 import subprocess
@@ -160,6 +161,54 @@ def region_invoices() -> None:
 
 
 def main() -> int:
+    """Runs the crawl and leaves a run record for the operations dashboard (PLAN.md §25), also when
+    the run fails or stops: a home crawl that did not run at all shows there as an old record."""
+    record: dict = {"started": _now(), "argv": sys.argv[1:]}
+    code = 1
+    try:
+        code = _main(record)
+        return code
+    except BaseException as e:
+        record["error"] = f"{type(e).__name__}: {e}"[:500]
+        raise
+    finally:
+        record["exit_code"] = code if "error" not in record else 1
+        save_run_record(record)
+
+
+def _now() -> str:
+    return dt.datetime.now(dt.UTC).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
+
+RUN_RECORD = f"{BUCKET}/ops/local-run.json"
+
+
+def save_run_record(record: dict) -> None:
+    """Write build/local-run.json and copy it to R2, where `kunta ops` reads it. A briefs-only run
+    keeps the previous record's last full crawl, so the dashboard still sees when that was."""
+    record["finished"] = _now()
+    if record.get("mode") == "crawl" and not record.get("no_push"):
+        record["last_crawl_finished"] = record["finished"]
+    path = ROOT / "build" / "local-run.json"
+    try:
+        if record.get("no_push") or not r2_ready():
+            return
+        if "last_crawl_finished" not in record:
+            prev = subprocess.run(
+                ["rclone", "cat", RUN_RECORD, "--s3-no-check-bucket"], capture_output=True, text=True, env=ENV
+            )
+            if prev.returncode == 0 and prev.stdout.strip():
+                last = json.loads(prev.stdout).get("last_crawl_finished")
+                if last:
+                    record["last_crawl_finished"] = last
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(record, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+        r2("copyto", str(path), RUN_RECORD)
+    except Exception as e:  # noqa: BLE001 - the record must never fail the crawl
+        print(f"run record not saved: {e}", file=sys.stderr)
+
+
+def _main(record: dict) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("cities", nargs="*", help="slugs; default: every crawl_from: local municipality")
     ap.add_argument("--since", default="2025-01-01")
@@ -171,6 +220,7 @@ def main() -> int:
     ap.add_argument("--no-briefs", action="store_true", help="skip the AI briefs step")
     ap.add_argument("--briefs-requests", type=int, default=475, help="OpenRouter requests for briefs")
     a = ap.parse_args()
+    record.update(mode="briefs-only" if a.briefs_only else "crawl", no_push=a.no_push)
 
     if not a.no_push:
         sh("git", "checkout", a.branch)
@@ -192,10 +242,14 @@ def main() -> int:
     start = time.monotonic()
     ok: list[str] = []
     failed: list[str] = []
+    out_of_time: list[str] = []
+    record.update(ok=ok, failed=failed, out_of_time=out_of_time, briefs=[], places=list(cities))
     for city, in_git in ({} if a.briefs_only else cities).items():
         left = a.max_minutes - int((time.monotonic() - start) / 60)
         if left < 10:
             print(f"out of time before {city}; it continues next run", file=sys.stderr)
+            names = list(cities)
+            out_of_time += names[names.index(city) :]
             break
         if use_r2 and not in_git:
             ignore_locally(city)
@@ -243,6 +297,7 @@ def main() -> int:
     # Briefs of the counties need R2 even on a run that crawled no registry municipality.
     briefs_r2 = use_r2 or (not a.no_push and r2_ready())
     briefed = [] if a.no_briefs else briefs(ok, cities, a.briefs_requests, briefs_r2)
+    record["briefs"] = briefed
     if a.no_push or not (ok or briefed):
         return 1 if failed else 0
 
