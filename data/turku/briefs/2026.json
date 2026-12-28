@@ -20686,6 +20686,80 @@
       "sv": "Revisionsnämnden sammanträdde 17.11.2026. Den antecknade till kännedom stadsstyrelsens beslut den 19.10.2026 och det godkända utlåtandet som koncernförvaltningens ekonomitjänsters ansvarsområde har upprättat om revisionsberättelsen för bokslutet 2025. Nämnden antecknade också till kännedom stadsstyrelsens utlåtande om åtgärder som årsberättelsen för 2025 föranleder samt stadsfullmäktiges beslut den 26.10.2026. Dessutom godkände nämnden förslaget att anteckna till kännedom revisorsbyråns redogörelse för beredningen av utvärderingarna. Våren 2027 fastställdes sammanträdesdagarna: tisdagar 16.2., 16.3., 6.4., 27.4., 11.5., 25.5. och 15.6.2027 kl. 17. Närvarosammanträden hålls i regel på adressen Yliopistonkatu 27 a. Slutligen antecknade nämnden att diskussionen om andra aktuella ärenden hade förts."
     }
   },
+  "turku/tarkastuslautakunta/2026-12-08": {
+    "highlights": {
+      "en": [
+        "Audit Committee approved action plan for budget implementation.",
+        "KPMG Oy Ab additional work notifications approved.",
+        "Audit Committee approved evaluation plan for 2025–2029.",
+        "Audit office report noted for information."
+      ],
+      "fi": [
+        "Tarkastuslautakunta hyväksyi toimintasuunnitelman talousarvion täytäntöönpanoon.",
+        "KPMG Oy Ab:n lisätyöilmoitukset hyväksyttiin.",
+        "Tarkastuslautakunta hyväksyi arviointisuunnitelman kaudelle 2025–2029.",
+        "Revisiotoimiston selostus merkittiin tiedoksi."
+      ],
+      "sv": [
+        "Revisionsnämnden godkände handlingsplanen för budgetgenomförande.",
+        "KPMG Oy Ab:s tilläggsarbetsanmälningar godkändes.",
+        "Revisionsnämnden godkände utvärderingsplanen för 2025–2029.",
+        "Revisionsbyråns redogörelse antecknades till kännedom."
+      ]
+    },
+    "input_sha256": "8209de14f941c62730d761a746c454fda8cf8070f8a1624d0470bb05bced8a32",
+    "items": {
+      "3": {
+        "brief": {
+          "en": "The Audit Committee approved the proposal. It noted KPMG Oy Ab's special assignment notification 6/2026 and the auditor's notification on independence.",
+          "fi": "Tarkastuslautakunta hyväksyi ehdotuksen. Se merkitsi tiedokseen KPMG Oy Ab:n erityistoimeksiantoilmoituksen 6/2026 ja tilintarkastajan ilmoituksen riippumattomuudesta.",
+          "sv": "Revisionsnämnden godkände förslaget. Den antecknade KPMG Oy Ab:s meddelande om särskilt uppdrag 6/2026 och revisorns meddelande om oberoende."
+        },
+        "sha": "765dfc73d01f6b2bc7f25c58dc6a58becec0dd6047b91328888f73a4cf45a5ba"
+      },
+      "5": {
+        "brief": {
+          "en": "The Audit Committee noted the City Council's decision on the 2027 budget and the 2027–2030 financial plan. It also noted the City Board's implementation decision and approved the action plan as presented in appendix 1.",
+          "fi": "Tarkastuslautakunta merkitsi tiedoksi kaupunginvaltuuston päätöksen vuoden 2027 talousarviosta ja vuosien 2027–2030 taloussuunnitelmasta. Se merkitsi myös tiedoksi kaupunginhallituksen täytäntöönpanopäätöksen ja hyväksyi toimintasuunnitelman liitteessä 1 esitetyssä muodossa.",
+          "sv": "Revisionsnämnden antecknade stadsfullmäktiges beslut om budgeten för 2027 och finansplanen för 2027–2030. Den antecknade också stadsstyrelsens verkställighetsbeslut och godkände verksamhetsplanen i bilaga 1 i den form den framställs."
+        },
+        "sha": "d2aa7796b58ee32d27d2e358cbe787114651626fec7ce30a6cda4324aaa28b20"
+      },
+      "6": {
+        "brief": {
+          "en": "The Audit Committee approved the evaluation plan for the period 2025-2029. The plan guides the committee's evaluation work.",
+          "fi": "Tarkastuslautakunta hyväksyi arviointisuunnitelman kaudelle 2025-2029. Suunnitelma ohjaa lautakunnan arviointitoimintaa.",
+          "sv": "Åbo revisionsnämnd godkände utvärderingsplanen för perioden 2025-2029. Planen styr nämndens utvärderingsverksamhet."
+        },
+        "sha": "71010f91883112e32ddc0fc2b3264a4985e81ac0835eda527c521f445077a2bc"
+      },
+      "7": {
+        "brief": {
+          "en": "The Audit Committee noted the audit office's report on the preparation of evaluations.",
+          "fi": "Tarkastuslautakunta merkitsi tiedokseen revisiotoimiston selostuksen arviointien valmistelutilanteesta.",
+          "sv": "Åbo revisionsnämnd antecknade revisorskontorets redogörelse för beredningen av utvärderingarna till kännedom."
+        },
+        "sha": "c015c7520682ff149e7d788e08c2e6f975e5ebd7753a7febc770f4325bac9a68"
+      },
+      "8": {
+        "brief": {
+          "en": "The Audit Committee recorded the discussion as held.",
+          "fi": "Tarkastuslautakunta merkitsi keskustelun käydyksi.",
+          "sv": "Åbo revisionsnämnd antecknade diskussionen som avslutad."
+        },
+        "sha": "3212197665df0102134962da5cf688850b2b34dec51f9917c6e8e5dcf0962d46"
+      }
+    },
+    "lang": "fi",
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt": 8,
+    "stage": "minutes",
+    "summary": {
+      "en": "Turku Audit Committee considered the City Council's decision on implementation of the 2027 budget and the 2027–2030 financial plan. The Committee approved the action plan in appendix 1 in the form presented. The Committee noted for information the City Council's and City Board's decisions. The Committee approved the plan as is.\n\nTurku Audit Committee considered KPMG Oy Ab's additional work notifications. The Committee approved the proposal. The Committee noted for information KPMG Oy Ab's special assignment notification 6/2026 and the auditor's notification on independence.\n\nTurku Audit Committee considered the evaluation plan for the period 2025–2029. The Committee approved the plan. The plan guides the Committee's evaluation activities.\n\nTurku Audit Committee noted for information the audit office's report on the preparation status of the evaluations.",
+      "fi": "Tarkastuslautakunta käsitteli kaupunginvaltuuston päätöksen täytäntöönpanon vuoden 2027 talousarviosta ja vuosien 2027–2030 taloussuunnitelmasta. Se hyväksyi toimintasuunnitelman liitteessä 1 esitetyssä muodossa. Lautakunta merkitsi tiedoksi kaupunginvaltuuston ja kaupunginhallituksen päätökset. Lautakunta hyväksyi suunnitelman sellaisenaan.\n\nTarkastuslautakunta käsitteli KPMG Oy Ab:n lisätyöilmoitukset. Se hyväksyi ehdotuksen. Lautakunta merkitsi tiedoksi KPMG Oy Ab:n erityistoimeksiantoilmoituksen 6/2026 ja tilintarkastajan ilmoituksen riippumattomuudesta.\n\nTarkastuslautakunta käsitteli arviointisuunnitelman kaudelle 2025–2029. Se hyväksyi suunnitelman. Suunnitelma ohjaa tarkastuslautakunnan arviointitoimintaa.\n\nTarkastuslautakunta merkitsi tiedoksi revisiotoimiston selostuksen arviointien valmistelutilanteesta.",
+      "sv": "Åbo revisionsnämnd behandlade stadsfullmäktiges beslut om verkställighet av budgeten för 2027 och finansplanen för 2027–2030. Nämnden godkände handlingsplanen i bilaga 1 i den form den framställdes. Nämnden antecknade till kännedom stadsfullmäktiges och stadsstyrelsens beslut. Nämnden godkände planen i sin helhet.\n\nÅbo revisionsnämnd behandlade KPMG Oy Ab:s tilläggsarbetsanmälningar. Nämnden godkände förslaget. Nämnden antecknade till kännedom KPMG Oy Ab:s särskilt uppdragsmeddelande 6/2026 och revisorns meddelande om oberoende.\n\nÅbo revisionsnämnd behandlade utvärderingsplanen för perioden 2025–2029. Nämnden godkände planen. Planen styr nämndens utvärderingsverksamhet.\n\nÅbo revisionsnämnd antecknade till kännedom revisionsbyråns redogörelse för beredningsläget för utvärderingarna."
+    }
+  },
   "turku/turun-kaupunkiseudun-joukkoliikennelautakunta/2026-01-21": {
     "highlights": {
       "en": [
