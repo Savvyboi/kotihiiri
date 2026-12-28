@@ -20,12 +20,12 @@ municipality's own notes (`kommentti`) still go through the PII pass.
 
 from __future__ import annotations
 
+import json
 import logging
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-import orjson
 import yaml
 
 from . import jsonio
@@ -173,7 +173,7 @@ def year_entry(report: dict, rows: list[dict[str, Any]], cells: dict[str, Cell])
 
 
 def _json(resp) -> Any:
-    return orjson.loads(resp.content.decode("utf-8-sig"))
+    return json.loads(resp.content.decode("utf-8-sig"))
 
 
 def fetch_budgets(

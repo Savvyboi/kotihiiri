@@ -36,8 +36,6 @@ from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
 
-import orjson
-
 from .. import jsonio
 from ..config import DATA_DIR
 from ..text import strip_pii
@@ -224,7 +222,7 @@ def drop_superseded(notices: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
 
 def _json(resp) -> Any:
-    return orjson.loads(resp.content)
+    return json.loads(resp.content)
 
 
 def hilma_fields(client, key: str) -> list[dict[str, Any]]:

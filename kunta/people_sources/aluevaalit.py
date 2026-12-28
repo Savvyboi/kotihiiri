@@ -13,11 +13,10 @@ lists elected councillors and deputies only, so `kunta people` works without the
 
 from __future__ import annotations
 
+import json
 import logging
 from pathlib import Path
 from typing import Any
-
-import orjson
 
 from .. import jsonio
 from ..http import PoliteClient
@@ -138,7 +137,7 @@ def fetch(client: PoliteClient, region: str) -> list[dict[str, Any]]:
         "response": {"format": "json-stat2"},
     }
     resp = client.post_json(url, query)
-    candidates = parse_jsonstat(orjson.loads(resp.content))
+    candidates = parse_jsonstat(json.loads(resp.content))
     if not candidates:
         raise ValueError(f"{url}: no candidates")
     return candidates

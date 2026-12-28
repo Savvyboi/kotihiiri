@@ -1054,11 +1054,30 @@ def assess(s: dict[str, Any], at: dt.datetime) -> list[dict[str, Any]]:
     # Dependencies
     deps = data("deps") or {}
     py, node, act = deps.get("python") or {}, deps.get("node") or {}, deps.get("actions") or {}
+    accepted = {
+        (_norm(a["package"]), i): a
+        for a in s.get("accepted_advisories") or []
+        if str(a.get("review_by") or "9999") >= at.date().isoformat()
+        for i in a.get("ids", [])
+    }
     by_pkg: dict[tuple[str, str], list[dict[str, Any]]] = {}
     for v in py.get("vulns") or []:
         by_pkg.setdefault((v["name"], v["version"]), []).append(v)
     for (name, version), vs in sorted(by_pkg.items()):
         fixes = sorted({v["fix"] for v in vs if v["fix"]})
+        ok = [accepted.get((_norm(name), v["id"])) for v in vs]
+        if all(ok) and not fixes:
+            risks.append(
+                _risk(
+                    "info",
+                    "dependencies",
+                    f"Python {name} {version}: {len(vs)} known vulnerabilit{'y' if len(vs) == 1 else 'ies'}, "
+                    f"assessed until {ok[0].get('review_by')}",
+                    ok[0].get("reason", ""),
+                    f"https://osv.dev/vulnerability/{vs[0]['id']}",
+                )
+            )
+            continue
         risks.append(
             _risk(
                 "warning",
@@ -1270,8 +1289,17 @@ def collect(
 
         run("deps", dep)
 
+    try:
+        import yaml
+
+        accepted = (yaml.safe_load((ROOT / "config" / "ops.yaml").read_text(encoding="utf-8")) or {}).get(
+            "accepted_advisories"
+        ) or []
+    except OSError:
+        accepted = []
     snap: dict[str, Any] = {
         "schema": 1,
+        "accepted_advisories": json.loads(json.dumps(accepted, default=str)),
         "generated_at": iso(at),
         "repo": REPO,
         "head": head,

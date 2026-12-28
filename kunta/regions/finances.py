@@ -34,12 +34,11 @@ taxonomy versions while the names stay put (Terveyshamsteri's finances.py, which
 
 from __future__ import annotations
 
+import json
 import logging
 import re
 from pathlib import Path
 from typing import Any
-
-import orjson
 
 from .. import jsonio
 from ..budget import DATASETS_URL, STAGES, TAXONOMY_URL
@@ -366,7 +365,7 @@ def wanted_reports(listing: list[dict], business_id: str) -> list[dict]:
 
 
 def _json(resp) -> Any:
-    return orjson.loads(resp.content.decode("utf-8-sig"))
+    return json.loads(resp.content.decode("utf-8-sig"))
 
 
 def _items(doc: Any) -> list[dict]:
