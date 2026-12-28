@@ -18,6 +18,10 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -e '.[dev]'
+      # A workflow file that doesn't parse runs no jobs and reports nothing but a red X on the push:
+      # pages.yml broke that way on 2026-12-28 and stopped deploys until the next fix.
+      - name: Lint workflows
+        run: pip install -q actionlint-py && actionlint -shellcheck=
       - run: ruff check .
       - run: ruff format --check .
       - run: pytest
