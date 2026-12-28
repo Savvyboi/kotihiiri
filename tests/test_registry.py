@@ -148,3 +148,19 @@ def test_hosts_that_ignore_github_are_crawled_locally():
     in_matrix = {s for g in registry.crawl_groups() for s in g["cities"].split(",")}
     assert not local & in_matrix
     assert {"kaarina", "pieksamaki", "kouvola", "oulu"} <= in_matrix
+
+
+def test_childrens_and_youth_bodies_are_excluded():
+    # No children's data on the site at all (Savvas, 2026-12-28).
+    from kunta.bodies import default_included
+
+    for name in ("Lasten parlamentti", "Lastenparlamentti", "Nuorten neuvosto", "Nuorisohallitus",
+                 "Nuorisovaltuusto", "Lapsivaltuusto ⁄ Barnfullmäktige", "Oppilaskunnan hallitus",
+                 "Barnens parlament", "Ungdomsfullmäktige"):  # fmt: skip
+        assert not default_included(name, "turku"), name
+    # Adult committees that deal with children's and youth services stay in.
+    for name in (
+        "Suomenkielinen lasten ja nuorten palveluiden lautakunta",
+        "Kulttuuri- ja nuorisolautakunta",
+    ):
+        assert default_included(name, "turku"), name
