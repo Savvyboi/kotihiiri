@@ -84,6 +84,8 @@ def test_body_scope_and_kinds():
     assert guess_kind("Kaupunginhallitus, strategiset yhtiöt") == BodyKind.committee
     assert not default_included("Kaupunginhallitus, salassa pidettävät asiat", "pori")
     assert not default_included("Lapsivaltuusto - Barnfullmäktige", "kokkola")
+    assert not default_included("Lasten parlamentti", "turku")
+    assert not default_included("Lasten parlamentti", "helsinki")
     assert not default_included("Stadsstyrelsen", "porvoo")
     # Registry municipalities: council and board only (§17).
     assert default_included("Kaupunginvaltuusto", "kuopio")

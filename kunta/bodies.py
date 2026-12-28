@@ -29,6 +29,12 @@ EXCLUDE_PATTERNS = [
     r"päihdeneuvosto",
     r"lapsivaltuusto",
     r"barnfullmäktige",
+    # children's and youth bodies: no data about minors on the site
+    r"lasten parlamentti",
+    r"barnens parlament",
+    r"barnparlament",
+    r"nuorten neuvosto",
+    r"nuorisohallitus",
     r"nuorten vaikuttajaryhmä",
     r"vanhusneuvosto",
     r"vammaisneuvosto",
