@@ -109,6 +109,18 @@ def test_fetch_queries_only_our_areas_and_is_deterministic():
         if req.url.path == "/robots.txt":
             return httpx.Response(404)
         lang = req.url.path.split("/")[4]
+        if req.url.path.endswith("/Kuntien_avainluvut/"):
+            return httpx.Response(200, json=[{"id": "2025", "type": "l"}, {"id": "2026", "type": "l"}])
+        if req.url.path.endswith("/Kuntien_avainluvut/2026/"):
+            return httpx.Response(
+                200,
+                json=[
+                    {"id": "142h_al2026.px", "type": "t", "text": "142h -- Alueaikasarjat, 1987-2025"},
+                    {"id": "142h_al2026_ka_as.px", "type": "t", "text": "Kuntien avainluvut 1987-2025"},
+                    {"id": "142h_al2026_ka_vi.px", "type": "t", "text": "Kuntien avainluvut"},
+                ],
+            )
+        assert req.url.path.endswith("/Kuntien_avainluvut/2026/142h_al2026_ka_vi.px"), req.url.path
         if req.method == "POST":
             body = json.loads(req.content)
             posted.append(body)
@@ -129,6 +141,10 @@ def test_fetch_queries_only_our_areas_and_is_deterministic():
     assert posted[0]["response"] == {"format": "json-stat2"}
     assert jsonio.dumps(a) == jsonio.dumps(b)
     assert "fetched" not in jsonio.dumps(a).decode()
+    assert a["source"]["table"] == "142h_al2026_ka_vi"
+    assert a["source"]["page_url"]["sv"].endswith(
+        "/sv/Kuntien_avainluvut/Kuntien_avainluvut__2026/142h_al2026_ka_vi.px/"
+    )
 
 
 def test_bilingual_and_genitive_area_names():
