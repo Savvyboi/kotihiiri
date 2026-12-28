@@ -29,6 +29,7 @@ from .bodies import default_included
 from .config import CONFIG_DIR, DATA_DIR
 from .http import FetchFailed, NotFound, RobotsDisallowed
 from .ids import meeting_file_path, meeting_id
+from .imported import MARK
 from .models import AgendaItem, Body, ItemRef, ItemStatus, Meeting, MeetingFile, MeetingRef, Stage
 from .text import content_sha256
 from .validate import layout_alarm
@@ -166,6 +167,14 @@ def needs_fetch(
     return ref.date >= today - dt.timedelta(weeks=window_weeks)
 
 
+def _has_crawled_meetings(meetings_dir: Path, body_slug: str) -> bool:
+    """True if some stored meeting of this body was written by the crawler, not by the import."""
+    for path in meetings_dir.glob(f"*/{body_slug}--*.json"):
+        if jsonio.read(path)["meeting"].get("source_ids", {}).get("import") != MARK:
+            return True
+    return False
+
+
 def crawl(
     adapter: Adapter,
     city: str,
@@ -298,11 +307,13 @@ def crawl(
         {"needs_refetch": report.needs_refetch, "missing": dict(sorted(missing.items()))},
     )
 
-    # Layout-change alarm: a body that has data on disk but lists nothing, or >5 % parse errors.
+    # Layout-change alarm: a body that has crawled data on disk but lists nothing, or >5 % parse
+    # errors. Meetings from the bootstrap import (PLAN.md §23.3) don't count: a body the source never
+    # published, such as a region committee known only from Terveyshamsteri, is not a layout change.
     with_data = {
         b.id: per_body.get(b.id, 0)
         for b in active
-        if b.id in per_body and any((data_dir / city / "meetings").glob(f"*/{b.id.split('/', 1)[1]}--*.json"))
+        if b.id in per_body and _has_crawled_meetings(data_dir / city / "meetings", b.id.split("/", 1)[1])
     }
     report.alarms = layout_alarm(with_data, report.items_fetched + report.parse_errors, report.parse_errors)
     return report
