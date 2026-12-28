@@ -113,3 +113,17 @@ def test_layout_alarm_when_body_lists_nothing(tmp_path):
     site.overrides["/fi/paattajat/kaupunginvaltuusto/asiakirjat"] = "lautakunnat-ja-johtokunnat.html"
     report, _ = run(tmp_path, site=site)
     assert report.alarms == ["no meetings found for active body helsinki/kaupunginvaltuusto"]
+
+
+def test_no_layout_alarm_for_a_body_known_only_from_the_import(tmp_path):
+    # A body whose stored meetings all came from the bootstrap import (PLAN.md §23.3) was never
+    # crawled from this source, so listing nothing there is not a layout change.
+    run(tmp_path)
+    for path in (tmp_path / "data" / "helsinki" / "meetings").glob("*/kaupunginvaltuusto--*.json"):
+        mf = jsonio.read(path)
+        mf["meeting"].setdefault("source_ids", {})["import"] = "terveyshamsteri"
+        jsonio.write(path, mf)
+    site = FakeHelsinki()
+    site.overrides["/fi/paattajat/kaupunginvaltuusto/asiakirjat"] = "lautakunnat-ja-johtokunnat.html"
+    report, _ = run(tmp_path, site=site)
+    assert report.alarms == []
