@@ -31,7 +31,7 @@ from .http import FetchFailed, NotFound, RobotsDisallowed
 from .ids import meeting_file_path, meeting_id
 from .imported import MARK
 from .models import AgendaItem, Body, ItemRef, ItemStatus, Meeting, MeetingFile, MeetingRef, Stage
-from .text import content_sha256
+from .text import content_sha256, is_youth_role
 from .validate import layout_alarm
 
 log = logging.getLogger(__name__)
@@ -280,6 +280,8 @@ def crawl(
                         still_refetch.add(iid)
                     item = old.get(iid) or _placeholder(iref)
                 items.append(item)
+            # No children's data on the site: youth council representatives' rows are dropped.
+            meeting.attendance = [a for a in meeting.attendance if not is_youth_role(a.role_text)]
             mf = MeetingFile(meeting=meeting, items=items)
             written[path] = mf
             report.files_changed += jsonio.write(path, mf)

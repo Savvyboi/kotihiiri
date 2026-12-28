@@ -7,6 +7,10 @@ municipalities' own accounts in decisions on signing rights). This rewrites meet
 files in place: item titles get `strip_codes` (e-mail, identity code, IBAN: phone-shaped digit runs
 in a title are case ids), every other text field gets `strip_pii`.
 
+2026-12-28: youth council representatives (mostly under 18) too: their attendance rows are dropped
+and a name that follows their role in text is replaced (`kunta.text.strip_youth_names`, run by
+`strip_pii`). AI briefs (data/{place}/briefs/*.json) get `strip_pii` as well.
+
 `content_sha256` is left as it is, so AI briefs are not redone; the next crawl that reads the
 item from the source writes the hash of the filtered text.
 
@@ -24,7 +28,7 @@ import sys
 from pathlib import Path
 
 from kunta import jsonio
-from kunta.text import strip_codes, strip_pii
+from kunta.text import is_youth_role, strip_codes, strip_pii
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -42,7 +46,12 @@ def _clean(obj: dict, key: str, fn) -> int:
 
 def clean_meeting(doc: dict) -> int:
     n = 0
-    for a in doc["meeting"].get("attendance", []):
+    att = doc["meeting"].get("attendance", [])
+    kept = [a for a in att if not is_youth_role(a.get("role_text"))]
+    if len(kept) != len(att):  # youth council representatives: no children's data on the site
+        n += len(att) - len(kept)
+        doc["meeting"]["attendance"] = kept
+    for a in kept:
         n += _clean(a, "note", strip_pii)
     for item in doc["items"]:
         n += _clean(item, "title", strip_codes)
@@ -53,6 +62,21 @@ def clean_meeting(doc: dict) -> int:
             n += _clean(m, "text", strip_pii)
         for v in item.get("votes", []):
             n += _clean(v, "result_text", strip_pii)
+    return n
+
+
+def clean_tree(obj) -> int:
+    """`strip_pii` on every string in a nested dict/list (AI briefs), in place."""
+    n = 0
+    items = obj.items() if isinstance(obj, dict) else enumerate(obj) if isinstance(obj, list) else ()
+    for k, v in items:
+        if isinstance(v, str) and v:
+            new = strip_pii(v)
+            if new != v:
+                obj[k] = new
+                n += 1
+        elif isinstance(v, dict | list):
+            n += clean_tree(v)
     return n
 
 
@@ -74,9 +98,18 @@ def main(argv: list[str]) -> int:
                 files += 1
                 if not dry:
                     jsonio.write(path, doc)
+        for path in sorted((DATA / place / "briefs").glob("*.json")):
+            doc = json.loads(path.read_text(encoding="utf-8"))
+            if n := clean_tree(doc):
+                fields += n
+                files += 1
+                if not dry:
+                    jsonio.write(path, doc)
         for path in sorted((DATA / place / "speeches").glob("*.json")):
             doc = json.loads(path.read_text(encoding="utf-8"))
-            if n := clean_speeches(doc):
+            kept = [sp for sp in doc if not is_youth_role(sp.get("speaker_title"))]
+            dropped, doc = len(doc) - len(kept), kept  # youth council representatives' speeches
+            if n := clean_speeches(doc) + dropped:
                 fields += n
                 files += 1
                 if not dry:

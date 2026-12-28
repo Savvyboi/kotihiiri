@@ -55,7 +55,7 @@ jobs:
           comm -23 r2_all.txt git_places.txt | grep -v -x -e state -e review > r2_places.txt || true
           echo "R2 places: $(wc -l < r2_places.txt)"
           rclone copy r2:kotihiiri-data/data data --checksum --s3-no-check-bucket --fast-list \
-            --include "*/meetings/**" --include "*/speeches/**" --exclude "state/**"
+            --include "*/meetings/**" --include "*/speeches/**" --include "*/briefs/**" --exclude "state/**"
       - name: Filter
         id: run
         run: |
@@ -69,7 +69,7 @@ jobs:
           for c in $(grep -o '^[a-z0-9-]*:' restrip.log | tr -d :); do
             grep -q -x "$c" r2_places.txt || continue
             rclone copy "data/$c" "r2:kotihiiri-data/data/$c/" --checksum --s3-no-check-bucket \
-              --include "meetings/**" --include "speeches/**"
+              --include "meetings/**" --include "speeches/**" --include "briefs/**"
           done
       - name: Commit git data
         if: ${{ env.MAIN == 'true' && steps.run.outputs.changed == 'true' }}

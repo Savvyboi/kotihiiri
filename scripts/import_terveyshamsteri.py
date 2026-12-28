@@ -54,7 +54,14 @@ from kunta.models import (  # noqa: E402
 from kunta.parsers import votes_prose  # noqa: E402
 from kunta.people_sources import aluevaalit  # noqa: E402
 from kunta.region_people import load_regions  # noqa: E402
-from kunta.text import classify_heading, collapse_ws, contains_pii, content_sha256, strip_pii  # noqa: E402
+from kunta.text import (  # noqa: E402
+    classify_heading,
+    collapse_ws,
+    contains_pii,
+    content_sha256,
+    is_youth_role,
+    strip_pii,
+)
 
 MARK = "terveyshamsteri"
 
@@ -428,6 +435,8 @@ def convert_meeting(
             if not name or (name.isupper() and " " in name):  # a list heading ("PAIKALLA OLLEET …")
                 continue
             role = " ".join((p.get("role") or "").split())
+            if is_youth_role(role):  # no children's data on the site
+                continue
             if not role and p.get("group") == "member" and name not in officials:
                 role = "jäsen"  # listed among the members, role not printed
             if first_last:
