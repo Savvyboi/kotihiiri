@@ -1,0 +1,51 @@
+# Written by `kunta discover` / `kunta crawl`. Add `included: true|false` to a body to override the
+# default exclude rules (kunta/bodies.py); manual keys survive re-discovery. `excluded_by_rule`
+# is informational.
+bodies:
+  aluehallitus:
+    kind: board
+    name_fi: Aluehallitus
+  aluevaalilautakunta:
+    excluded_by_rule: true
+    kind: committee
+    name_fi: Aluevaalilautakunta
+  aluevaltuusto:
+    kind: council
+    name_fi: Aluevaltuusto
+  henkilostojaosto:
+    excluded_by_rule: true
+    kind: section
+    name_fi: Henkilöstöjaosto
+  hyvinvoinnin-ja-terveyden-edistamisen-lautakunta:
+    kind: committee
+    name_fi: Hyvinvoinnin ja terveyden edistämisen lautakunta
+  hyvinvointialueen-lapsi-ja-perheasiainneuvosto:
+    kind: committee
+    name_fi: Hyvinvointialueen lapsi- ja perheasiainneuvosto
+  hyvinvointialueen-nuorisovaltuusto:
+    excluded_by_rule: true
+    kind: council
+    name_fi: Hyvinvointialueen nuorisovaltuusto
+  hyvinvointialueen-vammaisneuvosto:
+    excluded_by_rule: true
+    kind: committee
+    name_fi: Hyvinvointialueen vammaisneuvosto
+  hyvinvointialueen-vanhusneuvosto:
+    excluded_by_rule: true
+    kind: committee
+    name_fi: Hyvinvointialueen vanhusneuvosto
+  osallisuusvaliokunta:
+    kind: committee
+    name_fi: Osallisuusvaliokunta
+  tarkastuslautakunta:
+    kind: committee
+    name_fi: Tarkastuslautakunta
+  tulevaisuuslautakunta:
+    kind: committee
+    name_fi: Tulevaisuuslautakunta
+  turvallisuuden-ja-varautumisen-lautakunta:
+    kind: committee
+    name_fi: Turvallisuuden ja varautumisen lautakunta
+  ymparistoterveydenhuollon-jaosto:
+    kind: section
+    name_fi: Ympäristöterveydenhuollon jaosto
