@@ -2,11 +2,11 @@
 // Set KUNTA_DATA_DIR to point at another tree (CI uses site/demo-data for a preview build).
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
 import { isTakenDown, parseData } from './privacy';
+import { SITE_DIR as SITE } from './paths';
 
-const SITE_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const SITE_DIR = SITE;
 const ROOT = path.resolve(SITE_DIR, '..');
 export const DATA_DIR = process.env.KUNTA_DATA_DIR
   ? path.resolve(SITE_DIR, process.env.KUNTA_DATA_DIR)

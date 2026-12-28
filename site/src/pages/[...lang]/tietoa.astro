@@ -1,6 +1,8 @@
 ---
 import fs from 'node:fs';
+import nodePath from 'node:path';
 import YAML from 'yaml';
+import { REPO_ROOT } from '../../lib/paths';
 import Base from '../../layouts/Base.astro';
 import { localeParams, useI18n, type Locale } from '../../i18n';
 import { cities, regions, disabledKey, cityName, placeTitle } from '../../lib/data';
@@ -14,7 +16,7 @@ interface Props { locale: Locale }
 const { locale } = Astro.props;
 const { t, num, date, path } = useI18n(locale);
 const coverage = coverageRows();
-const project = YAML.parse(fs.readFileSync(new URL('../../../../config/project.yaml', import.meta.url), 'utf8'));
+const project = YAML.parse(fs.readFileSync(nodePath.join(REPO_ROOT, 'config/project.yaml'), 'utf8'));
 const contact: string | null = project.contact_email;
 const controller: string | null = project.controller_name ?? null;
 // PLAN.md §2.1 rule 1b: while the robots override is on, say so instead of claiming we follow robots.txt.

@@ -1030,3 +1030,14 @@ One page that answers "is everything running, and what needs me?" for the operat
 - **Who can see it.** The path is unlisted, not private: everything on it is already public (the
   repository, its Actions runs and lockfiles). To make it private, put a Cloudflare Access application
   on `<site_domain>/ops/*` (Zero Trust, free up to 50 users, one-time PIN to the operator's e-mail).
+- **Assessed advisories.** `config/ops.yaml` lists dependency advisories with no fixed release whose
+  vulnerable code is not reachable here, with the reason and a `review_by` date; the dashboard shows
+  them as info until then. First entries (2026-12-28): orjson (responses from outside services are now
+  parsed with the standard library's `json`; orjson only reads and writes our own files, indented) and
+  Pillow (ImageMath, unused).
+- **First findings, fixed 2026-12-28.** facts.yml had failed since 2026-12-04: Statistics Finland
+  moved the key-figures table to a folder per regional division year and renamed it, so
+  `kunta facts` now finds the newest one. The site moved from Astro 5 to 7 (XSS fixes in `define:vars`,
+  which the list pages fill from crawled data), with npm overrides for svgo's css-select, css-what and
+  domutils; build-time paths now come from `site/src/lib/paths.ts`, because Astro 7 bundles the
+  prerender code one folder deeper. The demo build renders the same text and links on every page.

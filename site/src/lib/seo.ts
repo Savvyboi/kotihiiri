@@ -3,10 +3,10 @@
 // whichever host a build is for, so the GitHub Pages copy and previews never compete with it.
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
+import { REPO_ROOT } from './paths';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
+const ROOT = REPO_ROOT;
 
 let origin: string | undefined;
 /** https://kotihiiri.eu — no trailing slash. CANONICAL_URL overrides it (tests, a domain move). */

@@ -231,7 +231,7 @@ jobs:
           rclone copy site/dist r2:kotihiiri-site "${common[@]}" "${images[@]}" \
             --header-upload "Cache-Control: public, max-age=86400"
           # 3. Everything else, deleting pages gone from the build (excluded paths are left alone; /ops/ is
-      #    the operations dashboard, which ops.yml uploads).
+          #    the operations dashboard, which ops.yml uploads).
           rclone sync site/dist r2:kotihiiri-site "${common[@]}" --max-delete 5000 \
             --exclude "/_astro/**" --exclude "/pagefind/fragment/**" --exclude "/pagefind/index/**" \
             --exclude "/pagefind/filter/**" --exclude "/pagefind/*.pf_meta" \

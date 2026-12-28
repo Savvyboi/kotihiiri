@@ -1,0 +1,20 @@
+# Dependency advisories the operations dashboard (PLAN.md §25) shows as info rather than a warning,
+# because no fixed release exists yet and the vulnerable code path is not reachable here. Each entry
+# says why and until when: after `review_by` the finding is a warning again, so it gets looked at.
+accepted_advisories:
+  - package: orjson
+    ids: [PYSEC-2026-4403, PYSEC-2026-4404, PYSEC-2026-4405, PYSEC-2026-4406]
+    reason: >-
+      No fixed release (3.13.0 is the latest). 4404 and 4406 are in the compact serializer; kunta only
+      writes indented JSON (kunta/jsonio.py). 4405 needs a released memoryview; kunta never passes one.
+      4403 (colliding object keys) needs attacker-chosen JSON, so responses from outside services are
+      parsed with the standard library instead; orjson only reads files this project wrote.
+    assessed: 2026-12-28
+    review_by: 2027-02-28
+  - package: pillow
+    ids: [CVE-2026-137940]
+    reason: >-
+      No fixed release (13.0.0 is the latest). The flaw is in ImageMath, which nothing here uses;
+      Pillow comes in through pdfplumber and scripts/fetch_city_images.py (Image and ImageDraw only).
+    assessed: 2026-12-28
+    review_by: 2027-02-28

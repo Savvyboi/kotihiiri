@@ -23,11 +23,10 @@ Output `data/alueet/indicators.json`:
 
 from __future__ import annotations
 
+import json
 import logging
 from pathlib import Path
 from typing import Any
-
-import orjson
 
 from .. import jsonio
 from . import NATIONAL_DIR, Region, region_of
@@ -102,7 +101,7 @@ def document(items: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 def _json(resp) -> Any:
-    return orjson.loads(resp.content)
+    return json.loads(resp.content)
 
 
 def fetch_indicators(

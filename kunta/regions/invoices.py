@@ -28,14 +28,13 @@ from __future__ import annotations
 
 import csv
 import io
+import json
 import logging
 import re
 from collections import defaultdict
 from pathlib import Path
 from typing import Any
 from urllib.parse import quote
-
-import orjson
 
 from .. import jsonio
 from ..config import DATA_DIR
@@ -150,7 +149,7 @@ def fetch_invoices(client, regions: dict[str, Region], data_dir: Path = DATA_DIR
         resp = client.get(f"{CKAN}/package_search?q={quote(q)}&rows=1000")
         if resp.status != 200:
             raise RuntimeError(f"avoindata.fi package_search: HTTP {resp.status}")
-        for p in orjson.loads(resp.content)["result"]["results"]:
+        for p in json.loads(resp.content)["result"]["results"]:
             packages[p["id"]] = p
     status: dict[str, str] = {}
     for rid, region in regions.items():

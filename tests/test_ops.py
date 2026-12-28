@@ -253,3 +253,14 @@ def test_page_inlines_the_snapshot_safely():
     assert "</script><script>alert(1)" not in html
     inline = html.split('<script type="application/json" id="status">', 1)[1].split("</script>", 1)[0]
     assert json.loads(inline)["sections"]["repo"]["data"]["pulls"][0]["title"].startswith("</script>")
+
+
+def test_assessed_advisory_is_info_until_its_review_date():
+    deps = {"python": {"vulns": [{"name": "orjson", "version": "3.13.0", "id": "A", "fix": ""}]}}
+    s = snap(deps=deps)
+    s["accepted_advisories"] = [
+        {"package": "orjson", "ids": ["A"], "reason": "not reachable", "review_by": "2027-02-28"}
+    ]
+    assert any(t.startswith("Python orjson 3.13.0") for t in titles(ops.assess(s, AT), "info"))
+    s["accepted_advisories"][0]["review_by"] = "2026-12-01"
+    assert any(t.startswith("Python orjson 3.13.0") for t in titles(ops.assess(s, AT), "warning"))

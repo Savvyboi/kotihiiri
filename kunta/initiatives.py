@@ -14,14 +14,13 @@ e-mail addresses and phone numbers are stripped from titles and proposals.
 
 from __future__ import annotations
 
+import json
 import logging
 import time
 from collections.abc import Iterable
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
-
-import orjson
 
 from . import jsonio
 from .http import FetchFailed, PoliteClient
@@ -66,7 +65,7 @@ def _json(client: PoliteClient, url: str) -> Any:
         )
     if resp.status != 200:
         raise FetchFailed(f"{url}: HTTP {resp.status}")
-    return orjson.loads(body)
+    return json.loads(body)
 
 
 def _clean(text: str | None) -> str | None:

@@ -5,12 +5,12 @@
 // because their children are counted already.
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import type { Locale } from '../i18n';
 import { DATA_DIR, cities } from './data';
 import { population } from './budget';
+import { REPO_ROOT } from './paths';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
+const ROOT = REPO_ROOT;
 
 type Text = Record<Locale, string>;
 export type Amounts = [number, number, number, number];

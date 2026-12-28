@@ -1,7 +1,7 @@
 """Basic facts about each municipality from Statistics Finland's municipal key figures.
 
 Source: "Kuntien avainluvut" (Municipal key figures), the table with the latest regional
-division, `kuntien_avainluvut_viimeisin.px` on the PxWeb API (no robots.txt on the host). It
+division on the PxWeb API (no robots.txt on the host; `find_table` finds its current name). It
 has one row per municipality and one value per figure: population, age groups, languages,
 education, employment, jobs and so on, each for the latest year Statistics Finland has.
 
@@ -23,19 +23,47 @@ from .http import PoliteClient
 log = logging.getLogger(__name__)
 
 HOST = "pxdata.stat.fi"
-TABLE = "kuntien_avainluvut_viimeisin"
-# The API names the folder "uusin"; the web pages write database and folder as "…__uusin".
-PATH = f"Kuntien_avainluvut/uusin/{TABLE}.px"
+DATABASE = "Kuntien_avainluvut"
+# Statistics Finland files the table under a folder per regional division year and renames it with
+# it (2025: `2025/kuntien_avainluvut_2025_viimeisin.px`; 2026: `2026/142h_al2026_ka_vi.px`; the old
+# `uusin/kuntien_avainluvut_viimeisin.px` answers 400 since late 2026), so `find_table` looks it up:
+# the newest year folder, and in it the table titled just "Kuntien avainluvut" (the latest year of
+# every figure, not the "1987–2025" time series). This is the path of the last table found, used
+# only when nothing was looked up (tests that call `build` directly).
+DEFAULT_PATH = f"{DATABASE}/2026/142h_al2026_ka_vi.px"
+TABLE_TITLE = "kuntien avainluvut"
 LANGS = ("fi", "sv", "en")
-SOURCE_PAGE = (
-    "https://pxdata.stat.fi/PxWeb/pxweb/{lang}/Kuntien_avainluvut/Kuntien_avainluvut__uusin/" + TABLE + ".px/"
-)
 TITLES = {"fi": "Kuntien avainluvut", "sv": "Kommunernas nyckeltal", "en": "Municipal key figures"}
 COUNTRY_TEXTS = {"koko maa", "hela landet", "whole country"}
 
 
-def api_url(lang: str) -> str:
-    return f"https://{HOST}/PxWeb/api/v1/{lang}/{PATH}"
+def api_url(lang: str, path: str = DEFAULT_PATH) -> str:
+    return f"https://{HOST}/PxWeb/api/v1/{lang}/{path}"
+
+
+def source_page(lang: str, path: str = DEFAULT_PATH) -> str:
+    """The table's page on the PxWeb site, which writes the folder as `{database}__{folder}`."""
+    database, folder, table = path.split("/")
+    return f"https://{HOST}/PxWeb/pxweb/{lang}/{database}/{database}__{folder}/{table}/"
+
+
+def find_table(client: PoliteClient) -> str:
+    """`{database}/{folder}/{table}.px` of the current municipal key figures table."""
+    folders = json.loads(client.get(api_url("fi", f"{DATABASE}/")).text)
+    years = sorted(
+        (f["id"] for f in folders if f.get("type") == "l" and str(f["id"]).isdigit()), reverse=True
+    )
+    for year in years:
+        tables = json.loads(client.get(api_url("fi", f"{DATABASE}/{year}/")).text)
+        tables = [t for t in tables if t.get("type") == "t"]
+        hit = next((t for t in tables if _key(t.get("text", "")) == TABLE_TITLE), None) or next(
+            (t for t in tables if re.search(r"(_viimeisin|_ka_vi)\.px$", t["id"])), None
+        )
+        if hit:
+            return f"{DATABASE}/{year}/{hit['id']}"
+    raise ValueError(
+        f"no municipal key figures table under {DATABASE}/ (folders: {', '.join(years) or 'none'})"
+    )
 
 
 def _key(text: str) -> str:
@@ -153,6 +181,7 @@ def build(
     metas: dict[str, dict],
     data: dict,
     municipalities: dict[str, dict],
+    path: str = DEFAULT_PATH,
 ) -> dict:
     """The facts file from the table metadata in each language and the Finnish json-stat2 data."""
     area, figures, _rest = split_variables(metas["fi"])
@@ -172,11 +201,11 @@ def build(
     out = {
         "source": {
             "publisher": "Tilastokeskus / Statistics Finland",
-            "table": TABLE,
+            "table": path.rsplit("/", 1)[1].removesuffix(".px"),
             "title": TITLES,
             "updated": data.get("updated"),
-            "api_url": api_url("fi"),
-            "page_url": {lang: SOURCE_PAGE.format(lang=lang) for lang in LANGS},
+            "api_url": api_url("fi", path),
+            "page_url": {lang: source_page(lang, path) for lang in LANGS},
             "licence": "CC BY 4.0",
         },
         "figures": figures_out,
@@ -189,13 +218,14 @@ def build(
 
 
 def fetch(client: PoliteClient, municipalities: dict[str, dict]) -> dict:
-    metas = {lang: json.loads(client.get(api_url(lang)).text) for lang in LANGS}
+    path = find_table(client)
+    metas = {lang: json.loads(client.get(api_url(lang, path)).text) for lang in LANGS}
     area, figures, rest = split_variables(metas["fi"])
     codes, country = match_areas(area, municipalities)
     missing = sorted(set(municipalities) - set(codes))
     if missing:
         log.warning("no key-figure row for: %s", ", ".join(missing))
     wanted = sorted(set(codes.values()) | ({country} if country else set()))
-    resp = client.post_json(api_url("fi"), query_body(area, figures, rest, wanted))
+    resp = client.post_json(api_url("fi", path), query_body(area, figures, rest, wanted))
     data = json.loads(resp.content.decode("utf-8-sig"))
-    return build(metas, data, municipalities)
+    return build(metas, data, municipalities, path)
