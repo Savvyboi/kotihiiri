@@ -449,11 +449,13 @@ def test_full_crawl_writes_meetings_and_validates(tmp_path):
         "kaupunginvaltuusto--2026-10-19.json",
     ]
     mf = jsonio.read(data / "2026" / "kaupunginvaltuusto--2026-09-21.json")
-    assert len(mf["meeting"]["attendance"]) == 88 and len(mf["items"]) == 27
+    # 88 rows on the cover; the youth council representative's is dropped (no children's data)
+    assert len(mf["meeting"]["attendance"]) == 87 and len(mf["items"]) == 27
+    assert not any("nuorisovaltuu" in a["role_text"].lower() for a in mf["meeting"]["attendance"])
     assert not any("Stadsfullm" in r or "55000" in r for r in site.requests)
     # 17.11.2025 has no cover page row; its attendance comes from the compiled minutes' first pages
     mf = jsonio.read(data / "2025" / "kaupunginvaltuusto--2025-11-17.json")
     assert (mf["meeting"]["start_time"], mf["meeting"]["end_time"]) == ("13:00", "00:22")
-    assert len(mf["meeting"]["attendance"]) == 93
+    assert len(mf["meeting"]["attendance"]) == 91  # 93 listed, less two youth council representatives
     r = validate_city("vantaa", tmp_path / "data")
     assert r.ok and r.warnings == [], (r.errors, r.warnings)

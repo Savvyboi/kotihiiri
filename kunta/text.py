@@ -143,13 +143,63 @@ def strip_pii(text: str) -> str:
     """Remove e-mail addresses, personal identity codes, Finnish bank accounts (IBAN), Finnish phone
     numbers and their "puhelin" labels. Accounts go before phones, so that a phone-shaped run of
     digits inside an account number does not leave the rest of the account behind."""
-    text = strip_codes(text)
+    text = strip_youth_names(strip_codes(text))
     text = _PHONE_LABEL.sub("", text)
     for m in reversed(_phones(text)):
         text = text[: m.start()] + _REDACTED + text[m.end() :]
     # "[poistettu], [poistettu]" → one marker
     text = re.sub(r"(\[poistettu\][ \t,;/]*){2,}", _REDACTED + " ", text)
     return text
+
+
+# Youth and children's council representatives (nuorisovaltuusto, lapsivaltuusto, ungdomsfullmäktige,
+# Oulu's "nuorisovaltuusto ONE") are mostly under 18: no children's data on the site at all (Savvas,
+# 2026-12-28). Their attendance rows are dropped (`is_youth_role`) and a name that follows such a
+# role in running text is replaced, e.g. "nuorisovaltuuston edustaja Emma Esimerkki saapui".
+_YOUTH_BODY = (
+    r"(?:nuorisovaltuu\w*|lapsivaltuusto(?:n)?|nuorisoneuvosto(?:n)?|nuva(?::n)?"
+    r"|ungdomsfullmäktige(?:s)?|barnfullmäktige(?:s)?|youth council(?:'s)?|children's council(?:'s)?)"
+)
+_YOUTH_ROLE_TEXT = re.compile(rf"{_YOUTH_BODY}|representant för ungdomsfullmäktige", re.IGNORECASE)
+_ONE_ROLE = re.compile(r"\bONE\b")  # Oulu's "nuorisovaltuusto ONE", capitals only
+_NAME = r"[A-ZÅÄÖÜÉ][\w'’-]+(?:[ \t-][A-ZÅÄÖÜÉ][\w'’-]+){1,3}"
+_YOUTH_LEAD = (
+    rf"(?i:{_YOUTH_BODY})(?:\s+ONE)?(?::n)?\s+|\bONE:n\s+|(?i:representant(?:er)? för ungdomsfullmäktige)\s+"
+)
+_YOUTH_ROLE_WORD = (
+    r"(?i:(?:vara)?edustaja(?:t|na|ksi|n|ina)?|(?:vara)?jäsen(?:et|enä|eksi|en)?|puheenjohtaja(?:na)?"
+    r"|terveiset toi|terveisinä|terveiset|ledamot|ersättare|representant(?:er)?|representatives?|members?)"
+)
+_YOUTH_NAMED = re.compile(
+    rf"({_YOUTH_LEAD})({_YOUTH_ROLE_WORD})?[ \t]*[(,]?[ \t]*"
+    rf"({_NAME}(?:[ \t]*(?:,|\bja\b|\band\b|\boch\b)[ \t]*{_NAME})*)"
+)
+# the other order, as in lists: "Emma Esimerkki, nuorisovaltuuston edustaja"
+_YOUTH_NAMED_BEFORE = re.compile(
+    rf"(?<![\w-])({_NAME})([ \t]*,[ \t]*|[ \t]*\([ \t]*|[ \t]+(?=N))"
+    rf"(?=(?i:{_YOUTH_BODY})(?:\s+ONE)?(?::n)?\s+"
+    r"(?i:(?:vara)?edustaja|(?:vara)?jäsen|representant|representative|member)\w*"
+    r"(?![ \t]*[(,]?[ \t]*\[poistettu\]))"  # "…, nuorisovaltuuston edustaja Emma E": the name is hers
+)
+
+
+def is_youth_role(role_text: str | None) -> bool:
+    """An attendance role of a youth or children's council representative (never a youth-services
+    official such as "nuorisojohtaja")."""
+    return bool(role_text and (_YOUTH_ROLE_TEXT.search(role_text) or _ONE_ROLE.search(role_text)))
+
+
+def strip_youth_names(text: str) -> str:
+    """Replace the names that follow a youth or children's council role in running text."""
+
+    def repl(m: re.Match) -> str:
+        lead = m.group(1).rstrip()
+        if not m.group(2) and not lead.endswith((":n", "ONE")) and not lead.startswith("representant"):
+            return m.group(0)  # "nuorisovaltuusto Anna …" without a role word: not a person's role
+        return m.group(0)[: m.start(3) - m.start(0)] + _REDACTED
+
+    text = _YOUTH_NAMED.sub(repl, text)
+    return _YOUTH_NAMED_BEFORE.sub(lambda m: _REDACTED + m.group(2), text)
 
 
 def contains_pii(text: str, title: bool = False) -> bool:

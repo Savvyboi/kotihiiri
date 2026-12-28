@@ -411,6 +411,7 @@ Goal: every `PersonRef` in ballots, motions, attendance and speeches resolves to
 - HTML → text: keep paragraphs and list items, convert simple tables to Markdown tables, drop navigation, share buttons, cookie banners and the "Muutoksenhaku" block.
 - Classify sections by heading text (case-insensitive prefix match), mapping per §0. Unknown headings → `other`.
 - PII stripping: remove e-mail addresses, Finnish phone numbers (`+358…`, `0\d{1,3}[ -]?\d{3,}…`), and "puhelin …" fragments. Keep the names of officials and members.
+- No children's data (Savvas, 2026-12-28): children's and youth bodies are excluded (`kunta/bodies.py`); youth and children's council representatives' attendance rows and speeches are dropped and a name that follows their role in text is replaced (`kunta.text.is_youth_role`, `strip_youth_names`); `kunta validate` fails on any that remain.
 - PDF → text (`pdf.py`): pdfplumber per page; drop repeated header/footer lines (appear on ≥ 50 % of pages); re-join hyphenated line breaks only when the next line starts lowercase; keep paragraph breaks on blank lines.
 
 ---

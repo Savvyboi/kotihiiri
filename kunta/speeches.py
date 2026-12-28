@@ -25,6 +25,7 @@ from .parsers import speeches_helsinki
 from .pdf import drop_repeated_lines, pdf_pages
 from .people import name_key
 from .roster import _fold
+from .text import is_youth_role
 
 log = logging.getLogger(__name__)
 
@@ -120,6 +121,8 @@ def run(
             report.expected += expected
             if expected and len(speeches) < expected:
                 log.warning("%s: %d of %d speeches found", url, len(speeches), expected)
+        # No children's data on the site: youth council representatives' speeches are left out.
+        speeches = [s for s in speeches if not is_youth_role(s.speaker_title)]
         report.meetings += 1
         for s in speeches:
             pid, conf = resolver.resolve(s.speaker_ref.raw)
