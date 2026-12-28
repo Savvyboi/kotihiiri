@@ -3,10 +3,10 @@
 // else from the repository's data/ (the demo tree has no budgets).
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { DATA_DIR, regionPopulation, type City, type PlaceKind } from './data';
+import { REPO_ROOT } from './paths';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
+const ROOT = REPO_ROOT;
 
 export type Column = 'prev' | 'budget' | 'plan1' | 'plan2';
 export const COLUMNS: Column[] = ['prev', 'budget', 'plan1', 'plan2'];

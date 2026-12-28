@@ -7,10 +7,10 @@
 // - The "report an error / removal request" link on item and meeting pages.
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
+import { REPO_ROOT } from './paths';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
+const ROOT = REPO_ROOT;
 const REDACTED = '[poistettu]';
 
 interface Takedowns { items: Set<string>; strings: string[] }
