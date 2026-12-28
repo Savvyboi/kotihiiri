@@ -731,11 +731,12 @@ def test_janakkala_roll_call_sheet_votes():
         ("Hakamäki Petri", Choice.ei),
         ("Kautto Mikko", Choice.jaa),
     ]
-    assert v.counts == {Choice.jaa: 2, Choice.ei: 1, Choice.tyhja: 0}  # the totals row
+    assert v.counts == {Choice.jaa: 2, Choice.ei: 1, Choice.tyhja: 0}
 
 
 def test_janakkala_roll_call_sheet_pykala_above_the_sign():
-    # 27.1.2025: "4" and "8" printed above bare "§" signs, "x" marks, totals after "Yhteensä"
+    # 27.1.2025: "4" and "8" printed above bare "§" signs, "x" marks; the totals after "Yhteensä"
+    # are not read (10.11.2025 § 103 prints "23 0" over ten marks under ei)
     page = [
         (371.0, 383.3, 388.8, "4"),
         (371.0, 490.1, 495.6, "8"),
@@ -768,12 +769,12 @@ def test_janakkala_roll_call_sheet_pykala_above_the_sign():
     assert (a.pykala, a.ballots, a.counts) == (
         4,
         [("Ahtiainen Marko", Choice.jaa)],
-        {Choice.jaa: 13, Choice.ei: 20, Choice.tyhja: 0},
+        {Choice.jaa: 1, Choice.ei: 0, Choice.tyhja: 0},
     )
     assert (b.pykala, b.ballots, b.counts) == (
         8,
         [("Ahtiainen Marko", Choice.tyhja)],
-        {Choice.jaa: 10, Choice.ei: 21, Choice.tyhja: 2},
+        {Choice.jaa: 0, Choice.ei: 0, Choice.tyhja: 1},
     )
 
 
