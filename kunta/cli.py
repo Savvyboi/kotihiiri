@@ -645,5 +645,48 @@ def heartbeat() -> None:
     )
 
 
+@app.command()
+def ops(
+    out: str | None = typer.Option(None, "--out", help="default build/ops"),
+    github: bool = typer.Option(True, "--github/--no-github", help="runs, PRs, issues (GITHUB_TOKEN)"),
+    r2: bool = typer.Option(True, "--r2/--no-r2", help="bucket sizes, home-crawl record (rclone)"),
+    live: bool = typer.Option(True, "--live/--no-live", help="check the live site"),
+    deps: bool = typer.Option(True, "--deps/--no-deps", help="outdated and vulnerable packages"),
+    places: bool = typer.Option(True, "--places/--no-places", help="per-place counts from data/"),
+    briefs: bool = typer.Option(True, "--briefs/--no-briefs", help="AI briefs backlog (reads every meeting)"),
+    places_only: str | None = typer.Option(
+        None, "--places-only", help="only count the places in data/ and write them to this JSON file"
+    ),
+) -> None:
+    """Write the operations dashboard: status.json and index.html (PLAN.md §25)."""
+    import json
+
+    from . import ops as o
+
+    logging.getLogger("httpx").setLevel(logging.WARNING)
+    if places_only:
+        rows = o.collect_places(briefs=briefs)
+        Path(places_only).parent.mkdir(parents=True, exist_ok=True)
+        Path(places_only).write_text(
+            json.dumps({"generated_at": o.iso(o.now()), "places": rows}, ensure_ascii=False, sort_keys=True),
+            encoding="utf-8",
+        )
+        typer.echo(f"{sum(1 for r in rows if r.get('present'))} places with data -> {places_only}")
+        return
+    snap = o.collect(
+        github=github,
+        r2=r2,
+        live=live,
+        deps=deps,
+        places=places,
+        briefs=briefs,
+        progress=lambda name: typer.echo(f"collecting {name}", err=True),
+    )
+    js, html = o.write(snap, Path(out) if out else ROOT / "build" / "ops")
+    for r in snap["risks"]:
+        typer.echo(f"{r['level']:8} {r['area']:12} {r['title']}")
+    typer.echo(f"wrote {js} and {html}")
+
+
 if __name__ == "__main__":
     app()
