@@ -1041,3 +1041,10 @@ One page that answers "is everything running, and what needs me?" for the operat
   which the list pages fill from crawled data), with npm overrides for svgo's css-select, css-what and
   domutils; build-time paths now come from `site/src/lib/paths.ts`, because Astro 7 bundles the
   prerender code one folder deeper. The demo build renders the same text and links on every page.
+
+**AI briefs for the GitHub-crawled registry municipalities (2026-12-29).** The 56 registry
+municipalities crawled by weekly.yml were in no briefs job: briefs.yml did the six cities and the
+counties, and the home crawl only the municipalities it crawls itself, so ~3,360 of their meetings
+had no brief. briefs.yml now also fetches their meetings and briefs from R2 (`$TOWNS`), queues them
+after the counties (`find_pending` already orders six cities, counties, then registry
+municipalities) and syncs their briefs back to R2 after every round (`scripts/save_briefs.sh`).

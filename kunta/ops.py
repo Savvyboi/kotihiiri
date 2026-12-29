@@ -752,6 +752,29 @@ def _risk(level: str, area: str, title: str, detail: str = "", link: str | None 
 LEVELS = {"critical": 0, "warning": 1, "info": 2}
 
 
+def briefs_category(p: dict[str, Any]) -> str:
+    """Which group a place's briefs backlog counts under: briefs.yml does the six cities, then the
+    counties, then the registry municipalities crawled on GitHub; the home crawl briefs the registry
+    municipalities it crawled itself (PLAN.md §20)."""
+    if p.get("storage") == "git":
+        return "six cities"
+    if p.get("kind") == "region":
+        return "counties"
+    return (
+        "home-crawled municipalities" if p.get("crawl_from") == "local" else "GitHub-crawled municipalities"
+    )
+
+
+def briefs_breakdown(places: list[dict[str, Any]]) -> str:
+    by: dict[str, int] = {}
+    for p in places:
+        if p.get("briefs_pending"):
+            c = briefs_category(p)
+            by[c] = by.get(c, 0) + p["briefs_pending"]
+    parts = [f"{c} {n:,}" for c, n in sorted(by.items(), key=lambda x: -x[1])]
+    return "By group: " + ", ".join(parts) + "."
+
+
 def local_last_crawl(local: dict[str, Any]) -> str | None:
     """When the home crawl last finished a crawl (not a briefs-only run): from its run record, else
     from its last data commit."""
@@ -974,7 +997,8 @@ def assess(s: dict[str, Any], at: dt.datetime) -> list[dict[str, Any]]:
                 "warning",
                 "briefs",
                 f"{pending:,} meetings wait for AI briefs",
-                "Most: "
+                briefs_breakdown(places)
+                + " Most: "
                 + ", ".join(f"{p['name']} {p['briefs_pending']}" for p in top)
                 + ". About 950 requests a day (GitHub and home runs, 475 each).",
             )

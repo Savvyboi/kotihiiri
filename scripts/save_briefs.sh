@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 # Saves the briefs a briefs.yml run has written so far (PLAN.md §20, §23): the wellbeing services
-# counties' to R2 (never git, §18.4), the six cities' as a commit on the branch. Run after every
-# round and once more at the end of the job, even a cancelled one. Expects $SIX and $REGIONS (space
-# separated place ids) and an rclone remote "r2" when there are counties.
+# counties' and the registry municipalities' to R2 (never git, §18.4), the six cities' as a commit
+# on the branch. Run after every round and once more at the end of the job, even a cancelled one.
+# Expects $SIX, $REGIONS and $TOWNS (space separated place ids) and an rclone remote "r2" when
+# there are counties or municipalities.
 set -uo pipefail
 
-for c in ${REGIONS:-}; do
+for c in ${REGIONS:-} ${TOWNS:-}; do
   [ -d "data/$c/briefs" ] && rclone sync "data/$c/briefs" "r2:kotihiiri-data/data/$c/briefs" \
     --checksum --s3-no-check-bucket --fast-list
 done
