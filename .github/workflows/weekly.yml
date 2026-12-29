@@ -45,8 +45,8 @@ jobs:
       skip: ${{ steps.recent.outputs.skip }}
       groups: ${{ steps.groups.outputs.json }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - id: check
@@ -95,15 +95,15 @@ jobs:
       RCLONE_CONFIG_R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
       RCLONE_CONFIG_R2_ENDPOINT: https://${{ secrets.CLOUDFLARE_ACCOUNT_ID }}.r2.cloudflarestorage.com
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
       - run: pip install -e .
       - id: week
         run: echo "iso=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: .cache
           key: raw-${{ matrix.group.name }}-${{ steps.week.outputs.iso }}
@@ -195,7 +195,7 @@ jobs:
               [ -f "data/state/$c.json" ] && cp "data/state/$c.json" out/data/state/
             fi
           done
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: steps.crawl.outputs.ok != ''
         with:
           name: data-${{ matrix.group.name }}
@@ -211,13 +211,13 @@ jobs:
     if: ${{ !cancelled() && needs.preflight.outputs.ready == 'true' && needs.preflight.outputs.skip != 'true' }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
       - run: pip install -e .
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           pattern: data-*
           merge-multiple: true

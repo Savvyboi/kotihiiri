@@ -52,15 +52,15 @@ jobs:
       RCLONE_CONFIG_R2_ENDPOINT: https://${{ secrets.CLOUDFLARE_ACCOUNT_ID }}.r2.cloudflarestorage.com
       R2_OK: ${{ needs.r2-ready.outputs.ok }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Fetch Terveyshamsteri's data branch
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: Savvyboi/terveyshamsteri
           ref: data
           path: th-data
           fetch-depth: 1
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
