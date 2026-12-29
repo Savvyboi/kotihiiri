@@ -264,3 +264,28 @@ def test_assessed_advisory_is_info_until_its_review_date():
     assert any(t.startswith("Python orjson 3.13.0") for t in titles(ops.assess(s, AT), "info"))
     s["accepted_advisories"][0]["review_by"] = "2026-12-01"
     assert any(t.startswith("Python orjson 3.13.0") for t in titles(ops.assess(s, AT), "warning"))
+
+
+def test_briefs_backlog_is_split_by_which_job_writes_them():
+    places = [
+        {"slug": "pirkanmaa", "name": "Pirkanmaa", "kind": "region", "storage": "r2", "briefs_pending": 200},
+        {
+            "slug": "kuopio",
+            "name": "Kuopio",
+            "kind": "municipality",
+            "storage": "r2",
+            "crawl_from": "github",
+            "briefs_pending": 150,
+        },
+        {
+            "slug": "nokia",
+            "name": "Nokia",
+            "kind": "municipality",
+            "storage": "r2",
+            "crawl_from": "local",
+            "briefs_pending": 50,
+        },
+    ]
+    r = next(r for r in ops.assess(snap(places=places), AT) if r["area"] == "briefs")
+    assert "counties 200, GitHub-crawled municipalities 150, home-crawled municipalities 50" in r["detail"]
+    assert "in no briefs job" in r["detail"]
