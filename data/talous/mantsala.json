@@ -9,6 +9,259 @@
   },
   "years": [
     {
+      "approved": "2026-12-18 13:04:02",
+      "notes": {
+        "investointihyodykkeiden-luovutustulot-brutto": "Suunnitelmavuosien välistä poikkeavuutta, joka johtuu myyntien ajoittumisesta eri taloussuunnitelmavuosille.",
+        "toiminnan-ja-investointien-rahavirta": "Vuosikate heikentynyt",
+        "valmistus-omaan-kayttoon": "Enemmän omaa rakentamista"
+      },
+      "source_url": "https://prodkuntarest.westeurope.cloudapp.azure.com/rest/v1/json/dokumentti/alustava/KTAS/0129261-5/2027",
+      "stage": "Alustava",
+      "values": {
+        "aineet-tarvikkeet-ja-tavarat": {
+          "budget": 5272172.0,
+          "plan1": 5278361.0,
+          "plan2": 5278361.0,
+          "prev": 5339480.0
+        },
+        "aineettomat-hyodykkeet": {
+          "budget": 215000.0,
+          "plan1": 530000.0,
+          "plan2": 115000.0,
+          "prev": 130000.0
+        },
+        "avustukset": {
+          "budget": 4802950.0,
+          "plan1": 4692950.0,
+          "plan2": 6292950.0,
+          "prev": 5093940.0
+        },
+        "henkilostomenot": {
+          "budget": 43305962.0,
+          "plan1": 43488111.0,
+          "plan2": 43913916.0,
+          "prev": 42146629.0
+        },
+        "henkilotyovuodet": {
+          "budget": 695.0,
+          "plan1": 681.0,
+          "plan2": 669.0,
+          "prev": 729.0
+        },
+        "investointihyodykkeiden-luovutustulot-brutto": {
+          "budget": 1879466.0,
+          "plan1": 202500.0,
+          "plan2": 465000.0,
+          "prev": 11088568.56
+        },
+        "investointimenot-yhteensa-brutto": {
+          "budget": 8080000.0,
+          "plan1": 14480000.0,
+          "plan2": 27605000.0,
+          "prev": 19923767.0
+        },
+        "kiinteat-rakenteet-ja-laitteet": {
+          "budget": 5260000.0,
+          "plan1": 6875000.0,
+          "plan2": 9072000.0,
+          "prev": 6275000.0
+        },
+        "koneet-ja-kalusto": {
+          "budget": 370000.0,
+          "plan1": 330000.0,
+          "plan2": 230000.0,
+          "prev": 600000.0
+        },
+        "lainakanta-31-12": {
+          "budget": 64282000.0,
+          "plan1": 70782000.0,
+          "plan2": 88782000.0,
+          "prev": 67782000.0
+        },
+        "maa-ja-vesialueet": {
+          "budget": 1200000.0,
+          "plan1": 1200000.0,
+          "plan2": 1200000.0,
+          "prev": 1200000.0
+        },
+        "maksutulot": {
+          "budget": 1260100.0,
+          "plan1": 1260100.0,
+          "plan2": 1460100.0,
+          "prev": 1258700.0
+        },
+        "muut-aineelliset-hyodykkeet": {
+          "budget": 0.0,
+          "plan1": 0.0,
+          "plan2": 0.0,
+          "prev": 0.0
+        },
+        "muut-toimintamenot": {
+          "budget": 3294399.0,
+          "plan1": 3294399.0,
+          "plan2": 3294399.0,
+          "prev": 2925348.0
+        },
+        "muut-toimintatulot": {
+          "budget": 3485837.0,
+          "plan1": 2498259.0,
+          "plan2": 3143743.0,
+          "prev": 6861573.56
+        },
+        "myyntitulot": {
+          "budget": 2877691.0,
+          "plan1": 2895814.0,
+          "plan2": 2924772.0,
+          "prev": 2853499.0
+        },
+        "osakkeet-ja-osuudet": {
+          "budget": 0.0,
+          "plan1": 0.0,
+          "plan2": 0.0,
+          "prev": 10548767.0
+        },
+        "palvelujen-ostot": {
+          "budget": 17205461.0,
+          "plan1": 17426770.0,
+          "plan2": 17652282.0,
+          "prev": 17862777.0
+        },
+        "poistot-ja-arvonalentumiset": {
+          "budget": 8607122.0,
+          "plan1": 8646185.0,
+          "plan2": 8421205.0,
+          "prev": 8832805.0
+        },
+        "rahoitusosuudet-investointimenoihin": {
+          "budget": 0.0,
+          "plan1": 0.0,
+          "plan2": 0.0,
+          "prev": 150000.0
+        },
+        "rahoitustulot-ja-menot": {
+          "budget": 550000.0,
+          "plan1": 350000.0,
+          "plan2": -20000.0,
+          "prev": 664000.0
+        },
+        "rakennukset": {
+          "budget": 1035000.0,
+          "plan1": 5545000.0,
+          "plan2": 16988000.0,
+          "prev": 1170000.0
+        },
+        "rakennukset-muut": {
+          "budget": 450000.0,
+          "plan1": 1400000.0,
+          "plan2": 7100000.0,
+          "prev": 390000.0
+        },
+        "rakennukset-opetus-ja-kulttuuritoimi": {
+          "budget": 585000.0,
+          "plan1": 4145000.0,
+          "plan2": 9888000.0,
+          "prev": 780000.0
+        },
+        "rakennukset-sosiaali-ja-terveystoimi": {
+          "budget": 0.0,
+          "plan1": 0.0,
+          "plan2": 0.0,
+          "prev": 0.0
+        },
+        "satunnaiset-erat": {
+          "budget": 0.0,
+          "plan1": 0.0,
+          "plan2": 0.0,
+          "prev": 0.0
+        },
+        "tilikauden-tulos": {
+          "budget": -1712521.0,
+          "plan1": -697939.0,
+          "plan2": 1399166.0,
+          "prev": 1048442.56
+        },
+        "tilikauden-ylijaama-alijaama": {
+          "budget": -1681837.0,
+          "plan1": -667255.0,
+          "plan2": 1429850.0,
+          "prev": 1079126.56
+        },
+        "tilinpaatossiirrot": {
+          "budget": 30684.0,
+          "plan1": 30684.0,
+          "plan2": 30684.0,
+          "prev": 30684.0
+        },
+        "toiminnan-ja-investointien-rahavirta": {
+          "budget": -805933.0,
+          "plan1": -6831754.0,
+          "plan2": -18457629.0,
+          "prev": -3751553.44
+        },
+        "toimintakate": {
+          "budget": -64904652.0,
+          "plan1": -66173754.0,
+          "plan2": -67550629.0,
+          "prev": -60951087.44
+        },
+        "toimintamenot": {
+          "budget": 73880944.0,
+          "plan1": 74180591.0,
+          "plan2": 76431908.0,
+          "prev": 73368174.0
+        },
+        "toimintatulot": {
+          "budget": 8777292.0,
+          "plan1": 7807837.0,
+          "plan2": 8682279.0,
+          "prev": 12293086.56
+        },
+        "tuet-ja-avustukset": {
+          "budget": 1153664.0,
+          "plan1": 1153664.0,
+          "plan2": 1153664.0,
+          "prev": 1319314.0
+        },
+        "tuloveroprosentti": {
+          "budget": 8.3,
+          "plan1": 8.3,
+          "plan2": 8.3,
+          "prev": 8.3
+        },
+        "valmistevarastojen-muutos": {
+          "budget": 0.0,
+          "plan1": 0.0,
+          "plan2": 0.0,
+          "prev": 0.0
+        },
+        "valmistus-omaan-kayttoon": {
+          "budget": 199000.0,
+          "plan1": 199000.0,
+          "plan2": 199000.0,
+          "prev": 124000.0
+        },
+        "valtionosuudet": {
+          "budget": 13418253.0,
+          "plan1": 14622000.0,
+          "plan2": 16216000.0,
+          "prev": 15119335.0
+        },
+        "verotulot": {
+          "budget": 57831000.0,
+          "plan1": 59150000.0,
+          "plan2": 61175000.0,
+          "prev": 55049000.0
+        },
+        "vuosikate": {
+          "budget": 6894601.0,
+          "plan1": 7948246.0,
+          "plan2": 9820371.0,
+          "prev": 9881247.56
+        }
+      },
+      "year": 2027
+    },
+    {
       "approved": "2026-01-07 12:07:54",
       "notes": {
         "satunnaiset-erat": "Sotekiinteistöjen myynti",
