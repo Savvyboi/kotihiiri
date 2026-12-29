@@ -9,7 +9,8 @@
 # cities (`kunta briefs` orders six cities, then counties, then registry municipalities, newest
 # meetings first within each): their meetings and briefs come from the R2 bucket kotihiiri-data,
 # and their briefs go back there after every round, never into git (§18.4). Without the R2 secrets
-# the job briefs the six cities only.
+# the job briefs the six cities only. The registry municipalities crawled on GitHub come last, the
+# same way (2026-12-29); the home crawl briefs the ones it crawls itself.
 name: briefs
 
 on:
@@ -61,7 +62,7 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -e .
-      - name: Fetch the counties' meetings and briefs from R2
+      - name: Fetch the counties' and registry municipalities' meetings and briefs from R2
         if: env.RCLONE_CONFIG_R2_ACCESS_KEY_ID != ''
         run: |
           curl -fsSL -o rclone.deb https://downloads.rclone.org/v1.71.0/rclone-v1.71.0-linux-amd64.deb
@@ -73,13 +74,22 @@ jobs:
               && [ -d "data/$c/meetings" ] && regions="$regions $c"
           done
           echo "REGIONS=$regions" >> "$GITHUB_ENV"
+          # The registry municipalities crawled on GitHub (weekly.yml), queued after the counties.
+          # The home crawl briefs the `crawl_from: local` ones itself, so those are left out here.
+          towns=""
+          for c in $(python -c "from kunta.config import load_places; print(' '.join(s for s, c in load_places().items() if c.enabled and int(c.extra.get('rank', 99)) > 6 and c.extra.get('crawl_from') != 'local'))"); do
+            rclone copy "r2:kotihiiri-data/data/$c" "data/$c" --checksum --s3-no-check-bucket --fast-list \
+              --include "meetings/**" --include "briefs/**" --include bodies.json \
+              && [ -d "data/$c/meetings" ] && towns="$towns $c"
+          done
+          echo "TOWNS=$towns" >> "$GITHUB_ENV"
       - name: Write briefs in rounds, saving after each
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           six=$(for c in helsinki espoo tampere vantaa oulu turku; do [ -d "data/$c/meetings" ] && printf '%s ' "$c"; done)
           echo "SIX=$six" >> "$GITHUB_ENV"
-          cities=$(echo $six $REGIONS | tr ' ' ',')
+          cities=$(echo $six $REGIONS $TOWNS | tr ' ' ',')
           left=$MAX_REQUESTS
           start=$(date +%s)
           touch .briefs-start

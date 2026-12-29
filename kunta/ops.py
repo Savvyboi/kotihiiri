@@ -753,9 +753,9 @@ LEVELS = {"critical": 0, "warning": 1, "info": 2}
 
 
 def briefs_category(p: dict[str, Any]) -> str:
-    """Which briefs job writes a place's briefs: briefs.yml does the six cities and the counties;
-    the home crawl does those too, then the registry municipalities it crawled itself. Registry
-    municipalities crawled on GitHub are in no briefs job (PLAN.md §20)."""
+    """Which group a place's briefs backlog counts under: briefs.yml does the six cities, then the
+    counties, then the registry municipalities crawled on GitHub; the home crawl briefs the registry
+    municipalities it crawled itself (PLAN.md §20)."""
     if p.get("storage") == "git":
         return "six cities"
     if p.get("kind") == "region":
@@ -772,12 +772,7 @@ def briefs_breakdown(places: list[dict[str, Any]]) -> str:
             c = briefs_category(p)
             by[c] = by.get(c, 0) + p["briefs_pending"]
     parts = [f"{c} {n:,}" for c, n in sorted(by.items(), key=lambda x: -x[1])]
-    note = (
-        " GitHub-crawled municipalities are in no briefs job, so theirs are never written."
-        if by.get("GitHub-crawled municipalities")
-        else ""
-    )
-    return "By group: " + ", ".join(parts) + "." + note
+    return "By group: " + ", ".join(parts) + "."
 
 
 def local_last_crawl(local: dict[str, Any]) -> str | None:

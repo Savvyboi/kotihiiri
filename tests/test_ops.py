@@ -288,4 +288,3 @@ def test_briefs_backlog_is_split_by_which_job_writes_them():
     ]
     r = next(r for r in ops.assess(snap(places=places), AT) if r["area"] == "briefs")
     assert "counties 200, GitHub-crawled municipalities 150, home-crawled municipalities 50" in r["detail"]
-    assert "in no briefs job" in r["detail"]
