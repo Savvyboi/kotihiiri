@@ -7,6 +7,7 @@ import { cities, regions } from '../../lib/data';
 import { levelParams, type Level } from '../../lib/level';
 import RegionMap from '../../components/RegionMap.astro';
 import { MUNICIPALITY_MAP as MAP } from '../../lib/map';
+import PinJump from '../../components/PinJump.astro';
 
 // Two levels, municipalities here and wellbeing services counties under /alueet/ (PLAN.md §23.6).
 export function getStaticPaths() {
@@ -26,9 +27,11 @@ const title = R ? t('rlist.map.title') : t('map.title');
     <div class="wrap">
       <h1>{title}</h1>
       {lead && <p class="lead">{lead}</p>}
+      {!R && <p class="small scope-note">{t('scope.followed')}</p>}
     </div>
   </section>
   <div class="wrap">
+    {!R && <PinJump locale={locale} links={[['pin.page', '/{id}/']]} mark='.muni-map .map-main a[href$="/{id}/"]' markLabel="pin.onMap" />}
     {R ? <RegionMap locale={locale} /> : <MunicipalityMap locale={locale} actions />}
   </div>
 </Base>

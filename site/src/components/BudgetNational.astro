@@ -6,6 +6,7 @@ import Base from '../layouts/Base.astro';
 import { useI18n, type Locale } from '../i18n';
 import { placesOf, cityName, type PlaceKind } from '../lib/data';
 import { summaryFor, budget, budgetCoverage, budgetItems, budgetYears, defaultBudgetYear, population, summaryValue } from '../lib/budget';
+import PinJump from './PinJump.astro';
 interface Props { year: number; locale: Locale; level?: PlaceKind }
 const { year, locale, level = 'municipality' } = Astro.props;
 const { t, path, num } = useI18n(locale, level);
@@ -47,6 +48,7 @@ const lang = locale;
         <button type="button" data-unit="abs" aria-pressed="false">{t('budget.unit.abs')}</button>
       </div>
       <p class="small muted budget-unit" data-unit-note>{t('budget.unitPerResident')}</p>
+      {level !== 'region' && <PinJump locale={locale} links={[['pin.budget', '/{id}/talous/']]} mark='tr[data-id="{id}"]' markLabel="pin.inTable" />}
       <div class="table-scroll">
         <table class="party-table budget-national" data-budget-table>
           <thead><tr>
@@ -59,7 +61,7 @@ const lang = locale;
               const pop = population(c);
               const name = cityName(c, locale);
               return (
-                <tr data-name={name} data-i={i}>
+                <tr data-name={name} data-i={i} data-id={c.id}>
                   <th scope="row"><a href={path(`/${c.id}/talous/`)}>{name}</a></th>
                   <td class="num" data-col="pop" data-v={pop ?? ''}>{pop ? num(pop) : '–'}</td>
                   {SUMMARY.map((m) => {

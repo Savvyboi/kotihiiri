@@ -6,6 +6,7 @@ import type { APIRoute } from 'astro';
 import { places, meetingFiles, type City } from '../../lib/data';
 import { calendarMeetings, calendarMonths } from '../../lib/notices';
 import { localePath } from '../../i18n';
+import { canonicalOrigin, unbase } from '../../lib/seo';
 
 export function getStaticPaths() {
   return places().filter((c) => meetingFiles(c.id).length).map((c) => ({ params: { city: c.id }, props: { city: c } }));
@@ -48,9 +49,9 @@ const VTIMEZONE = [
   'END:VTIMEZONE',
 ];
 
-export const GET: APIRoute = ({ site, props }) => {
+export const GET: APIRoute = ({ props }) => {
   const c = (props as { city: City }).city;
-  const origin = site?.origin ?? '';
+  const origin = canonicalOrigin();
   const all = calendarMeetings(c.id);
   const from = calendarMonths(all)[0] ?? '';
   const lines = [
@@ -60,7 +61,7 @@ export const GET: APIRoute = ({ site, props }) => {
     ...VTIMEZONE,
   ];
   for (const m of all.filter((x) => x.date.slice(0, 7) >= from)) {
-    const url = `${origin}${localePath(m.href)}`;
+    const url = `${origin}${unbase(localePath(m.href))}`;
     const desc = [`${STAGE[m.stage] ?? m.stage}: ${m.items} ${m.items === 1 ? 'asia' : 'asiaa'}${m.votes ? `, ${m.votes} ${m.votes === 1 ? 'äänestys' : 'äänestystä'}` : ''}.`, url].join('\n');
     lines.push('BEGIN:VEVENT', `UID:${m.id.replaceAll('/', '-')}@kotihiiri`, `DTSTAMP:${ymd(m.date)}T000000Z`);
     if (m.time && TIME.test(m.time)) {

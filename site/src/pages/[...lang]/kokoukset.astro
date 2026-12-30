@@ -79,7 +79,7 @@ const prefix = localePath('/').replace(/\/$/, '');
 
     <h2>{t('meetings.all')}</h2>
     <PinNote locale={locale} />
-    <form class="vote-filters" aria-label={t('votes.filters')} hidden data-filters>
+    <form class="vote-filters" aria-label={t('meetings.filters')} hidden data-filters>
       <label>{R ? t('rlist.region') : t('allVotes.muni')}
         <select name="kunta">
           <option value="">{t('votes.all')}</option>

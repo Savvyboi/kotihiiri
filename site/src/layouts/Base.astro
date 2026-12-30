@@ -189,7 +189,8 @@ const ld = (Array.isArray(jsonld) ? jsonld : jsonld ? [jsonld] : []).map((o) => 
       </div>
     </div>
     <dialog class="omnibar" data-omni aria-labelledby="omni-h" data-bundle={assetPath('/pagefind/')} data-lang={locale}
-      data-placeholder={t('search.placeholder', {}, locale)} data-zero={t('search.zero', {}, locale)} data-missing={t('search.missing', {}, locale)}>
+      data-placeholder={t('search.placeholder', {}, locale)}
+      data-filters={JSON.stringify({ city: t('search.filter.city', {}, locale), body: t('search.filter.body', {}, locale), year: t('search.filter.year', {}, locale), taso: t('level.label', {}, locale) })} data-zero={t('search.zero', {}, locale)} data-missing={t('search.missing', {}, locale)}>
       <div class="om-head">
         <h2 id="omni-h"><T k="nav.search" locale={locale} /></h2>
         <a href={localePath('/haku/', locale)} class="small"><T k="nav.searchAll" locale={locale} /></a>

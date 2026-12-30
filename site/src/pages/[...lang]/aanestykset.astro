@@ -65,6 +65,7 @@ const fiPath = (u: string) => sharedPath(u, locale);
     <div class="wrap">
       <h1>{R ? t('rlist.votes.title') : t('allVotes.title')}</h1>
       <p class="lead">{R ? t('rlist.votes.lead') : t('allVotes.lead')}</p>
+      {!R && <p class="small scope-note">{t('scope.votes')}</p>}
       <ul class="stats">
         <li><b>{num(rows.length)}</b> {t('allVotes.stat.votes', { n: rows.length })}</li>
         <li><b>{num(muniCounts.size)}</b> {t('allVotes.stat.munis', { n: muniCounts.size })}</li>

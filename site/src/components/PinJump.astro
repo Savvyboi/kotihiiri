@@ -1,0 +1,24 @@
+---
+// "Oma kunta" on pages that are not a filterable list (home, budgets, map, search): when the reader
+// has pinned a municipality, public/nav.js fills this line with its name and links to its own
+// pages, marks it in the page (data-mark, "{id}" replaced: a table row, a map shape), and on the
+// search page offers to narrow the results to it. Hidden otherwise, and without JavaScript.
+import { localePath, t, type Key, type Locale } from '../i18n';
+interface Props {
+  locale: Locale;
+  /** Links to the municipality's own pages: [translation key, path with {id}]. */
+  links?: [Key, string][];
+  /** CSS selector of the municipality's element(s) in this page, "{id}" replaced. */
+  mark?: string;
+  /** Label of the link that scrolls to the marked element. */
+  markLabel?: Key;
+  /** On /haku/: a button that narrows the search to the municipality. */
+  search?: boolean;
+}
+const { locale, links = [], mark, markLabel, search = false } = Astro.props;
+const prefix = localePath('/', locale);
+const data = JSON.stringify(links.map(([k, p]) => ({ l: t(k, {}, locale), h: `${prefix}${p.replace(/^\//, '')}` })));
+---
+<p class="pin-note pin-jump" hidden data-pin-jump data-tpl={t('pin.yours', {}, locale)} data-links={data}
+  data-mark={mark} data-mark-label={markLabel ? t(markLabel, {}, locale) : undefined}
+  data-search={search ? t('pin.searchMine', {}, locale) : undefined}></p>

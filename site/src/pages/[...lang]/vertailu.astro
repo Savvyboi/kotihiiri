@@ -47,7 +47,7 @@ const fmt = (v: number | null | undefined, decimals: number, percent: boolean) =
 };
 const groups = GROUPS.map((g) => ({ g, cols: cols.filter((c) => c.group === g) })).filter((x) => x.cols.length);
 const initial = cols.filter((c) => c.initial).map((c) => c.key);
-const i18n = { shown: t('cmp.shown', { n: '{n}' }) };
+const i18n = { shown: t('cmp.shown', { n: '{n}' }), shownOne: t('cmp.shownOne', { n: '{n}' }) };
 // Presets: a column set and the column to sort by, largest first (the spec's "smart presets").
 const PRESETS: { id: string; k: Key; cols: string[]; sort: string }[] = [
   { id: 'vaesto', k: 'cmp.preset.people', cols: ['M411', 'M476', 'M391', 'M478', 'M404', 'M410'], sort: 'M411' },
@@ -66,10 +66,11 @@ const lang = locale;
     <div class="wrap">
       <h1>{t('cmp.title')}</h1>
       <p class="lead">{R ? t('rlist.cmp.lead') : t('cmp.lead', { n: num(rows.length), cols: num(cols.length) })}</p>
+      {!R && <p class="small scope-note">{t('scope.compare')}</p>}
     </div>
   </section>
   <div class="wrap">
-    <form class="vote-filters cmp-filters" aria-label={t('votes.filters')} hidden data-filters>
+    <form class="vote-filters cmp-filters" aria-label={t('cmp.filters')} hidden data-filters>
       <label>{t('cmp.q')}<input type="search" name="q" autocomplete="off" /></label>
       <label class="check" hidden={R}><input type="checkbox" name="seuratut" value="1" /> {t('cmp.followed')}</label>
       <details class="cmp-cols">
@@ -234,7 +235,7 @@ const lang = locale;
           : [...rows].sort((a, b) => a.dataset.rank - b.dataset.rank);
         body.append(...order);
         for (const th of heads) th.setAttribute('aria-sort', th.dataset.sort === sortBy ? (asc ? 'ascending' : 'descending') : 'none');
-        document.querySelector('[data-count]').textContent = i18n.shown.replace('{n}', nf.format(n));
+        document.querySelector('[data-count]').textContent = (n === 1 ? i18n.shownOne : i18n.shown).replace('{n}', nf.format(n));
         document.querySelector('[data-nomatch]').hidden = n > 0;
 
         const q = new URLSearchParams();

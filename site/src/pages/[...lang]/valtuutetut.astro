@@ -29,22 +29,23 @@ const munis = muniIds.map((id) => ({ id, name: cityName(cityRec(id)!, locale) })
 const names = Object.fromEntries(munis.map((m) => [m.id, m.name]));
 const parties = NAMED_PARTIES.filter((p) => rows.some((r) => r.p === p));
 const chips = Object.fromEntries(parties.map((p) => [p, { a: PARTY_ABBR[p], c: PARTY_COLOURS[p], l: lightColour(PARTY_COLOURS[p]) }]));
-const i18n = { shown: t('cl.shown', { n: '{n}' }) };
+const i18n = { shown: t('cl.shown', { n: '{n}' }), shownOne: t('cl.shownOne', { n: '{n}' }) };
 const lang = locale;
 const json = assetPath(R ? '/alueet/valtuutetut.json' : '/valtuutetut.json');
 const prefix = localePath('/').replace(/\/$/, '');
-const pct = (n: number | null) => (n === null ? '' : `${n} %`);
+const pct = (n: number | null) => (n === null ? '–' : `${n} %`);
 ---
 <Base title={R ? t('rlist.cl.title') : t('cl.title')} locale={locale}>
   <section class="hero">
     <div class="wrap">
       <h1>{R ? t('rlist.cl.title') : t('cl.title')}</h1>
       <p class="lead">{t(R ? 'rlist.cl.lead' : 'cl.lead', { n: num(rows.length), munis: num(munis.length) })}</p>
+      {!R && <p class="small scope-note">{t('scope.councillors')}</p>}
     </div>
   </section>
   <div class="wrap">
     <PinNote locale={locale} />
-    <form class="vote-filters" aria-label={t('votes.filters')} hidden data-filters>
+    <form class="vote-filters" aria-label={t('cl.filters')} hidden data-filters>
       <label>{R ? t('rlist.region') : t('allVotes.muni')}
         <select name="kunta">
           <option value="">{t('votes.all')}</option>
@@ -60,7 +61,7 @@ const pct = (n: number | null) => (n === null ? '' : `${n} %`);
       <label>{t('cl.q')}<input type="search" name="q" autocomplete="off" /></label>
       <p class="small"><a href={json} download="valtuutetut.json">JSON</a></p>
     </form>
-    <p class="small muted" aria-live="polite" data-count>{t('cl.shown', { n: num(rows.length) })}</p>
+    <p class="small muted" aria-live="polite" data-count>{t(rows.length === 1 ? 'cl.shownOne' : 'cl.shown', { n: num(rows.length) })}</p>
     <div class="table-scroll">
       <table class="party-table councillors">
         <thead><tr>
@@ -73,8 +74,8 @@ const pct = (n: number | null) => (n === null ? '' : `${n} %`);
             <tr>
               <td><a href={sharedPath(r.u, locale)} data-shared>{r.n}</a> <PartyChip group={r.g} /></td>
               <td>{names[r.c]}</td>
-              <td class="num">{r.e === null ? '' : num(r.e)}</td><td class="num">{num(r.v)}</td>
-              <td class="num">{pct(r.a)}</td><td class="num">{r.m || ''}</td>
+              <td class="num">{r.e === null ? '–' : num(r.e)}</td><td class="num">{num(r.v)}</td>
+              <td class="num">{pct(r.a)}</td><td class="num">{r.m || '–'}</td>
             </tr>
           ))}
         </tbody>
@@ -87,6 +88,7 @@ const pct = (n: number | null) => (n === null ? '' : `${n} %`);
       <div><dt>{t('cl.col.votes')}</dt><dd>{t('cl.help.votes')}</dd></div>
       <div><dt>{t('cl.col.attendance')}</dt><dd>{t('cl.help.attendance')}</dd></div>
       <div><dt>{t('cl.col.motions')}</dt><dd>{t('cl.help.motions')}</dd></div>
+      <div><dt>–</dt><dd>{t('cl.blank')}</dd></div>
     </dl>
     <p class="small muted" style="margin-top:1.5rem">{t('cl.note')}</p>
   </div>
@@ -136,14 +138,14 @@ const pct = (n: number | null) => (n === null ? '' : `${n} %`);
         return asc ? d : -d;
       };
       const row = (r) => `<tr><td><a href="${esc(href(r.u))}">${esc(r.n)}</a> ${chip(r)}</td><td>${esc(names[r.c] ?? r.c)}</td>`
-        + `<td class="num">${r.e === null ? '' : nf.format(r.e)}</td><td class="num">${nf.format(r.v)}</td>`
-        + `<td class="num">${r.a === null ? '' : `${r.a} %`}</td><td class="num">${r.m || ''}</td></tr>`;
+        + `<td class="num">${r.e === null ? '–' : nf.format(r.e)}</td><td class="num">${nf.format(r.v)}</td>`
+        + `<td class="num">${r.a === null ? '–' : `${r.a} %`}</td><td class="num">${r.m || '–'}</td></tr>`;
       const render = () => {
         page = Math.min(page, Math.max(1, Math.ceil(current.length / FIRST)));
         body.innerHTML = current.slice((page - 1) * FIRST, page * FIRST).map(row).join('');
         pager.update(current.length, FIRST, page);
         document.querySelector('[data-nomatch]').hidden = current.length > 0;
-        document.querySelector('[data-count]').textContent = i18n.shown.replace('{n}', nf.format(current.length));
+        document.querySelector('[data-count]').textContent = (current.length === 1 ? i18n.shownOne : i18n.shown).replace('{n}', nf.format(current.length));
       };
       const apply = () => {
         const v = Object.fromEntries(keys.map((k) => [k, form.elements[k].value.trim()]));

@@ -95,10 +95,23 @@
         await import(`${bundle}pagefind-ui.js`);
         const withLang = (u) => (lang === 'fi' ? u : u.replace(/^([^?#]*)(\?[^#]*)?/, (_, p, q) => `${p}${q ? `${q}&` : '?'}lang=${lang}`));
         new window.PagefindUI({
-          element: body, showSubResults: true, bundlePath: bundle, autofocus: true,
+          // No result has an image: showImages only left an empty column that pushed every result right.
+          element: body, showSubResults: true, showImages: false, bundlePath: bundle, autofocus: true,
           translations: { placeholder: dlg.dataset.placeholder, zero_results: dlg.dataset.zero },
           processResult: (r) => { r.url = withLang(r.url); for (const s of r.sub_results ?? []) s.url = withLang(s.url); return r; },
         });
+        // Pagefind names the filters by their keys in the index (city, body, year): give them the
+        // page's language, as /haku/ does.
+        let names = {};
+        try { names = JSON.parse(dlg.dataset.filters || '{}'); } catch (e) {}
+        const relabel = () => {
+          for (const el of body.querySelectorAll('.pagefind-ui__filter-name, .pagefind-ui__filter-group-label')) {
+            const key = el.dataset.key ?? el.textContent.trim().toLowerCase();
+            if (names[key] && el.textContent !== names[key]) { el.dataset.key = key; el.textContent = names[key]; }
+          }
+        };
+        relabel();
+        new MutationObserver(relabel).observe(body, { childList: true, subtree: true });
       } catch (e) {
         body.innerHTML = `<p class="empty">${esc(dlg.dataset.missing)}</p>`;
       }
@@ -174,6 +187,33 @@
     addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pop.hidden) { const a = pinned; hide(); a?.focus(); } });
   })();
 
+  // ---- Search: no near-miss results ----------------------------------------------------------
+  // With no word starting with the query, Pagefind falls back to the longest prefix it knows, so
+  // "qqqzzz" found every "Q." and "xkcd" every "XX". When no highlighted word in the results
+  // shares the query word's first three letters, show the no-results message instead.
+  const zeroText = dlg?.dataset.zero || 'Ei tuloksia haulle [SEARCH_TERM]';
+  const guard = (root) => {
+    const check = () => {
+      const term = (root.querySelector('.pagefind-ui__search-input')?.value || '').trim().toLocaleLowerCase('fi');
+      const results = root.querySelector('.pagefind-ui__results');
+      const marks = [...root.querySelectorAll('.pagefind-ui__result mark')].map((m) => m.textContent.toLocaleLowerCase('fi').replace(/[^\p{L}\p{N}]/gu, ''));
+      const words = term.split(/\s+/).map((w) => w.replace(/[^\p{L}\p{N}]/gu, '')).filter((w) => w.length >= 4);
+      const miss = words.length > 0 && marks.length > 0 && !marks.some((m) => words.some((w) => m.length >= 3 && m.startsWith(w.slice(0, 3))));
+      // Change the page only when something differs: each change wakes this observer again.
+      if (root.classList.contains('search-miss') !== miss) root.classList.toggle('search-miss', miss);
+      let note = root.querySelector('.search-miss-note');
+      if (miss) {
+        const want = zeroText.replace('[SEARCH_TERM]', term);
+        if (!note && results) { note = document.createElement('p'); note.className = 'pagefind-ui__message search-miss-note'; note.setAttribute('role', 'status'); results.before(note); }
+        if (note && note.textContent !== want) note.textContent = want;
+      } else if (note) note.remove();
+    };
+    new MutationObserver(check).observe(root, { childList: true, subtree: true, characterData: true });
+  };
+  const searchRoot = document.getElementById('search');
+  if (searchRoot) guard(searchRoot);
+  if (dlg) guard(dlg.querySelector('[data-omni-body]'));
+
   // ---- Oma kunta ------------------------------------------------------------------------------
   // The pinned municipality (localStorage kotihiiri_pinned_municipality, an id such as "turku")
   // shows in the header and at the top of the menu, and the national list pages open filtered to
@@ -227,6 +267,8 @@
       + `${esc(name(m))}</button></li>`).join('');
   };
   const setOpen = async (open) => {
+    // On phones the box is fixed to the window (global.css): put it just under the header.
+    if (open) pop.style.setProperty('--pin-top', `${Math.max(8, Math.round(document.querySelector('.site-header')?.getBoundingClientRect().bottom ?? 64) + 6)}px`);
     pop.hidden = !open;
     btn.setAttribute('aria-expanded', String(open));
     if (open) { await loadList(); render(); q.focus(); }
@@ -238,6 +280,7 @@
     show();
     setOpen(false);
     note.apply(m ? m.i : '');
+    jump.draw();
     btn.focus();
   };
   pinBox.hidden = false;
@@ -265,10 +308,11 @@
   // The note above a national list's filters: "Showing only X · Show all" or "Show only X".
   const note = (() => {
     const el = document.querySelector('[data-pin-note]');
-    const form = document.querySelector('form[data-filters]');
+    // List pages (form[data-filters]) and the notice board's card filter (form[data-row-filter]).
+    const form = document.querySelector('form[data-filters], form[data-row-filter]');
     const sel = form?.querySelector('select[name="kunta"]');
     if (!el || !sel) return { apply: () => {} };
-    let path = location.pathname.replace(/^.*?(\/(?:kokoukset|aanestykset|aloitteet|valtuutetut)\/)$/, '$1');
+    let path = location.pathname.replace(/^.*?(\/(?:kokoukset|aanestykset|aloitteet|valtuutetut|ilmoitustaulu)\/)$/, '$1');
     const fire = () => sel.dispatchEvent(new Event('input', { bubbles: true }));
     const has = (id) => [...sel.options].some((o) => o.value === id);
     const draw = () => {
@@ -302,5 +346,43 @@
     new MutationObserver(draw).observe(form, { attributes: true, attributeFilter: ['hidden'] });
     draw();
     return { apply: (id) => { if (has(id) || id === '') { sel.value = id; fire(); } draw(); } };
+  })();
+
+  // Pages that are no filterable list (home, budgets, map, search; components/PinJump.astro): name
+  // the pinned municipality, link to its own pages, mark it in the page and, on /haku/, offer to
+  // narrow the search to it (haku.astro listens for kotihiiri:pin-search).
+  const jump = (() => {
+    const el = document.querySelector('[data-pin-jump]');
+    if (!el) return { draw: () => {} };
+    let links = [];
+    try { links = JSON.parse(el.dataset.links || '[]'); } catch (e) {}
+    const draw = async () => {
+      document.querySelectorAll('.is-pinned').forEach((x) => x.classList.remove('is-pinned'));
+      const id = store.get(KEY);
+      if (!id || !/^[a-z0-9-]+$/.test(id)) { el.hidden = true; return; }
+      const nm = cachedName() || id;
+      const marked = el.dataset.mark ? [...document.querySelectorAll(el.dataset.mark.replaceAll('{id}', id))] : [];
+      marked.forEach((x) => x.classList.add('is-pinned'));
+      const parts = links.map((l) => `<a href="${esc(l.h.replace('{id}', id))}">${esc(l.l)}</a>`);
+      if (marked.length && el.dataset.markLabel) parts.push(`<button type="button" class="linkish" data-pin-goto>${esc(el.dataset.markLabel)}</button>`);
+      if (el.dataset.search) parts.push(`<button type="button" class="linkish" data-pin-search>${esc(el.dataset.search.replace('{name}', nm))}</button>`);
+      el.innerHTML = `${esc(el.dataset.tpl).replace('{name}', `<b>${esc(nm)}</b>`)} ${parts.join(' · ')}`;
+      el.hidden = false;
+    };
+    el.addEventListener('click', async (e) => {
+      const id = store.get(KEY);
+      if (e.target.closest('[data-pin-goto]')) {
+        const t = document.querySelector('.is-pinned');
+        t?.scrollIntoView({ block: 'center' });
+        (t?.querySelector('a') || (t?.matches('a') ? t : null))?.focus({ preventScroll: true });
+      }
+      if (e.target.closest('[data-pin-search]') && id) {
+        // Search filters use the Finnish name ("Kunta: Espoo").
+        const m = (await loadList()).find((x) => x.i === id);
+        document.dispatchEvent(new CustomEvent('kotihiiri:pin-search', { detail: { name: m ? m.fi : cachedName() } }));
+      }
+    });
+    draw();
+    return { draw };
   })();
 })();

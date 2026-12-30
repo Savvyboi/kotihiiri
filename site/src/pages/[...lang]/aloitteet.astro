@@ -54,6 +54,7 @@ const src = (i: number) => locale === 'sv' ? `https://www.kuntalaisaloite.fi/sv/
     <div class="wrap">
       <h1>{t('initiatives.title')}</h1>
       <p class="lead">{t('initiatives.lead')}</p>
+      <p class="small scope-note">{t('scope.initiatives')}</p>
       {rows.length > 0 && (
         <ul class="stats">
           <li><b>{num(rows.length)}</b>{t('initiatives.stat.total', { n: rows.length })}</li>

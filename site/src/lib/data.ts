@@ -59,7 +59,7 @@ export interface Body {
 /** A place: a municipality (kunta) or a wellbeing services county (hyvinvointialue, PLAN.md §23). */
 export type PlaceKind = 'municipality' | 'region';
 export interface City {
-  id: string; name_fi: string; name_sv?: string; enabled: boolean; reason?: string;
+  id: string; name_fi: string; name_sv?: string; /** Regions only: the English short name ("Southwest Finland"). */ name_en?: string; enabled: boolean; reason?: string;
   adapter: string; base_urls: string[]; source_name?: string; video_url?: string;
   /** Population rank; 1–6 are the six cities, 7–96 the registry (PLAN.md §18.1); regions 1001–1021. */
   rank: number; population?: number; lang?: 'fi' | 'sv'; portal_url?: string;
@@ -90,7 +90,7 @@ export function cities(): City[] {
 }
 
 interface RegionYaml {
-  name_fi: string; name_sv?: string; short_fi?: string; short_sv?: string; homepage?: string;
+  name_fi: string; name_sv?: string; short_fi?: string; short_sv?: string; short_en?: string; homepage?: string;
   enabled?: boolean; business_id?: string; lang?: 'fi' | 'sv'; links?: Record<string, string>;
   sources?: { adapter: string; base_url: string; enabled?: boolean; valid_to?: string }[];
 }
@@ -117,7 +117,7 @@ export function regions(): City[] {
       const host = src ? new URL(src.base_url).hostname : '';
       return {
         id, kind: 'region', rank: 1001 + i, enabled: r.enabled !== false,
-        name_fi: r.short_fi ?? r.name_fi, name_sv: r.short_sv, full_fi: r.name_fi, full_sv: r.name_sv,
+        name_fi: r.short_fi ?? r.name_fi, name_sv: r.short_sv, name_en: r.short_en, full_fi: r.name_fi, full_sv: r.name_sv,
         adapter: src?.adapter ?? '', base_urls: (r.sources ?? []).filter((s) => s.enabled !== false).map((s) => s.base_url),
         source_name: host ? `${r.name_fi} (${host})` : undefined, homepage: r.homepage, business_id: r.business_id,
         lang: r.lang, links: r.links, population: regionPopulation(id)?.population,
@@ -169,7 +169,10 @@ export function disabledKey(c: City): 'city.disabled' | 'city.noAdapter' | 'city
 /** City name in the UI language: Swedish names where they exist, Finnish otherwise. Regions get
  * their short name ("Pirkanmaa"); placeTitle() gives the full one. */
 export function cityName(c: City, locale: string): string {
-  return locale === 'sv' && c.name_sv ? c.name_sv : c.name_fi;
+  if (locale === 'sv' && c.name_sv) return c.name_sv;
+  // English names only for the wellbeing services counties ("Southwest Finland"); municipalities keep theirs.
+  if (locale === 'en' && c.name_en) return c.name_en;
+  return c.name_fi;
 }
 
 /** Full name for headings: "Pirkanmaan hyvinvointialue", "Birkalands välfärdsområde",
@@ -177,7 +180,7 @@ export function cityName(c: City, locale: string): string {
 export function placeTitle(c: City, locale: string): string {
   if (c.kind !== 'region') return cityName(c, locale);
   if (locale === 'sv') return c.full_sv ?? c.name_sv ?? c.name_fi;
-  if (locale === 'en') return `${c.name_fi} wellbeing services county`;
+  if (locale === 'en') return `${c.name_en ?? c.name_fi} wellbeing services county`;
   return c.full_fi ?? c.name_fi;
 }
 

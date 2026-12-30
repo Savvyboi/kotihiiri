@@ -93,6 +93,7 @@
           return c * sign || a.i - b.i;
         });
         body.append(...rows.map((x) => x.r));
+        table.dispatchEvent(new Event('rows-sorted'));
       });
     });
   }
@@ -112,7 +113,34 @@
     input.addEventListener('input', () => {
       const words = input.value.toLocaleLowerCase('fi').split(/\s+/).filter(Boolean);
       rows.forEach((r, i) => { r.hidden = !words.every((w) => text[i].includes(w)); });
+      table.classList.toggle('filtering', words.length > 0);
     });
+  }
+
+  // Tables marked data-show="N" data-show-all="Näytä kaikki {n}": only the first N rows until the
+  // button below is pressed (a councillor's hundreds of votes). Sorting keeps the first N of the
+  // new order; a filter searches every row; the CSV download has every row.
+  for (const table of $$('table[data-show]')) {
+    const body = table.tBodies[0];
+    const n = Number(table.dataset.show);
+    if (!body || !(n > 0) || body.rows.length <= n + 5) continue;
+    const cut = () => { [...body.rows].forEach((r, i) => r.classList.toggle('cut', i >= n)); };
+    const p = document.createElement('p');
+    p.className = 'show-all';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn-link';
+    btn.textContent = (table.dataset.showAll || 'Show all {n}').replace('{n}', String(body.rows.length));
+    p.append(btn);
+    (table.closest('.table-scroll') || table).after(p);
+    const sorted = () => cut();
+    table.addEventListener('rows-sorted', sorted);
+    btn.addEventListener('click', () => {
+      table.removeEventListener('rows-sorted', sorted);
+      for (const r of body.rows) r.classList.remove('cut');
+      p.remove();
+    });
+    cut();
   }
 
   // button[data-csv-for="<table id>"]: downloads the table's visible rows as CSV, file name from
@@ -173,6 +201,36 @@
     form.hidden = false;
     form.addEventListener('input', run);
     form.addEventListener('submit', (e) => e.preventDefault());
+  }
+
+  // Wide tables and the city tabs scroll sideways on narrow screens. Say so: data-more names the
+  // side(s) with more to see, and global.css fades that edge. The city tabs also bring the current
+  // tab into view.
+  const cue = (el) => {
+    const set = () => {
+      const max = el.scrollWidth - el.clientWidth;
+      const more = max <= 1 ? '' : el.scrollLeft <= 1 ? 'right' : el.scrollLeft >= max - 1 ? 'left' : 'both';
+      if (el.dataset.more !== more) el.dataset.more = more;
+    };
+    el.addEventListener('scroll', set, { passive: true });
+    if ('ResizeObserver' in window) new ResizeObserver(set).observe(el);
+    set();
+  };
+  for (const el of $$('.table-scroll, .city-tabs ul')) cue(el);
+  for (const ul of $$('.city-tabs ul')) {
+    const cur = ul.querySelector('[aria-current="page"]');
+    if (cur && ul.scrollWidth > ul.clientWidth) ul.scrollLeft = Math.max(0, cur.offsetLeft - ul.offsetLeft - 24);
+  }
+
+  // Wide windows: the sidebar scrolls on its own; bring the current page's entry into view in it
+  // (on /data/ it sat below the fold). Only the sidebar scrolls, never the page.
+  {
+    const sb = document.querySelector('.sidebar');
+    const cur = sb && sb.querySelector('a[aria-current="page"], a[aria-current="true"]');
+    if (cur && sb.scrollHeight > sb.clientHeight) {
+      const top = cur.getBoundingClientRect().top - sb.getBoundingClientRect().top + sb.scrollTop;
+      if (top + cur.offsetHeight > sb.scrollTop + sb.clientHeight - 16) sb.scrollTop = top - sb.clientHeight / 3;
+    }
   }
 
   // Back to top, after two screens of scrolling. The arrow is a symbol, so the link carries a

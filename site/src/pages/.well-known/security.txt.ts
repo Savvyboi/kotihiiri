@@ -2,11 +2,12 @@
 // Expires is set 180 days after the build; pages.yml rebuilds at least weekly, so it never lapses.
 import type { APIRoute } from 'astro';
 import { contactEmail } from '../../lib/data';
+import { canonicalOrigin } from '../../lib/seo';
 
 const VALID_DAYS = 180;
 
-export const GET: APIRoute = ({ site }) => {
-  const origin = site?.origin ?? '';
+export const GET: APIRoute = () => {
+  const origin = canonicalOrigin();
   const expires = new Date(Date.now() + VALID_DAYS * 86_400_000);
   expires.setUTCHours(0, 0, 0, 0);
   const body = [
