@@ -112,6 +112,10 @@ p { margin: 0 0 1em; }
 .pin-clear { color: var(--c-muted); font-size: .88rem; margin-top: .3rem; }
 .pin-note { margin: 1rem 0 0; padding: .5rem .75rem; background: var(--c-surface2); border-left: 4px solid var(--c-primary); font-size: .95rem; }
 .pin-note[hidden] { display: none; }
+/* The pinned municipality marked in a page (components/PinJump.astro): its budget row, its map shape. */
+tr.is-pinned > * { background: var(--c-tint) !important; }
+tr.is-pinned > th { box-shadow: inset 4px 0 var(--c-primary); }
+.muni-map a.is-pinned path { stroke: var(--c-text) !important; stroke-width: 2.5px !important; }
 .linkish { background: none; border: 0; padding: 0; font: inherit; color: var(--c-link); text-decoration: underline; text-underline-offset: .18em; cursor: pointer; min-height: 24px; }
 
 /* Sidebar menu ("Reddit-style", after vahtikissa.fi): rows with an icon, a name and a short
@@ -189,6 +193,9 @@ p { margin: 0 0 1em; }
 .pagefind-ui .pagefind-ui__result-excerpt, .pagefind-ui .pagefind-ui__message { color: var(--c-text); }
 .pagefind-ui mark { background: color-mix(in srgb, var(--c-or) 40%, transparent); color: inherit; }
 
+/* Near-miss results (public/nav.js): only the no-results message shows. */
+.search-miss .pagefind-ui__results, .search-miss .pagefind-ui__message:not(.search-miss-note), .search-miss .pagefind-ui__button { display: none; }
+
 /* Search window (Ctrl K) */
 .omnibar { width: min(46rem, calc(100vw - 24px)); max-height: min(44rem, calc(100vh - 48px)); margin: 8vh auto auto; padding: 0;
   border: 1px solid var(--c-text); border-radius: var(--radius); background: var(--c-bg); color: var(--c-text); }
@@ -208,6 +215,7 @@ p { margin: 0 0 1em; }
 /* Inside the field, muted text and links are the field's text colour. */
 .hero { --c-muted: color-mix(in srgb, var(--c-on-primary) 86%, transparent); --c-link: var(--c-on-primary); }
 .hero h1 { color: inherit; }
+.hero .scope-note { max-width: min(46rem, var(--zip-room, 62vw)); opacity: .9; margin-top: -.4rem; }
 .hero .lead { font-size: 1.18rem; max-width: 46rem; color: inherit; opacity: .92; }
 .hero a { color: inherit; }
 .hero .muted, .hero .breadcrumb li + li::before { color: inherit; opacity: .85; }

@@ -40,6 +40,7 @@ const pct = (n: number | null) => (n === null ? '–' : `${n} %`);
     <div class="wrap">
       <h1>{R ? t('rlist.cl.title') : t('cl.title')}</h1>
       <p class="lead">{t(R ? 'rlist.cl.lead' : 'cl.lead', { n: num(rows.length), munis: num(munis.length) })}</p>
+      {!R && <p class="small scope-note">{t('scope.councillors')}</p>}
     </div>
   </section>
   <div class="wrap">

@@ -15,6 +15,7 @@ import LevelSwitch from '../../components/LevelSwitch.astro';
 import RegionMap from '../../components/RegionMap.astro';
 import { absUrl, ORG_ID, SITE_ID } from '../../lib/seo';
 import { monthly, pulse } from '../../lib/pulse';
+import PinJump from '../../components/PinJump.astro';
 
 // Two levels (PLAN.md §23.6): the municipalities' home at / and the wellbeing services counties'
 // at /alueet/, the same layout with the same parts.
@@ -104,6 +105,7 @@ const jsonld = [
     </div>
   </section>
   <div class="wrap">
+    {!R && <PinJump locale={locale} links={[['pin.page', '/{id}/'], ['pin.meetings', '/{id}/kokoukset/'], ['pin.votes', '/{id}/aanestykset/']]} />}
     <section class="pulse" aria-labelledby="pulse-h">
       <h2 id="pulse-h">{t('home.pulse')}</h2>
       <div class="pulse-grid">
@@ -143,6 +145,7 @@ const jsonld = [
         {R ? <RegionMap locale={locale} compact skipTo="kuntahaku" skipLabel={t('map.skipHome')} /> : <MunicipalityMap locale={locale} compact skipTo="kuntahaku" skipLabel={t('map.skipHome')} />}
         <div class="muni-col">
       <p class="muted">{R ? t('rhome.helsinki') : t('home.municipalitiesLead')}</p>
+      {!R && <p class="small muted">{t('scope.followed')}</p>}
       <label class="filter"><span class="visually-hidden">{R ? t('rhome.filter') : t('home.filter')}</span>
         <input type="search" id="kuntahaku" placeholder={R ? t('rhome.filter') : t('home.filter')} data-muni-filter autocomplete="off" aria-describedby="kuntahaku-status" /></label>
       <p class="small muted muni-status" id="kuntahaku-status" role="status" aria-live="polite" data-muni-status data-tpl={R ? t('rhome.shown', { n: '{n}' }) : t('home.shown', { n: '{n}' })} data-none={t('home.noMatch')}></p>
@@ -152,7 +155,7 @@ const jsonld = [
           const arms = cityImages(c.id).arms;
           const name = cityName(c, locale);
           return (
-            <li data-name={[c.name_fi, c.name_sv, c.full_fi, ...(R ? regionMembers(c.id).map((m) => m.name) : [])].filter(Boolean).join(' ').toLowerCase()}>
+            <li data-name={[c.name_fi, c.name_sv, c.name_en, c.full_fi, ...(R ? regionMembers(c.id).map((m) => m.name) : [])].filter(Boolean).join(' ').toLowerCase()}>
               {arms
                 ? <img class="muni-arms" src={assetPath(`/images/cities/${arms.files[0]}`)} alt="" width="28" height="32" loading="lazy" decoding="async" />
                 : <span class="muni-arms none" aria-hidden="true">{name.slice(0, 1)}</span>}

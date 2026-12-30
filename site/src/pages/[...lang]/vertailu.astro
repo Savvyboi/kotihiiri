@@ -66,6 +66,7 @@ const lang = locale;
     <div class="wrap">
       <h1>{t('cmp.title')}</h1>
       <p class="lead">{R ? t('rlist.cmp.lead') : t('cmp.lead', { n: num(rows.length), cols: num(cols.length) })}</p>
+      {!R && <p class="small scope-note">{t('scope.compare')}</p>}
     </div>
   </section>
   <div class="wrap">

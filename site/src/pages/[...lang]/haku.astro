@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { assetPath, localeParams, useI18n, type Locale } from '../../i18n';
+import PinJump from '../../components/PinJump.astro';
 
 export function getStaticPaths() {
   return localeParams().map(({ lang, locale }) => ({ params: { lang }, props: { locale } }));
@@ -17,6 +18,7 @@ const lang = locale;
 <Base title={t('search.title')} locale={locale} noindex>
   <section class="hero"><div class="wrap"><h1>{t('search.title')}</h1><p class="lead">{t('search.lead')}</p></div></section>
   <div class="wrap" style="margin-top:1.5rem">
+    <PinJump locale={locale} links={[['pin.page', '/{id}/']]} search />
     <link href={`${bundle}pagefind-ui.css`} rel="stylesheet" />
     <figure class="hits-chart" hidden data-hits aria-live="polite">
       <figcaption class="small"><b data-hits-title></b></figcaption>
@@ -52,6 +54,8 @@ const lang = locale;
           }
         };
         new MutationObserver(relabel).observe(document.getElementById('search'), { childList: true, subtree: true });
+        // "Search only <Oma kunta>" (components/PinJump.astro, public/nav.js).
+        document.addEventListener('kotihiiri:pin-search', (e) => { if (e.detail?.name) ui.triggerFilters({ city: [e.detail.name] }); });
         // /haku/?q=… opens with that search (the site's SearchAction in its JSON-LD).
         const q = new URLSearchParams(location.search).get('q');
         if (q) ui.triggerSearch(q);
@@ -79,7 +83,8 @@ const lang = locale;
             if (!r) await new Promise((ok) => setTimeout(ok, 250));
           }
           const years = Object.entries(r?.filters?.year ?? {}).filter(([, n]) => n > 0).sort(([a], [b]) => a.localeCompare(b));
-          if (years.length < 2) { box.hidden = true; return; }
+          // Near-miss results only (public/nav.js marks the box): no chart either.
+          if (years.length < 2 || document.getElementById('search').classList.contains('search-miss')) { box.hidden = true; return; }
           const max = Math.max(...years.map(([, n]) => n));
           box.querySelector('[data-hits-title]').textContent = strings.hits.replace('{q}', term);
           box.querySelector('ol').innerHTML = years.map(([y, n]) => {
