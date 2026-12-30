@@ -151,7 +151,7 @@ const labelX = (s: MapShape) => {
               const st = statusOf(s);
               const shape = <path d={s.d} class={`m-${st}`} data-i={mainIndex.get(s.code)} data-name={name(s)} data-detail={detail(s)}><title>{name(s)}: {detail(s)}</title></path>;
               // The inset repeats links from the main map; keep it out of the tab order.
-              return st === 'other' ? shape : <a href={path(`/${s.id}/`)} tabindex="-1" aria-hidden="true">{shape}</a>;
+              return st === 'other' ? shape : <a href={path(`/${s.id}/`)} tabindex="-1" aria-hidden="true" aria-label={name(s)}>{shape}</a>;
             })}
             {MAP.inset.municipalities.filter((s) => s.label && statusOf(s) !== 'other').map((s) => (
               <text x={labelX(s)} y={s.label![1]} class={`lbl lbl-${statusOf(s)}`} aria-hidden="true">{name(s)}</text>

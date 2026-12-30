@@ -95,6 +95,11 @@ p { margin: 0 0 1em; }
 .pin-pop { position: absolute; right: 0; top: calc(100% + 6px); width: min(22rem, calc(100vw - 24px)); z-index: 40;
   background: var(--c-bg); border: 1px solid var(--c-text); padding: .9rem 1rem 1rem; box-shadow: 4px 4px 0 var(--c-border); }
 .pin-pop[hidden] { display: none; }
+/* Phones: the "Oma kunta" button sits mid-header, so a box hung from its right edge ran off the left
+   of the screen. There it spans the window instead, just under the header. */
+@media (max-width: 40em) {
+  .pin-pop { position: fixed; left: 12px; right: 12px; top: var(--pin-top, 64px); width: auto; max-height: calc(100dvh - var(--pin-top, 64px) - 12px); overflow-y: auto; }
+}
 .pin-h { font-family: var(--font-head); font-weight: 800; font-size: 1.05rem; margin: 0 0 .3rem; }
 .pin-q { display: grid; gap: .2rem; margin: .4rem 0 .5rem; }
 .pin-q input { font: inherit; padding: .45rem .55rem; border: 1px solid var(--c-text); border-radius: var(--radius); background: var(--c-bg); color: var(--c-text); }
@@ -176,6 +181,14 @@ p { margin: 0 0 1em; }
 }
 @media (max-width: 26em) { .hd-tools { gap: .35rem; } .lang-switch a { padding: .3rem .2rem; } }
 
+/* Pagefind's own stylesheet sets grey on white on :root, which turned search results unreadable in
+   the dark theme (1.6:1). Its boxes take the page's colours instead, in every theme. */
+.pagefind-ui { --pagefind-ui-text: var(--c-text); --pagefind-ui-background: var(--c-bg); --pagefind-ui-border: var(--c-border);
+  --pagefind-ui-tag: var(--c-surface2); --pagefind-ui-primary: var(--c-link); --pagefind-ui-font: var(--font); --pagefind-ui-border-radius: var(--radius); }
+.pagefind-ui .pagefind-ui__result-link { color: var(--c-link); }
+.pagefind-ui .pagefind-ui__result-excerpt, .pagefind-ui .pagefind-ui__message { color: var(--c-text); }
+.pagefind-ui mark { background: color-mix(in srgb, var(--c-or) 40%, transparent); color: inherit; }
+
 /* Search window (Ctrl K) */
 .omnibar { width: min(46rem, calc(100vw - 24px)); max-height: min(44rem, calc(100vh - 48px)); margin: 8vh auto auto; padding: 0;
   border: 1px solid var(--c-text); border-radius: var(--radius); background: var(--c-bg); color: var(--c-text); }
@@ -201,10 +214,14 @@ p { margin: 0 0 1em; }
 .hero .badge { background: #fff; color: #1c0b09; border-color: transparent; }
 .hero .stats b { color: inherit; }
 .eyebrow { font-family: var(--font-head); font-size: .95rem; font-weight: 600; color: inherit; opacity: .9; margin-bottom: .2rem; }
-.hero h1 { max-width: min(13em, 62vw); text-wrap: balance; overflow-wrap: break-word; hyphens: auto; }
-.hero .lead, .hero .stats, .hero .stats + .small { max-width: min(46rem, 62vw); }
+.hero h1 { max-width: min(13em, var(--zip-room, 62vw)); text-wrap: balance; overflow-wrap: break-word; hyphens: auto; }
+.hero .lead, .hero .stats, .hero .stats + .small { max-width: min(46rem, var(--zip-room, 62vw)); }
+/* Text stays left of the zip: the room from the column's left edge to the zip, less a gap. With
+   the sidebar beside the page (about 1200 px wide windows) 62vw ran the lead across the zip. */
+.hero:not(.has-photo) { container-type: inline-size; --zip-room: calc(74cqw - max(0px, (100cqw - var(--max)) / 2) - 16px - 1.5rem); }
 @media (max-width: 700px) {
   .hero { --zip-at: calc(100% - 34px); }
+  .hero:not(.has-photo) { --zip-room: 100%; }
   .hero .wrap { padding-right: 50px; }
   .hero h1, .hero .lead, .hero .stats, .hero .stats + .small { max-width: none; }
   .hero h1 { font-size: clamp(1.7rem, 7.4vw, 2.4rem); }
@@ -367,6 +384,24 @@ th { font-size: .86rem; font-weight: 650; color: var(--c-muted); }
 thead th { border-bottom: 2px solid var(--c-rule); vertical-align: bottom; }
 td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .table-scroll { overflow-x: auto; position: relative; }
+/* Long tables show their first rows until "Show all" (public/enhance.js, data-show). */
+table:not(.filtering) tr.cut { display: none; }
+.show-all { margin: .5rem 0 1rem; }
+/* More to see sideways (public/enhance.js sets data-more): that edge fades out. */
+.table-scroll[data-more="right"], .city-tabs ul[data-more="right"] { mask-image: linear-gradient(to left, transparent, #000 3rem); }
+.table-scroll[data-more="left"], .city-tabs ul[data-more="left"] { mask-image: linear-gradient(to right, transparent, #000 3rem); }
+.table-scroll[data-more="both"], .city-tabs ul[data-more="both"] { mask-image: linear-gradient(to right, transparent, #000 3rem, #000 calc(100% - 3rem), transparent); }
+/* Tables with a sticky first column: the name stays put, so only the right edge fades. */
+.table-scroll:has(> .councillors, > .budget-national, > .budget-table, > .party-table, > .agree-matrix)[data-more="left"] { mask-image: none; }
+.table-scroll:has(> .councillors, > .budget-national, > .budget-table, > .party-table, > .agree-matrix)[data-more="both"] { mask-image: linear-gradient(to left, transparent, #000 3rem); }
+/* Phones: long, wide tables scroll inside a box of their own, so their column headings stay in
+   view (sticky) and the first column (name, municipality, party) stays put while the figures scroll. */
+@media (max-width: 640px) {
+  .table-scroll:has(> .party-table:not(.cmp-table), > .person-votes) { max-height: 75vh; overflow: auto; }
+  .table-scroll > .party-table:not(.cmp-table) thead th, .table-scroll > .person-votes thead th { position: sticky; top: 0; z-index: 2; background: var(--c-bg); }
+  .table-scroll > .party-table:not(.cmp-table) tbody > tr > :first-child, .table-scroll > .agree-matrix tr > :first-child { position: sticky; left: 0; z-index: 1; background: var(--c-bg); }
+  .table-scroll > .party-table:not(.cmp-table) thead th:first-child { z-index: 3; left: 0; }
+}
 .dot { display: inline-block; width: .7em; height: .7em; border-radius: 50%; margin-right: .4em; vertical-align: 0; }
 tr.against td { background: color-mix(in srgb, var(--c-accent) 18%, transparent); }
 
@@ -436,7 +471,7 @@ h1 .pchip { font-size: .45em; vertical-align: .35em; }
 /* Topics, meetings and parties across municipalities */
 .stats b a { color: inherit; text-decoration: none; }
 .topic-chips { list-style: none; padding: 0; margin: .5rem 0 0; display: flex; flex-wrap: wrap; gap: .4rem; }
-.topic-chips a { display: inline-block; padding: .3rem .7rem; border: 1px solid var(--c-border); border-radius: var(--radius); background: var(--c-surface); text-decoration: none; font-size: .92rem; }
+.topic-chips a { display: inline-block; gap: .4em; padding: .3rem .7rem; border: 1px solid var(--c-border); border-radius: var(--radius); background: var(--c-surface); text-decoration: none; font-size: .92rem; }
 .topic-chips a:hover { border-color: var(--c-link); }
 .topic-grid { margin-top: 1rem; }
 .topic-card h2 { font-size: 1.1rem; margin: 0 0 .2rem; }
@@ -602,7 +637,7 @@ details.explain-row p { margin: .3rem 0 0; font-size: .92rem; max-width: 44rem; 
 .trend .bar rect + rect { fill: var(--c-primary); }
 .trend .bar.plan rect + rect { fill: color-mix(in srgb, var(--c-primary) 40%, var(--c-bg)); }
 .trend .bar:hover rect + rect { fill: var(--c-accent); }
-.trend text { font-size: 11px; fill: var(--c-muted); font-family: var(--font); }
+.trend text { font-size: 12px; fill: var(--c-muted); font-family: var(--font); }
 .trend .bar.cur text { fill: var(--c-text); font-weight: 700; }
 .trend-key .key { display: inline-block; width: .8rem; height: .8rem; vertical-align: -.1rem; margin-left: .6rem; border-radius: 0; background: var(--c-primary); }
 .trend-key .key-plan { background: color-mix(in srgb, var(--c-primary) 40%, var(--c-bg)); }
@@ -748,7 +783,9 @@ input.table-filter { display: block; width: min(100%, 24rem); font: inherit; pad
    so the scrollbar stays steady. Find in page and anchors still reach skipped rows.
    overflow-clip-margin keeps the card shadow, which paint containment would otherwise clip. */
 .list > li { content-visibility: auto; contain-intrinsic-size: auto 3rem; overflow-clip-margin: 4px; }
-.vote-card { content-visibility: auto; contain-intrinsic-size: auto 16rem; overflow-clip-margin: 12px; }
+.vote-card { content-visibility: auto; contain-intrinsic-size: auto 30rem; overflow-clip-margin: 12px; }
+/* A placeholder well short of a card's real height (about 510 px) made the page grow by a screen
+   or more as cards came into view, and left the footer above a blank area after End. */
 .agenda-tools[hidden] { display: none; }
 .city-digest { margin-top: 1.5rem; padding: 1.1rem 1.3rem 1rem; }
 .city-digest .ai-head { margin-bottom: .6rem; }
@@ -802,6 +839,12 @@ a.city-card:hover h3 { text-decoration: underline; text-decoration-thickness: 2p
 /* Back to top (public/enhance.js). */
 .to-top { position: fixed; right: 16px; bottom: 16px; z-index: 5; width: 2.6rem; height: 2.6rem; display: grid; place-items: center; background: var(--c-primary); color: var(--c-on-primary); text-decoration: none; font-weight: 800; font-size: 1.2rem; opacity: 0; pointer-events: none; transition: opacity .15s; }
 .to-top.on { opacity: 1; pointer-events: auto; }
+/* It sits in the footer, whose link rule (inline-flex) would otherwise push the arrow into a corner. */
+.site-footer .to-top, .to-top { display: grid; place-items: center; width: 44px; height: 44px; border: 2px solid var(--c-bg); box-shadow: 0 0 0 1px var(--c-text); }
+/* Dark: the field colour is dark too (2.1:1 on the page); the link colour stands out at 3:1 or more. */
+@media (prefers-color-scheme: dark) { .to-top { background: var(--c-link); color: var(--c-bg); } }
+/* Room under the footer, so the button never sits on its last links. */
+.site-footer { padding-bottom: 4.5rem; }
 @media (prefers-reduced-motion: reduce) { .to-top { transition: none; } }
 /* Phones: the city tabs scroll sideways in one row instead of wrapping into three. */
 @media (max-width: 640px) {
@@ -882,6 +925,11 @@ a.city-card:hover h3 { text-decoration: underline; text-decoration-thickness: 2p
 .vote-bar { height: 18px; }
 .card.vote .vote-bar { height: 36px; }
 
+/* Phones: form fields at 16 px or more, or iOS Safari zooms the page when one is focused. */
+@media (max-width: 40em) {
+  .vote-filters select, .vote-filters input, .row-filter select, .row-filter input[type="search"], .pin-q input { font-size: 1rem; }
+}
+
 /* Accessibility (WCAG 2.2 AA, see /saavutettavuus/). */
 /* Targets at least 24 × 24 CSS px (2.5.8): small links and buttons in bands and chips. */
 .lang-switch a, .breadcrumb a, .topic-chips a, .year-tabs a, .pager a, .site-footer a, .feed-link a { min-height: 24px; display: inline-flex; align-items: center; }
@@ -943,7 +991,10 @@ main:focus { outline: none; }
 /* Council terms with a "?" explainer (GlossaryTerm.astro, public/nav.js). */
 .gt-word { text-decoration: underline dotted; text-decoration-thickness: 1.5px; text-underline-offset: .2em; }
 .gt-q { display: inline-flex; align-items: center; justify-content: center; width: 1.15em; height: 1.15em; min-width: 18px; min-height: 18px;
-  margin-left: .2em; vertical-align: .1em; border: 1px solid currentColor; border-radius: 50%; font: 700 .72em/1 var(--font); color: inherit; text-decoration: none; opacity: .8; }
+  margin-left: .3em; vertical-align: .1em; border: 1px solid currentColor; border-radius: 50%; font: 700 .72em/1 var(--font); color: inherit; text-decoration: none; opacity: .8;
+  position: relative; }
+/* The circle stays small in the text; the tap area around it is 24 × 24 px (WCAG 2.5.8). */
+.gt-q::after { content: ""; position: absolute; left: 50%; top: 50%; width: 24px; height: 24px; transform: translate(-50%, -50%); }
 .gt-q:hover, .gt-q[aria-expanded="true"] { opacity: 1; background: var(--c-text); color: var(--c-bg); border-color: var(--c-text); }
 .gt-pop { position: absolute; z-index: 60; display: grid; gap: .3rem; padding: .7rem .85rem; background: var(--c-bg); color: var(--c-text);
   border: 1px solid var(--c-text); box-shadow: 4px 4px 0 var(--c-border); font-size: .92rem; line-height: 1.45; text-align: left; }
@@ -1108,7 +1159,7 @@ a.cs-card:hover { border-color: var(--c-link); }
 .hc-y { position: absolute; bottom: 0; font-size: .75rem; color: var(--c-muted); }
 
 /* Home: hero search, sparklines, pulse feeds */
-.hero-search { display: flex; max-width: 36rem; margin: 1.2rem 0 1.4rem; }
+.hero-search { display: flex; max-width: min(36rem, var(--zip-room, 100%)); margin: 1.2rem 0 1.4rem; }
 .hero-search input { flex: 1 1 auto; min-width: 0; font: inherit; font-size: 1.05rem; padding: .7rem .9rem; border: 2px solid #fff; border-right: 0; background: #fff; color: #1c0b09; border-radius: 0; }
 .hero-search button { font: inherit; font-weight: 700; padding: .7rem 1.1rem; border: 2px solid #fff; background: transparent; color: #fff; cursor: pointer; border-radius: 0; }
 .hero-search button:hover, .hero-search button:focus-visible { background: #fff; color: #1c0b09; }

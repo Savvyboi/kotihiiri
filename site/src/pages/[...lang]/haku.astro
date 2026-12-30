@@ -64,15 +64,24 @@ const lang = locale;
         const box = document.querySelector('[data-hits]');
         const nf = new Intl.NumberFormat(lang === 'en' ? 'en-GB' : `${lang}-FI`);
         let timer, seq = 0;
+        // Its year counts come back empty until the filter index has loaded, and a search started
+        // while the box's own search runs can come back null: load the filters first, try again on
+        // null, and redraw whenever the box shows a new result count (typing, clearing, ?q=).
+        try { await pf.filters(); } catch (e) {}
         const draw = async (term) => {
           const mine = ++seq;
-          if (!term || term.trim().length < 2) { box.hidden = true; return; }
-          const r = await pf.search(term);
-          if (mine !== seq) return;
+          term = term.trim();
+          if (term.length < 2) { box.hidden = true; return; }
+          let r = null;
+          for (let i = 0; i < 6 && !r; i++) {
+            r = await pf.search(term);
+            if (mine !== seq) return;
+            if (!r) await new Promise((ok) => setTimeout(ok, 250));
+          }
           const years = Object.entries(r?.filters?.year ?? {}).filter(([, n]) => n > 0).sort(([a], [b]) => a.localeCompare(b));
           if (years.length < 2) { box.hidden = true; return; }
           const max = Math.max(...years.map(([, n]) => n));
-          box.querySelector('[data-hits-title]').textContent = strings.hits.replace('{q}', term.trim());
+          box.querySelector('[data-hits-title]').textContent = strings.hits.replace('{q}', term);
           box.querySelector('ol').innerHTML = years.map(([y, n]) => {
             const label = strings.year.replace('{n}', nf.format(n)).replace('{y}', y);
             return `<li title="${label}"><span class="hc-n">${nf.format(n)}</span><span class="hc-bar" style="height:${Math.max(3, (n / max) * 100)}%"></span><span class="hc-y">${y}</span><span class="visually-hidden">${label}</span></li>`;
@@ -80,8 +89,15 @@ const lang = locale;
           box.hidden = false;
         };
         const input = () => document.querySelector('.pagefind-ui__search-input');
-        document.getElementById('search').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => draw(input()?.value ?? ''), 350); });
-        if (q) draw(q);
+        const later = () => { clearTimeout(timer); timer = setTimeout(() => draw(input()?.value ?? ''), 350); };
+        const root = document.getElementById('search');
+        root.addEventListener('input', later);
+        let shown = '';
+        new MutationObserver(() => {
+          const now = `${input()?.value ?? ''}|${root.querySelector('.pagefind-ui__message')?.textContent ?? ''}`;
+          if (now !== shown) { shown = now; later(); }
+        }).observe(root, { childList: true, subtree: true, characterData: true });
+        later();
       } catch (e) {
         document.getElementById('search').textContent = strings.missing;
       }

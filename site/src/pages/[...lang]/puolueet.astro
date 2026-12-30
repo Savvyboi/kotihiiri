@@ -253,6 +253,20 @@ const defaultB = matrix.includes("sdp") ? "sdp" : matrix[1];
         if (!same) q.set('tapa', 'eri');
         history.replaceState(null, '', `?${q}${location.hash}`);
       };
+      // A party compared with itself has no other side: picking the party already chosen on the other
+      // side swaps the two, and each list greys out the other's choice.
+      let prev = { a: form.elements.a.value, b: form.elements.b.value };
+      if (prev.a === prev.b) { const o = [...form.elements.b.options].find((x) => x.value !== prev.a); if (o) form.elements.b.value = prev.b = o.value; }
+      const lock = () => {
+        for (const [k, other] of [['a', 'b'], ['b', 'a']]) for (const o of form.elements[k].options) o.disabled = o.value === form.elements[other].value;
+      };
+      form.addEventListener('change', (e) => {
+        const k = e.target.name, other = k === 'a' ? 'b' : k === 'b' ? 'a' : '';
+        if (other && form.elements[k].value === form.elements[other].value) form.elements[other].value = prev[k];
+        prev = { a: form.elements.a.value, b: form.elements.b.value };
+        lock();
+      });
+      lock();
       form.addEventListener('change', run);
       // Load the votes only when the comparator comes near the screen.
       new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { o.disconnect(); run(); } }, { rootMargin: '400px' }).observe(form);

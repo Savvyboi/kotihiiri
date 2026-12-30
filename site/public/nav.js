@@ -95,10 +95,23 @@
         await import(`${bundle}pagefind-ui.js`);
         const withLang = (u) => (lang === 'fi' ? u : u.replace(/^([^?#]*)(\?[^#]*)?/, (_, p, q) => `${p}${q ? `${q}&` : '?'}lang=${lang}`));
         new window.PagefindUI({
-          element: body, showSubResults: true, bundlePath: bundle, autofocus: true,
+          // No result has an image: showImages only left an empty column that pushed every result right.
+          element: body, showSubResults: true, showImages: false, bundlePath: bundle, autofocus: true,
           translations: { placeholder: dlg.dataset.placeholder, zero_results: dlg.dataset.zero },
           processResult: (r) => { r.url = withLang(r.url); for (const s of r.sub_results ?? []) s.url = withLang(s.url); return r; },
         });
+        // Pagefind names the filters by their keys in the index (city, body, year): give them the
+        // page's language, as /haku/ does.
+        let names = {};
+        try { names = JSON.parse(dlg.dataset.filters || '{}'); } catch (e) {}
+        const relabel = () => {
+          for (const el of body.querySelectorAll('.pagefind-ui__filter-name, .pagefind-ui__filter-group-label')) {
+            const key = el.dataset.key ?? el.textContent.trim().toLowerCase();
+            if (names[key] && el.textContent !== names[key]) { el.dataset.key = key; el.textContent = names[key]; }
+          }
+        };
+        relabel();
+        new MutationObserver(relabel).observe(body, { childList: true, subtree: true });
       } catch (e) {
         body.innerHTML = `<p class="empty">${esc(dlg.dataset.missing)}</p>`;
       }
@@ -227,6 +240,8 @@
       + `${esc(name(m))}</button></li>`).join('');
   };
   const setOpen = async (open) => {
+    // On phones the box is fixed to the window (global.css): put it just under the header.
+    if (open) pop.style.setProperty('--pin-top', `${Math.max(8, Math.round(document.querySelector('.site-header')?.getBoundingClientRect().bottom ?? 64) + 6)}px`);
     pop.hidden = !open;
     btn.setAttribute('aria-expanded', String(open));
     if (open) { await loadList(); render(); q.focus(); }

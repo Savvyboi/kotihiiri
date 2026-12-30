@@ -88,7 +88,9 @@ const jsonld = [
       <LevelSwitch locale={locale} rest={R ? '/alueet/' : '/'} variant="hero" />
       <form class="hero-search" action={path('/haku/')} method="get" role="search">
         <label for="hero-q" class="visually-hidden">{t('search.placeholder')}</label>
-        <input id="hero-q" name="q" type="search" placeholder={t('home.searchPlaceholder')} autocomplete="off" />
+        <input id="hero-q" name="q" type="search" placeholder={t('home.searchPlaceholder')} data-short={t('home.searchPlaceholderShort')} autocomplete="off" />
+        {/* Phones: the long placeholder was cut mid-word ("…kokouksia ja he"). */}
+        <script is:inline>(() => { const i = document.getElementById('hero-q'); if (i && matchMedia('(max-width: 40em)').matches) i.placeholder = i.dataset.short; })();</script>
         <button type="submit">{t('home.searchButton')}</button>
       </form>
       <ul class="stats">

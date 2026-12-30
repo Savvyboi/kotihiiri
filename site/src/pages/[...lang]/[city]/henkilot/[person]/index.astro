@@ -64,6 +64,7 @@ const pct = (a: number, b: number) => `${formatNumber(Math.round((100 * a) / b))
 const closest = votes.filter((v) => v.choice !== 'poissa').map((v) => ({ v, gap: Math.abs(v.row.vote.counts.jaa - v.row.vote.counts.ei) }))
   .sort((a, b) => a.gap - b.gap || b.v.row.meeting.date.localeCompare(a.v.row.meeting.date)).slice(0, 5);
 const d = (iso?: string) => (iso ? formatDate(iso) : '');
+const short = (s: string, n = 90) => (s.length <= n ? s : `${s.slice(0, s.lastIndexOf(' ', n - 1) > n * 0.6 ? s.lastIndexOf(' ', n - 1) : n - 1)}…`);
 const bodyPath = (id: string) => localePath(`/${city.id}/${bodySlug(id)}/`);
 const itemHref = (i: Parameters<typeof itemUrl>[0]) => sharedPath(itemUrl(i));
 const description = t(placeKey('seo.personDesc', city.kind), { who: `${person.name}${group ? ` (${group})` : ''}, ${t(placeKey(status, city.kind))}`, city: city.name_fi });
@@ -102,7 +103,9 @@ const jsonld = {
         <h2 id="fp-h"><T kind={city.kind} k="fp.close" locale={locale} /></h2>
         <ul class="list">{closest.map(({ v }) => (
           <li><span class="date">{d(v.row.meeting.date)}</span><span><a href={itemHref(v.row.item)} data-shared lang="fi">{v.row.item.title}</a>
-            <span class="small muted"> · {v.row.vote.counts.jaa}–{v.row.vote.counts.ei} · </span><span class="small"><span class="dot" style={`background:var(--c-${v.choice})`} /><T kind={city.kind} k={`vote.${v.choice}`} locale={locale} /></span></span></li>
+            <span class="small muted"> · {v.row.vote.counts.jaa}–{v.row.vote.counts.ei}{v.row.item.votes.length > 1 && <> · <T kind={city.kind} k="vote.title" vars={{ n: v.row.vote.ordinal }} locale={locale} /></>} · </span><span class="small"><span class="dot" style={`background:var(--c-${v.choice})`} /><T kind={city.kind} k={`vote.${v.choice}`} locale={locale} /></span>
+            {/* One item can hold several votes with the same title: say what each one was between. */}
+            {v.row.item.votes.length > 1 && v.row.vote.jaa_label && v.row.vote.ei_label && <span class="small muted"><br /><T kind={city.kind} k="vote.jaa" locale={locale} />: <span lang="fi">{short(v.row.vote.jaa_label)}</span> · <T kind={city.kind} k="vote.ei" locale={locale} />: <span lang="fi">{short(v.row.vote.ei_label)}</span></span>}</span></li>
         ))}</ul>
       </section>
     )}
@@ -148,7 +151,7 @@ const jsonld = {
           <p class="csv-download" hidden><button type="button" class="btn-link" data-csv-for="henkilon-aanestykset"><T kind={city.kind} k="table.csv" locale={locale} /></button></p>
           <div class="table-scroll">
             <table id="henkilon-aanestykset" class="person-votes" data-sortable={t('table.sort', {}, locale)} data-filterable={t('allVotes.q', {}, locale)}
-              data-csv={`${personSlug(person)}-aanestykset.csv`}>
+              data-show="30" data-show-all={t('table.showAll', {}, locale)} data-csv={`${personSlug(person)}-aanestykset.csv`}>
               <thead><tr><th><T kind={city.kind} k="person.date" locale={locale} /></th><th><T kind={city.kind} k="person.item" locale={locale} /></th><th><T kind={city.kind} k="vote.choice" locale={locale} /></th></tr></thead>
               <tbody>
                 {votes.map((v) => (

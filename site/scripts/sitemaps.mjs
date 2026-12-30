@@ -74,8 +74,11 @@ for (const key of [...groups.keys()].sort()) {
     files.push(name);
   }
 }
-fs.writeFileSync(path.join(DIST, 'sitemap-index.xml'),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${
-    files.map((f) => `<sitemap><loc>${esc(`${origin}/${f}`)}</loc></sitemap>`).join('\n')}\n</sitemapindex>\n`);
+const index = `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${
+  files.map((f) => `<sitemap><loc>${esc(`${origin}/${f}`)}</loc></sitemap>`).join('\n')}\n</sitemapindex>\n`;
+fs.writeFileSync(path.join(DIST, 'sitemap-index.xml'), index);
+// The same index at /sitemap.xml, the address crawlers and people try first: the bucket cannot
+// redirect, and without it that address showed R2's own "Object not found" page.
+fs.writeFileSync(path.join(DIST, 'sitemap.xml'), index);
 const total = [...groups.values()].reduce((n, l) => n + l.length, 0);
 console.log(`sitemaps: ${total} URLs in ${files.length} files, index ${origin}/sitemap-index.xml`);
