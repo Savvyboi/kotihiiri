@@ -1,11 +1,7 @@
 {
-  "input_sha256": "c5b56665316bebdf59b6bcda326b7bcdc12c32a985849156cff1302eef3b17e5",
+  "input_sha256": "26f3f66516df46b2578cc895af1b4176e5b7c5e5550eff22436a3a9041c98e2b",
   "lang": "fi",
   "meetings": [
-    "helsinki/kaupunkiymparistolautakunta/2026-11-17",
-    "helsinki/kulttuuri-ja-vapaa-aikalautakunta/2026-11-17",
-    "helsinki/tarkastuslautakunta/2026-11-17",
-    "helsinki/kaupunginvaltuusto/2026-11-18",
     "helsinki/kaupunginhallitus/2026-11-23",
     "helsinki/kaupunkiymparistolautakunta/2026-11-24",
     "helsinki/sosiaali-terveys-ja-pelastuslautakunta/2026-11-24",
@@ -13,108 +9,112 @@
     "helsinki/kaupunkiymparistolautakunta/2026-12-01",
     "helsinki/kaupunginvaltuusto/2026-12-02",
     "helsinki/kasvatus-ja-koulutuslautakunta/2026-12-03",
-    "helsinki/kaupunginhallituksen-konsernijaosto/2026-12-07",
     "helsinki/kaupunginhallitus/2026-12-07",
     "helsinki/kasvatus-ja-koulutuslautakunnan-ruotsinkielinen-jaosto/2026-12-08",
     "helsinki/kasvatus-ja-koulutuslautakunnan-suomenkielinen-jaosto/2026-12-08",
     "helsinki/kaupunkiymparistolautakunta/2026-12-08",
     "helsinki/kulttuuri-ja-vapaa-aikalautakunta/2026-12-08",
     "helsinki/sosiaali-terveys-ja-pelastuslautakunta/2026-12-08",
+    "helsinki/tarkastuslautakunta/2026-12-08",
     "helsinki/kaupunkiymparistolautakunnan-rakennusten-ja-yleisten-alueiden-jaosto/2026-12-10",
+    "helsinki/kaupunginhallituksen-elinkeinojaosto/2026-12-14",
     "helsinki/kaupunginhallitus/2026-12-14",
     "helsinki/kasvatus-ja-koulutuslautakunta/2026-12-15",
     "helsinki/kaupunkiymparistolautakunta/2026-12-15",
     "helsinki/kulttuuri-ja-vapaa-aikalautakunta/2026-12-15",
     "helsinki/sosiaali-terveys-ja-pelastuslautakunta/2026-12-15",
-    "helsinki/kaupunginvaltuusto/2026-12-16"
+    "helsinki/kaupunginvaltuusto/2026-12-16",
+    "helsinki/kulttuuri-ja-vapaa-aikalautakunnan-liikuntajaosto/2026-12-17",
+    "helsinki/kaupunginhallituksen-konsernijaosto/2026-12-21",
+    "helsinki/kaupunginhallitus/2026-12-21"
   ],
   "model": "nvidia/nemotron-3.5-super-vl:free",
-  "period_end": "2026-12-16",
-  "period_start": "2026-11-16",
+  "period_end": "2026-12-21",
+  "period_start": "2026-11-21",
   "points": [
     {
-      "meeting_id": "helsinki/kaupunginvaltuusto/2026-11-18",
+      "meeting_id": "helsinki/kaupunginvaltuusto/2026-12-16",
       "text": {
-        "en": "The City Council approved the 2027 budget and the 2027–2029 financial plan. The return proposal was rejected 76–3.",
-        "fi": "Kaupunginvaltuusto hyväksyi talousarvion vuodelle 2027 ja taloussuunnitelman 2027–2029. Palautusehdotus hylättiin äänin 76–3.",
-        "sv": "Stadsfullmäktige godkände budgeten för 2027 och finansplanen 2027–2029. Återremissförslaget avslogs med rösterna 76–3."
+        "en": "The City Council decided on 16 December 2026 that the City Chancery, the Education Committee and the Urban Environment Committee may exceed the 2026 budget appropriations.",
+        "fi": "Kaupunginvaltuusto päätti 16.12.2026, että kaupunginkanslia, kasvatus- ja koulutuslautakunta ja kaupunkiympäristölautakunta saavat ylittää vuoden 2026 talousarvion määrärahoja.",
+        "sv": "Stadsfullmäktige beslöt 16.12.2026 att stadskansliet, fostrings- och utbildningsnämnden och stadsmiljönämnden får överskrida budgetens anslag för år 2026."
       },
       "title": {
-        "en": "City budget 2027 approved",
-        "fi": "Talousarvio 2027 hyväksyttiin",
-        "sv": "Stadsbudgeten 2027 godkändes"
+        "en": "Budget appropriations may be exceeded",
+        "fi": "Talousarvion määrärahoja voi ylittää",
+        "sv": "Budgetanslag får överskridas"
       }
     },
     {
-      "meeting_id": "helsinki/kaupunginvaltuusto/2026-11-18",
+      "meeting_id": "helsinki/kaupunginvaltuusto/2026-12-16",
       "text": {
-        "en": "The City Council approved detailed plans 12996, 12997 and 12981. They concern South Harbour, Mellunmäki and Kontulankuja.",
-        "fi": "Kaupunginvaltuusto hyväksyi asemakaavat nrot 12996, 12997 ja 12981. Ne koskevat Eteläsatamaa, Mellunmäkeä ja Kontulankujaa.",
-        "sv": "Stadsfullmäktige godkände detaljplanerna nr 12996, 12997 och 12981. De gäller Södra hamnen, Mellungsbacka och Kontulankuja."
+        "en": "The City Council approved on 16 December 2026 zoning changes 13002, 12998 and 12886 and the renovation and extension project of Sophie Mannerheimin pääkoulu.",
+        "fi": "Kaupunginvaltuusto hyväksyi 16.12.2026 kaavamuutokset 13002, 12998 ja 12886 sekä Sophie Mannerheimin pääkoulun perusparannus- ja laajennushankkeen.",
+        "sv": "Stadsfullmäktige godkände 16.12.2026 planändringarna 13002, 12998 och 12886 samt renoverings- och tilläggsbyggnadsprojektet för Sophie Mannerheimin pääkoulu."
       },
       "title": {
-        "en": "Three detailed plans approved",
-        "fi": "Kolme asemakaavaa hyväksyttiin",
-        "sv": "Tre detaljplaner godkändes"
+        "en": "Three zoning changes approved",
+        "fi": "Kolme kaavamuutosta hyväksyttiin",
+        "sv": "Tre planändringar godkändes"
       }
     },
     {
-      "meeting_id": "helsinki/kaupunginhallitus/2026-11-30",
+      "meeting_id": "helsinki/kaupunginvaltuusto/2026-12-16",
       "text": {
-        "en": "The City Board proposed selling plots for at least EUR 24,421,500. Urban Partners Oy won the competition.",
-        "fi": "Kaupunginhallitus esitti tonttien myyntiä vähintään 24 421 500 eurolla. Urban Partners Oy valittiin hintakilpailun voittajaksi.",
-        "sv": "Stadsstyrelsen föreslog tomtförsäljning för minst 24 421 500 euro. Urban Partners Oy vann prisupphandlingen."
+        "en": "The City Council decided on 16 December 2026 to sell plots 11209/1, 11209/2 and 11209/3 in Hakaniemenranta for at least EUR 24,421,500.",
+        "fi": "Kaupunginvaltuusto päätti 16.12.2026 myydä Hakaniemenrannan tontit 11209/1, 11209/2 ja 11209/3 vähintään 24 421 500 eurolla.",
+        "sv": "Stadsfullmäktige beslöt 16.12.2026 sälja tomterna 11209/1, 11209/2 och 11209/3 i Hakaniemenranta för minst 24 421 500 euro."
       },
       "title": {
-        "en": "Hakaniemenranta plots sold",
+        "en": "Hakaniemenranta plots to be sold",
         "fi": "Hakaniemenrannan tontit myydään",
         "sv": "Tomter i Hakaniemenranta säljs"
       }
     },
     {
-      "meeting_id": "helsinki/sosiaali-terveys-ja-pelastuslautakunta/2026-11-24",
+      "meeting_id": "helsinki/kaupunginhallitus/2026-12-21",
       "text": {
-        "en": "The Social, Health and Rescue Committee approved procurement principles in Ruoholahti. The Director of Health and Substance Abuse Services makes procurement decisions.",
-        "fi": "Sosiaali-, terveys- ja pelastuslautakunta hyväksyi hankinnan periaatteet Ruoholahti. Terveys- ja päihdepalvelujen johtaja tekee hankintapäätökset.",
-        "sv": "Social-, hälso- och räddningsnämnden godkände upphandlingsprinciperna i Gräsviken. Hälso- och missbruksvårdsdirektören fattar upphandlingsbeslut."
+        "en": "The City Board decided on 21 December 2026 to abolish 218 vacant positions from the start of the year. 213 positions are from the Education Division and 5 from the Urban Environment Division.",
+        "fi": "Kaupunginhallitus päätti 21.12.2026 lakkauttaa 218 avointa virkaa vuoden alusta. 213 virkaa on kasvatuksen ja koulutuksen toimialalta ja 5 kaupunkiympäristön toimialalta.",
+        "sv": "Stadsstyrelsen beslöt 21.12.2026 avskaffa 218 lediga tjänster från årsskiftet. 213 tjänster finns inom fostrings- och utbildningsförvaltningen och 5 inom stadsmiljöförvaltningen."
       },
       "title": {
-        "en": "Health station services procured in Ruoholahti",
-        "fi": "Terveysasemapalvelut hankitaan Ruoholahdesta",
-        "sv": "Hälsostationsservice upphandlas i Gräsviken"
+        "en": "218 positions to be abolished",
+        "fi": "218 virkaa lakkautetaan",
+        "sv": "218 tjänster avskaffas"
       }
     },
     {
-      "meeting_id": "helsinki/kulttuuri-ja-vapaa-aikalautakunta/2026-12-08",
+      "meeting_id": "helsinki/sosiaali-terveys-ja-pelastuslautakunta/2026-12-08",
       "text": {
-        "en": "The Culture and Leisure Committee approved the 2027 operating budget. The operating margin is −273.5 million euros.",
-        "fi": "Kulttuuri- ja vapaa-aikalautakunta hyväksyi vuoden 2027 tulosbudjetin. Toimintakate on −273,5 miljoonaa euroa.",
-        "sv": "Kultur- och fritidsnämnden godkände resultatbudgeten för 2027. Verksamhetstaket är −273,5 miljoner euro."
+        "en": "The Social, Health and Rescue Committee proposed on 8 December 2026 that HUS be granted a one-time appropriation of EUR 26 million for care queues.",
+        "fi": "Sosiaali-, terveys- ja pelastuslautakunta esitti 8.12.2026, että HUS-yhtymälle myönnetään 26 miljoonan euron kertaluonteinen määräraha hoitojonoille.",
+        "sv": "Social-, hälso- och räddningsnämnden föreslog 8.12.2026, att HUS-samkommunen beviljas ett engångsbelopp på 26 miljoner euro för vårdköer."
       },
       "title": {
-        "en": "Culture and leisure budget approved",
-        "fi": "Kulttuurin tulosbudjetti hyväksyttiin",
-        "sv": "Kultur- och fritidsbudget godkändes"
+        "en": "26 million euros for care queues",
+        "fi": "26 miljoonaa hoitojonoille",
+        "sv": "26 miljoner till vårdköer"
       }
     },
     {
       "meeting_id": "helsinki/kaupunginhallitus/2026-12-14",
       "text": {
-        "en": "The City Board decided that Helsinki joins the World Health Organization's Ikäystävällisten kaupunkien verkosto free of charge.",
-        "fi": "Kaupunginhallitus päätti, että Helsinki liittyy Maailman terveysjärjestön Ikäystävällisten kaupunkien verkostoon maksutta.",
-        "sv": "Stadsstyrelsen beslutade att Helsinki ansluter till Maailman terveysjärjestön Ikäystävällisten kaupunkien verkosto kostnadsfritt."
+        "en": "The City Board granted on 14 December 2026 organisations a total of EUR 6,829,052 in subsidies for activities in 2027.",
+        "fi": "Kaupunginhallitus myönsi 14.12.2026 järjestöille avustuksia yhteensä 6 829 052 euroa vuoden 2027 toimintaan.",
+        "sv": "Stadsstyrelsen beviljade 14.12.2026 organisationer sammanlagt 6 829 052 euro i bidrag för verksamheten år 2027."
       },
       "title": {
-        "en": "Helsinki joins WHO age-friendly network",
-        "fi": "Helsinki liittyy WHO-verkostoon",
-        "sv": "Helsinki ansluter till WHO-nätverk"
+        "en": "6,829,052 euros to organisations",
+        "fi": "6 829 052 euroa järjestöille",
+        "sv": "6 829 052 euro till organisationer"
       }
     }
   ],
-  "prompt": 6,
+  "prompt": 8,
   "summary": {
-    "en": "The City Council and committees recently decided on the budget, zoning and services. Organization grants and health station procurements were also handled. Changes take effect at the beginning of next year.",
-    "fi": "Kaupunginvaltuusto ja lautakunnat päättivät viime viikoilla talousarviosta, kaavoista ja palveluista. Myös järjestöavustukset ja terveysasemien hankinnat käsiteltiin. Muutokset tulevat voimaan ensi vuoden alussa.",
-    "sv": "Stadsfullmäktige och nämnderna beslutade nyligen om budget, detaljplaner och service. Organisationers bidrag och hälsostationsupphandlingar behandlades också. Förändringarna träder i kraft vid årsskiftet."
+    "en": "In recent weeks, decisions were made on the city's finances, zoning, schools and staff. The City Council approved zoning changes and a school renovation and decided on the sale of plots. The City Board abolished vacant posts and granted subsidies to organisations.",
+    "fi": "Viime viikoilla päätettiin kaupungin taloudesta, kaavoituksesta, kouluista ja työntekijöistä. Valtuusto hyväksyi kaavamuutoksia ja koulun perusparannusta sekä päätti tonttien myynnistä. Kaupunginhallitus lakkautti avoimia virkoja ja myönsi avustuksia järjestöille.",
+    "sv": "Under de senaste veckorna fattades beslut om stadens ekonomi, planläggning, skolor och personal. Fullmäktige godkände planändringar och skolrenovering samt beslöt om försäljning av tomter. Stadsstyrelsen avskaffade lediga tjänster och beviljade bidrag till organisationer."
   }
 }
