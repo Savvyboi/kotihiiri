@@ -1,0 +1,40 @@
+# Illustrated overworld maps (site/OVERWORLD.md, docs/overworld-architecture.md).
+#
+# One entry per municipality that has a map. `code` is Statistics Finland's municipality code (also
+# the OSM boundary's `ref`). `detail_bbox` (lon/lat: west, south, east, north) is the area drawn in
+# detail: streets, building blocks and every landmark candidate. Outside it the map keeps only
+# water, green areas, main roads and railways for the whole municipality. The camera is then framed
+# by scripts/overworld/build.py inside this box, around the town hall and the top landmarks.
+#
+# `core_center` (optional, lon/lat) pins the camera when the landmarks alone would frame it badly.
+sources:
+  osm_pbf: https://download.geofabrik.de/europe/finland-latest.osm.pbf
+  lipas: https://api.lipas.fi/v2/sports-sites
+  kirkanta: https://api.kirjastot.fi/v4/library
+  wikidata_sparql: https://query.wikidata.org/sparql
+
+municipalities:
+  helsinki:
+    code: "091"
+    detail_bbox: [24.880, 60.150, 25.010, 60.205]
+    landscape: saaristo
+  espoo:
+    code: "049"
+    detail_bbox: [24.640, 60.150, 24.860, 60.232]
+    landscape: saaristo
+  tampere:
+    code: "837"
+    detail_bbox: [23.680, 61.475, 23.860, 61.522]
+    landscape: jarvi
+  vantaa:
+    code: "092"
+    detail_bbox: [24.840, 60.262, 25.100, 60.322]
+    landscape: joki
+  oulu:
+    code: "564"
+    detail_bbox: [25.400, 64.995, 25.560, 65.045]
+    landscape: saaristo
+  turku:
+    code: "853"
+    detail_bbox: [22.200, 60.420, 22.340, 60.475]
+    landscape: saaristo

@@ -27,6 +27,8 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.6"]
+# Overworld maps (kunta.overworld, scripts/overworld/); osmium-tool comes from apt.
+overworld = ["osmium>=4,<5", "shapely>=2.0,<3", "pyproj>=3.6,<4", "numpy>=1.26"]
 
 [project.scripts]
 kunta = "kunta.cli:app"
